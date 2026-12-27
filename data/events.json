@@ -1,7 +1,7 @@
 {
   "version": 1,
   "generatedFrom": "Muse artifact parent-participation-gym-times, exported 2026-12-07",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "sessions": [
     {
       "day": 0,
@@ -228,9 +228,6 @@
       "kids": [
         "jasper",
         "gemma"
-      ],
-      "skip": [
-        "2026-12-26"
       ]
     },
     {
