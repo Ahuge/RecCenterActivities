@@ -37,6 +37,7 @@ import { readJsonOrDefault } from './read-json.mjs';
 const fetchText = createFetcher();
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const eventsPath = join(root, 'data', 'events.json');
+const campsPath = join(root, 'data', 'camps.json');
 const exceptionsPath = join(root, 'data', 'rule-exceptions.json');
 const sources = JSON.parse(readFileSync(join(root, 'data', 'sources.json'), 'utf8'));
 const standingRules = JSON.parse(readFileSync(join(root, 'data', 'standing-rules.json'), 'utf8')).rules;
@@ -51,11 +52,13 @@ function writeJson(path, obj) {
 }
 const events = JSON.parse(readFileSync(eventsPath, 'utf8'));
 const ruleExceptions = readJsonOrDefault(exceptionsPath, {});
+const camps = readJsonOrDefault(campsPath, { registration: null, camps: [], teen: [] });
 // Snapshots for change detection: only files whose content actually changed
 // get rewritten, so a quiet day produces no git diff at all.
 const stripUpdated = (obj) => JSON.stringify(obj, (k, v) => (k === 'updated' ? undefined : v));
 const eventsBefore = stripUpdated(events);
 const exceptionsBefore = JSON.stringify(ruleExceptions);
+const campsBefore = JSON.stringify(camps);
 
 // "Today" in America/Vancouver, not the machine's local date: GitHub
 // Actions runners run on UTC, so after 5pm Pacific a machine-local date
@@ -101,7 +104,7 @@ async function checkJoin() {
 async function main() {
   const startedAt = Date.now();
   ({ checks: sourceChecks, changes, classPage } = await runProviders(PROVIDERS, {
-    sources, events, exceptions: ruleExceptions, standingRules, venues, today, todayStr, previousChecks, fetch: fetchOnce,
+    sources, events, camps, exceptions: ruleExceptions, standingRules, venues, today, todayStr, previousChecks, fetch: fetchOnce, request: fetchText,
   }));
   // A problem here must not cost the day's schedule update.
   let joinUnreadable = [];
@@ -120,6 +123,9 @@ async function main() {
   const exceptionsChanged = JSON.stringify(ruleExceptions) !== exceptionsBefore;
   if (exceptionsChanged) writeJson(exceptionsPath, ruleExceptions);
   else if (DRY_RUN) console.log('[dry-run] rule-exceptions.json unchanged');
+
+  if (JSON.stringify(camps) !== campsBefore) writeJson(campsPath, camps);
+  else if (DRY_RUN) console.log('[dry-run] camps.json unchanged');
 
   const scraped = {
     runAt: new Date().toISOString(),

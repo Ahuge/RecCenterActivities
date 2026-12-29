@@ -14,8 +14,6 @@ const parsers = {
 
 export default {
   id: 'nsnh',
-  label: 'NS Neighbourhood House',
-  chip: 'NS Neighbourhood House',
-  hint: '<strong>North Shore Neighbourhood House only</strong> — Family Playgroup Drop In (winter term from Jan 5, 225 East 2nd St), Sunshine Song &amp; Play Time (Mondays from Jan 11), and the Easter Bunny Breakfast (Mar 13, 2027).',
+  filter: true,
   check: (ctx) => ctx.checkPages(parsers),
 };

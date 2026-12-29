@@ -38,8 +38,6 @@ const parsers = {
 
 export default {
   id: 'libraries',
-  label: 'Libraries',
-  chip: 'Libraries',
-  hint: '<strong>Libraries only</strong> — NVDPL, City Library and West Van library times: Babytime, Baby Social, Baby Storytime, storytimes and library Mother Goose sign-ups.',
+  filter: true,
   check: (ctx) => ctx.checkPages(parsers),
 };

@@ -10,9 +10,11 @@ which redirects to the custom domain)
 ## Areas, providers and names
 
 The page covers the areas in `data/site.json`, which is also the one place for
-the site's name and the home area's name; the build fills them into the page and
-the PWA manifest (organisation names such as "North Vancouver City Library" stay
-as written). Every venue in `data/venues.json` has an `area` and a `provider`,
+the site's name and the home area's name; the build fills them into the English
+catalogue (`site/i18n/en.json`, as `__SITE_NAME__` and the like) and the PWA
+manifest. Farsi and Chinese hold their own translated names, and the translation
+stamps flag them when `data/site.json` changes (organisation names such as
+"North Vancouver City Library" stay as written). Every venue in `data/venues.json` has an `area` and a `provider`,
 and every activity has a venue: matched from its venue text, or named in
 `venueIds` (sign-up and holiday items). `npm run validate` fails otherwise. A
 `placeholder` venue (seniors' outings with no one place) has no card.
@@ -27,7 +29,9 @@ Schedule sources for West Vancouver and Burnaby rec centres are in
 
 1. Write `scripts/providers/<id>.mjs` and list it in
    `scripts/providers/index.mjs`. It exports `id`, `check(ctx)` and, for a
-   filter chip, `label`, `chip` and `hint`. The interface is described at the top
+   filter chip, English `label`, `chip` and `hint` (to translate them, add
+   `source.<id>`, `source.<id>Chip` and `hint.<id>` to `site/i18n/`, then set
+   `filter: true` in place of the three). The interface is described at the top
    of `scripts/providers/runtime.mjs`; `scripts/providers.test.mjs` has a
    complete made-up example.
 2. Add its venues to `data/venues.json` (and a new area to `data/site.json`).
@@ -128,6 +132,8 @@ says "Age not listed"). Take ages from the source; never guess them.
   page (network-first, so daily scrape updates still land), and installable
   icons. The build copies them into `dist/` next to `index.html`; the
   workflow already uploads `dist/` only, so no workflow change was needed.
+- `site/i18n/`, `scripts/i18n.mjs` — translations and date/time formats (see
+  "Languages").
 - `scripts/scrape.mjs` — the daily runner: fetches sources, writes data.
   Importing it runs nothing; only `main()` fetches and writes, behind an
   entrypoint guard.
@@ -135,7 +141,7 @@ says "Age not listed"). Take ages from the source; never guess them.
   the interface between them and the runner.
 - `scripts/areas.mjs` — which area each activity is in, and whether to show the
   area filter. Inlined into the page.
-- `data/site.json` — site name and areas.
+- `data/site.json` — site name and areas (`scripts/site-names.mjs` fills them in).
 - `scripts/lib/utils.mjs` — the scraper's fetcher: per-host limits and crawl
   delays, retries, `Retry-After`, and block detection.
 - `scripts/lib/robots.mjs` — pure `robots.txt` parsing.
@@ -157,6 +163,10 @@ says "Age not listed"). Take ages from the source; never guess them.
   registration and booking link, shared by the page and the tests.
 - `scripts/join-parsers.mjs`, `scripts/join-refresh.mjs` — the daily refresh of
   `data/join.json`.
+- `scripts/nvrc-youth.mjs` — reads NVRC day camps and youth centre drop-ins
+  from the JSON endpoints behind NVRC's booking pages, and the registration
+  dates section of nvrc.ca. `scripts/camps.mjs` (inlined into the page) turns
+  them into calendar events and date ranges. See "Camps and teen drop-ins".
 - `scripts/validate-data.mjs` — data integrity checks; also run by the build.
 - `scripts/freshness.mjs` — verified / stale / blocked states, closure and
   cancellation matching, and the "Report a mistake" link (a prefilled public
@@ -204,6 +214,26 @@ sentences.
   the source could not give them at all.
 - `classPages`: the NVRC class page per weekly session, with the last date it
   listed. Later dates link NVRC's general booking page.
+
+## Camps and teen drop-ins
+
+`data/camps.json` is written by the daily scrape; don't edit it. The booking
+calendars read are listed under `nvrcBooking` in `data/sources.json`.
+
+- A camp is one registered program with the dates NVRC lists for it. It is
+  shown with its date range, picked as a whole, and listed below the timeline
+  in the day view rather than drawn on it. Calendar cells show a camp count.
+- Add to calendar writes one entry per camp day still to come. The printed
+  week counts camps per day instead of listing them.
+- Youth centres publish school grades, not ages. The grades are stored as
+  written and match only the "6–18 yrs" age filter.
+- A list that cannot be read in full keeps its last version and is flagged.
+  A list that comes back empty while the last one still has future dates is
+  treated the same way.
+- Registration opening dates are quoted from nvrc.ca; the booking listings
+  give none. A break with nothing listed says it is not published.
+- Partner youth centres (Parkgate Society, North Shore Neighbourhood House,
+  Capilano, Lynn Valley Services) are not read.
 
 ## Take it with you
 
@@ -271,6 +301,30 @@ Standing rules carried over from the original page:
   not follow you between devices by themselves, so Your Plan has Share my plan,
   Add to calendar, and Export / Import picks (.json) to move them.
 - Widget mode: open the page with `?widget=1` for the small glanceable view.
+
+## Languages
+
+The page is offered in English, Farsi (right-to-left) and Simplified Chinese,
+chosen with the buttons at the top or `?lang=fa` / `?lang=zh`, and saved in the
+browser (`ppgt-lang-v1`). It is not guessed from the browser's language.
+
+- Wording lives in `site/i18n/en.json`, `fa.json` and `zh.json`. `site/index.html`
+  holds only `data-i18n="key"` / `data-i18n-label="key"` (the build fills in
+  English); scripts use `tr('key')` from `scripts/i18n.mjs`. Never write
+  visible text straight into the page or a script.
+- What providers publish (activity names, venues, prices, notes, notices,
+  quoted accessibility details, `data/highlights.json`) is not translated. Wrap
+  it in `published()` or mark it `lang="en"`.
+- **Changing English:** update `fa.json` and `zh.json` to match, then run
+  `node scripts/i18n-stamp.mjs`. The tests fail on a missing key, a changed
+  English string that was not re-stamped, or a lost number, price or link.
+- **Review:** both translations are machine-made. While a file's `_meta.status`
+  is `machine-needs-review` the page says so. After a fluent reader has checked
+  one, set `status` to `reviewed` and `reviewedBy` to who did. Set it back if
+  you then change its wording.
+- Use logical CSS (`margin-inline-start`, `inset-inline-start`, `text-align:start`),
+  not left/right, so right-to-left keeps working.
+- The install name in `site/manifest.webmanifest` stays English.
 
 ## Accessibility
 

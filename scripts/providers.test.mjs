@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { areaMatches, areasFor, areasWithActivities, currentActivities } from './areas.mjs';
 import { getEventsForDate } from './calendar.mjs';
-import { PROVIDERS, providerFilters, sourceChipsHtml } from './providers/index.mjs';
+import { PROVIDERS, providerFilters, providerStrings, sourceChipsHtml } from './providers/index.mjs';
 import { runProviders } from './providers/runtime.mjs';
 import { ruleApplies } from './rules.mjs';
 import { filtersFromQuery, viewLink } from './share.mjs';
@@ -71,8 +71,10 @@ test('a new provider and area come through the common interface and filter corre
   assert.deepEqual(e.events.specialEvents.filter((ev) => ev.source !== 'demo'), events.specialEvents);
 
   // The page learns about the provider from the registry alone.
-  assert.ok(providerFilters([...PROVIDERS, demo]).some((p) => p.id === 'demo' && p.chip === 'Demo Rec'));
-  assert.match(sourceChipsHtml([demo], String), /data-source-filter="demo"[^>]*>Demo Rec</);
+  assert.ok(providerFilters([...PROVIDERS, demo]).some((p) => p.id === 'demo'));
+  const strings = providerStrings([demo], {});
+  assert.deepEqual(strings, { 'source.demo': 'Demo Rec', 'hint.demo': 'Demo only' });
+  assert.match(sourceChipsHtml([demo], strings), /data-source-filter="demo"[^>]*data-i18n="source.demo"/);
 
   const all = currentActivities({ ...e.events, standingRules: rules, ...highlights }, TODAY);
   assert.ok(areasWithActivities(all, e.venues, [...areas, demoArea]).some((a) => a.id === demoArea.id));
@@ -140,4 +142,32 @@ test('a seniors feed naming an unlisted place still publishes, filed under other
   const added = e.events.specialEvents.find((ev) => ev.title === 'Walking group — Capilano seniors');
   assert.deepEqual(added.venueIds, ['seniors-offsite']);
   assert.deepEqual(areasFor(added, venues), ['north-vancouver']);
+});
+
+test('camps and teen drop-ins count towards their area', () => {
+  const camp = { venue: 'Demo Hall', dates: ['2027-03-22'] };
+  const teen = { venue: 'Demo Hall', date: '2027-01-08' };
+  const all = currentActivities({ camps: [camp], teen: [teen] }, TODAY);
+  assert.deepEqual(areasWithActivities(all, [demoVenue], [demoArea]), [demoArea]);
+  assert.equal(all.length, 2);
+  assert.deepEqual(currentActivities({ camps: [camp], teen: [teen] }, '2027-04-01'), []);
+});
+
+test('a camp list naming an unknown venue keeps the last one and flags the source', async () => {
+  const source = { id: 'nvrc-camps', name: 'NVRC day camps', list: 'camps', url: 'https://example.org/c', calendars: ['cal'] };
+  const course = { EventId: 'e1', EventName: 'Camp', Location: 'Somewhere new', FormattedStartTime: '09:00 AM', FormattedEndTime: '03:00 PM', Occurrences: [{ StartDate: '/Date(1805900400000)/' }] };
+  const kept = { registration: null, camps: [], teen: [] };
+  const e = env({
+    sources: { nvrc: [], pages: [], nvrcBooking: [source] },
+    camps: structuredClone(kept),
+    request: async (url, _timeout, _retries, init) => {
+      if (!init) return { text: '<input name="__RequestVerificationToken" type="hidden" value="t">', cookies: [] };
+      if (url.endsWith('Services')) return { text: '[{"Id":"s"}]' };
+      return { text: JSON.stringify({ courses: init.body.includes('page=0') ? [course] : [] }) };
+    },
+  });
+  const { checks } = await runProviders(PROVIDERS, e);
+  assert.equal(checks[0].status, 'error');
+  assert.match(checks[0].error, /no venue .*Somewhere new/);
+  assert.deepEqual(e.camps, kept);
 });

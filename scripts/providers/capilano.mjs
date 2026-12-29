@@ -26,8 +26,6 @@ const parsers = {
 
 export default {
   id: 'capilano',
-  label: 'Capilano Community Services',
-  chip: 'Capilano Community Services',
-  hint: '<strong>Capilano Community Services only</strong> — by-donation drop-ins at Lions Gate (Dec 7, 2026 – Jan 28, 2027, including the holiday week): Family Playgroup and Play &amp; Ask, plus Mother Goose as a watched item in Sign-ups (fall series ended Nov 13).',
+  filter: true,
   check: (ctx) => ctx.checkPages(parsers),
 };

@@ -73,7 +73,7 @@ function checkVenues(root, events, rules, highlights, areas, err) {
     checkLocation(where, v, data.sources, err);
     if (!areas.has(v.area)) err(where, `unknown area ${JSON.stringify(v.area)}`);
     if (!KNOWN_SOURCES.has(v.provider)) err(where, `unknown provider ${JSON.stringify(v.provider)}`);
-    for (const { key } of VENUE_FIELDS) checkItems(`${where} ${key}`, v[key]);
+    for (const key of VENUE_FIELDS) checkItems(`${where} ${key}`, v[key]);
   }
   if (hasBadShape(data)) return;
   const listed = [
@@ -86,6 +86,11 @@ function checkVenues(root, events, rules, highlights, areas, err) {
   for (const item of [...listed, ...items]) {
     for (const id of item.venueIds ?? []) if (!ids.has(id)) err('data/venues.json', `"${item.title}" names unknown venue ${JSON.stringify(id)}`);
   }
+  // Day camps and teen drop-ins need a venue too (validateData checks their shape).
+  try {
+    const { camps = [], teen = [] } = JSON.parse(readFileSync(join(root, 'data', 'camps.json'), 'utf8'));
+    listed.push(...camps, ...teen);
+  } catch {}
   const unmatched = new Set([...listed, ...items].filter((e) => !venueFor(e, data.venues)).map((e) => e.venue ?? e.title));
   for (const venue of unmatched) err('data/venues.json', `no venue entry for ${JSON.stringify(venue)}`);
 }
@@ -253,6 +258,32 @@ export function validateData(root) {
 
   checkVenues(root, events, rules, highlights, checkSite(root, err), err);
   for (const p of sources.pages ?? []) if (!KNOWN_SOURCES.has(p.provider)) err(`data/sources.json ${p.id}`, `unknown provider ${JSON.stringify(p.provider)}`);
+
+  // Day camps and teen drop-ins (data/camps.json, written by the scraper).
+  try {
+    const { camps, teen } = JSON.parse(readFileSync(join(root, 'data', 'camps.json'), 'utf8'));
+    const ids = new Set();
+    const checkItem = (where, item) => {
+      if (!item.title || !item.venue) err(where, 'missing title or venue');
+      checkTime(where, item.start ?? '', item.end ?? '');
+      checkAges(where, { ages: item.ages, adultParticipates: false });
+      if (!/^https:\/\//.test(item.url ?? '')) err(where, 'url must be https');
+    };
+    for (const [i, c] of camps.entries()) {
+      const where = `data/camps.json camps[${i}] (${c.title ?? '?'})`;
+      checkItem(where, c);
+      if (!c.id || ids.has(c.id)) err(where, `missing or duplicate id ${c.id}`);
+      ids.add(c.id);
+      if (!c.dates?.length) err(where, 'needs dates');
+      else if (c.dates.join() !== [...c.dates].sort().join()) err(where, 'dates must be in order');
+      checkDates(where, c.dates);
+    }
+    for (const [i, s] of teen.entries()) {
+      const where = `data/camps.json teen[${i}] (${s.title ?? '?'})`;
+      checkItem(where, s);
+      checkDates(where, [s.date]);
+    }
+  } catch (e) { err('data/camps.json', `unreadable: ${e.message}`); }
 
   // Warnings, not errors: sessions without a source page fall back to momiga.
   // gymUrls is keyed "centre|day|start".

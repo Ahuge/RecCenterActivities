@@ -43,8 +43,6 @@ const parsers = {
 
 export default {
   id: 'thrive',
-  label: 'Thrive',
-  chip: 'Thrive',
-  hint: '<strong>Thrive only</strong> — Pancakes &amp; Play, Learning Together Through Play, Baby Basics and the other Family Services programs, plus Thrive-run Mother Goose sign-ups.',
+  filter: true,
   check: (ctx) => ctx.checkPages(parsers),
 };

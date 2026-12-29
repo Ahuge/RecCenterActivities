@@ -1,5 +1,7 @@
 // North Vancouver Recreation & Culture: weekly gym sessions (the `nvrc` list in
-// data/sources.json, plus events.json sessions) and pool swims.
+// data/sources.json, plus events.json sessions), pool swims, and day camps and
+// youth centre drop-ins (data/camps.json).
+import { fetchCamps, fetchDropIns, parseRegistration } from '../nvrc-youth.mjs';
 import { iso, stripHtml, parsePerfectMindRows, parseHarryJeromeSwims, to24 } from '../parsers.mjs';
 
 const WIDGET_ID = 'a28b2c65-61af-407f-80d1-eaa58f30a94a';
@@ -160,18 +162,63 @@ const parsers = {
   },
 };
 
+// ---- Day camps and youth centre drop-ins (data/camps.json) ----------------
+// A list is replaced only when it was read in full and every item is at a known
+// venue; otherwise the last one is kept and the source is flagged.
+async function checkYouth(ctx) {
+  const data = ctx.camps;
+  const before = JSON.stringify(data);
+  const checks = [];
+  for (const source of ctx.sources.nvrcBooking ?? []) {
+    const check = { id: source.id, name: source.name, url: source.url, kind: 'perfectmind' };
+    checks.push(check);
+    try {
+      const options = { widgetId: WIDGET_ID, calendars: source.calendars };
+      const key = source.list;
+      const items = await (key === 'camps' ? fetchCamps : fetchDropIns)(ctx.request, options);
+      const lastDay = (i) => i.date ?? i.dates.at(-1);
+      // Nothing at all while the last read still has days to come looks like a broken read.
+      if (!items.length && data[key].some((i) => lastDay(i) >= ctx.todayStr)) throw new Error('nothing parsed; kept the last list');
+      const unplaced = items.find((i) => !ctx.hasVenue(i));
+      if (unplaced) throw new Error(`no venue in data/venues.json for ${JSON.stringify(unplaced.venue)}; kept the last list`);
+      data[key] = items;
+      check.status = 'ok';
+      check.observedSessions = items.length;
+      if (items.length) {
+        check.reconciled = true;
+        check.through = items.map(lastDay).sort().at(-1);
+      }
+    } catch (err) {
+      check.status = 'error';
+      check.error = String(err.message ?? err);
+    }
+  }
+  const url = ctx.sources.nvrcRegistrationUrl;
+  if (url) {
+    try {
+      const { text } = await ctx.fetch(url);
+      const note = parseRegistration(text);
+      // A section that can no longer be found is dropped, not shown as current.
+      data.registration = note ? { url, note } : null;
+    } catch (err) {
+      ctx.change(`Registration dates could not be read: ${err.message ?? err}`);
+    }
+  }
+  if (JSON.stringify(data) !== before) ctx.change(`NVRC camps and youth drop-ins: ${data.camps.length} camps, ${data.teen.length} drop-ins listed`);
+  return checks;
+}
+
 export default {
   id: 'nvrc',
-  label: 'NVRC',
-  chip: 'NVRC — gym & pool',
-  hint: '<strong>NVRC only</strong> — gym playtime, Karen Magnussen and Harry Jerome pool swims, NVRC holiday events and camps. StrongStart, Thrive, Parkgate and library items are hidden.',
+  filter: true,
   check: async (ctx) => {
     // Sessions are independent, so they run concurrently with the pages; the
     // fetcher limits and spaces the requests per host.
-    const [sessions, pages] = await Promise.all([
+    const [sessions, pages, youth] = await Promise.all([
       Promise.all((ctx.sources.nvrc ?? []).map((wired) => checkSession(wired, ctx))),
       ctx.checkPages(parsers),
+      checkYouth(ctx),
     ]);
-    return [...sessions, ...pages];
+    return [...sessions, ...pages, ...youth];
   },
 };

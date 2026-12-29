@@ -1,11 +1,13 @@
 // The common interface between the daily scrape and the providers. A provider
-// is { id, label?, chip?, hint?, check(ctx) }: check() reads its own sources
+// is { id, filter?, label?, chip?, hint?, check(ctx) } (see ./index.mjs for the
+// filter chip's wording): check() reads its own sources
 // and resolves to one record per source read. It publishes only through `ctx`:
 //   ctx.sources            data/sources.json
 //   ctx.checkPages(map)    fetch, hash and keyword-scan the `pages` entries
 //                          whose `provider` is this one; map[page.parser] is
 //                          then called as (check, plain, text, ctx)
 //   ctx.fetch(url)         polite, cached fetch
+//   ctx.request(url, timeoutMs, retries, init)   the same, uncached (for POSTs)
 //   ctx.upsertActivity(ev) add or update a dated activity (events.json
 //                          specialEvents); it must be at a known venue
 //   ctx.removeActivities(predicate)    only this provider's activities
@@ -14,7 +16,8 @@
 //                          this provider's standing rules
 //   ctx.hasVenue(ev)       whether an activity's venue is known
 //   ctx.change(message)    a line for the run log
-// ctx.events and ctx.classPage serve NVRC's weekly sessions and pool swims.
+// ctx.events and ctx.classPage serve NVRC's weekly sessions and pool swims,
+// and ctx.camps (data/camps.json) its day camps and youth drop-ins.
 import { createHash } from 'node:crypto';
 import { stripHtml } from '../parsers.mjs';
 import { venueFor } from '../venues.mjs';
@@ -79,6 +82,8 @@ function contextFor(provider, env, shared) {
     todayStr: env.todayStr,
     previousChecks: env.previousChecks,
     fetch: env.fetch,
+    request: env.request,
+    camps: env.camps,
     classPage: shared.classPage,
     change: (message) => shared.changes.push(message),
     rule: ownRule,
@@ -128,6 +133,7 @@ export async function runProviders(providers, env) {
   const order = [
     ...(env.sources.nvrc ?? []).map((w) => `nvrc-${w.centre}-${w.day}-${w.start}`),
     ...(env.sources.pages ?? []).map((p) => p.id),
+    ...(env.sources.nvrcBooking ?? []).map((b) => b.id),
   ];
   const rank = (c) => { const i = order.indexOf(c.id); return i < 0 ? order.length : i; };
   const checks = results.flat().sort((a, b) => rank(a) - rank(b));

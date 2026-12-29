@@ -12,13 +12,30 @@ import thrive from './thrive.mjs';
 
 export const PROVIDERS = [nvrc, sd44, thrive, parkgate, libraries, nsnh, capilano, seniors, other];
 
-// What the page needs to know about each provider (those with a filter chip).
+// A provider gets a source filter chip with `filter: true` or a `label`. Its
+// wording is source.<id> and hint.<id> in site/i18n (source.<id>Chip when the
+// chip says more than the name). A provider not in the catalogues yet brings
+// `label`, `chip` and `hint` in English, and every language shows those.
 export function providerFilters(providers) {
-  return providers.filter((p) => p.label).map(({ id, label, chip, hint }) => ({ id, label, chip: chip ?? label, hint }));
+  return providers.filter((p) => p.filter || p.label);
 }
 
-export function sourceChipsHtml(providers, esc) {
+/* The English catalogue with the providers' own wording filled in where it has none. */
+export function providerStrings(providers, english) {
+  const out = { ...english };
+  for (const p of providerFilters(providers)) {
+    out[`source.${p.id}`] ??= p.label;
+    out[`hint.${p.id}`] ??= p.hint ?? out[`source.${p.id}`];
+    if (p.chip) out[`source.${p.id}Chip`] ??= p.chip;
+  }
+  return out;
+}
+
+export function sourceChipsHtml(providers, english) {
   return providerFilters(providers)
-    .map((p) => `<button type="button" class="chip" data-source-filter="${esc(p.id)}" aria-pressed="false">${esc(p.chip)}</button>`)
+    .map(({ id }) => {
+      const key = english[`source.${id}Chip`] ? `source.${id}Chip` : `source.${id}`;
+      return `<button type="button" class="chip" data-source-filter="${id}" aria-pressed="false" data-i18n="${key}"></button>`;
+    })
     .join('\n        ');
 }

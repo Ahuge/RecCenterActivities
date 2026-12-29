@@ -66,8 +66,6 @@ const parsers = {
 
 export default {
   id: 'seniors',
-  label: 'Seniors (55+)',
-  chip: 'Seniors (55+)',
-  hint: '<strong>Seniors (55+) only</strong> — social, arts, cards, lunches and talks from Silver Harbour, Parkgate seniors and Capilano seniors.',
+  filter: true,
   check: (ctx) => ctx.checkPages(parsers),
 };

@@ -2,6 +2,8 @@
 // "Report a mistake" link. Pure (no DOM, no I/O): the scraper, the tests and
 // the page share it; the build inlines it like scripts/calendar.mjs.
 
+import { fmtDate, tr } from './i18n.mjs';
+
 // The scraper runs daily, so anything older than this has missed several runs.
 export const STALE_DAYS = 3;
 export const REPORT_URL = 'https://github.com/Ahuge/RecCenterActivities/issues/new';
@@ -34,35 +36,31 @@ function daysBetween(from, to) {
   return Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86400000);
 }
 
-export function shortDate(ds) {
-  const [y, m, d] = ds.split('-').map(Number);
-  return `${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][m - 1]} ${d}, ${y}`;
-}
-
 // { state, warn, text } for an activity on ev.dateStr. ev.sourceId names a
 // record in status; ev.auto means the scraper reconciles this activity's dates.
 // states: verified, unposted, unconfirmed, manual, stale, blocked, error, unknown.
 export function freshness(ev, status, today) {
   const rec = ev.sourceId ? status[ev.sourceId] : null;
   const say = (state, text) => ({ state, text, warn: ['stale', 'blocked', 'error', 'unconfirmed'].includes(state) });
-  if (!rec) return say('unknown', 'Entered by hand; verification date not recorded');
+  if (!rec) return say('unknown', tr('fresh.noRecord'));
   const checked = (ev.auto && rec.lastVerified) || null;
   const known = [checked, rec.handVerified].filter(Boolean).sort().at(-1);
   if (rec.status !== 'ok') {
-    const why = rec.status === 'blocked' ? 'Source blocked our check' : 'Source could not be read';
-    return say(rec.status === 'blocked' ? 'blocked' : 'error', `${why}; ${known ? `last verified ${shortDate(known)}` : 'verification date not recorded'}`);
+    const why = tr(rec.status === 'blocked' ? 'fresh.blocked' : 'fresh.error');
+    return say(rec.status === 'blocked' ? 'blocked' : 'error', known ? tr('fresh.lastVerified', { why, date: fmtDate(known) }) : tr('fresh.noDate', { why }));
   }
-  if (ev.auto && rec.noDates) return say('unconfirmed', `Not confirmed: no dates could be read from the source on ${shortDate(rec.lastRead)}${known ? `; last verified ${shortDate(known)}` : ''}`);
+  if (ev.auto && rec.noDates) return say('unconfirmed', tr(known ? 'fresh.unconfirmedLast' : 'fresh.unconfirmed', { date: fmtDate(rec.lastRead), last: known ? fmtDate(known) : '' }));
   if (checked) {
-    if (daysBetween(checked, today) > STALE_DAYS) return say('stale', `May be out of date; last verified ${shortDate(checked)}`);
-    if (rec.through && ev.dateStr > rec.through) return say('unposted', `This date was not on the source's schedule yet (checked ${shortDate(checked)})`);
-    return say('verified', `Verified ${shortDate(checked)}`);
+    if (daysBetween(checked, today) > STALE_DAYS) return say('stale', tr('fresh.stale', { date: fmtDate(checked) }));
+    if (rec.through && ev.dateStr > rec.through) return say('unposted', tr('fresh.unposted', { date: fmtDate(checked) }));
+    return say('verified', tr('fresh.verified', { date: fmtDate(checked) }));
   }
-  const hand = rec.handVerified ? `last checked by hand ${shortDate(rec.handVerified)}` : 'hand-check date not recorded';
-  if (!rec.lastRead) return say('unknown', `Entered by hand; ${hand}`);
-  if (daysBetween(rec.lastRead, today) > STALE_DAYS) return say('stale', `May be out of date; source last read ${shortDate(rec.lastRead)}, ${hand}`);
-  if (ev.auto) return say('manual', `Dates not confirmed by the daily check${rec.handVerified ? `, ${hand}` : ''}; source page read ${shortDate(rec.lastRead)}`);
-  return say('manual', `Entered by hand, ${hand}; source page read ${shortDate(rec.lastRead)}`);
+  const hand = rec.handVerified ? tr('fresh.handChecked', { date: fmtDate(rec.handVerified) }) : tr('fresh.handUnknown');
+  if (!rec.lastRead) return say('unknown', tr('fresh.neverRead', { hand }));
+  const date = fmtDate(rec.lastRead);
+  if (daysBetween(rec.lastRead, today) > STALE_DAYS) return say('stale', tr('fresh.staleRead', { date, hand }));
+  if (ev.auto) return say('manual', tr(rec.handVerified ? 'fresh.unmatchedHand' : 'fresh.unmatched', { date, checked: rec.handVerified ? fmtDate(rec.handVerified) : '' }));
+  return say('manual', tr('fresh.manual', { hand, date }));
 }
 
 // Published closures and cancellations (data/notices.json) in force on a date.
@@ -79,14 +77,16 @@ export function noticeApplies(notice, ev) {
     && (!m.labels || m.labels.includes(ev.label));
 }
 
-export const STATE_LABELS = { cancelled: 'Cancelled', closed: 'Closed', unlisted: 'Not listed by source' };
+export const stateLabel = (state) => tr(`state.${state}`);
 
 // A prefilled public GitHub issue: no email address anywhere.
 export function reportUrl(ev, pageUrl = '') {
   const what = ev ? `${ev.title} (${ev.dateStr})` : 'this page';
-  const lines = ['What is wrong?', '', '', 'Where did you see the correct information?', '', '', '---'];
+  // The questions follow the page's language; the field names stay English for
+  // whoever fixes the mistake.
+  const lines = [tr('report.what'), '', '', tr('report.where'), '', '', '---'];
   if (ev) lines.push(`Activity: ${ev.title}`, `Date: ${ev.dateStr}`, `Time: ${ev.start ?? ''}–${ev.end ?? ''}`, `Venue: ${ev.venue ?? ''}`);
   if (pageUrl) lines.push(`Page: ${pageUrl}`);
-  lines.push('', 'This report is public. Please do not include personal details.');
+  lines.push('', tr('report.public'));
   return `${REPORT_URL}?${new URLSearchParams({ title: `Mistake: ${what}`, body: lines.join('\n') })}`;
 }
