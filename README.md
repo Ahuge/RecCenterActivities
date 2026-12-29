@@ -211,7 +211,8 @@ assistance programs are under `assistance` (hand-entered).
 
 The daily scrape refreshes it. `scripts/join-parsers.mjs` has one parser per
 offer id, reading `read` (or else `source`); `scripts/join-refresh.mjs` applies
-the result. Parsers return only what they found, and put amounts into fixed
+the result. City Library Baby Storytime has no lasting page, so its address is
+the library calendar and the refresh reads the next sitting listed there. Parsers return only what they found, and put amounts into fixed
 sentences.
 
 - `manual`: fields the last scrape did not read (no parser, unfamiliar wording,
