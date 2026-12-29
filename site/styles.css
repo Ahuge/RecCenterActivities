@@ -418,7 +418,8 @@ html[data-text-size]:not([data-text-size="normal"]) :is(.cal-count,.cal-legend){
 html[data-text-size]:not([data-text-size="normal"]) .cal-cell{align-items:center;padding-left:1px;padding-right:1px}
 .cal-dow span{font-size:min(.75rem,3.8vw)}
 .cal-num,.cal-count,.cal-picked{font-size:min(.8125rem,6vw)}
-.plan-status:empty{display:none}
+/* Collapsed, not display:none: a hidden live region may not be announced. */
+.plan-status:empty{margin:0;padding:0}
 
 /* Timeline: a wide day scrolls sideways rather than squeezing its columns.
    app.js sets each block's top and height after measuring its text. */

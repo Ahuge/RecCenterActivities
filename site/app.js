@@ -307,7 +307,9 @@ const PAGE_EVENTS_CTX = {
 };
 function renderCalendar(){
   const title=document.getElementById("calTitle"); if(!title) return;
-  title.textContent=`${MONTHS_FULL[calCursor.m]} ${calCursor.y}`;
+  // A live region: rewrite it only for a new month, or it is read out again.
+  const month=`${MONTHS_FULL[calCursor.m]} ${calCursor.y}`;
+  if(title.textContent!==month) title.textContent=month;
   const rows=document.getElementById("calRows");
   const first=new Date(calCursor.y, calCursor.m, 1);
   const startDate=new Date(first); startDate.setDate(1-first.getDay());
@@ -416,7 +418,7 @@ function renderDayDetail(){
   }).join("");
   const timeline=showTimeline
     ? `<a class="tl-skip" href="#dayList">Skip the timeline, go to the list</a>
-    <div class="tl-scroll" role="region" aria-label="Timeline for ${label}" tabindex="0"><div class="tl-body" style="min-width:${maxCols*8}rem">${grid}${nowLine}<div role="list">${blocks}</div></div></div>`
+    <div class="tl-scroll" id="tlScroll" role="region" aria-label="Timeline for ${label}" tabindex="0"><div class="tl-body" style="min-width:${maxCols*8}rem">${grid}${nowLine}<div role="list">${blocks}</div></div></div>`
     : "";
   const note=showTimeline
     ? `Hour by hour, then the same day as a list. A block's height is how long it runs, and things that overlap sit side by side. Tap a <strong>title</strong> to open the page about that activity, and tap <strong>+ Pick</strong> to add it to Your plan.`
@@ -437,7 +439,9 @@ function renderDayDetail(){
     <h4 class="tl-section-title" id="dayList" tabindex="-1">${label}, as a list</h4>
     <ul class="ev-list">${listRows}</ul>`;
   fitTimeline();
-  if(scrolled) el.querySelector(".tl-scroll").scrollLeft=scrolled;
+  // There is no timeline to restore if the text size just went to 150% or more.
+  const scroller=el.querySelector(".tl-scroll");
+  if(scrolled && scroller) scroller.scrollLeft=scrolled;
 }
 // Size the timeline from the text actually in it, so nothing is cut off at
 // larger text sizes or in narrow columns.
