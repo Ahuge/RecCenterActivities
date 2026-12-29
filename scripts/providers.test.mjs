@@ -9,6 +9,7 @@ import { PROVIDERS, providerFilters, sourceChipsHtml } from './providers/index.m
 import { runProviders } from './providers/runtime.mjs';
 import { ruleApplies } from './rules.mjs';
 import { filtersFromQuery, viewLink } from './share.mjs';
+import { venuesHtml } from './venues.mjs';
 
 const read = (name) => JSON.parse(readFileSync(new URL(`../data/${name}.json`, import.meta.url), 'utf8'));
 const { venues } = read('venues');
@@ -120,6 +121,11 @@ test('the area filter travels in links like the other filters', () => {
   assert.equal(filtersFromQuery('?area=all', [], [], keys).area, 'all');
   // No or unknown area: left to the visitor's remembered choice.
   assert.ok(!('area' in filtersFromQuery('?area=mars', [], [], keys)));
+});
+
+test('a placeholder venue gets no card', () => {
+  const html = venuesHtml(read('venues'), String);
+  assert.ok(!html.includes('venue-seniors-offsite'));
 });
 
 test('a seniors feed naming an unlisted place still publishes, filed under other places', async () => {

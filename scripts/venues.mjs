@@ -56,7 +56,8 @@ function venueFieldHtml(label, items, sources, esc) {
 
 /* With `here` ({ lat, lon }) the cards run nearest first and say how far. */
 export function venuesHtml(data, esc, here = null) {
-  const cards = sortByDistance(data.venues, here, (v) => v.location).map((v) => {
+  // A placeholder stands for no one place, so it has no card.
+  const cards = sortByDistance(data.venues.filter((v) => !v.placeholder), here, (v) => v.location).map((v) => {
     const status = VENUE_FIELDS.filter((f) => f.key !== 'other')
       .map((f) => `${f.short}: ${v[f.key].length ? 'details published' : 'unknown'}`)
       .join(' · ');

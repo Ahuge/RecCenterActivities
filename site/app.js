@@ -564,7 +564,7 @@ function adaptiveTagHTML(title){
 }
 function venueLinkHTML(e){
   const v=venueFor(e, VENUES.venues);
-  return v ? `<a class="venue-link" href="#venue-${escapeHtml(v.id)}">Accessibility: ${escapeHtml(v.name)}</a>` : '<span class="venue-link">Accessibility: unknown</span>';
+  return v && !v.placeholder ? `<a class="venue-link" href="#venue-${escapeHtml(v.id)}">Accessibility: ${escapeHtml(v.name)}</a>` : '<span class="venue-link">Accessibility: unknown</span>';
 }
 function goLinksHTML(e){
   const v=venueFor(e, VENUES.venues);

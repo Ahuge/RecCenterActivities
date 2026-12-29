@@ -14,7 +14,8 @@ the site's name and the home area's name; the build fills them into the page and
 the PWA manifest (organisation names such as "North Vancouver City Library" stay
 as written). Every venue in `data/venues.json` has an `area` and a `provider`,
 and every activity has a venue: matched from its venue text, or named in
-`venueIds` (sign-up and holiday items). `npm run validate` fails otherwise.
+`venueIds` (sign-up and holiday items). `npm run validate` fails otherwise. A
+`placeholder` venue (seniors' outings with no one place) has no card.
 
 The **area filter** shows only while more than one area has something still to
 come. It is remembered in the browser (`ppgt-area-v1`) and travels in links as

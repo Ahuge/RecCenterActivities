@@ -898,7 +898,8 @@
       "other": [],
       "programs": [],
       "location": null,
-      "locationNote": "These are outings or places that change. See the activity’s own listing."
+      "locationNote": "These are outings or places that change. See the activity’s own listing.",
+      "placeholder": true
     }
   ],
   "coordinates": {
