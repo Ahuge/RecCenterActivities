@@ -420,5 +420,15 @@
   "filters.areaLabel": "Filter by area",
   "area.all": "All areas",
   "day.emptyArea": "You can also set the area filter to All areas.",
-  "print.area": " · Area: {area}"
+  "print.area": " · Area: {area}",
+  "source.community": "Community events",
+  "source.communityChip": "Community events",
+  "hint.community": "<strong>Community events only</strong> — from the City of North Vancouver’s calendar. Not all are free; turn on the Free filter for those listed as free.",
+  "kind.community-event": "Community event",
+  "community.listing": "City calendar listing",
+  "community.more": "Organiser’s page",
+  "panel.community.title": "Community events",
+  "panel.community.0": "Events that organisers have listed on the City of North Vancouver’s community calendar. An event is marked free only when its listing says so. Many listings give no price or age. Runs longer than a week, such as exhibitions, are left out.",
+  "panel.community.1": "<a href=\"https://www.cnv.org/Calendar-of-Events\" target=\"_blank\" rel=\"noopener\">City of North Vancouver calendar ↗</a>",
+  "panel.community.2": "<strong>Not listed here:</strong> the District of North Vancouver publishes no calendar feed. <a href=\"https://www.dnv.org/events\" target=\"_blank\" rel=\"noopener\">District events ↗</a>"
 }

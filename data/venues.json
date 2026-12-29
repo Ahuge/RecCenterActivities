@@ -900,6 +900,22 @@
       "location": null,
       "locationNote": "These are outings or places that change. See the activity’s own listing.",
       "placeholder": true
+    },
+    {
+      "id": "community-offsite",
+      "name": "Community event places",
+      "area": "north-vancouver",
+      "provider": "community",
+      "match": [
+        "Community event places"
+      ],
+      "access": [],
+      "changeRooms": [],
+      "other": [],
+      "programs": [],
+      "location": null,
+      "locationNote": "Community events are held in many places. See the event’s own listing.",
+      "placeholder": true
     }
   ],
   "coordinates": {

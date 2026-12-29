@@ -143,7 +143,8 @@ test('nothing in the real data is "free" without a published free price', () => 
   const free = all.filter((e) => isFree(e, join));
   assert.ok(free.length > 0);
   for (const e of free) {
-    if (e.offer) { assert.equal(e.offer.price, 'No fee', e.title); continue; }
+    // Camps say "No fee"; community listings, "Free".
+    if (e.offer) { assert.match(e.offer.price, /^(No fee|Free)$/, e.title); continue; }
     const offers = join.match.find((m) => e.title.includes(m.title));
     const prices = [offers.offer].flat().map((id) => priceOn(join.offers[id], e.dateStr));
     for (const price of prices) assert.ok(price?.startsWith('Free') || (price?.startsWith('Varies') && /\bfree\b/i.test(e.venue)), `${e.title}: ${price} / ${e.venue}`);
