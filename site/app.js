@@ -257,7 +257,7 @@ function savePicks(){ try{ localStorage.setItem(PICKS_KEY, JSON.stringify(picks)
 function isPicked(id){ return picks.some(p=>p.id===id); }
 function togglePick(id){
   if(isPicked(id)){ picks=picks.filter(p=>p.id!==id); }
-  else { const ev=EVENT_REGISTRY[id]; if(!ev) return; picks.push({id:ev.id, dateStr:ev.dateStr, title:ev.title, venue:ev.venue, timeLabel:ev.timeLabel, kids:ev.kids, kind:ev.kind, source:ev.source||"", url:ev.url||""}); }
+  else { const ev=EVENT_REGISTRY[id]; if(!ev) return; picks.push({id:ev.id, dateStr:ev.dateStr, title:ev.title, venue:ev.venue, start:ev.start||"", timeLabel:ev.timeLabel, kids:ev.kids, kind:ev.kind, source:ev.source||"", url:ev.url||""}); }
   picks.sort((a,b)=> a.dateStr.localeCompare(b.dateStr) || (a.timeLabel||"").localeCompare(b.timeLabel||""));
   savePicks(); render();
 }
@@ -473,7 +473,7 @@ function renderPlan(){
             const okDate = typeof p.dateStr==="string" && /^\d{4}-\d{2}-\d{2}$/.test(p.dateStr) && !Number.isNaN(parseDateStr(p.dateStr));
             const url = safeUrl(p.url);
             if(p && typeof p.id==="string" && okDate && typeof p.title==="string" && !isPicked(p.id)){
-              picks.push({id:p.id, dateStr:p.dateStr, title:p.title, venue:typeof p.venue==="string"?p.venue:"", timeLabel:typeof p.timeLabel==="string"?p.timeLabel:"", kids:Array.isArray(p.kids)?p.kids.filter(k=>k==="jasper"||k==="gemma"):[], kind:typeof p.kind==="string"?p.kind:"", source:typeof p.source==="string"?p.source:"", url});
+              picks.push({id:p.id, dateStr:p.dateStr, title:p.title, venue:typeof p.venue==="string"?p.venue:"", start:/^\d{2}:\d{2}$/.test(p.start)?p.start:"", timeLabel:typeof p.timeLabel==="string"?p.timeLabel:"", kids:Array.isArray(p.kids)?p.kids.filter(k=>k==="jasper"||k==="gemma"):[], kind:typeof p.kind==="string"?p.kind:"", source:typeof p.source==="string"?p.source:"", url});
               added++;
             }
           });

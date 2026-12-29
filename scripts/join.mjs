@@ -41,7 +41,8 @@ function describe(offer, activity, sessionUrls) {
     price = price.find((p) => (!p.from || activity.dateStr >= p.from) && (!p.to || activity.dateStr <= p.to))?.text;
   }
   let booking = offer?.booking ?? null;
-  const own = offer?.sessionBooking ? sessionUrl(activity, sessionUrls) : '';
+  // Class pages are per term: past the verified date, use the general page.
+  const own = activity.dateStr <= offer?.sessionBookingThrough ? sessionUrl(activity, sessionUrls) : '';
   if (own) booking = { label: 'NVRC class page', url: own };
   return {
     name: offer?.name ?? '',

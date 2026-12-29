@@ -39,6 +39,9 @@ test('a weekly NVRC session links to its newest class page', () => {
   assert.match(own.booking.url, /courseId=new$/);
   const [other] = joinInfo({ title, dateStr: '2027-01-04', start: '12:15' }, join, urls);
   assert.equal(other.booking.label, 'NVRC online booking');
+  // The next Sunday is past the term the class pages were checked for.
+  const [later] = joinInfo({ title, dateStr: '2027-01-10', start: '12:15' }, join, urls);
+  assert.equal(later.booking.label, 'NVRC online booking');
 });
 
 test('every match points at an offer, and offers are complete', () => {
