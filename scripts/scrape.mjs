@@ -27,7 +27,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { byDateAndStart, stripHtml, vancouverDateString } from './parsers.mjs';
-import { createFetcher } from './lib/utils.mjs';
+import { createFetcher, lostToCalendar } from './lib/utils.mjs';
 import { PROVIDERS } from './providers/index.mjs';
 import { runProviders } from './providers/runtime.mjs';
 import { nextSourceRecord } from './freshness.mjs';
@@ -87,7 +87,8 @@ async function checkJoin() {
   const joinData = JSON.parse(readFileSync(path, 'utf8'));
   const before = JSON.stringify(joinData);
   const fetchPage = async (url) => {
-    const { text } = await fetchOnce(url);
+    const { url: finalUrl, text } = await fetchOnce(url);
+    if (lostToCalendar(url, finalUrl)) throw new Error(`redirected to ${finalUrl}`);
     return { html: text, plain: stripHtml(text) };
   };
   updateClassPages(joinData, classPage.seen);

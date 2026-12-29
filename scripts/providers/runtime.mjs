@@ -19,6 +19,7 @@
 // ctx.events and ctx.classPage serve NVRC's weekly sessions and pool swims,
 // and ctx.camps (data/camps.json) its day camps and youth drop-ins.
 import { createHash } from 'node:crypto';
+import { lostToCalendar } from '../lib/utils.mjs';
 import { stripHtml } from '../parsers.mjs';
 import { venueFor } from '../venues.mjs';
 
@@ -39,7 +40,8 @@ export async function runParser(name, parser, check, plain, text, ctx) {
 async function checkPage(page, parsers, ctx) {
   const check = { id: page.id, name: page.name, url: page.url, kind: page.parser ? `page+${page.parser}` : 'page' };
   try {
-    const { text, buffer, contentType } = await ctx.fetch(page.url);
+    const { url, text, buffer, contentType } = await ctx.fetch(page.url);
+    if (lostToCalendar(page.url, url)) throw new Error(`redirected to ${url}; the page was not read`);
     const plain = contentType.includes('pdf') ? '' : stripHtml(text);
     // Hash the visible text, not the raw HTML: some pages (Cloudflare
     // challenge scripts, rotating tokens) change on every fetch even when

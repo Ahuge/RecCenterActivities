@@ -142,20 +142,6 @@ export function parseNsnh(plain) {
   return found;
 }
 
-// NVCL: best effort — the calendar is a JS app, so look for dated
-// "Baby Storytime" mentions in whatever text the page returns.
-export function parseNvcl(plain, today) {
-  const out = [];
-  const re = /(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun),?\s+(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2})/g;
-  let match = re.exec(plain);
-  while (match) {
-    const year = yearFor(today, match[1], Number(match[2]));
-    out.push(`${year}-${String(MONTHS[match[1]] + 1).padStart(2, '0')}-${String(Number(match[2])).padStart(2, '0')}`);
-    match = re.exec(plain);
-  }
-  return [...new Set(out)].sort();
-}
-
 // The hours an activity must at least partly fall in to be listed, by who it is
 // for; null means any time. Alex's 8:00am-5:00pm rule (Dec 8, 2026) is for
 // family listings. Adult drop-ins are often evenings, so they have no window.

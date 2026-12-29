@@ -8,7 +8,7 @@ import { existsSync, mkdtempSync, writeFileSync, rmSync, readFileSync } from 'no
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { yearFor, stripHtml, parsePerfectMindRows, parseThrive, parseCapilano, parseNsnh, parseNvcl, parseHarryJeromeSwims, to24, nextMonthName, vancouverDateString } from './parsers.mjs';
+import { yearFor, stripHtml, parsePerfectMindRows, parseThrive, parseCapilano, parseNsnh, parseHarryJeromeSwims, to24, nextMonthName, vancouverDateString } from './parsers.mjs';
 import { ruleApplies } from './rules.mjs';
 import { readJsonOrDefault } from './read-json.mjs';
 
@@ -82,13 +82,6 @@ test('parseCapilano reads dated drop-ins and flags the Wednesday storytime', () 
 
 test('parseNsnh finds month/day mentions', () => {
   assert.deepEqual(parseNsnh('Family Playgroup Drop In. January 5th. Sessions December 8 and December 10.'), ['January 5', 'December 8', 'December 10']);
-});
-
-test('parseNvcl finds dated mentions and rolls January forward', () => {
-  assert.deepEqual(
-    parseNvcl('Fri, December 11 Baby Storytime. Mon, January 11 Baby Storytime.', TODAY),
-    ['2026-12-11', '2027-01-11'],
-  );
 });
 
 test('to24 converts 12-hour times and returns null when unparseable', () => {
