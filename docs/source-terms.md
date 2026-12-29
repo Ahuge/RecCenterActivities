@@ -222,6 +222,14 @@ British Columbia; the page carries its attribution. Map and transit links open
 Google Maps with the venue's address only; the page requests nothing from
 Google Maps itself.
 
+## Sources read once by hand
+
+The West Vancouver Memorial Library's address comes from its 2022 financial
+information filing on www2.gov.bc.ca, because the library's own site returns 403.
+
+West Vancouver and Burnaby rec centre sources, which the scraper does not fetch,
+are in [`area-sources.md`](area-sources.md).
+
 ## Adding or re-checking a source
 
 Add a `### host` section here for any new host in `data/sources.json` (a test
