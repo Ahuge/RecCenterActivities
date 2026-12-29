@@ -93,7 +93,7 @@ test('the NVRC provider records the sports, and an unchanged read leaves the fil
   const events = { sessions: [], swimSessions: [], specialEvents: [] };
   const run = () => runProviders([nvrc], {
     sources: { pages: [{ id: 'nvrc-drop-in-sports', name: 'Sports', url: SPORTS_URL, parser: 'nvrc-sports', provider: 'nvrc', skipHash: true }] },
-    events, camps: { camps: [], teen: [] }, venues: data('venues.json'), exceptions: {}, standingRules: [], previousChecks: {},
+    events, camps: { camps: [], teen: [] }, venues: data('venues.json').venues, exceptions: {}, standingRules: [], previousChecks: {},
     today: new Date('2026-12-29T12:00:00'), todayStr: '2026-12-29',
     fetch: async (url) => ({ ...(url === SPORTS_URL ? { text: calendar } : await fetchText(url)), contentType: 'text/html' }),
   });
