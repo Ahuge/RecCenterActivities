@@ -45,6 +45,12 @@ It does not act on terms of use or on `Content-Signal`.
 | westvanlibrary.ca | Answers automated requests with HTTP 403 (bot challenge); robots.txt allows the home page | Fetched daily, always blocked |
 | parkgatesociety.ca | `Crawl-delay: 10`, which the scraper honours | Two pages fetched daily, 10 seconds apart |
 
+The daily run also reads price and booking details (`data/join.json`) from
+pages on nvrc.ca, sd44.ca, familyservices.bc.ca, parkgatesociety.ca,
+nsnh.bc.ca, capservices.ca, nvcl.ca and nvdpl.ca. Pages it already fetched for
+times are reused; the others are extra requests, spaced by each host's
+`Crawl-delay` like the rest.
+
 ## Per source
 
 ### nvrc.ca
