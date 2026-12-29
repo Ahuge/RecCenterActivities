@@ -150,9 +150,10 @@ times are reused; the others are extra requests, spaced by each host's
   is allowed.
 - Scraper: also reads the calendar (up to 13 pages) and one page per adult
   program title daily, about 60 requests, at most 4 at a time.
-- Scraper: fetches one storytime page (for price and drop-in) and the
-  accessibility page daily. Baby Storytime dates come from the calendar pages
-  above. A retired event address redirects to `/calendar`.
+- Scraper: fetches the accessibility page daily, and the page of the next Baby
+  Storytime sitting listed on the calendar (for price and drop-in). Baby
+  Storytime dates come from the calendar pages above. A retired event address
+  redirects to `/calendar`.
 
 ### westvanlibrary.ca
 

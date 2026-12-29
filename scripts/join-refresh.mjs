@@ -1,6 +1,7 @@
 // Apply one scrape of the join sources to data/join.json. Pure apart from the
 // fetch function passed in.
 import { JOIN_PARSERS } from './join-parsers.mjs';
+import { parseNvclCalendar } from './library.mjs';
 
 const FIELDS = ['price', 'type', 'booking'];
 
@@ -27,6 +28,23 @@ export function applyRead(offer, { read = {}, error }, today) {
   return { offer: next, changed };
 }
 
+// Offers whose facts are on a page with no lasting address. Each takes the
+// offer's address and gives the page to read today, or nothing if none is listed.
+const FOLLOW = {
+  // Every Baby Storytime sitting has its own page, retired after its date.
+  async storytimeCity(calendar, { fetchPage, today }) {
+    let lastPage = 0;
+    for (let n = 0; n <= Math.min(lastPage, MAX_CALENDAR_PAGES); n++) {
+      const page = parseNvclCalendar((await fetchPage(n ? `${calendar}?page=${n}` : calendar)).html);
+      const card = page.events.find((c) => c.date >= today && !c.cancelled && /\bbaby storytime\b/i.test(c.title));
+      if (card) return card.url;
+      lastPage = Math.max(lastPage, page.lastPage);
+    }
+    return undefined;
+  },
+};
+const MAX_CALENDAR_PAGES = 12;
+
 // Read every offer's source and update `join` in place. fetchPage(url) gives
 // { html, plain } and throws when the source cannot be read.
 export async function refreshJoin(join, { fetchPage, classPages, today }) {
@@ -37,8 +55,11 @@ export async function refreshJoin(join, { fetchPage, classPages, today }) {
   const reads = Object.entries(join.offers).map(async ([id, offer]) => {
     const parse = JOIN_PARSERS[id];
     if (!parse) return { id, offer, result: {} };
-    const url = offer.read ?? offer.source;
     try {
+      const address = offer.read ?? offer.source;
+      const url = FOLLOW[id] ? await FOLLOW[id](address, { fetchPage, today }) : address;
+      // The calendar was read but lists no sitting: nothing newly read.
+      if (!url) return { id, offer, result: {} };
       const page = await fetchPage(url);
       return { id, offer, result: { read: parse({ ...page, url }, { classPages }) } };
     } catch (err) {
