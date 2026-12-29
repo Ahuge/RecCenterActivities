@@ -1,7 +1,7 @@
 // Seniors' (55+) programs from several hosts; the pure parsers are in
 // scripts/seniors.mjs.
 import { stripHtml } from '../parsers.mjs';
-import { isExercise, isSeniorAges, parseCapilanoSeniorAge, parseIcs, parseNvrcDropIns, parseNvrcProgram, reconcileSeniors, toSeniorEvent } from '../seniors.mjs';
+import { isExercise, isSeniorAges, parseCapilanoSeniorAge, parseIcs, parseNvrcDropIns, parseNvrcProgram, reconcileDated, toSeniorEvent } from '../seniors.mjs';
 
 const CAPILANO_SENIORS_ICS = 'https://www.capservices.ca/?post_type=tribe_events&ical=1&eventDisplay=list&tribe_events_cat=seniors-drop-in-programs%2Cseniors-events%2Cseniors-off-site-programs%2Cseniors-outreach-programs';
 
@@ -9,7 +9,7 @@ function applySeniors(ctx, check, found, options) {
   const mine = () => ctx.events.specialEvents.filter((e) => e.sourceId === check.id);
   const sorted = (list) => JSON.stringify(list.map((e) => JSON.stringify(e)).sort());
   const before = sorted(mine());
-  const next = reconcileSeniors(ctx.activities(), found, { sourceId: check.id, today: ctx.todayStr, ...options });
+  const next = reconcileDated(ctx.activities(), found, { sourceId: check.id, today: ctx.todayStr, ...options });
   if (!next.through) { check.note = 'No upcoming sessions listed; kept last verified dates.'; return; }
   // The feeds name outings and rooms freely. One that matches no venue is
   // filed under "other places" rather than stopping the whole source.

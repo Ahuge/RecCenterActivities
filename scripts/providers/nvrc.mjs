@@ -1,9 +1,12 @@
 // North Vancouver Recreation & Culture: weekly gym sessions (the `nvrc` list in
-// data/sources.json, plus events.json sessions), pool swims, arena skates, and
-// day camps and youth centre drop-ins (data/camps.json).
+// data/sources.json, plus events.json sessions), pool swims, arena skates,
+// drop-in sports (scripts/sports.mjs), and day camps and youth centre drop-ins
+// (data/camps.json).
 import { fetchCamps, fetchDropIns, parseRegistration } from '../nvrc-youth.mjs';
 import { fetchSkates, replaceSkates } from '../skating.mjs';
 import { iso, stripHtml, parsePerfectMindRows, parseHarryJeromeSwims, to24 } from '../parsers.mjs';
+import { reconcileDated } from '../seniors.mjs';
+import { readSports } from '../sports.mjs';
 
 const WIDGET_ID = 'a28b2c65-61af-407f-80d1-eaa58f30a94a';
 
@@ -113,6 +116,27 @@ async function checkSession(wired, ctx) {
 }
 
 const parsers = {
+  // NVRC drop-in sports at every centre.
+  async 'nvrc-sports'(check, _plain, text, ctx) {
+    const mine = () => ctx.activities().filter((e) => e.sourceId === check.id);
+    const previous = mine();
+    const { listed, events: found, failed } = await readSports(text, { fetchText: ctx.fetch, previous, sourceId: check.id });
+    check.observedSessions = listed;
+    check.parsed = { listed, sports: found.length, failed };
+    if (!found.length) { check.note = 'No drop-in sports parsed; kept last verified dates.'; return; }
+    const next = reconcileDated(ctx.activities(), found, { sourceId: check.id, today: ctx.todayStr });
+    if (!next.through) { check.note = 'No upcoming sessions listed; kept last verified dates.'; return; }
+    const sorted = (list) => JSON.stringify(list.map((e) => JSON.stringify(e)).sort());
+    const before = sorted(previous);
+    check.reconciled = true;
+    check.through = next.through;
+    // Swapping the list in moves it to the end of events.json, as the seniors'
+    // provider does, so only a real change does it: else the file would flip
+    // with whichever finished last.
+    if (sorted(next.events.filter((e) => e.sourceId === check.id)) === before) return;
+    ctx.replaceActivities(next.events);
+    ctx.change(`${check.name}: ${mine().length} dated session(s) through ${next.through}`);
+  },
   async 'harry-jerome-swims'(check, _plain, text, ctx) {
     const { sessions, coverageEnd } = parseHarryJeromeSwims(text);
     check.parsed = { publicSwims: sessions.length, coverage: sessions.length ? `${sessions[0].date}..${coverageEnd}` : null };
@@ -189,8 +213,12 @@ async function checkBookings(ctx) {
       if (skating) {
         const next = replaceSkates(ctx.events.specialEvents, items, { sourceId: source.id, today: ctx.todayStr });
         const listed = (list) => JSON.stringify(list.filter((e) => e.sourceId === source.id).map((e) => JSON.stringify(e)).sort());
-        if (listed(next) !== listed(ctx.events.specialEvents)) ctx.change(`${source.name}: ${items.length} session(s) listed`);
-        ctx.events.specialEvents = next;
+        // Swapping the list in moves it to the end of events.json, so only a real
+        // change does it (as for drop-in sports above).
+        if (listed(next) !== listed(ctx.events.specialEvents)) {
+          ctx.events.specialEvents = next;
+          ctx.change(`${source.name}: ${items.length} session(s) listed`);
+        }
       } else {
         data[key] = items;
       }

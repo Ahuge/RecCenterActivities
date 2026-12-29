@@ -1,8 +1,8 @@
 // Seniors' (55+) program sources. Pure parsers, no I/O: scripts/scrape.mjs
 // fetches, these read, and scripts/seniors.test.mjs tests them.
 //
-// Each parser returns dated sessions in one shape; toSeniorEvent() and
-// reconcileSeniors() are shared. (Issue #23 will add a provider interface;
+// Each parser returns dated sessions in one shape; toSeniorEvent() is for them;
+// reconcileDated() also serves scripts/sports.mjs. (Issue #23 will add a provider interface;
 // this is what it would wrap.)
 import { CANCELLED_RE } from './freshness.mjs';
 import { nvrcCalendarEvents } from './parsers.mjs';
@@ -121,7 +121,7 @@ export function toSeniorEvent(s, { host, sourceId, ages, venue }) {
 // Replace one source's dated events with what it lists now. Past ones are
 // dropped; ones after the listing's last date are kept. A capped feed can cut
 // its last day short (partialLastDay), so nothing is removed from that day.
-export function reconcileSeniors(events, found, { sourceId, today, partialLastDay = false }) {
+export function reconcileDated(events, found, { sourceId, today, partialLastDay = false }) {
   const key = (e) => `${e.title}|${e.date}|${e.start}`;
   const fresh = new Map(found.filter((e) => e.date >= today).map((e) => [key(e), e]));
   const last = [...fresh.values()].map((e) => e.date).sort().at(-1) ?? null;

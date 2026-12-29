@@ -68,7 +68,9 @@ times are reused; the others are extra requests, spaced by each host's
   paths. The program and drop-in schedule pages used here are not disallowed.
 - Scraper: fetches the program, drop-in schedule, accessibility, fees and
   holiday event pages daily, and the page of each program on the Parkgate
-  seniors schedule; no crawl delay is asked.
+  seniors schedule, and the Sports drop-in schedule with the page of each
+  session on it (about 130 pages on the first run, then only new sessions); no
+  crawl delay is asked.
 
 ### nvrc.perfectmind.com
 
