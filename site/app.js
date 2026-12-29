@@ -695,7 +695,7 @@ function renderPlan(){
     // picks are left alone: the daily run prunes past dated sessions.
     const live=Object.fromEntries(getEventsForDate(d, PAGE_EVENTS_CTX).map(e=>[e.id,e]));
     return `<div class="plan-group"><h3>${fmtDate(d,'dayYear')}</h3>`+
-      groups[ds].map(p=>{ const safe=safeUrl(p.url), time=timeText(live[p.id]||p); return `<div class="plan-item"><div class="up-info"><strong>${safe?`<a href="${escapeHtml(safe)}" target="_blank" rel="noopener">${published(p.title)}</a>`:published(p.title)} ${ageTagHTML(p)} ${live[p.id]?stateHTML(live[p.id]):(p.dateStr>=today?`<span class="state-tag">${tr('state.gone')}</span>`:'')}</strong><span>${p.kind?`${kindLabel(p.kind)} • `:""}<bdi>${escapeHtml(time)}</bdi> • ${published(p.venue)}</span>${live[p.id]?freshnessHTML(live[p.id]):''}${joinHTML(p)}</div><button type="button" class="remove-btn" data-remove-id="${escapeHtml(p.id)}" aria-label="${escapeHtml(tr('plan.remove',{title:p.title, time}))}">✕</button></div>`; }).join("")+`</div>`;
+      groups[ds].map(p=>{ const safe=safeUrl(p.url), time=timeText(live[p.id]||p); return `<div class="plan-item"><div class="up-info"><strong>${safe?`<a href="${escapeHtml(safe)}" target="_blank" rel="noopener">${published(p.title)}</a>`:published(p.title)} ${ageTagHTML(p)} ${live[p.id]?stateHTML(live[p.id]):((p.endDate||p.dateStr)>=today?`<span class="state-tag">${tr('state.gone')}</span>`:'')}</strong><span>${p.kind?`${kindLabel(p.kind)} • `:""}<bdi>${escapeHtml(time)}</bdi> • ${published(p.venue)}</span>${live[p.id]?freshnessHTML(live[p.id]):''}${joinHTML(p)}</div><button type="button" class="remove-btn" data-remove-id="${escapeHtml(p.id)}" aria-label="${escapeHtml(tr('plan.remove',{title:p.title, time}))}">✕</button></div>`; }).join("")+`</div>`;
   }).join("");
 }
 /* Calendar nav + plan actions + delegated pick/remove clicks (wired once) */
@@ -731,7 +731,7 @@ function renderPlan(){
   const share=document.getElementById("planShare");
   if(share) share.onclick=()=>{
     const today=dateStrOf(new Date());
-    const upcoming=picks.filter(p=>p.dateStr>=today);
+    const upcoming=picks.filter(p=>(p.endDate||p.dateStr)>=today);
     if(!upcoming.length){ showPlanStatus(tr('plan.nothingShare')); return; }
     shareLink(planLink(pageBase(), upcoming), tr('share.planTitle'), showPlanStatus);
   };
