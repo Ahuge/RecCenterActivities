@@ -29,8 +29,8 @@ function kindLabel(kind){
   return text===key ? published(kind) : escapeHtml(text);
 }
 /* A rule's own time wording is shown as published. */
-function timeText(ev){ return ev.unclearTimes || !ev.start ? (ev.timeLabel||"") : fmtRange(ev); }
-function timeHTML(ev){ return ev.unclearTimes || !ev.start ? published(ev.timeLabel||"") : escapeHtml(fmtRange(ev)); }
+function timeText(ev){ return ev.unclearTimes || !ev.start || !ev.end ? (ev.timeLabel||"") : fmtRange(ev); }
+function timeHTML(ev){ return ev.unclearTimes || !ev.start || !ev.end ? published(ev.timeLabel||"") : escapeHtml(fmtRange(ev)); }
 function reportHTML(ev){
   return `<a class="report-link" href="${escapeHtml(reportUrl(ev, dayUrl(ev.dateStr)))}" target="_blank" rel="noopener" aria-label="${escapeHtml(tr('report.label',{title:ev.title, time:timeText(ev)}))}">${tr('report.link')}</a>`;
 }
@@ -280,13 +280,15 @@ function showPlanStatus(msg){
 }
 try{ const raw=localStorage.getItem(PICKS_KEY); if(raw) picks=JSON.parse(raw)||[]; }catch(_e){ picks=[]; planStatusPending='plan.readError'; }
 function savePicks(){ try{ localStorage.setItem(PICKS_KEY, JSON.stringify(picks)); }catch(_e){ showPlanStatus(tr('plan.saveError')); } }
+// By start time, not the label, which differs between languages.
+function byDayAndTime(a,b){ return a.dateStr.localeCompare(b.dateStr) || (a.start||a.timeLabel||"").localeCompare(b.start||b.timeLabel||""); }
 function isPicked(id){ return picks.some(p=>p.id===id); }
 function togglePick(id){
   const title=EVENT_REGISTRY[id]?.title || tr('plan.activity');
   announce(tr(isPicked(id) ? 'plan.removed' : 'plan.added', {title}));
   if(isPicked(id)){ picks=picks.filter(p=>p.id!==id); }
   else { const ev=EVENT_REGISTRY[id]; if(!ev) return; picks.push(upgradePick(ev)); }
-  picks.sort((a,b)=> a.dateStr.localeCompare(b.dateStr) || (a.timeLabel||"").localeCompare(b.timeLabel||""));
+  picks.sort(byDayAndTime);
   savePicks(); render();
 }
 function announce(msg){ const el=document.getElementById("announce"); if(el) el.textContent=msg; }
@@ -417,7 +419,7 @@ function renderSharedPlan(){
   if(add) add.onclick=()=>{
     const fresh=found.filter(e=>!isPicked(e.id));
     picks.push(...fresh.map(e=>upgradePick(e)));
-    picks.sort((a,b)=> a.dateStr.localeCompare(b.dateStr) || (a.timeLabel||"").localeCompare(b.timeLabel||""));
+    picks.sort(byDayAndTime);
     savePicks(); render();
     close(fresh.length ? tr('shared.added',{n:fresh.length}) : tr('shared.already'));
   };
@@ -664,7 +666,7 @@ function renderPlan(){
     // picks are left alone: the daily run prunes past dated sessions.
     const live=Object.fromEntries(getEventsForDate(d, PAGE_EVENTS_CTX).map(e=>[e.id,e]));
     return `<div class="plan-group"><h3>${fmtDate(d,'dayYear')}</h3>`+
-      groups[ds].map(p=>{ const safe=safeUrl(p.url), time=live[p.id]?timeText(live[p.id]):(p.timeLabel||""); return `<div class="plan-item"><div class="up-info"><strong>${safe?`<a href="${escapeHtml(safe)}" target="_blank" rel="noopener">${published(p.title)}</a>`:published(p.title)} ${ageTagHTML(p)} ${live[p.id]?stateHTML(live[p.id]):(p.dateStr>=today?`<span class="state-tag">${tr('state.gone')}</span>`:'')}</strong><span>${p.kind?`${kindLabel(p.kind)} • `:""}<bdi>${escapeHtml(time)}</bdi> • ${published(p.venue)}</span>${live[p.id]?freshnessHTML(live[p.id]):''}${joinHTML(p)}</div><button type="button" class="remove-btn" data-remove-id="${escapeHtml(p.id)}" aria-label="${escapeHtml(tr('plan.remove',{title:p.title, time}))}">✕</button></div>`; }).join("")+`</div>`;
+      groups[ds].map(p=>{ const safe=safeUrl(p.url), time=timeText(live[p.id]||p); return `<div class="plan-item"><div class="up-info"><strong>${safe?`<a href="${escapeHtml(safe)}" target="_blank" rel="noopener">${published(p.title)}</a>`:published(p.title)} ${ageTagHTML(p)} ${live[p.id]?stateHTML(live[p.id]):(p.dateStr>=today?`<span class="state-tag">${tr('state.gone')}</span>`:'')}</strong><span>${p.kind?`${kindLabel(p.kind)} • `:""}<bdi>${escapeHtml(time)}</bdi> • ${published(p.venue)}</span>${live[p.id]?freshnessHTML(live[p.id]):''}${joinHTML(p)}</div><button type="button" class="remove-btn" data-remove-id="${escapeHtml(p.id)}" aria-label="${escapeHtml(tr('plan.remove',{title:p.title, time}))}">✕</button></div>`; }).join("")+`</div>`;
   }).join("");
 }
 /* Calendar nav + plan actions + delegated pick/remove clicks (wired once) */
@@ -680,7 +682,7 @@ function renderPlan(){
     if(!picks.length){ showPlanStatus(tr('plan.nothingDownload')); return; }
     const lines=[tr('plan.fileTitle'),""];
     let last="";
-    picks.forEach(p=>{ const d=parseDateStr(p.dateStr); const h=fmtDate(d,'dayYear'); if(h!==last){ lines.push(h); last=h; } const live=getEventsForDate(d, PAGE_EVENTS_CTX).find(e=>e.id===p.id); lines.push(`  • ${live?timeText(live):(p.timeLabel||"")} — ${p.title}`); lines.push(`    ${p.venue}`); if(p.url) lines.push(`    ${p.url}`); for(const t of joinText(joinInfo(p, JOIN))) lines.push(`    ${t}`); });
+    picks.forEach(p=>{ const d=parseDateStr(p.dateStr); const h=fmtDate(d,'dayYear'); if(h!==last){ lines.push(h); last=h; } const live=getEventsForDate(d, PAGE_EVENTS_CTX).find(e=>e.id===p.id); lines.push(`  • ${timeText(live||p)} — ${p.title}`); lines.push(`    ${p.venue}`); if(p.url) lines.push(`    ${p.url}`); for(const t of joinText(joinInfo(p, JOIN))) lines.push(`    ${t}`); });
     downloadFile("our-plan.txt", lines.join("\n"), "text/plain");
   };
   const ics=document.getElementById("planIcs");
@@ -737,7 +739,7 @@ function renderPlan(){
               added++;
             }
           });
-          picks.sort((a,b)=> a.dateStr.localeCompare(b.dateStr) || (a.timeLabel||"").localeCompare(b.timeLabel||""));
+          picks.sort(byDayAndTime);
           savePicks(); render();
           if(added===0) showPlanStatus(tr('plan.noNew'));
           else showPlanStatus(tr('plan.imported',{n:added}));

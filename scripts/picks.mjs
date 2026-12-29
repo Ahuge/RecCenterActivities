@@ -24,6 +24,10 @@ export function upgradePick(raw, current = []) {
   };
   // Needed for the class booking link; picks saved earlier have none.
   if (/^\d{2}:\d{2}$/.test(raw.start)) pick.start = raw.start;
+  // With the start, lets the page word the time in the current language after
+  // the activity has left the schedule. A source's own wording is kept as is.
+  if (/^\d{2}:\d{2}$/.test(raw.end)) pick.end = raw.end;
+  if (raw.unclearTimes === true) pick.unclearTimes = true;
   const known = current.find((e) => e.id === raw.id) ?? raw;
   if (validAges(known.ages)) {
     pick.ages = { min: known.ages.min, max: known.ages.max };
