@@ -128,7 +128,7 @@
   "age.yrs": "{lo}–{hi} yrs",
   "age.mo": "{lo}–{hi} mo",
   "hint.all": "<strong>All sources</strong> — showing the calendar, holiday list and sign-ups from every provider. Pick a source to narrow everything on the page to just that provider. See <a href=\"#sources\">About the sources</a> at the bottom for what each one is.",
-  "hint.nvrc": "<strong>NVRC only</strong> — gym playtime, Karen Magnussen and Harry Jerome pool swims, NVRC holiday events and camps. StrongStart, Thrive, Parkgate and library items are hidden.",
+  "hint.nvrc": "<strong>NVRC only</strong> — gym playtime, Karen Magnussen and Harry Jerome pool swims, NVRC holiday events, day camps and youth centre drop-ins. StrongStart, Thrive, Parkgate and library items are hidden.",
   "hint.sd44": "<strong>StrongStart · SD44 only</strong> — the free school-based drop-in (in the calendar on school days) and its one-time registration in Sign-ups. Everything else is hidden.",
   "hint.thrive": "<strong>Thrive only</strong> — Pancakes &amp; Play, Learning Together Through Play, Baby Basics and the other Family Services programs, plus Thrive-run Mother Goose sign-ups.",
   "hint.parkgate": "<strong>Parkgate only</strong> — Parkgate Society programs: Mother Goose and Baby &amp; Me in the calendar and Sign-ups.",
@@ -346,5 +346,50 @@
   "panel.seniors.1": "<strong>Silver Harbour Seniors’ Activity Centre</strong> (2325 St Georges Ave, 604-980-2474), copied by hand from its January 2027 newsletter (checked Dec 29, 2026). Courses show their published term dates and usually need registration; activities listed with no dates are shown for January only. <a href=\"https://silverharbourcentre.com/programs-services/\" target=\"_blank\" rel=\"noopener\">Silver Harbour programs ↗</a>",
   "panel.seniors.2": "<strong>Parkgate Society seniors</strong>, from the dated schedule on NVRC’s drop-in calendar. <a href=\"https://www.nvrc.ca/drop-in-schedules?activity=1704&amp;location=All&amp;service=All\" target=\"_blank\" rel=\"noopener\">Parkgate seniors schedule ↗</a>",
   "panel.seniors.3": "<strong>Capilano Community Services seniors</strong> (55+), from its calendar. <a href=\"https://www.capservices.ca/programs-services/seniors/\" target=\"_blank\" rel=\"noopener\">Capilano seniors programs ↗</a>",
-  "panel.seniors.4": "<strong>Not listed here yet:</strong> <a href=\"https://www.nsnh.bc.ca/seniors/\" target=\"_blank\" rel=\"noopener\">North Shore Neighbourhood House seniors programs ↗</a>"
+  "panel.seniors.4": "<strong>Not listed here yet:</strong> <a href=\"https://www.nsnh.bc.ca/seniors/\" target=\"_blank\" rel=\"noopener\">North Shore Neighbourhood House seniors programs ↗</a>",
+  "nav.camps": "School-break camps",
+  "camps.heading": "School-break day camps",
+  "camps.intro": "NVRC registered camps, each shown once with its date range, price and registration link. They also appear on their days in the calendar, with youth centre drop-ins. The age and source filters above apply. Partner youth centres (Parkgate, Neighbourhood House, Capilano, Lynn Valley Services) are not listed here: see <a href=\"https://www.nvrc.ca/programs-memberships/program-directory/youth\" target=\"_blank\" rel=\"noopener\">NVRC’s youth page</a>.",
+  "camps.registration": "Registration dates, as NVRC puts them:",
+  "camps.registrationLink": "NVRC registration dates",
+  "camps.registrationUnread": "Registration opening dates: not read. Check with NVRC.",
+  "camps.summer": "<strong>Summer {year}:</strong> no day camps are published in NVRC’s booking system yet.",
+  "camps.none": "No camps for the next school break are published yet, or this page could not read them.",
+  "camps.break.winter": "Winter break {year}",
+  "camps.break.spring": "Spring break {year}",
+  "camps.break.summer": "Summer {year}",
+  "camps.break.other": "Other days off, {month}",
+  "camps.summary": {
+    "one": "{name}: {range} ({n} camp)",
+    "other": "{name}: {range} ({n} camps)"
+  },
+  "camps.noTeens": "No camps for ages 13 and up are published for this break.",
+  "camps.noMatch": "No camps match the current filters.",
+  "camps.days": {
+    "one": "{n} day",
+    "other": "{n} days"
+  },
+  "camps.see": "See {date} in the calendar",
+  "camps.dayOf": "day {day} of {total}",
+  "camps.dayHeading": "Day camps running this day",
+  "camps.dayNote": "Registered camps: you sign up for the whole date range.",
+  "camps.printCount": {
+    "one": "{n} day camp running: see School-break day camps on the page.",
+    "other": "{n} day camps running: see School-break day camps on the page."
+  },
+  "camps.register": "Register with NVRC",
+  "camps.listing": "NVRC listing",
+  "camps.status.open": "Spots open when last checked.",
+  "camps.status.waitlist": "Full when last checked: waitlist only.",
+  "camps.status.closed": "Registration closed when last checked.",
+  "cal.camps": {
+    "one": "{n} camp",
+    "other": "{n} camps"
+  },
+  "cal.campsLabel": {
+    "one": "including {n} day camp",
+    "other": "including {n} day camps"
+  },
+  "kind.day-camp": "Day camp",
+  "kind.teen-drop-in": "Teen drop-in"
 }

@@ -2,6 +2,8 @@
 // into the page script (stripping the exports), so keep it dependency-free.
 
 const text = (v) => (typeof v === 'string' ? v : '');
+// An imported file must not be able to ask for any string on the page.
+const campKey = (v) => (/^camps\.[\w.]+$/.test(v) ? v : '');
 const bound = (v) => v === null || (Number.isInteger(v) && v >= 0);
 const validAges = (a) => !!a && bound(a.min) && bound(a.max);
 
@@ -12,9 +14,11 @@ const validAges = (a) => !!a && bound(a.min) && bound(a.max);
 export function upgradePick(raw, current = []) {
   if (!raw || typeof raw.id !== 'string' || typeof raw.title !== 'string') return null;
   if (typeof raw.dateStr !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(raw.dateStr)) return null;
+  // A camp is picked whole, under its first day.
+  const first = /^\d{4}-\d{2}-\d{2}$/.test(raw.pickDate) ? raw.pickDate : raw.dateStr;
   const pick = {
     id: raw.id,
-    dateStr: raw.dateStr,
+    dateStr: first,
     title: raw.title,
     venue: text(raw.venue),
     timeLabel: text(raw.timeLabel),
@@ -32,6 +36,22 @@ export function upgradePick(raw, current = []) {
   if (validAges(known.ages)) {
     pick.ages = { min: known.ages.min, max: known.ages.max };
     pick.adultParticipates = known.adultParticipates === true;
+  }
+  const last = known.dates?.at?.(-1) ?? raw.endDate;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(last)) pick.endDate = last;
+  if (text(known.grades)) pick.grades = known.grades;
+  // Camps and teen drop-ins carry their own price and booking link.
+  const offer = known.offer;
+  if (offer) {
+    pick.offer = {
+      price: text(offer.price) || null,
+      type: text(offer.type),
+      noteKey: campKey(offer.noteKey),
+      source: text(offer.source),
+      assistance: text(offer.assistance),
+      booking: offer.booking ? { labelKey: campKey(offer.booking.labelKey), url: text(offer.booking.url) } : null,
+      manual: [],
+    };
   }
   return pick;
 }

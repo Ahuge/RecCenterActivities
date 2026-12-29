@@ -129,7 +129,7 @@
   "age.yrs": "{lo}–{hi}岁",
   "age.mo": "{lo}–{hi}个月",
   "hint.all": "<strong>全部来源</strong>——显示所有机构的日历、假期清单和报名项目。选择一个来源可将整页限定为该机构。各来源的介绍见页面底部的<a href=\"#sources\">关于来源</a>。",
-  "hint.nvrc": "<strong>仅 NVRC</strong>——体育馆游戏时间、Karen Magnussen 和 Harry Jerome 泳池游泳、NVRC 假期活动和营队。StrongStart、Thrive、Parkgate 和图书馆项目已隐藏。",
+  "hint.nvrc": "<strong>仅 NVRC</strong>——体育馆游戏时间、Karen Magnussen 和 Harry Jerome 泳池游泳、NVRC 假期活动、日间营和青少年中心免报名活动。StrongStart、Thrive、Parkgate 和图书馆项目已隐藏。",
   "hint.sd44": "<strong>仅 StrongStart · SD44</strong>——设在学校的免费随到随玩活动（上学日列在日历中）及其在“报名”中的一次性登记。其他内容已隐藏。",
   "hint.thrive": "<strong>仅 Thrive</strong>——Pancakes &amp; Play、Learning Together Through Play、Baby Basics 及其他家庭服务项目，以及 Thrive 举办的 Mother Goose 报名。",
   "hint.parkgate": "<strong>仅 Parkgate</strong>——Parkgate Society 项目：日历和“报名”中的 Mother Goose 与 Baby &amp; Me。",
@@ -344,5 +344,45 @@
   "panel.seniors.1": "<strong>Silver Harbour Seniors’ Activity Centre</strong>（2325 St Georges Ave，604-980-2474），根据其 2027 年 1 月通讯人工抄录（2026年12月29日核对）。课程显示公布的学期日期，通常需要报名；未列日期的活动仅显示于 1 月。<a href=\"https://silverharbourcentre.com/programs-services/\" target=\"_blank\" rel=\"noopener\">Silver Harbour 活动 ↗</a>",
   "panel.seniors.2": "<strong>Parkgate Society 长者活动</strong>，来自 NVRC 随到随参加日历上注明日期的时间表。<a href=\"https://www.nvrc.ca/drop-in-schedules?activity=1704&amp;location=All&amp;service=All\" target=\"_blank\" rel=\"noopener\">Parkgate 长者时间表 ↗</a>",
   "panel.seniors.3": "<strong>Capilano Community Services 长者活动</strong>（55+），来自其日历。<a href=\"https://www.capservices.ca/programs-services/seniors/\" target=\"_blank\" rel=\"noopener\">Capilano 长者活动 ↗</a>",
-  "panel.seniors.4": "<strong>此处尚未列出：</strong><a href=\"https://www.nsnh.bc.ca/seniors/\" target=\"_blank\" rel=\"noopener\">North Shore Neighbourhood House 长者活动 ↗</a>"
+  "panel.seniors.4": "<strong>此处尚未列出：</strong><a href=\"https://www.nsnh.bc.ca/seniors/\" target=\"_blank\" rel=\"noopener\">North Shore Neighbourhood House 长者活动 ↗</a>",
+  "nav.camps": "学校假期营",
+  "camps.heading": "学校假期日间营",
+  "camps.intro": "NVRC 需报名的日间营，每个营只列一次，附日期范围、价格和报名链接。它们也会出现在日历中对应的日期上，青少年中心的免报名活动也在日历中。上方的年龄和来源筛选同样适用。合作青少年中心（Parkgate、Neighbourhood House、Capilano、Lynn Valley Services）未在此列出：请见 <a href=\"https://www.nvrc.ca/programs-memberships/program-directory/youth\" target=\"_blank\" rel=\"noopener\">NVRC 青少年页面</a>。",
+  "camps.registration": "报名日期（NVRC 原文）：",
+  "camps.registrationLink": "NVRC 报名日期",
+  "camps.registrationUnread": "报名开放日期：未能读取。请向 NVRC 查询。",
+  "camps.summer": "<strong>{year} 年暑期：</strong>NVRC 报名系统尚未发布任何日间营。",
+  "camps.none": "下一个学校假期的营尚未发布，或本页未能读取。",
+  "camps.break.winter": "{year} 寒假",
+  "camps.break.spring": "{year} 年春假",
+  "camps.break.summer": "{year} 年暑假",
+  "camps.break.other": "其他停课日，{month}",
+  "camps.summary": {
+    "other": "{name}：{range}（{n} 个营）"
+  },
+  "camps.noTeens": "本假期尚未发布面向 13 岁及以上的营。",
+  "camps.noMatch": "没有符合当前筛选条件的营。",
+  "camps.days": {
+    "other": "{n} 天"
+  },
+  "camps.see": "在日历中查看 {date}",
+  "camps.dayOf": "第 {day} 天，共 {total} 天",
+  "camps.dayHeading": "当天进行的日间营",
+  "camps.dayNote": "需报名的营：报名涵盖整个日期范围。",
+  "camps.printCount": {
+    "other": "当天有 {n} 个日间营：请见页面上的“学校假期日间营”。"
+  },
+  "camps.register": "在 NVRC 报名",
+  "camps.listing": "NVRC 列表",
+  "camps.status.open": "上次核查时尚有名额。",
+  "camps.status.waitlist": "上次核查时已满：只能候补。",
+  "camps.status.closed": "上次核查时报名已截止。",
+  "cal.camps": {
+    "other": "{n} 个营"
+  },
+  "cal.campsLabel": {
+    "other": "其中 {n} 个日间营"
+  },
+  "kind.day-camp": "日间营",
+  "kind.teen-drop-in": "青少年免报名活动"
 }

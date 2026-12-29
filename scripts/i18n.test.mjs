@@ -58,7 +58,7 @@ test('translations are marked until a fluent reader has checked them', () => {
 });
 
 test('every key the code asks for exists', () => {
-  const files = ['site/app.js', ...['ages', 'freshness', 'join', 'nearby', 'share', 'venues'].map((f) => `scripts/${f}.mjs`)];
+  const files = ['site/app.js', ...['ages', 'camps', 'freshness', 'join', 'nearby', 'share', 'venues'].map((f) => `scripts/${f}.mjs`)];
   for (const file of files) {
     for (const [, key] of read(file).matchAll(/\btr\('([\w.-]+)'/g)) assert.ok(key in en, `${file}: ${key}`);
   }

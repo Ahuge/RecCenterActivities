@@ -363,5 +363,31 @@
       "url": "https://www.nvcl.ca/accessibility"
     }
   ],
-  "poolRule": "Karen Magnussen and Harry Jerome swims are shown when they at least partially overlap 8:00am-5:00pm (Alex, Dec 8, 2026: anything at least partially in our good time is included). Harry Jerome dated sessions are reconciled daily from the NVRC drop-in calendar embedded events; sessions past the calendar window are kept until the window reaches them."
+  "poolRule": "Karen Magnussen and Harry Jerome swims are shown when they at least partially overlap 8:00am-5:00pm (Alex, Dec 8, 2026: anything at least partially in our good time is included). Harry Jerome dated sessions are reconciled daily from the NVRC drop-in calendar embedded events; sessions past the calendar window are kept until the window reaches them.",
+  "nvrcRegistrationUrl": "https://www.nvrc.ca/programs-memberships/register-program",
+  "nvrcBooking": [
+    {
+      "id": "nvrc-camps",
+      "name": "NVRC day camps",
+      "list": "camps",
+      "url": "https://www.nvrc.ca/programs-memberships/program-directory/camps",
+      "calendars": [
+        "559f4e3d-a158-4d38-b6c4-75f3dfd5ef5b",
+        "c1436297-5778-4fd3-86c8-69ac0be8f80d",
+        "f1adccd4-3f98-4801-a79d-6bad2015627f",
+        "583e03ee-01a3-4c2a-a798-15eea7db348a",
+        "1110b89d-5137-4e62-baed-654c9a9bc078",
+        "bf655e3a-a4c0-4229-80ac-b39f2a99fc6f"
+      ]
+    },
+    {
+      "id": "nvrc-youth-centres",
+      "name": "NVRC youth centre drop-ins",
+      "list": "teen",
+      "url": "https://www.nvrc.ca/programs-memberships/program-directory/youth",
+      "calendars": [
+        "829acf32-dd84-43cd-9401-6ef950a813a4"
+      ]
+    }
+  ]
 }
