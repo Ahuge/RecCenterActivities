@@ -120,16 +120,41 @@
       <div class="filters-label" data-i18n="filters.sourceHeading"></div>
       <div class="chips" id="sourceChips" role="group" data-i18n-label="filters.sourceLabel">
         <button type="button" class="chip active" data-source-filter="all" aria-pressed="true" data-i18n="source.all"></button>
-        <button type="button" class="chip" data-source-filter="nvrc" aria-pressed="false" data-i18n="source.nvrcChip"></button>
-        <button type="button" class="chip" data-source-filter="sd44" aria-pressed="false" data-i18n="source.sd44"></button>
-        <button type="button" class="chip" data-source-filter="thrive" aria-pressed="false" data-i18n="source.thrive"></button>
-        <button type="button" class="chip" data-source-filter="parkgate" aria-pressed="false" data-i18n="source.parkgate"></button>
-        <button type="button" class="chip" data-source-filter="libraries" aria-pressed="false" data-i18n="source.libraries"></button>
-        <button type="button" class="chip" data-source-filter="nsnh" aria-pressed="false" data-i18n="source.nsnh"></button>
-        <button type="button" class="chip" data-source-filter="capilano" aria-pressed="false" data-i18n="source.capilano"></button>
-        <button type="button" class="chip" data-source-filter="seniors" aria-pressed="false" data-i18n="source.seniors"></button>
+        <!--__SOURCE_CHIPS__-->
       </div>
       <p class="filter-hint" id="sourceHint" role="status"></p>
+      <div class="hidden" id="areaFilter">
+        <div class="filters-label" data-i18n="filters.areaHeading"></div>
+        <div class="chips" id="areaChips" role="group" data-i18n-label="filters.areaLabel"></div>
+      </div>
+      <div class="filter-bar">
+        <button type="button" class="chip" id="moreToggle" aria-expanded="false" aria-controls="moreFilters" data-i18n="filters.more"></button>
+        <span id="filterCount" class="filter-count" role="status"></span>
+        <button type="button" class="chip hidden" id="clearFilters" data-i18n="filters.clear"></button>
+      </div>
+      <div id="moreFilters">
+        <div class="filters-label" data-i18n="filters.days"></div>
+        <div class="chips" id="dayChips" role="group" data-i18n-label="filters.days"></div>
+        <div class="filters-label" data-i18n="filters.time"></div>
+        <div class="chips" role="group" data-i18n-label="filters.time">
+          <button type="button" class="chip" data-extra="times" data-value="morning" aria-pressed="false" data-i18n="filters.morning"></button>
+          <button type="button" class="chip" data-extra="times" data-value="afternoon" aria-pressed="false" data-i18n="filters.afternoon"></button>
+          <button type="button" class="chip" data-extra="times" data-value="evening" aria-pressed="false" data-i18n="filters.evening"></button>
+        </div>
+        <p class="filter-hint" data-i18n="filters.timeHint"></p>
+        <div class="filters-label" data-i18n="filters.cost"></div>
+        <div class="chips" role="group" data-i18n-label="filters.cost">
+          <button type="button" class="chip" data-extra="free" aria-pressed="false" data-i18n="filters.free"></button>
+          <button type="button" class="chip" data-extra="dropin" aria-pressed="false" data-i18n="filters.dropin"></button>
+        </div>
+        <p class="filter-hint" data-i18n="filters.costHint"></p>
+        <div class="filters-label" data-i18n="filters.setting"></div>
+        <div class="chips" role="group" data-i18n-label="filters.setting">
+          <button type="button" class="chip" data-extra="setting" data-value="indoor" aria-pressed="false" data-i18n="filters.indoor"></button>
+          <button type="button" class="chip" data-extra="setting" data-value="outdoor" aria-pressed="false" data-i18n="filters.outdoor"></button>
+        </div>
+        <p class="filter-hint" id="settingHint"></p>
+      </div>
     </div>
 
     <section class="section" id="calendar">

@@ -7,6 +7,48 @@ Live site: https://alex-hughes.com/parent-participation-gym-times/
 (also reachable at https://ahuge.github.io/parent-participation-gym-times/,
 which redirects to the custom domain)
 
+## Areas, providers and names
+
+The page covers the areas in `data/site.json`, which is also the one place for
+the site's name and the home area's name; the build fills them into the English
+catalogue (`site/i18n/en.json`, as `__SITE_NAME__` and the like) and the PWA
+manifest. Farsi and Chinese hold their own translated names, and the translation
+stamps flag them when `data/site.json` changes (organisation names such as
+"North Vancouver City Library" stay as written). Every venue in `data/venues.json` has an `area` and a `provider`,
+and every activity has a venue: matched from its venue text, or named in
+`venueIds` (sign-up and holiday items). `npm run validate` fails otherwise. A
+`placeholder` venue (seniors' outings with no one place) has no card.
+
+The **area filter** shows only while more than one area has something still to
+come. It is remembered in the browser (`ppgt-area-v1`) and travels in links as
+`?area=`. Today West Vancouver's only listing is a library Mother Goose sign-up.
+Schedule sources for West Vancouver and Burnaby rec centres are in
+[`docs/area-sources.md`](docs/area-sources.md).
+
+### Adding a provider or area
+
+1. Write `scripts/providers/<id>.mjs` and list it in
+   `scripts/providers/index.mjs`. It exports `id`, `check(ctx)` and, for a
+   filter chip, English `label`, `chip` and `hint` (to translate them, add
+   `source.<id>`, `source.<id>Chip` and `hint.<id>` to `site/i18n/`, then set
+   `filter: true` in place of the three). The interface is described at the top
+   of `scripts/providers/runtime.mjs`; `scripts/providers.test.mjs` has a
+   complete made-up example.
+2. Add its venues to `data/venues.json` (and a new area to `data/site.json`).
+   The venue validator only accepts North Shore coordinates; widen that check in
+   `scripts/validate-data.mjs` for Burnaby.
+3. Add the pages it reads to `pages` in `data/sources.json` with
+   `"provider": "<id>"`, and each new host to `docs/source-terms.md`.
+4. It publishes dated activities with `ctx.upsertActivity`, and weekly ones as
+   standing rules with `"source": "<id>"`. For price and booking details, add
+   offers to `data/join.json` (and a parser to `scripts/join-parsers.mjs`).
+5. A page parser that reads dates sets `check.reconciled` when it does, and its
+   name goes in `DATE_PARSERS` in `scripts/providers/runtime.mjs`, so the source
+   is flagged when it reads nothing.
+
+The page and the other providers need no change. An "About the sources" tab and
+the official-site link in `site/index.html` are hand-written copy to add too.
+
 ## How it updates
 
 A GitHub Actions workflow (`.github/workflows/daily-scrape.yml`) runs every
@@ -17,7 +59,7 @@ morning at 8:00am Pacific and:
    (`node scripts/validate-data.mjs`): sessions and sources must match, dates
    and times must be valid, and every data file must be 2-space pretty-printed.
 2. Runs `node scripts/scrape.mjs`, which
-   - fetches the 20 wired NVRC sessions and reconciles
+   - runs every provider in `scripts/providers/`. NVRC's fetches the 20 wired NVRC sessions and reconciles
      the weekly session dates they list against `data/events.json`
      (adding/removing `skip` dates and updating `only` dates). A class gets
      a new PerfectMind ID each term, so `data/sources.json` can list several
@@ -31,7 +73,7 @@ morning at 8:00am Pacific and:
      `Retry-After` on 429/503 is waited out, and the User-Agent links to this repo. `Disallow` is
      logged, not obeyed. A host asking for a wait over 60 s (either way) gets
      no more requests that run: see [`docs/source-terms.md`](docs/source-terms.md).
-   - parses Thrive, Capilano, NSNH and NVCL structurally: dated events are
+   - the other providers parse Thrive, Capilano, NSNH and NVCL structurally: dated events are
      merged into `data/events.json`, and dates a standing weekly rule would
      show but the live calendar does not list become rule exceptions in
      `data/rule-exceptions.json`, which the page applies at render.
@@ -98,6 +140,11 @@ says "Age not listed"). Take ages from the source; never guess them.
 - `scripts/scrape.mjs` — the daily runner: fetches sources, writes data.
   Importing it runs nothing; only `main()` fetches and writes, behind an
   entrypoint guard.
+- `scripts/providers/` — one module per provider (its fetching and parsing) and
+  the interface between them and the runner.
+- `scripts/areas.mjs` — which area each activity is in, and whether to show the
+  area filter. Inlined into the page.
+- `data/site.json` — site name and areas (`scripts/site-names.mjs` fills them in).
 - `scripts/lib/utils.mjs` — the scraper's fetcher: per-host limits and crawl
   delays, retries, `Retry-After`, and block detection.
 - `scripts/lib/robots.mjs` — pure `robots.txt` parsing.
@@ -111,6 +158,7 @@ says "Age not listed"). Take ages from the source; never guess them.
   day events, timeline layout and sizing, calendar keyboard moves), shared by the page and the tests; the build
   inlines it into `site/app.js` the same way it inlines the rule evaluator.
 - `scripts/ages.mjs` — age ranges, the age filter and age labels.
+- `scripts/filters.mjs` — the day, time, free, drop-in and indoor/outdoor filters.
 - `scripts/picks.mjs` — loads saved and imported picks, including ones saved
   before age ranges. Both are inlined into the page like `rules.mjs`.
 - `scripts/ics.mjs`, `scripts/share.mjs` — calendar files, share links and the
@@ -201,11 +249,33 @@ calendars read are listed under `nvrcBooking` in `data/sources.json`.
   (`timeLabel` rules) become all-day entries with the published wording.
   Cancelled, closed, unlisted and past picks are left out. A file is a
   snapshot: it does not update.
-- **Share links**: `?day=&age=&adult=1&source=` opens the same view.
+- **Share links**: `?day=&age=&adult=1&source=&area=` plus the filters below
+  opens the same view.
   `#plan=<pick ids>` offers someone's upcoming picks; they are looked up in the
   recipient's schedule and added only when the recipient asks.
 - **Print**: printing the page (button or browser menu) gives the Sunday–Saturday
   sheet for the selected day's week with the current filters.
+
+## Filters
+
+Age, source and area, plus (behind "More filters" on a phone) day of week, time of
+day, free, drop-in only and indoor/outdoor: `?days=0,6&time=morning,evening&free=1&dropin=1&setting=indoor`
+(`days` counts from Sunday = 0). The last choice is saved in the browser
+(`ppgt-filters-v1`, the area under `ppgt-area-v1`); a link that names any filter
+replaces it, and the widget ignores it (all but the area). `scripts/filters.mjs` holds the rules. An activity passes only on
+what is published:
+
+- **Time**: by start time (before noon, noon to 5 pm, 5 pm or later).
+- **Free**: the `data/join.json` price is "Free" (or, for camps and youth
+  centre drop-ins, the `data/camps.json` price is "No fee"). Where it "varies by program",
+  the activity's own line must say free and need no membership. "By donation",
+  "pay what you can", disagreeing sources and unpublished prices are not free.
+- **Drop-in only**: no booking ahead. Programs that ask for a form on the first
+  visit count.
+- **Indoor/outdoor**: only offers with a `setting` in `data/join.json`, quoted
+  from the provider and entered by hand. The Outdoor chip appears once one says so.
+
+Cards without a date or start time are hidden by the day or time filter.
 
 ## Freshness, cancellations and closures
 
@@ -218,6 +288,15 @@ Each activity in a day's list and in Your plan shows how current it is:
   it when someone really checked the page that day.
 - **Flagged** — the source blocked us or could not be read, lists no dates, or
   has not been checked for more than 3 days.
+
+A date parser that reads nothing (or fails) counts as "lists no dates", even
+though the page itself loaded: every activity from that source is flagged,
+hand-entered ones too, and the scrape log names it. The NSNH and NVDPL parsers
+only watch for new schedules, so they never flag. Since Dec 29, 2026 the Thrive
+calendar page prints the calendar plugin's shortcode (`[MEC id="11361"]`)
+instead of any events, so Thrive is flagged until the publisher restores it.
+The NVCL calendar is a JS app the scraper cannot read, so Baby Storytime is
+flagged too.
 
 A usual session that the source stops listing is shown as "Not listed by
 source" instead of disappearing. This covers the weekly gym times and standing
@@ -328,8 +407,10 @@ file cannot inject markup.
 NVRC's Sports drop-in schedule, for all centres, is read daily into
 `specialEvents` with `"type": "sports"`, `"kind": "Drop-in sport"` and
 `"sourceId": "nvrc-drop-in-sports"`. Ages and fees come from each session's own
-program page (the age in the title only if the page states none). A session
-already recorded keeps them, so only new ones cost a request. Every listed fee
+program page (the age in the title only if the page states none). A page that
+asks for booking ahead, or points to a registration note, says so on the
+session, which keeps it out of the "Drop-in only" filter. A session
+already recorded keeps all of this, so only new ones cost a request. Every listed fee
 is shown, because the page does not say who pays which. Sessions open to adults
 are kept at any hour; child-only ones keep the daytime window. The Open Gym
 schedule is not included.

@@ -22,9 +22,10 @@ export function nextSourceRecord(prev, check, today) {
   if (check.hash !== undefined) rec.hash = check.hash;
   if (check.status !== 'ok') return rec;
   rec.lastRead = today;
-  // A class page that lists no dates confirms nothing about the class.
+  // A class page that lists no dates, or a date parser that read nothing,
+  // confirms nothing about the source's activities.
   delete rec.noDates;
-  if (check.observedSessions === 0) rec.noDates = true;
+  if (check.noDates || check.observedSessions === 0) rec.noDates = true;
   if (check.reconciled) {
     rec.lastVerified = today;
     rec.through = check.through;
@@ -49,7 +50,7 @@ export function freshness(ev, status, today) {
     const why = tr(rec.status === 'blocked' ? 'fresh.blocked' : 'fresh.error');
     return say(rec.status === 'blocked' ? 'blocked' : 'error', known ? tr('fresh.lastVerified', { why, date: fmtDate(known) }) : tr('fresh.noDate', { why }));
   }
-  if (ev.auto && rec.noDates) return say('unconfirmed', tr(known ? 'fresh.unconfirmedLast' : 'fresh.unconfirmed', { date: fmtDate(rec.lastRead), last: known ? fmtDate(known) : '' }));
+  if (rec.noDates) return say('unconfirmed', tr(known ? 'fresh.unconfirmedLast' : 'fresh.unconfirmed', { date: fmtDate(rec.lastRead), last: known ? fmtDate(known) : '' }));
   if (checked) {
     if (daysBetween(checked, today) > STALE_DAYS) return say('stale', tr('fresh.stale', { date: fmtDate(checked) }));
     if (rec.through && ev.dateStr > rec.through) return say('unposted', tr('fresh.unposted', { date: fmtDate(checked) }));

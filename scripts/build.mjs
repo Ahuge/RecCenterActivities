@@ -8,7 +8,9 @@ import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { LANGS } from './i18n.mjs';
+import { PROVIDERS, providerFilters, providerStrings, sourceChipsHtml } from './providers/index.mjs';
 import { readJsonOrDefault } from './read-json.mjs';
+import { fillNames, siteNames } from './site-names.mjs';
 import { validateData } from './validate-data.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -37,7 +39,11 @@ const dictionary = (code) => {
   if (!dict) throw new Error(`site/i18n/${code}.json is missing`);
   return dict;
 };
-const english = dictionary('en');
+// The site and area names live in data/site.json alone; a provider's chip and
+// hint wording comes from its module unless the catalogue has its own.
+const site = readJsonOrDefault(join(root, 'data', 'site.json'), null);
+if (!site) throw new Error('data/site.json is missing');
+const english = providerStrings(PROVIDERS, fillNames(dictionary('en'), site));
 const i18nSrc = readFileSync(join(root, 'scripts', 'i18n.mjs'), 'utf8')
   .replace(/^import EN .*$/m, () => `const EN = ${safeJsonForScript(english)};`)
   .replace(/^export /gm, '');
@@ -88,6 +94,8 @@ inject('/*__NOTICES__*/[]', safeJsonForScript(notices.notices));
 const venues = readJsonOrDefault(join(root, 'data', 'venues.json'), null);
 if (!venues) throw new Error('data/venues.json is missing');
 inject('/*__VENUES__*/{ checked: "", sources: {}, general: { support: [], programs: [] }, venues: [] }', safeJsonForScript(venues));
+inject('/*__SITE_AREAS__*/[]', safeJsonForScript(site.areas));
+inject('/*__PROVIDERS__*/[]', safeJsonForScript(providerFilters(PROVIDERS).map((pr) => pr.id)));
 const venuesSrc = ['nearby.mjs', 'venues.mjs'].map(inlined).join('\n');
 inject('/*__VENUES_LIB__*/', venuesSrc);
 const camps = readJsonOrDefault(join(root, 'data', 'camps.json'), null);
@@ -95,7 +103,7 @@ if (!camps) throw new Error('data/camps.json is missing');
 inject('/*__CAMPS__*/{ registration: null, camps: [], teen: [] }', safeJsonForScript(camps));
 inject('/*__CAMPS_LIB__*/', inlined('camps.mjs'));
 // Age filtering, saved-pick loading, calendar files and share links, shared with the tests the same way.
-for (const [token, file] of [['/*__AGES__*/', 'ages.mjs'], ['/*__PICKS__*/', 'picks.mjs'], ['/*__ICS__*/', 'ics.mjs'], ['/*__SHARE__*/', 'share.mjs']]) {
+for (const [token, file] of [['/*__AGES__*/', 'ages.mjs'], ['/*__PICKS__*/', 'picks.mjs'], ['/*__FILTERS__*/', 'filters.mjs'], ['/*__ICS__*/', 'ics.mjs'], ['/*__SHARE__*/', 'share.mjs'], ['/*__AREAS__*/', 'areas.mjs']]) {
   inject(token, inlined(file));
 }
 const ruleExceptions = readJsonOrDefault(join(root, 'data', 'rule-exceptions.json'), {});
@@ -111,6 +119,7 @@ const englishFor = (key) => {
   return english[key];
 };
 html = html
+  .replace('<!--__SOURCE_CHIPS__-->', () => sourceChipsHtml(PROVIDERS, english))
   .replace(/<(\w+)\b([^<>]*\bdata-i18n="([^"]+)"[^<>]*)><\/\1>/g, (_, tag, attrs, key) => `<${tag}${attrs}>${englishFor(key)}</${tag}>`)
   .replace(/\bdata-i18n-label="([^"]+)"/g, (m, key) => `${m} aria-label="${attr(englishFor(key))}"`);
 
@@ -134,7 +143,11 @@ writeFileSync(join(root, 'index.html'), html);
 // PWA files are separate from the single self-contained page, so copy them
 // into dist/ (the Pages artifact) alongside it. The service worker must sit
 // next to index.html to control the whole sub-path.
-for (const f of ['manifest.webmanifest', 'sw.js', 'icon-192.png', 'icon-512.png']) {
+// The manifest is JSON text, so each name is escaped for a JSON string.
+const fillManifest = (text) => Object.entries(siteNames(site)).reduce((out, [token, value]) => out.replaceAll(token, () => JSON.stringify(value).slice(1, -1)), text);
+const manifest = readFileSync(join(root, 'site', 'manifest.webmanifest'), 'utf8');
+writeFileSync(join(root, 'dist', 'manifest.webmanifest'), fillManifest(manifest));
+for (const f of ['sw.js', 'icon-192.png', 'icon-512.png']) {
   copyFileSync(join(root, 'site', f), join(root, 'dist', f));
 }
 console.log(`Built dist/index.html (${events.sessions.length} weekly sessions, ${events.specialEvents.length} special events, ${events.swimSessions.length} swim sessions; data updated ${events.updated})`);

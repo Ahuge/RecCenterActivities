@@ -3,10 +3,11 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { ageMatches } from './ages.mjs';
 import { getEventsForDate } from './calendar.mjs';
+import { isDropIn } from './filters.mjs';
 import { joinInfo } from './join.mjs';
 import { overlapsWindow } from './parsers.mjs';
 import { ruleApplies } from './rules.mjs';
-import { audienceOf, parseFees, readSports } from './sports.mjs';
+import { audienceOf, parseFees, parseRegistrationNeed, readSports, toSportsEvent } from './sports.mjs';
 
 // Saved from nvrc.ca on 2026-12-29: nine sessions of the Sports drop-in
 // schedule, and the details line of each session's program page.
@@ -74,6 +75,15 @@ test('keeps every listed fee and takes none when the page gives none', () => {
   assert.equal(parseFees('Fees: $0.00, $3.00 Age Range: 16+'), '$0.00, $3.00');
   assert.equal(parseFees('Fees: $6.02, $6.02, $8.19 Age Range: 19+'), '$6.02, $8.19');
   assert.equal(parseFees('Age Range: 19+'), null);
+});
+
+test('a session whose page asks for booking ahead is not offered as drop-in', () => {
+  const join = JSON.parse(readFileSync(new URL('../data/join.json', import.meta.url), 'utf8'));
+  const session = { title: 'Basketball 19yrs+', date: '2027-01-05', start: '17:45', end: '19:45', location: 'John Braithwaite Community Centre', url: 'u' };
+  const dropIn = (description) => isDropIn(toSportsEvent(session, { ages: { min: 228, max: null }, registration: parseRegistrationNeed(description) }, 'x'), join);
+  for (const text of ['Participants Must register in advance.', 'required in this registered drop-in.', 'only show up for bookings that you have booked in your name', 'Please read registration note']) assert.equal(dropIn(text), false, text);
+  // The site's own menu says "Registration & Login" on every page.
+  assert.equal(dropIn('Registration & Login. Student rate available, please call 604-987-7529 to register.'), true);
 });
 
 test('every sports session on the page has join details', () => {

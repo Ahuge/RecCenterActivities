@@ -1907,7 +1907,7 @@
       "date": "2026-12-29",
       "start": "16:30",
       "end": "18:30",
-      "venue": "Lynn Creek Community Recreation Centre · Gymnasium · NVRC lists $6.02, $8.19",
+      "venue": "Lynn Creek Community Recreation Centre · Gymnasium · Advance registration required · NVRC lists $6.02, $8.19",
       "ages": {
         "min": 228,
         "max": null
@@ -1919,7 +1919,8 @@
       "sourceId": "nvrc-drop-in-sports",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/pickleball-19yrs-lynn-creek-tuesday-430-630pm",
       "auto": true,
-      "fees": "$6.02, $8.19"
+      "fees": "$6.02, $8.19",
+      "registration": "Advance registration required"
     },
     {
       "title": "$3 Table Tennis 16yrs+ — Delbrook",
@@ -1945,7 +1946,7 @@
       "date": "2026-12-29",
       "start": "17:45",
       "end": "19:45",
-      "venue": "John Braithwaite Community Centre · Gymnasium · NVRC lists $6.02, $8.19",
+      "venue": "John Braithwaite Community Centre · Gymnasium · Advance registration required · NVRC lists $6.02, $8.19",
       "ages": {
         "min": 228,
         "max": null
@@ -1957,7 +1958,8 @@
       "sourceId": "nvrc-drop-in-sports",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/basketball-19yrs-jbcc-tuesday-545-745pm-1",
       "auto": true,
-      "fees": "$6.02, $8.19"
+      "fees": "$6.02, $8.19",
+      "registration": "Advance registration required"
     },
     {
       "title": "Basketball 19yrs+ — Lions Gate",
@@ -2059,7 +2061,7 @@
       "date": "2026-12-30",
       "start": "06:30",
       "end": "08:30",
-      "venue": "Delbrook Community Recreation Centre · Gymnasium B South · NVRC lists $3.00",
+      "venue": "Delbrook Community Recreation Centre · Gymnasium B South · See NVRC registration note · NVRC lists $3.00",
       "ages": {
         "min": 192,
         "max": null
@@ -2071,7 +2073,8 @@
       "sourceId": "nvrc-drop-in-sports",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/3-pickleball-16yrs-delbrook-wednesday-630am-830am",
       "auto": true,
-      "fees": "$3.00"
+      "fees": "$3.00",
+      "registration": "See NVRC registration note"
     },
     {
       "date": "2026-12-30",
@@ -2158,7 +2161,7 @@
       "date": "2026-12-30",
       "start": "13:00",
       "end": "15:00",
-      "venue": "Parkgate Community Centre · Gymnasium Quadrants CD · NVRC lists $3.00",
+      "venue": "Parkgate Community Centre · Gymnasium Quadrants CD · Advance registration required · NVRC lists $3.00",
       "ages": {
         "min": 216,
         "max": null
@@ -2170,7 +2173,8 @@
       "sourceId": "nvrc-drop-in-sports",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/3-pickleball-beginners-play-16yrs-parkgate-wednesday-100-300pm",
       "auto": true,
-      "fees": "$3.00"
+      "fees": "$3.00",
+      "registration": "Advance registration required"
     },
     {
       "title": "Coffee Mates (City of North Vancouver) — Capilano seniors",
@@ -2213,7 +2217,7 @@
       "date": "2026-12-30",
       "start": "15:30",
       "end": "17:30",
-      "venue": "Delbrook Community Recreation Centre · Gymnasium · NVRC lists $6.02, $8.19",
+      "venue": "Delbrook Community Recreation Centre · Gymnasium · See NVRC registration note · NVRC lists $6.02, $8.19",
       "ages": {
         "min": 192,
         "max": null
@@ -2225,7 +2229,8 @@
       "sourceId": "nvrc-drop-in-sports",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/pickleball-16yrs-delbrook-wednesday-330-530pm",
       "auto": true,
-      "fees": "$6.02, $8.19"
+      "fees": "$6.02, $8.19",
+      "registration": "See NVRC registration note"
     },
     {
       "title": "$3 Table Tennis 16yrs+ JBCC — John Braithwaite",
@@ -2308,7 +2313,7 @@
       "date": "2026-12-30",
       "start": "19:00",
       "end": "21:00",
-      "venue": "Lions Gate Community Recreation Centre · Gymnasium · NVRC lists $6.02, $8.19",
+      "venue": "Lions Gate Community Recreation Centre · Gymnasium · See NVRC registration note · NVRC lists $6.02, $8.19",
       "ages": {
         "min": 192,
         "max": null
@@ -2320,7 +2325,8 @@
       "sourceId": "nvrc-drop-in-sports",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/pickleball-16yrs-lions-gate-wednesday-700pm-900pm",
       "auto": true,
-      "fees": "$6.02, $8.19"
+      "fees": "$6.02, $8.19",
+      "registration": "See NVRC registration note"
     },
     {
       "title": "Soccer 30yrs+ — Lynn Creek",
@@ -2403,7 +2409,7 @@
       "date": "2026-12-30",
       "start": "20:15",
       "end": "22:15",
-      "venue": "Parkgate Community Centre · Gymnasium · NVRC lists $6.02, $8.19",
+      "venue": "Parkgate Community Centre · Gymnasium · Advance registration required · NVRC lists $6.02, $8.19",
       "ages": {
         "min": 192,
         "max": null
@@ -2415,7 +2421,8 @@
       "sourceId": "nvrc-drop-in-sports",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/volleyball-16yrs-parkgate-wednesday-815-1015pm",
       "auto": true,
-      "fees": "$6.02, $8.19"
+      "fees": "$6.02, $8.19",
+      "registration": "Advance registration required"
     },
     {
       "date": "2026-12-31",
@@ -2538,7 +2545,7 @@
       "date": "2026-12-31",
       "start": "15:15",
       "end": "16:45",
-      "venue": "Lynn Creek Community Recreation Centre · Gymnasium · NVRC lists $3.00, $6.02, $8.19",
+      "venue": "Lynn Creek Community Recreation Centre · Gymnasium · Advance registration required · NVRC lists $3.00, $6.02, $8.19",
       "ages": {
         "min": 228,
         "max": null
@@ -2550,7 +2557,8 @@
       "sourceId": "nvrc-drop-in-sports",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/pickleball-19yrs-lynn-creek-thursday-315-445-pm",
       "auto": true,
-      "fees": "$3.00, $6.02, $8.19"
+      "fees": "$3.00, $6.02, $8.19",
+      "registration": "Advance registration required"
     },
     {
       "date": "2027-01-01",
@@ -2624,7 +2632,7 @@
       "date": "2027-01-01",
       "start": "12:15",
       "end": "14:15",
-      "venue": "Parkgate Community Centre · Gymnasium · NVRC lists $6.02, $8.19",
+      "venue": "Parkgate Community Centre · Gymnasium · Advance registration required · NVRC lists $6.02, $8.19",
       "ages": {
         "min": 216,
         "max": null
@@ -2636,7 +2644,8 @@
       "sourceId": "nvrc-drop-in-sports",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/pickleball-beginners-play-16yrs-parkgate-friday-1215-215pm",
       "auto": true,
-      "fees": "$6.02, $8.19"
+      "fees": "$6.02, $8.19",
+      "registration": "Advance registration required"
     },
     {
       "title": "$3 Badminton 8yrs+ JBCC — John Braithwaite",
@@ -2783,7 +2792,7 @@
       "date": "2027-01-02",
       "start": "11:00",
       "end": "12:30",
-      "venue": "Delbrook Community Recreation Centre · Gymnasium B South · NVRC lists $3.00",
+      "venue": "Delbrook Community Recreation Centre · Gymnasium B South · Advance registration required · NVRC lists $3.00",
       "ages": {
         "min": 228,
         "max": null
@@ -2795,7 +2804,8 @@
       "sourceId": "nvrc-drop-in-sports",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/3-womens-only-basketball-19yrs-delbrook-saturday-1100am-1230pm",
       "auto": true,
-      "fees": "$3.00"
+      "fees": "$3.00",
+      "registration": "Advance registration required"
     },
     {
       "title": "Badminton Family 6yrs+ — Harry Jerome",
@@ -2821,7 +2831,7 @@
       "date": "2027-01-02",
       "start": "13:00",
       "end": "15:00",
-      "venue": "Delbrook Community Recreation Centre · Gymnasium · NVRC lists $6.02, $8.19",
+      "venue": "Delbrook Community Recreation Centre · Gymnasium · See NVRC registration note · NVRC lists $6.02, $8.19",
       "ages": {
         "min": 192,
         "max": null
@@ -2833,7 +2843,8 @@
       "sourceId": "nvrc-drop-in-sports",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/pickleball-16yrs-delbrook-saturday-100pm-300pm",
       "auto": true,
-      "fees": "$6.02, $8.19"
+      "fees": "$6.02, $8.19",
+      "registration": "See NVRC registration note"
     },
     {
       "title": "Volleyball 10-17yrs — Lynn Creek",
@@ -3020,7 +3031,7 @@
       "date": "2027-01-03",
       "start": "12:15",
       "end": "14:15",
-      "venue": "Parkgate Community Centre · Gymnasium · NVRC lists $6.02, $8.19",
+      "venue": "Parkgate Community Centre · Gymnasium · Advance registration required · NVRC lists $6.02, $8.19",
       "ages": {
         "min": 216,
         "max": null
@@ -3032,7 +3043,8 @@
       "sourceId": "nvrc-drop-in-sports",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/pickleball-beginners-play-16yrs-parkgate-sunday-1215-215pm",
       "auto": true,
-      "fees": "$6.02, $8.19"
+      "fees": "$6.02, $8.19",
+      "registration": "Advance registration required"
     },
     {
       "title": "Badminton Family 6yrs+ — Parkgate",
@@ -3096,7 +3108,7 @@
       "date": "2027-01-04",
       "start": "06:30",
       "end": "08:30",
-      "venue": "Delbrook Community Recreation Centre · Gymnasium B South · NVRC lists $3.00",
+      "venue": "Delbrook Community Recreation Centre · Gymnasium B South · See NVRC registration note · NVRC lists $3.00",
       "ages": {
         "min": 192,
         "max": null
@@ -3108,7 +3120,8 @@
       "sourceId": "nvrc-drop-in-sports",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/3-pickleball-16yrs-delbrook-monday-630am-830am",
       "auto": true,
-      "fees": "$3.00"
+      "fees": "$3.00",
+      "registration": "See NVRC registration note"
     },
     {
       "title": "Cardiac Coffee — Parkgate seniors",
@@ -3177,7 +3190,7 @@
       "date": "2027-01-04",
       "start": "11:00",
       "end": "13:00",
-      "venue": "Lynn Creek Community Recreation Centre · Gymnasium · NVRC lists $6.02, $8.19",
+      "venue": "Lynn Creek Community Recreation Centre · Gymnasium · Advance registration required · NVRC lists $6.02, $8.19",
       "ages": {
         "min": 228,
         "max": null
@@ -3189,7 +3202,8 @@
       "sourceId": "nvrc-drop-in-sports",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/pickleball-19yrs-lynn-creek-monday-1100am-100pm",
       "auto": true,
-      "fees": "$6.02, $8.19"
+      "fees": "$6.02, $8.19",
+      "registration": "Advance registration required"
     },
     {
       "title": "$3 Badminton 16yrs + — Delbrook",
@@ -3282,7 +3296,7 @@
       "date": "2027-01-04",
       "start": "15:30",
       "end": "17:30",
-      "venue": "Delbrook Community Recreation Centre · Gymnasium · NVRC lists $6.02, $8.19",
+      "venue": "Delbrook Community Recreation Centre · Gymnasium · See NVRC registration note · NVRC lists $6.02, $8.19",
       "ages": {
         "min": 192,
         "max": null
@@ -3294,7 +3308,8 @@
       "sourceId": "nvrc-drop-in-sports",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/pickleball-16yrs-delbrook-monday-330-530pm",
       "auto": true,
-      "fees": "$6.02, $8.19"
+      "fees": "$6.02, $8.19",
+      "registration": "See NVRC registration note"
     },
     {
       "title": "$3 Table Tennis 16yrs+ JBCC — John Braithwaite",
@@ -3415,7 +3430,7 @@
       "date": "2027-01-04",
       "start": "20:00",
       "end": "22:00",
-      "venue": "Delbrook Community Recreation Centre · Gymnasium · NVRC lists $6.02, $8.19",
+      "venue": "Delbrook Community Recreation Centre · Gymnasium · See NVRC registration note · NVRC lists $6.02, $8.19",
       "ages": {
         "min": 360,
         "max": null
@@ -3427,14 +3442,15 @@
       "sourceId": "nvrc-drop-in-sports",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/soccer-30yrs-delbrook-mondays-800-1000pm",
       "auto": true,
-      "fees": "$6.02, $8.19"
+      "fees": "$6.02, $8.19",
+      "registration": "See NVRC registration note"
     },
     {
       "title": "$3 Basketball 19yrs+ — Parkgate",
       "date": "2027-01-04",
       "start": "20:30",
       "end": "22:00",
-      "venue": "Parkgate Community Centre · Gymnasium · NVRC lists $3.00",
+      "venue": "Parkgate Community Centre · Gymnasium · Advance registration required · NVRC lists $3.00",
       "ages": {
         "min": 228,
         "max": null
@@ -3446,7 +3462,8 @@
       "sourceId": "nvrc-drop-in-sports",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/3-basketball-19yrs-parkgate-monday-830-1000pm-1",
       "auto": true,
-      "fees": "$3.00"
+      "fees": "$3.00",
+      "registration": "Advance registration required"
     },
     {
       "title": "$3 Table Tennis 16yrs+ — Delbrook",
@@ -3522,7 +3539,7 @@
       "date": "2027-01-05",
       "start": "10:00",
       "end": "12:00",
-      "venue": "Lions Gate Community Recreation Centre · Gymnasium · NVRC lists $6.02, $8.19",
+      "venue": "Lions Gate Community Recreation Centre · Gymnasium · See NVRC registration note · NVRC lists $6.02, $8.19",
       "ages": {
         "min": 192,
         "max": null
@@ -3534,7 +3551,8 @@
       "sourceId": "nvrc-drop-in-sports",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/pickleball-16yrs-lions-gate-tuesday-1000am-1200pm-1",
       "auto": true,
-      "fees": "$6.02, $8.19"
+      "fees": "$6.02, $8.19",
+      "registration": "See NVRC registration note"
     },
     {
       "title": "Play & Ask (newborn–30 mo) — Capilano at Lions Gate",
@@ -3678,7 +3696,7 @@
       "date": "2027-01-05",
       "start": "17:45",
       "end": "19:45",
-      "venue": "John Braithwaite Community Centre · Gymnasium · NVRC lists $6.02, $8.19",
+      "venue": "John Braithwaite Community Centre · Gymnasium · Advance registration required · NVRC lists $6.02, $8.19",
       "ages": {
         "min": 228,
         "max": null
@@ -3690,7 +3708,8 @@
       "sourceId": "nvrc-drop-in-sports",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/basketball-19yrs-jbcc-tuesday-545-745pm",
       "auto": true,
-      "fees": "$6.02, $8.19"
+      "fees": "$6.02, $8.19",
+      "registration": "Advance registration required"
     },
     {
       "title": "Basketball 19yrs+ — Lions Gate",
@@ -3830,7 +3849,7 @@
       "date": "2027-01-06",
       "start": "06:30",
       "end": "08:30",
-      "venue": "Delbrook Community Recreation Centre · Gymnasium B South · NVRC lists $3.00",
+      "venue": "Delbrook Community Recreation Centre · Gymnasium B South · See NVRC registration note · NVRC lists $3.00",
       "ages": {
         "min": 192,
         "max": null
@@ -3842,7 +3861,8 @@
       "sourceId": "nvrc-drop-in-sports",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/3-pickleball-16yrs-delbrook-wednesday-630am-830am-0",
       "auto": true,
-      "fees": "$3.00"
+      "fees": "$3.00",
+      "registration": "See NVRC registration note"
     },
     {
       "date": "2027-01-06",
@@ -3966,7 +3986,7 @@
       "date": "2027-01-06",
       "start": "13:00",
       "end": "15:00",
-      "venue": "Parkgate Community Centre · Gymnasium Quadrants CD · NVRC lists $3.00",
+      "venue": "Parkgate Community Centre · Gymnasium Quadrants CD · Advance registration required · NVRC lists $3.00",
       "ages": {
         "min": 192,
         "max": null
@@ -3978,7 +3998,8 @@
       "sourceId": "nvrc-drop-in-sports",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/3-pickleball-beginners-play-16yrs-parkgate-wednesday-100-300pm-1",
       "auto": true,
-      "fees": "$3.00"
+      "fees": "$3.00",
+      "registration": "Advance registration required"
     },
     {
       "title": "Contract Bridge Drop-In — Parkgate seniors",
@@ -4019,7 +4040,7 @@
       "date": "2027-01-06",
       "start": "15:30",
       "end": "17:30",
-      "venue": "Delbrook Community Recreation Centre · Gymnasium · NVRC lists $6.02, $8.19",
+      "venue": "Delbrook Community Recreation Centre · Gymnasium · See NVRC registration note · NVRC lists $6.02, $8.19",
       "ages": {
         "min": 192,
         "max": null
@@ -4031,7 +4052,8 @@
       "sourceId": "nvrc-drop-in-sports",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/pickleball-16yrs-delbrook-wednesday-330-530pm-0",
       "auto": true,
-      "fees": "$6.02, $8.19"
+      "fees": "$6.02, $8.19",
+      "registration": "See NVRC registration note"
     },
     {
       "title": "$3 Table Tennis 16yrs+ JBCC — John Braithwaite",
@@ -4076,7 +4098,7 @@
       "date": "2027-01-06",
       "start": "19:00",
       "end": "21:00",
-      "venue": "Lions Gate Community Recreation Centre · Gymnasium · NVRC lists $6.02, $8.19",
+      "venue": "Lions Gate Community Recreation Centre · Gymnasium · See NVRC registration note · NVRC lists $6.02, $8.19",
       "ages": {
         "min": 192,
         "max": null
@@ -4088,7 +4110,8 @@
       "sourceId": "nvrc-drop-in-sports",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/pickleball-16yrs-lions-gate-wednesday-700pm-900pm-0",
       "auto": true,
-      "fees": "$6.02, $8.19"
+      "fees": "$6.02, $8.19",
+      "registration": "See NVRC registration note"
     },
     {
       "title": "Soccer 30yrs+ — Lynn Creek",
@@ -4171,7 +4194,7 @@
       "date": "2027-01-06",
       "start": "20:15",
       "end": "22:15",
-      "venue": "Parkgate Community Centre · Gymnasium · NVRC lists $6.02, $8.19",
+      "venue": "Parkgate Community Centre · Gymnasium · Advance registration required · NVRC lists $6.02, $8.19",
       "ages": {
         "min": 192,
         "max": null
@@ -4183,7 +4206,8 @@
       "sourceId": "nvrc-drop-in-sports",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/volleyball-16yrs-parkgate-wednesday-815-1015pm-1",
       "auto": true,
-      "fees": "$6.02, $8.19"
+      "fees": "$6.02, $8.19",
+      "registration": "Advance registration required"
     },
     {
       "date": "2027-01-07",
@@ -4359,7 +4383,7 @@
       "date": "2027-01-07",
       "start": "15:15",
       "end": "17:15",
-      "venue": "Lynn Creek Community Recreation Centre · Gymnasium · NVRC lists $6.02, $8.19",
+      "venue": "Lynn Creek Community Recreation Centre · Gymnasium · Advance registration required · NVRC lists $6.02, $8.19",
       "ages": {
         "min": 228,
         "max": null
@@ -4371,7 +4395,8 @@
       "sourceId": "nvrc-drop-in-sports",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/pickleball-19yrs-lynn-creek-thursday-315-515-pm",
       "auto": true,
-      "fees": "$6.02, $8.19"
+      "fees": "$6.02, $8.19",
+      "registration": "Advance registration required"
     },
     {
       "title": "Volleyball All Levels 16yrs+ — Lions Gate",
@@ -4473,7 +4498,7 @@
       "date": "2027-01-07",
       "start": "20:15",
       "end": "22:15",
-      "venue": "Parkgate Community Centre · Gymnasium · NVRC lists $6.02, $8.19",
+      "venue": "Parkgate Community Centre · Gymnasium · Advance registration required · NVRC lists $6.02, $8.19",
       "ages": {
         "min": 192,
         "max": null
@@ -4485,7 +4510,8 @@
       "sourceId": "nvrc-drop-in-sports",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/volleyball-intermediate-16yrs-parkgate-thursday-815-1015pm",
       "auto": true,
-      "fees": "$6.02, $8.19"
+      "fees": "$6.02, $8.19",
+      "registration": "Advance registration required"
     },
     {
       "title": "Pickleball 16yrs+ — Harry Jerome",
@@ -4528,7 +4554,7 @@
       "date": "2027-01-08",
       "start": "09:00",
       "end": "11:00",
-      "venue": "Lynn Creek Community Recreation Centre · Gymnasium · NVRC lists $6.02, $8.19",
+      "venue": "Lynn Creek Community Recreation Centre · Gymnasium · Advance registration required · NVRC lists $6.02, $8.19",
       "ages": {
         "min": 228,
         "max": null
@@ -4540,7 +4566,8 @@
       "sourceId": "nvrc-drop-in-sports",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/pickleball-19yrs-lynn-creek-friday-900-1100am",
       "auto": true,
-      "fees": "$6.02, $8.19"
+      "fees": "$6.02, $8.19",
+      "registration": "Advance registration required"
     },
     {
       "date": "2027-01-08",
@@ -4700,7 +4727,7 @@
       "date": "2027-01-08",
       "start": "13:15",
       "end": "15:15",
-      "venue": "Lions Gate Community Recreation Centre · Gymnasium · NVRC lists $3.00, $6.02, $8.19",
+      "venue": "Lions Gate Community Recreation Centre · Gymnasium · See NVRC registration note · NVRC lists $3.00, $6.02, $8.19",
       "ages": {
         "min": 192,
         "max": null
@@ -4712,7 +4739,8 @@
       "sourceId": "nvrc-drop-in-sports",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/pickleball-16yrs-lions-gate-friday-115-315pm",
       "auto": true,
-      "fees": "$3.00, $6.02, $8.19"
+      "fees": "$3.00, $6.02, $8.19",
+      "registration": "See NVRC registration note"
     },
     {
       "title": "Movies — Parkgate seniors",
@@ -4850,7 +4878,7 @@
       "date": "2027-01-09",
       "start": "11:00",
       "end": "12:30",
-      "venue": "Delbrook Community Recreation Centre · Gymnasium B South · NVRC lists $3.00",
+      "venue": "Delbrook Community Recreation Centre · Gymnasium B South · Advance registration required · NVRC lists $3.00",
       "ages": {
         "min": 228,
         "max": null
@@ -4862,7 +4890,8 @@
       "sourceId": "nvrc-drop-in-sports",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/3-womens-only-basketball-19yrs-delbrook-saturday-1100am-1230pm-1",
       "auto": true,
-      "fees": "$3.00"
+      "fees": "$3.00",
+      "registration": "Advance registration required"
     },
     {
       "title": "Pickleball 8yrs+ — Harry Jerome",
@@ -4888,7 +4917,7 @@
       "date": "2027-01-09",
       "start": "13:00",
       "end": "15:00",
-      "venue": "Delbrook Community Recreation Centre · Gymnasium · NVRC lists $6.02, $8.19",
+      "venue": "Delbrook Community Recreation Centre · Gymnasium · See NVRC registration note · NVRC lists $6.02, $8.19",
       "ages": {
         "min": 192,
         "max": null
@@ -4900,7 +4929,8 @@
       "sourceId": "nvrc-drop-in-sports",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/pickleball-16yrs-delbrook-saturday-100pm-300pm-1",
       "auto": true,
-      "fees": "$6.02, $8.19"
+      "fees": "$6.02, $8.19",
+      "registration": "See NVRC registration note"
     },
     {
       "title": "Volleyball 10-17yrs — Lynn Creek",
@@ -5021,7 +5051,7 @@
       "date": "2027-01-10",
       "start": "12:15",
       "end": "14:15",
-      "venue": "Parkgate Community Centre · Gymnasium · NVRC lists $6.02, $8.19",
+      "venue": "Parkgate Community Centre · Gymnasium · Advance registration required · NVRC lists $6.02, $8.19",
       "ages": {
         "min": 192,
         "max": null
@@ -5033,7 +5063,8 @@
       "sourceId": "nvrc-drop-in-sports",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/pickleball-beginners-play-16yrs-parkgate-sunday-1215-215pm-0",
       "auto": true,
-      "fees": "$6.02, $8.19"
+      "fees": "$6.02, $8.19",
+      "registration": "Advance registration required"
     },
     {
       "title": "Badminton Family 6yrs+ — Parkgate",
@@ -5116,7 +5147,7 @@
       "date": "2027-01-11",
       "start": "06:30",
       "end": "08:30",
-      "venue": "Delbrook Community Recreation Centre · Gymnasium B South · NVRC lists $3.00",
+      "venue": "Delbrook Community Recreation Centre · Gymnasium B South · See NVRC registration note · NVRC lists $3.00",
       "ages": {
         "min": 192,
         "max": null
@@ -5128,7 +5159,8 @@
       "sourceId": "nvrc-drop-in-sports",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/3-pickleball-16yrs-delbrook-monday-630am-830am-1",
       "auto": true,
-      "fees": "$3.00"
+      "fees": "$3.00",
+      "registration": "See NVRC registration note"
     },
     {
       "title": "Cardiac Coffee — Parkgate seniors",
@@ -5183,7 +5215,7 @@
       "date": "2027-01-11",
       "start": "11:00",
       "end": "13:00",
-      "venue": "Lynn Creek Community Recreation Centre · Gymnasium · NVRC lists $6.02, $8.19",
+      "venue": "Lynn Creek Community Recreation Centre · Gymnasium · Advance registration required · NVRC lists $6.02, $8.19",
       "ages": {
         "min": 228,
         "max": null
@@ -5195,7 +5227,8 @@
       "sourceId": "nvrc-drop-in-sports",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/pickleball-19yrs-lynn-creek-monday-1100am-100pm-1",
       "auto": true,
-      "fees": "$6.02, $8.19"
+      "fees": "$6.02, $8.19",
+      "registration": "Advance registration required"
     },
     {
       "title": "$3 Badminton 16yrs + — Delbrook",

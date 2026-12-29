@@ -13,6 +13,14 @@ export function parseFees(plain) {
   return list ? [...new Set(list)].join(', ') : null;
 }
 
+// What the program's description says about booking ahead, so the "Drop-in
+// only" filter (filters.mjs) does not offer a session that needs it. The
+// wording of a "registration note" is not on the page, so it counts too.
+export function parseRegistrationNeed(plain) {
+  if (/must register in advance|registered drop-in|bookings? that you have booked/i.test(plain)) return 'Advance registration required';
+  return /(read|see) (the )?registration notes?/i.test(plain) ? 'See NVRC registration note' : null;
+}
+
 // The age in NVRC's title ("19yrs+", "10-17yrs"), for a page that states none.
 function titleAges(title) {
   const range = title.match(/\b(\d+)\s*-\s*(\d+)\s*yrs\b/i);
@@ -25,14 +33,14 @@ function titleAges(title) {
 // hour; ones that are only for children keep the daytime window.
 export const audienceOf = (ages) => (ages.max === null || ages.max >= 19 * 12 ? 'adult' : 'family');
 
-export function toSportsEvent(s, { ages, fees }, sourceId) {
+export function toSportsEvent(s, { ages, fees, registration }, sourceId) {
   const centre = s.location.replace(/ Community (Recreation )?Centre$/, '');
   return {
     title: `${s.title} — ${centre}`,
     date: s.date,
     start: s.start,
     end: s.end,
-    venue: [s.location, s.room, fees && `NVRC lists ${fees}`].filter(Boolean).join(' · '),
+    venue: [s.location, s.room, registration, fees && `NVRC lists ${fees}`].filter(Boolean).join(' · '),
     ages,
     adultParticipates: false,
     kind: 'Drop-in sport',
@@ -42,13 +50,14 @@ export function toSportsEvent(s, { ages, fees }, sourceId) {
     url: s.url,
     auto: true,
     ...(fees && { fees }),
+    ...(registration && { registration }),
     ...(s.cancelled && { cancelled: true }),
   };
 }
 
 // The sessions the schedule page lists, as events. Each session has its own
 // program page, so one already in `previous` (same page and date) keeps its
-// ages and fees and only new ones are fetched. A page that cannot be read
+// ages, fees and registration wording and only new ones are fetched. A page that cannot be read
 // leaves its session out until a later run.
 export async function readSports(html, { fetchText, previous = [], sourceId }) {
   const listed = parseNvrcDropIns(html);
@@ -59,7 +68,7 @@ export async function readSports(html, { fetchText, previous = [], sourceId }) {
     if (!program) {
       try {
         const plain = stripHtml((await fetchText(s.url)).text);
-        program = { ages: parseNvrcProgram(plain).ages ?? titleAges(s.title), fees: parseFees(plain) };
+        program = { ages: parseNvrcProgram(plain).ages ?? titleAges(s.title), fees: parseFees(plain), registration: parseRegistrationNeed(plain) };
       } catch (err) {
         failed.push(`${s.url}: ${err.message ?? err}`);
         return null;
