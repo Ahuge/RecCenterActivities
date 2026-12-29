@@ -376,8 +376,8 @@ function renderDayDetail(){
     return `<article class="tl-ev ${tlKindClass(e.kind)} ${picked?'picked':''} ${dur<45?'short':''}" style="top:${top+2}px;height:${height}px;left:calc(${leftPct}% + 3px);width:calc(${widthPct}% - 6px)">
       <div class="tl-ev-main">
         <span class="tl-ev-time">${escapeHtml(e.timeLabel || fmtRange(e))}</span>
-        ${adaptiveTagHTML(e.title)}
         ${safe?`<a class="tl-ev-title" href="${escapeHtml(safe)}" target="_blank" rel="noopener" title="Open the page about this activity">${escapeHtml(e.title)} ↗</a>`:`<span class="tl-ev-title">${escapeHtml(e.title)}</span>`}
+        ${adaptiveTagHTML(e.title)}
         ${showVenue?`<span class="tl-ev-venue">${escapeHtml(e.kind)} • ${escapeHtml(e.venue)}</span>`:`<span class="tl-ev-venue">${escapeHtml(e.kind)}</span>`}
       </div>
       <button type="button" class="pick-btn ${picked?'picked':''}" data-pick-id="${escapeHtml(e.id)}" aria-pressed="${picked}" aria-label="${picked?'Remove':'Pick'} ${escapeHtml(e.title)}">${picked?'✓':'+ Pick'}</button>

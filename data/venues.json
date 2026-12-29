@@ -61,6 +61,10 @@
       {
         "name": "Specialty Aquatic Rehabilitation",
         "source": "nvrc-health"
+      },
+      {
+        "name": "low-sensory swim sessions",
+        "source": "nvrc-support"
       }
     ]
   },
@@ -89,6 +93,10 @@
           "source": "nvrc-chart"
         },
         {
+          "text": "Wheelchair accessible counters and sinks in the Pottery Studio and Art Studio",
+          "source": "nvrc-chart"
+        },
+        {
           "text": "Aquatic wheelchair lift for the main pool: Out of order, awaiting repair. Walk-in entry for the leisure pool. Aquatic wheelchairs available.",
           "source": "nvrc-chart"
         }
@@ -110,6 +118,14 @@
         },
         {
           "text": "Accessible fitness centre layout",
+          "source": "nvrc-chart"
+        },
+        {
+          "text": "A variety of accessible fitness equipment choices, including: equalizer strength multi-station, Saratoga Cycle, Concept 2 SkiErg and Concept 2 Rowing Erg, and A.P.T Trainer. To learn more about accessible fitness centre equipment and options, please contact 604-983-6537",
+          "source": "nvrc-chart"
+        },
+        {
+          "text": "Hydro-Fit Wet Vests and Nekdoodle available for loan.",
           "source": "nvrc-chart"
         },
         {
@@ -325,6 +341,10 @@
         {
           "text": "Step-free access and automatic doors for easy navigation",
           "source": "nvrc-chart"
+        },
+        {
+          "text": "Spacious, barrier-free facilities",
+          "source": "nvrc-chart"
         }
       ],
       "changeRooms": [],
@@ -441,13 +461,34 @@
         {
           "text": "The parkade has an elevator that brings you to the outdoor Plaza level, close to the library's main entrance.",
           "source": "nvcl"
+        },
+        {
+          "text": "Most public computers are on counters that are within wheelchair height standards.",
+          "source": "nvcl"
         }
       ],
       "changeRooms": [],
-      "other": [],
+      "other": [
+        {
+          "text": "Our accessibility kits include a keyboard with large, high-contrast keys, a wrist-rest and a large trackball mouse. The kit is available at the 3rd floor desk and is designed to make it easier for people with visual and mobility challenges to use the library's public computers.",
+          "source": "nvcl"
+        },
+        {
+          "text": "We have a Merlin HD Ultra print magnifying machine on the 3rd floor, which can be used to magnify print items.",
+          "source": "nvcl"
+        },
+        {
+          "text": "There are also hand-held magnifying glasses available at the 2nd and 3rd floor desks.",
+          "source": "nvcl"
+        }
+      ],
       "programs": [
         {
-          "name": "Sensory-friendly hour, Sundays 9 to 10 a.m.",
+          "name": "On Sundays from 9 to 10 a.m., the library's environment is modified by reducing the lighting levels and lowering noise to create a safe, calm and supportive environment for individuals with sensory sensitivities, including those who find bright, busy spaces overwhelming.",
+          "source": "nvcl"
+        },
+        {
+          "name": "On Sundays from 9 a.m. to 4 p.m., the 1st-floor program room is set up as a sensory-friendly space, with low lighting, a white-noise machine and sensory-friendly tools and furniture for individuals who need a low-stimulation space to self-regulate. Please book the space at any staff desk or by calling 604-998-3450.",
           "source": "nvcl"
         }
       ]
@@ -467,6 +508,10 @@
         },
         {
           "text": "Information desks are equipped with AuraLoop devices for hearing assistance. These devices are compatible with Auracast and T-Coil, and can also be used by picking up the attached earpiece.",
+          "source": "nvdpl"
+        },
+        {
+          "text": "The Capilano Meeting Room, Parkgate's Enid Dearing Meeting Room, and the Lynn Valley Learning Lab are also equipped with an assistive listening system.",
           "source": "nvdpl"
         },
         {
@@ -494,6 +539,10 @@
           "source": "nvdpl"
         },
         {
+          "text": "The Capilano Meeting Room, Parkgate's Enid Dearing Meeting Room, and the Lynn Valley Learning Lab are also equipped with an assistive listening system.",
+          "source": "nvdpl"
+        },
+        {
           "text": "Ask staff if you would like to borrow items such as headphones, sunglasses, fidgets and more from the sensory kits. Kits for adults and children are available for in-library use.",
           "source": "nvdpl"
         }
@@ -518,6 +567,10 @@
           "source": "nvdpl"
         },
         {
+          "text": "The Capilano Meeting Room, Parkgate's Enid Dearing Meeting Room, and the Lynn Valley Learning Lab are also equipped with an assistive listening system.",
+          "source": "nvdpl"
+        },
+        {
           "text": "Ask staff if you would like to borrow items such as headphones, sunglasses, fidgets and more from the sensory kits. Kits for adults and children are available for in-library use.",
           "source": "nvdpl"
         }
@@ -537,7 +590,12 @@
         }
       ],
       "changeRooms": [],
-      "other": [],
+      "other": [
+        {
+          "text": "Sensory Friendly Kits",
+          "source": "monova"
+        }
+      ],
       "programs": []
     },
     {
