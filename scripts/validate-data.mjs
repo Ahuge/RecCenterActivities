@@ -9,7 +9,7 @@ import { VENUE_FIELDS, venueFor } from './venues.mjs';
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
-const KNOWN_SOURCES = new Set(['nvrc', 'sd44', 'thrive', 'parkgate', 'libraries', 'nsnh', 'capilano', 'other']);
+const KNOWN_SOURCES = new Set(['nvrc', 'sd44', 'thrive', 'parkgate', 'libraries', 'nsnh', 'capilano', 'seniors', 'other']);
 
 function isRealDate(s) {
   if (!DATE_RE.test(s)) return false;
@@ -149,6 +149,7 @@ export function validateData(root) {
     checkTime(where, e.start, e.end);
     if (!KNOWN_SOURCES.has(e.source)) err(where, `unknown source ${JSON.stringify(e.source)}`);
     checkAges(where, e);
+    if (e.url !== undefined && !/^https:\/\//.test(e.url)) err(where, 'url must be https');
   }
   for (const [id, ex] of Object.entries(exceptions)) {
     checkDates(`data/rule-exceptions.json ${id}`, ex.off);
@@ -239,7 +240,7 @@ export function validateData(root) {
     if (!events.gymUrls?.[`${s.centre}|${s.day}|${s.start}`]) warn(`data/events.json sessions (${s.centre} day ${s.day} ${s.start})`, 'no entry in gymUrls; page falls back to momiga.com');
   }
   for (const e of events.specialEvents ?? []) {
-    if (!events.specialUrls?.[e.title]) warn(`data/events.json specialEvents (${e.title} ${e.date})`, 'no entry in specialUrls; event renders without a source link');
+    if (!e.url && !events.specialUrls?.[e.title]) warn(`data/events.json specialEvents (${e.title} ${e.date})`, 'no entry in specialUrls; event renders without a source link');
   }
 
   // A title join.json does not cover renders as "not checked". A warning,

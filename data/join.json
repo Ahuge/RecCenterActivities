@@ -414,9 +414,116 @@
         "type",
         "booking"
       ]
+    },
+    "silverHarbour": {
+      "name": "Silver Harbour",
+      "price": "Varies by program; shown with each activity. Membership is $35 a year where required",
+      "type": "registration",
+      "booking": {
+        "label": "Silver Harbour programs",
+        "url": "https://silverharbourcentre.com/programs-services/"
+      },
+      "source": "https://silverharbourcentre.com/programs-services/",
+      "note": "Register ahead; call 604-980-2474.",
+      "manual": [
+        "price",
+        "type",
+        "booking"
+      ],
+      "checked": "2026-12-29"
+    },
+    "parkgateSeniors": {
+      "name": "Parkgate seniors",
+      "price": "Varies by program; shown with each activity where published",
+      "type": "drop-in",
+      "booking": {
+        "label": "Parkgate seniors schedule",
+        "url": "https://www.nvrc.ca/drop-in-schedules?activity=1704&location=All&service=All"
+      },
+      "source": "https://www.nvrc.ca/drop-in-schedules?activity=1704&location=All&service=All",
+      "note": "Some programs require a Parkgate Society membership.",
+      "manual": [
+        "price",
+        "type",
+        "booking"
+      ],
+      "checked": "2026-12-29"
+    },
+    "capilanoSeniors": {
+      "name": "Capilano seniors",
+      "price": "Varies by program; shown with each activity",
+      "type": "either",
+      "booking": {
+        "label": "Capilano seniors programs",
+        "url": "https://www.capservices.ca/programs-services/seniors/"
+      },
+      "source": "https://www.capservices.ca/programs-services/seniors/",
+      "note": "Some programs ask you to register by email; see the listing.",
+      "manual": [
+        "price",
+        "type",
+        "booking"
+      ],
+      "checked": "2026-12-29"
+    },
+    "silverHarbourDropIn": {
+      "name": "Silver Harbour",
+      "price": "Varies by program; shown with each activity. Membership is $35 a year where required",
+      "type": "drop-in",
+      "booking": {
+        "label": "Silver Harbour programs",
+        "url": "https://silverharbourcentre.com/programs-services/"
+      },
+      "source": "https://silverharbourcentre.com/programs-services/",
+      "manual": [
+        "price",
+        "type",
+        "booking"
+      ],
+      "checked": "2026-12-29"
     }
   },
   "match": [
+    {
+      "title": "Hot lunch — Silver Harbour",
+      "offer": "silverHarbourDropIn"
+    },
+    {
+      "title": "Daytime Dance — Silver Harbour",
+      "offer": "silverHarbourDropIn"
+    },
+    {
+      "title": "Cribbage — Silver Harbour",
+      "offer": "silverHarbourDropIn"
+    },
+    {
+      "title": "Tile Rummy — Silver Harbour",
+      "offer": "silverHarbourDropIn"
+    },
+    {
+      "title": "Bingo (open to the public) — Silver Harbour",
+      "offer": "silverHarbourDropIn"
+    },
+    {
+      "title": "Duplicate Bridge — Silver Harbour",
+      "offer": "silverHarbourDropIn"
+    },
+    {
+      "title": "Sound Advice (hard of hearing) — Silver Harbour",
+      "offer": "silverHarbourDropIn"
+    },
+    {
+      "title": "— Silver Harbour",
+      "offer": "silverHarbour"
+    },
+    {
+      "title": "— Parkgate seniors",
+      "offer": "parkgateSeniors"
+    },
+    {
+      "title": "— Capilano seniors",
+      "offer": "capilanoSeniors"
+    },
     {
       "title": "Toddler & Me",
       "offer": "toddlerAndMe"

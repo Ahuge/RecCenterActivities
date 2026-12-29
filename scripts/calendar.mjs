@@ -77,7 +77,7 @@ export function getEventsForDate(date, ctx) {
     }
   }
   for (const e of ctx.specialEvents.filter((e) => e.date === ds)) {
-    out.push({ dateStr: ds, title: e.title, venue: e.venue, start: e.start, end: e.end, ages: e.ages, adultParticipates: e.adultParticipates, kind: e.kind, source: e.source || 'other', url: ctx.specialUrls[e.title] || '', sourceId: specialSource(e, ctx.specialUrls[e.title] || ''), auto: e.source === 'capilano', state: e.cancelled ? 'cancelled' : undefined });
+    out.push({ dateStr: ds, title: e.title, venue: e.venue, start: e.start, end: e.end, ages: e.ages, adultParticipates: e.adultParticipates, kind: e.kind, source: e.source || 'other', url: e.url || ctx.specialUrls[e.title] || '', sourceId: specialSource(e, ctx.specialUrls[e.title] || ''), auto: !!e.auto || e.source === 'capilano', state: e.cancelled ? 'cancelled' : undefined });
   }
   const inForce = (ctx.notices ?? []).filter((n) => ds >= n.from && ds <= n.to);
   for (const ev of out) {
