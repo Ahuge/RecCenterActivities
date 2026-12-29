@@ -193,6 +193,15 @@ Each activity in a day's list and in Your plan shows how current it is:
 - **Flagged** — the source blocked us or could not be read, lists no dates, or
   has not been checked for more than 3 days.
 
+A date parser that reads nothing (or fails) counts as "lists no dates", even
+though the page itself loaded: every activity from that source is flagged,
+hand-entered ones too, and the scrape log names it. The NSNH and NVDPL parsers
+only watch for new schedules, so they never flag. Since Dec 29, 2026 the Thrive
+calendar page prints the calendar plugin's shortcode (`[MEC id="11361"]`)
+instead of any events, so Thrive is flagged until the publisher restores it.
+The NVCL calendar is a JS app the scraper cannot read, so Baby Storytime is
+flagged too.
+
 A usual session that the source stops listing is shown as "Not listed by
 source" instead of disappearing. This covers the weekly gym times and standing
 rules; dated Harry Jerome swims and Capilano drop-ins that a calendar drops are
