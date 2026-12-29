@@ -37,11 +37,11 @@ const UNKNOWN_TEXT = 'Unknown. We found nothing published; ask the venue.';
 /* One titled list of published items with its source links. An empty list
    renders as unknown: not finding a feature never means it is absent. */
 function venueFieldHtml(label, items, sources, esc) {
-  if (!items.length) return `<h4>${esc(label)}</h4><p class="venue-unknown">${UNKNOWN_TEXT}</p>`;
+  if (!items.length) return `<h3>${esc(label)}</h3><p class="venue-unknown">${UNKNOWN_TEXT}</p>`;
   const links = [...new Set(items.map((i) => i.source))]
     .map((id) => `<a href="${esc(sources[id].url)}" target="_blank" rel="noopener">${esc(sources[id].title)} ↗</a>`)
     .join(' · ');
-  return `<h4>${esc(label)}</h4><ul>${items.map((i) => `<li>${esc(i.text ?? i.name)}</li>`).join('')}</ul><p class="venue-src">Source: ${links}</p>`;
+  return `<h3>${esc(label)}</h3><ul>${items.map((i) => `<li>${esc(i.text ?? i.name)}</li>`).join('')}</ul><p class="venue-src">Source: ${links}</p>`;
 }
 
 export function venuesHtml(data, esc) {

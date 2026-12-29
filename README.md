@@ -42,7 +42,9 @@ morning at 8:00am Pacific and:
      changes in the run log. It never invents event dates from a page it
      cannot parse.
    - Only rewrites a data file when its content actually changed, so a
-     quiet day produces no git diff. The per-run log
+     quiet day produces no git diff to the schedule data. The exception is
+     `data/source-checks.json`, which records when each source was last read
+     and verified, so it changes (and is committed) daily. The per-run log
      (`data/scraped.json`) and the last-checked stamp
      (`data/last-checked.json`) are never committed.
 3. Runs `node scripts/build.mjs`, which injects `data/events.json`,
@@ -98,7 +100,7 @@ says "Age not listed"). Take ages from the source; never guess them.
 - `scripts/parsers.mjs` — pure, I/O-free parsers and helpers (importable by
   the tests without network or filesystem side effects).
 - `scripts/calendar.mjs` — the page's calendar logic (session end dates,
-  day events, timeline layout), shared by the page and the tests; the build
+  day events, timeline layout and sizing, calendar keyboard moves), shared by the page and the tests; the build
   inlines it into `site/app.js` the same way it inlines the rule evaluator.
 - `scripts/ages.mjs` — age ranges, the age filter and age labels.
 - `scripts/picks.mjs` — loads saved and imported picks, including ones saved
@@ -106,6 +108,9 @@ says "Age not listed"). Take ages from the source; never guess them.
 - `scripts/rules.mjs` — the standing-rule evaluator, shared by the scraper
   and inlined into the page by the build.
 - `scripts/validate-data.mjs` — data integrity checks; also run by the build.
+- `scripts/freshness.mjs` — verified / stale / blocked states, closure and
+  cancellation matching, and the "Report a mistake" link (a prefilled public
+  GitHub issue, so no email address is published).
 - `scripts/read-json.mjs` — JSON reads that fail loudly on corrupt files
   (only a missing file falls back to a default).
 - `data/standing-rules.json` — the standing weekly rules (StrongStart,
@@ -119,6 +124,26 @@ says "Age not listed"). Take ages from the source; never guess them.
   cards, shared by the tests and inlined into the page by the build.
 - `data/highlights.json` — the seasonal holiday list and sign-up cards,
   with `expiresAfter` dates so stale items hide themselves.
+
+## Freshness, cancellations and closures
+
+Each activity in a day's list and in Your plan shows how current it is:
+
+- **Verified** — the scraper matched its dates against the source
+  (`lastVerified` in `data/source-checks.json`).
+- **Entered by hand** — the source page is only read and watched for changes.
+  A hand-check date comes from `handVerified` in `data/sources.json`; only set
+  it when someone really checked the page that day.
+- **Flagged** — the source blocked us or could not be read, lists no dates, or
+  has not been checked for more than 3 days.
+
+A usual session that the source stops listing is shown as "Not listed by
+source" instead of disappearing. This covers the weekly gym times and standing
+rules; dated Harry Jerome swims and Capilano drop-ins that a calendar drops are
+still removed from the data. "Cancelled" comes from cancellation wording
+in the Thrive and Harry Jerome calendars. Closures and cancellations published
+elsewhere go in `data/notices.json`, with the source URL; a facility closure
+uses `match.centres`. Each standing rule names its source in `sourceId`.
 
 ## Sources
 
@@ -152,6 +177,25 @@ Standing rules carried over from the original page:
   not follow you between links or devices, so the page has Export picks
   (.json) and Import picks buttons in Your Plan to move them.
 - Widget mode: open the page with `?widget=1` for the small glanceable view.
+
+## Accessibility
+
+The page aims at WCAG 2.2 AA. Keep these when changing it:
+
+- Font sizes are in `rem`, so the browser setting and the page's **Text size**
+  control (saved as `ppgt-text-v1`) reach 200%. Let text wrap; don't fix the
+  height of anything that holds it.
+- The calendar is an ARIA grid: one Tab stop, then arrows, Home/End and
+  Page Up/Down. The day's list is the full equivalent of the timeline, which
+  is left out at 150% text and above.
+- Anything that re-renders goes through `keepFocus` in `site/app.js`, so
+  keyboard focus is not dropped.
+- Buttons and stand-alone links are at least 44px (`2.75rem`) tall; timeline
+  titles are the exception (the list below repeats them at full size).
+- White text sits on `--green-fill`, not `--green`. `scripts/a11y.test.mjs`
+  checks the theme colour pairs.
+- axe reports `label-content-name-mismatch` on calendar days on purpose: a
+  day's name is its date and counts, not the event previews drawn in the cell.
 
 ## Running it locally
 
