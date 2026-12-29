@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { getEventsForDate } from './calendar.mjs';
 import { parseTrumbaFeed, publishedAges, publishedPrice, sitemapEventsHash } from './community.mjs';
+import { byDateAndStart } from './parsers.mjs';
 import { isDropIn, isFree } from './filters.mjs';
 import { upgradePick } from './picks.mjs';
 import community from './providers/community.mjs';
@@ -31,7 +32,7 @@ test('free only when the listing says the event is free', () => {
   for (const said of ['Free entry, pets welcome.', 'This is a free, friendly market.', 'Admission is free.', 'Cost: Free']) assert.equal(publishedPrice(said), 'Free', said);
   for (const said of [
     'Those who bring their own skates can skate for free! Helmets are always free; rentals $8.',
-    'Free admission for members.', 'Free entry with museum admission.', 'Feel free to drop by.', 'A free-spirited evening.',
+    'Free admission for members.', 'Free entry with museum admission.', 'Feel free to drop by.', 'A free-spirited evening.', 'This is a barrier-free event.', 'A scent free event.', 'Stay for a free coffee.',
     'Free admission. Workshop tickets sold separately.', 'A night of music.',
   ]) assert.notEqual(publishedPrice(said), 'Free', said);
   assert.equal(publishedPrice('Pay-What-You-Can'), 'Pay what you can');
@@ -86,4 +87,10 @@ test('only event pages count towards the District fingerprint', () => {
   const page = (path) => `<url><loc>https://www.dnv.org/${path}</loc></url>`;
   assert.equal(sitemapEventsHash(page('events/a') + page('news/b')), sitemapEventsHash(page('events/a')));
   assert.equal(sitemapEventsHash(page('news/b')), null);
+});
+
+test('the scrape can sort an all-day event beside timed ones', () => {
+  const timed = { date: '2027-07-01', start: '10:00' };
+  const allDay = { date: '2027-07-01' };
+  for (const list of [[timed, allDay], [allDay, timed]]) assert.deepEqual(list.sort(byDateAndStart), [allDay, timed]);
 });

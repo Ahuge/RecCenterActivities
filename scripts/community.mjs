@@ -19,7 +19,8 @@ const text = (html) => decode(String(html ?? '').replace(/<br\s*\/?>/gi, '\n').r
   .split('\n').map((line) => line.replace(/\s+/g, ' ').trim()).filter(Boolean).join('\n');
 const oneLine = (html) => text(html).replace(/,?\n/g, ', ').replaceAll(' · ', ', ');
 
-const FREE = /\bfree (?:entry|admission|event|of charge|to (?:attend|join|all))\b|\b(?:admission|entry|event) is free\b|\b(?:is|for) a free\b(?!-)|\bcost: ?free\b/i;
+// "Barrier-free event" and the like say nothing about the price.
+const FREE = /(?<!-|\b(?:barrier|scent|nut|smoke|car|sugar|gluten|alcohol) )\bfree (?:entry|admission|event|of charge|to (?:attend|join|all))\b|\b(?:admission|entry|event) is free\b|\b(?:is|join(?: us)? for) a free\b(?!-)|\bcost: ?free\b/i;
 // Anything here means "free" does not cover everyone, or the whole event.
 const NOT_FREE = /\$ ?\d|pay[- ]what[- ]you[- ]can|by donation|with (?:museum )?admission|\btickets?\b|\bfree(?: \w+)? (?:for|with|to) (?:members|children|kids|youth|seniors|students)\b/i;
 
