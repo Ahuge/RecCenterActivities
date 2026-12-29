@@ -52,6 +52,11 @@ test('a half-readable source says so', () => {
   }
 });
 
+test('matching Lynnmour amounts are not reported as a disagreement', () => {
+  const got = read('lynnmourPlaygroup', 'parkgatePlaygroup', pages.parkgatePlaygroup.replace(/(Lynnmour Indoor Drop-In Playgroup [\s\S]{0,300}?)\$3 per family/, '$1$$2 per family'));
+  assert.equal(got.price, '$2 per family');
+});
+
 test('a page without the expected wording yields nothing, never a guess', () => {
   const html = '<p>Welcome. Parking is $4 and coffee is free.</p>';
   for (const [id, parse] of Object.entries(JOIN_PARSERS)) {

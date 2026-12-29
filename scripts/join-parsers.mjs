@@ -149,7 +149,8 @@ function parkgatePlaygroup({ plain }) {
 function lynnmourPlaygroup({ plain }) {
   const amount = plain.match(/Lynnmour Indoor Drop-In Playgroup [\s\S]{0,300}?\$(\d+) per family/)?.[1];
   return found({
-    price: amount ? `Sources disagree: the program guide says $2 per family; ${webPage(plain)} ${money(amount)}` : undefined,
+    // Only a different amount is a disagreement with the guide's $2.
+    price: amount && (amount === '2' ? '$2 per family' : `Sources disagree: the program guide says $2 per family; ${webPage(plain)} ${money(amount)}`),
     type: /drop-in program \(no registration is required\)/.test(plain) && 'drop-in',
     partial: amount ? ['price'] : undefined,
   });
