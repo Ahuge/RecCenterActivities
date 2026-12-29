@@ -298,8 +298,9 @@ hand-entered ones too, and the scrape log names it. The NSNH and NVDPL parsers
 only watch for new schedules, so they never flag. Since Dec 29, 2026 the Thrive
 calendar page prints the calendar plugin's shortcode (`[MEC id="11361"]`)
 instead of any events, so Thrive is flagged until the publisher restores it.
-The NVCL calendar is a JS app the scraper cannot read, so Baby Storytime is
-flagged too.
+Baby Storytime is read from the City Library's calendar, not from a storytime
+page: each sitting has its own address, which later redirects to the calendar.
+An nvcl.ca event address that does that counts as not read.
 
 A usual session that the source stops listing is shown as "Not listed by
 source" instead of disappearing. This covers the weekly gym times and standing
