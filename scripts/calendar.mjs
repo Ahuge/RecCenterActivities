@@ -58,7 +58,7 @@ export function getEventsForDate(date, ctx) {
   // the live calendar does not list.
   for (const rule of ctx.standingRules) {
     if (ctx.ruleApplies(rule, ds) && !ruleOff(ctx.ruleExceptions, rule.id, ds)) {
-      out.push({ dateStr: ds, title: rule.title, venue: rule.venue, start: rule.start, end: rule.end, timeLabel: rule.timeLabel, ages: rule.ages, adultParticipates: rule.adultParticipates, kind: rule.kind, source: rule.source, url: rule.url });
+      out.push({ dateStr: ds, title: rule.title, venue: rule.venue, start: rule.start, end: rule.end, timeLabel: rule.timeLabel, unclearTimes: !!rule.timeLabel, ages: rule.ages, adultParticipates: rule.adultParticipates, kind: rule.kind, source: rule.source, url: rule.url });
     }
   }
   for (const e of ctx.specialEvents.filter((e) => e.date === ds)) {
