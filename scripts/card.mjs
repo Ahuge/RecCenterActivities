@@ -15,7 +15,7 @@ const SHORT_PRICE = 20;
 // An icon per kind of activity, matched against the published kind. The kind
 // is always written next to it, so the icon carries nothing on its own.
 const TYPE_ICONS = [
-  [/camp/i, '⛺'], [/teen/i, '🎮'], [/gym/i, '🤸'], [/pool|swim/i, '🏊'], [/sport/i, '🏓'], [/baby/i, '👶'],
+  [/camp/i, '⛺'], [/teen/i, '🎮'], [/gym/i, '🤸'], [/pool|swim/i, '🏊'], [/skat/i, '⛸'], [/sport/i, '🏓'], [/baby/i, '👶'],
   [/library/i, '📚'], [/strongstart/i, '🎒'], [/thrive/i, '🌱'], [/playgroup|family/i, '🧸'],
   [/holiday/i, '🎄'], [/art/i, '🎨'], [/social/i, '☕'], [/outing/i, '🚌'], [/sign-up/i, '📝'],
 ];

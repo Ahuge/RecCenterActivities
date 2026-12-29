@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 import { before, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
-import { audienceOf, cardHtml } from './card.mjs';
+import { audienceOf, cardHtml, typeIcon } from './card.mjs';
 
 const helpers = { esc: (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'), safeUrl: (u) => (/^https?:/.test(u ?? '') ? u : '') };
 const joinWith = (offer) => ({ checked: '2027-01-01', match: [{ title: 'Yoga', offer: 'yoga' }], offers: { yoga: offer } });
@@ -50,6 +50,10 @@ test('audience words come only from what is published', () => {
   assert.equal(audienceOf({ ages: { min: 72, max: 155 } }).who, 'Children & teens');
   assert.equal(audienceOf({ ages: { min: 192, max: null } }).who, '');
   assert.equal(audienceOf({}), null);
+});
+
+test('skates have their own type icon', () => {
+  assert.equal(typeIcon('Skating'), '⛸');
 });
 
 /* The built page, run on fixtures: "today" is Mon Jan 4, 2027. */

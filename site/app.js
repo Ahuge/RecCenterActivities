@@ -996,6 +996,9 @@ function renderPlan(){
    events on screen instead of growing forever. */
 function render(){
   for (const k of Object.keys(EVENT_REGISTRY)) delete EVENT_REGISTRY[k];
+  // A shared plan's cards are not rewritten here, and their buttons look events
+  // up in the registry: register their days again, whatever month is shown.
+  for (const w of planFromHash(location.hash)) getEventsForDate(parseDateStr(w.dateStr), PAGE_EVENTS_CTX);
   renderAreaFilter();
   applyFiltersToPage();
   renderUpNext();
