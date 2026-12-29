@@ -84,6 +84,13 @@ function swim({ plain, html, url }) {
   });
 }
 
+// Skates are charged the same day-visit rates. The booking link is not on the
+// fees page, so it stays as entered.
+function skate(page) {
+  const { booking: _, ...rest } = swim(page);
+  return rest;
+}
+
 // One entry on NVRC's holiday page: "<name> <day>, <date> | <time> | $N".
 function holidayEvent(name, perPerson) {
   return ({ plain, html, url }) => {
@@ -207,6 +214,7 @@ export const JOIN_PARSERS = {
   playtime,
   toddlerAndMe,
   swim,
+  skate,
   northPole: holidayEvent('North Pole Family Fest', true),
   enchantedDelbrook: holidayEvent('The Enchanted Delbrook Family Holiday Event', false),
   strongStart,
