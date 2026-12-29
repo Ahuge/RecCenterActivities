@@ -407,11 +407,13 @@ function renderSharedPlan(){
   const wanted=planFromHash(location.hash);
   el.classList.toggle("hidden", !wanted.length);
   if(!wanted.length){ el.innerHTML=""; return false; }
-  const found=wanted.map(w=>getEventsForDate(parseDateStr(w.dateStr), PAGE_EVENTS_CTX).find(e=>e.id===w.id)).filter(Boolean);
+  // A link can be opened days after it was sent: offer only what is still to come.
+  const today=dateStrOf(new Date());
+  const found=wanted.filter(w=>w.dateStr>=today).map(w=>getEventsForDate(parseDateStr(w.dateStr), PAGE_EVENTS_CTX).find(e=>e.id===w.id)).filter(Boolean);
   const missing=wanted.length-found.length;
   el.innerHTML=`<h3 id="sharedHeading" tabindex="-1">Shared with you</h3>`+
     (found.length?`<ul>${found.map(e=>`<li>${escapeHtml(longDay(e.dateStr))}: ${escapeHtml(e.title)}, ${escapeHtml(e.timeLabel)} ${stateHTML(e)}</li>`).join("")}</ul>`:"")+
-    (missing?`<p>${missing} shared activit${missing===1?"y is":"ies are"} no longer listed.</p>`:"")+
+    (missing?`<p>${missing} shared activit${missing===1?"y is":"ies are"} past or no longer listed.</p>`:"")+
     `<div class="plan-actions">${found.length?'<button type="button" class="btn-solid" id="sharedAdd">Add to my plan</button>':""}<button type="button" class="btn-outline" id="sharedDismiss">Dismiss</button></div>`;
   const close=(message)=>{
     history.replaceState(null, '', `${location.pathname}${location.search}`);
@@ -718,7 +720,9 @@ function renderPlan(){
   const print=document.getElementById("printWeek");
   if(print) print.onclick=()=>{ renderPrintSheet(); window.print(); };
   window.addEventListener("beforeprint", renderPrintSheet);
-  window.addEventListener("hashchange", ()=>{ if(renderSharedPlan()) document.getElementById("sharedHeading").focus(); });
+  // Only a new plan link redraws the offer: an in-page link (#fees, a venue)
+  // must not throw away one that has not been answered.
+  window.addEventListener("hashchange", ()=>{ if(location.hash.startsWith("#plan=") && renderSharedPlan()) document.getElementById("sharedHeading").focus(); });
   const ex=document.getElementById("planExport");
   if(ex) ex.onclick=()=>{
     if(!picks.length){ showPlanStatus("Nothing picked yet, so there is nothing to export."); return; }
