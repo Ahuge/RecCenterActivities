@@ -125,6 +125,15 @@ test('a followed venue reports cancellations, closures, new times and new activi
   assert.equal(both.sent.length, 1);
 });
 
+test('a second new time replaces the first in the list', async () => {
+  const swim = { dates: ['2027-01-05'], centre: 'John Braithwaite', full: monday.full, start: '13:00', end: '14:00', label: 'Swim' };
+  const at = (start, end) => indexOf({ ...events, swimSessions: [{ ...swim, start, end }] });
+  const state = follow(emptyFollows(), at('13:00', '14:00'), 'venues', 'john-braithwaite', { name: monday.full });
+  const once = await visit(state, at('15:00', '16:00'));
+  const twice = await visit(once.state, at('17:00', '18:00'));
+  assert.deepEqual(twice.state.news.map((c) => [c.kind, c.start]), [['time', '17:00']]);
+});
+
 test('time passing is not a change, and an older cached page changes nothing', async () => {
   const state = setNotify(follow(emptyFollows(), indexOf(events)), true, TODAY);
   // A week on, a Monday has passed and a new one has come into range.

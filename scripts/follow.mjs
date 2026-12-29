@@ -118,6 +118,7 @@ export function diffSchedules(before, after, { today, until }) {
       const came = same.find((c) => c.kind === 'added');
       if (!came) continue;
       came.kind = 'time';
+      came.was = gone.start;
       found.splice(found.indexOf(gone), 1);
     }
     changes.push(...found.filter((c) => c.kind !== 'removed' || c.date > today));
@@ -145,7 +146,8 @@ export function checkFollows(state, index, { today, data, already = {} }) {
   const now = followed(state, index);
   const changes = diffSchedules(state.seen, now, { today, until: [state.until, index.until].sort()[0] });
   const slot = (c) => `${c.key}|${c.date}|${c.start}`;
-  const replaced = new Set(changes.map(slot));
+  // A new time also replaces what was said about the old one.
+  const replaced = new Set(changes.flatMap((c) => [slot(c), ...(c.was === undefined ? [] : [slot({ ...c, start: c.was })])]));
   const news = [...state.news.filter((c) => c.date >= today && !replaced.has(slot(c))), ...changes]
     .sort((a, b) => a.date.localeCompare(b.date)).slice(0, NEWS_MAX);
   const notices = [];
