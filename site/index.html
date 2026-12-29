@@ -37,12 +37,10 @@
       <div class="eyebrow">
         <span class="pill green">● North Vancouver Recreation</span>
         <span class="pill">$2 drop-in</span>
-        <span class="pill">Jasper · 2½ yrs</span>
-        <span class="pill">Gemma · 1 month</span>
         <span class="pill">Parent participation</span>
       </div>
       <h1>Parent Participation <em>Gym Times</em></h1>
-      <p class="lede">All the <strong>Parent Participation Playtime</strong> sessions in one place — so you can look ahead, pick a morning, and just show up. Toys, ride-ons, and room to burn energy, with a parent or caregiver right there. Use the <strong>Jasper / Gemma / Both</strong> filter and the <strong>source filter</strong> below to see what's right for each kid, and to show only one provider at a time — NVRC, StrongStart, Thrive, Parkgate, the libraries, North Shore Neighbourhood House or Capilano Community Services. The weekly line-up — gym playtime, pool swims, StrongStart, Thrive and library baby times — is the standing week, and it keeps running into January and beyond. Layered on top for the school break: a <strong>holiday plan for Dec 18 – Jan 5</strong>, a <strong>sign-ups section</strong> for anything you need to book ahead, and a short guide to each source at the bottom.</p>
+      <p class="lede">All the <strong>Parent Participation Playtime</strong> sessions in one place — so you can look ahead, pick a morning, and just show up. Toys, ride-ons, and room to burn energy, with a parent or caregiver right there. Use the <strong>age filter</strong> and the <strong>source filter</strong> below to see what's right for the ages you have in mind, and to show only one provider at a time — NVRC, StrongStart, Thrive, Parkgate, the libraries, North Shore Neighbourhood House or Capilano Community Services. The weekly line-up — gym playtime, pool swims, StrongStart, Thrive and library baby times — is the standing week, and it keeps running into January and beyond. Layered on top for the school break: a <strong>holiday plan for Dec 18 – Jan 5</strong>, a <strong>sign-ups section</strong> for anything you need to book ahead, and a short guide to each source at the bottom.</p>
       <nav class="jump" aria-label="Jump to sections">
         <a href="#calendar" class="hot">📅 Calendar — pick your days</a>
         <a href="#my-plan">Your plan</a>
@@ -83,12 +81,16 @@
 
     <div class="filters" id="filters">
       <div class="filters-label">Who's it for?</div>
-      <div class="chips" id="chips" role="group" aria-label="Filter by child">
-        <button type="button" class="chip" data-kid-filter="jasper" aria-pressed="false">Jasper · <span data-age="jasper">2½</span></button>
-        <button type="button" class="chip" data-kid-filter="gemma" aria-pressed="false">Gemma · <span data-age="gemma">1 month</span></button>
-        <button type="button" class="chip active" data-kid-filter="both" aria-pressed="true">Both kids</button>
+      <div class="chips" id="chips" role="group" aria-label="Filter by age">
+        <button type="button" class="chip active" data-age-filter="any" aria-pressed="true">Any age</button>
+        <button type="button" class="chip" data-age-filter="under1" aria-pressed="false">Under 1</button>
+        <button type="button" class="chip" data-age-filter="toddler" aria-pressed="false">1–2 yrs</button>
+        <button type="button" class="chip" data-age-filter="preschool" aria-pressed="false">3–5 yrs</button>
+        <button type="button" class="chip" data-age-filter="youth" aria-pressed="false">6–18 yrs</button>
+        <button type="button" class="chip" data-age-filter="adult" aria-pressed="false">Adults &amp; seniors</button>
+        <button type="button" class="chip" data-adult-filter aria-pressed="false">With an adult taking part</button>
       </div>
-      <p class="filter-hint" id="filterHint"><strong>Both kids</strong> — showing everything, for either child. Activities that work for taking both together are tagged <span class="kid-tag kid-both">Jasper + Gemma</span></p>
+      <p class="filter-hint" id="filterHint">Showing activities for <strong>every age</strong>.</p>
       <div class="filters-label">Show only this source</div>
       <div class="chips" id="sourceChips" role="group" aria-label="Filter by source">
         <button type="button" class="chip active" data-source-filter="all" aria-pressed="true">All sources</button>
@@ -151,7 +153,7 @@
       <div class="section-head">
         <div>
           <h2>Dec 18 – Jan 5: things to take the kids to</h2>
-          <p>Mostly picked for Jasper (<span data-age="jasper">2½</span>), with Gemma (<span data-age="gemma">1 month</span>) along in the carrier where it works. Use the Jasper / Gemma / Both filter and the source filter above — items hide when they don't fit either one. The honest headline: most regular programs pause over winter break, so the bookends — Dec 18–21 and Jan 4–5 — are your busiest days. Gym playtime is the reliable filler in between. Think of this list as the seasonal layer: the regular weekly sessions in the calendar above run underneath it, and they carry straight on past Jan 5 as the standing week.</p>
+          <p>Family activities for the school break. Use the age and source filters above — items hide when they don't fit. The honest headline: most regular programs pause over winter break, so the bookends — Dec 18–21 and Jan 4–5 — are your busiest days. Gym playtime is the reliable filler in between. Think of this list as the seasonal layer: the regular weekly sessions in the calendar above run underneath it, and they carry straight on past Jan 5 as the standing week.</p>
         </div>
         <span class="badge">Dec 18 – Jan 5</span>
       </div>
@@ -163,11 +165,11 @@
       <div class="section-head">
         <div>
           <h2>Sign-ups — programs you need to book ahead</h2>
-          <p>Everything else on this page is drop-in — just show up. These are the exceptions: registered blocks, camps and one-time registrations you need to sort out in advance. Each card says who it's for, so the Jasper / Gemma filter above works here too, and the source filter narrows this list by provider as well.</p>
+          <p>Everything else on this page is drop-in — just show up. These are the exceptions: registered blocks, camps and one-time registrations you need to sort out in advance. Each card says who it's for, so the age filter above works here too, and the source filter narrows this list by provider as well.</p>
         </div>
         <span class="badge">Register ahead · Not drop-in</span>
       </div>
-      <div class="gemma-note hidden" id="signupNotice"></div>
+      <div class="notice-box hidden" id="signupNotice"></div>
       <div class="prog-grid" id="signupGrid"></div>
       <p class="src">Everything not listed here is drop-in: gym playtime, pool swims, StrongStart (after the one-time registration above), Thrive sessions, Parkgate playgroups and Baby &amp; Me, the library baby times, NSNH Family Playgroup Drop In, and Capilano's Lions Gate drop-ins (by donation). The watched card above — Capilano Mother Goose — has no current dates. Thrive asks you to fill out a registration form on your <em>first</em> visit — that's on arrival, not in advance.</p>
     </section>
@@ -192,14 +194,14 @@
 
       <div class="src-panel" id="src-panel-nvrc" data-src-panel="nvrc" role="tabpanel" aria-labelledby="src-tab-nvrc">
         <h3>NVRC — North Vancouver Recreation &amp; Culture</h3>
-        <p>The district's rec centres: <strong>Parent Participation Playtime</strong> ($2 drop-in, ages 0–5) at Lynn Creek, Delbrook, John Braithwaite, Ron Andrews, Lions Gate and Parkgate, plus <strong>Toddler &amp; Me</strong> at Harry Jerome (ages 1–5, so Jasper only), the holiday camps and events, and the pools at <strong>Karen Magnussen</strong> and <strong>Harry Jerome</strong>. NVRC also runs playtime at Lynn Valley and Mickey McDougall, but days and times for those aren't listed online — call <a href="tel:6049877529">604-987-7529</a> to confirm before going.</p>
-        <p><strong>About the swims on this page:</strong> Karen Magnussen and Harry Jerome swims are shown when they at least partially overlap <strong>8:00 AM – 5:00 PM</strong>, so a session running 1–6 PM counts because 1–5 PM is inside the window. Karen Magnussen’s weekday <strong>Adult / Early Years (0–6 yrs)</strong> swim is tagged for both kids, and its public swims are tagged for Jasper. Its holiday public swims run Dec 19 – Jan 3, with no Adult / Early Years swims Dec 21 – Jan 3; the standard pattern resumes Jan 4. Harry Jerome public swims are listed as age 0+, so they are tagged for both kids. Harry Jerome swims are the dated NVRC schedule through Fri Jan 8, 2027 (checked Dec 26, 2026), including Adult/Early Years (0–6 yrs) Leisure Pool swims; Jan 9–10 sessions shown come from NVRC program pages because that calendar isn't posted yet, so those days may be incomplete.</p>
+        <p>The district's rec centres: <strong>Parent Participation Playtime</strong> ($2 drop-in, ages 0–5) at Lynn Creek, Delbrook, John Braithwaite, Ron Andrews, Lions Gate and Parkgate, plus <strong>Toddler &amp; Me</strong> at Harry Jerome (ages 1–5), the holiday camps and events, and the pools at <strong>Karen Magnussen</strong> and <strong>Harry Jerome</strong>. NVRC also runs playtime at Lynn Valley and Mickey McDougall, but days and times for those aren't listed online — call <a href="tel:6049877529">604-987-7529</a> to confirm before going.</p>
+        <p><strong>About the swims on this page:</strong> Karen Magnussen and Harry Jerome swims are shown when they at least partially overlap <strong>8:00 AM – 5:00 PM</strong>, so a session running 1–6 PM counts because 1–5 PM is inside the window. Karen Magnussen’s weekday <strong>Adult / Early Years (0–6 yrs)</strong> swim is for ages 0–6 with an adult; no age is published here for its public swims. Its holiday public swims run Dec 19 – Jan 3, with no Adult / Early Years swims Dec 21 – Jan 3; the standard pattern resumes Jan 4. Harry Jerome public swims are listed as age 0+. Harry Jerome swims are the dated NVRC schedule through Fri Jan 8, 2027 (checked Dec 26, 2026), including Adult/Early Years (0–6 yrs) Leisure Pool swims; Jan 9–10 sessions shown come from NVRC program pages because that calendar isn't posted yet, so those days may be incomplete.</p>
         <p><a href="https://www.nvrc.ca" target="_blank" rel="noopener">nvrc.ca ↗</a> · <a href="https://swimscout.ca/bc/north-vancouver/pools/karen-magnussen-community-recreation-centre/" target="_blank" rel="noopener">Karen Magnussen on SwimScout ↗</a> · <a href="https://www.nvrc.ca/drop-in-schedules?activity=512&amp;location=1922&amp;service=All" target="_blank" rel="noopener">Harry Jerome swim schedule ↗</a></p>
       </div>
 
       <div class="src-panel hidden" id="src-panel-sd44" data-src-panel="sd44" role="tabpanel" aria-labelledby="src-tab-sd44">
         <h3>StrongStart — SD44 (North Vancouver School District)</h3>
-        <p>Free, school-based early-learning drop-in for children <strong>from birth to age five</strong> with a parent or caregiver — so Jasper is right in the middle of it and Gemma is eligible from birth. Led by qualified early childhood educators, with play-based activities, stories, music, art and a facilitator-prepared snack (nut-aware). It follows the school calendar, so it's <strong>closed Dec 21 – Jan 1</strong> over winter break. Seven centres run weekday mornings: Lynnmour, Eastview and Boundary 9:00–11:30 AM; Montroyal, Seymour Heights and Westview 9:30 AM–12:00 PM; Norgate 10:00 AM–12:30 PM. You register once at the centre you'll use most — see Sign-ups above. StrongStart mornings are in the calendar; there's no separate listing section anymore.</p>
+        <p>Free, school-based early-learning drop-in for children <strong>from birth to age five</strong> with a parent or caregiver — so babies are welcome from birth. Led by qualified early childhood educators, with play-based activities, stories, music, art and a facilitator-prepared snack (nut-aware). It follows the school calendar, so it's <strong>closed Dec 21 – Jan 1</strong> over winter break. Seven centres run weekday mornings: Lynnmour, Eastview and Boundary 9:00–11:30 AM; Montroyal, Seymour Heights and Westview 9:30 AM–12:00 PM; Norgate 10:00 AM–12:30 PM. You register once at the centre you'll use most — see Sign-ups above. StrongStart mornings are in the calendar; there's no separate listing section anymore.</p>
         <p><a href="https://www.sd44.ca/programs--services/early-learning/strongstart/" target="_blank" rel="noopener">sd44.ca — StrongStart ↗</a> · <a href="mailto:earlylearning@sd44.ca">earlylearning@sd44.ca</a></p>
       </div>
 
@@ -219,19 +221,19 @@
         <h3>Libraries — NVDPL, City Library &amp; West Van</h3>
         <p><strong>North Vancouver District Public Library (NVDPL)</strong> — Lynn Valley, Parkgate and Capilano branches: <strong>Babytime</strong> for pre-walkers, <strong>Baby Social</strong> free-play (siblings welcome), Family Funtime and the seasonal storytimes and crafts. Baby Social runs at Parkgate on Tuesdays through Dec 22 and at Capilano on Wednesdays Dec 9 &amp; 16 and Jan 6, then moves to Parkgate Wednesdays (from Jan 13) and Lynn Valley Mondays (from Jan 11). Babytime is back in January: Lynn Valley Tuesdays from Jan 12, Parkgate and Capilano Wednesdays from Jan 13. Checked Dec 26, 2026. <a href="https://www.nvdpl.ca" target="_blank" rel="noopener">nvdpl.ca ↗</a></p>
         <p><strong>North Vancouver City Library (NVCL)</strong> — Friday <strong>Baby Storytime</strong> (up to 24 months, two sittings at 10:15 and 11:15 AM), Thrive's postpartum support group on Thursdays, and the registered Mother Goose infant and toddler blocks run with Thrive. <a href="https://www.nvcl.ca/events/baby-storytime-305" target="_blank" rel="noopener">NVCL — Baby Storytime ↗</a></p>
-        <p><strong>West Vancouver Memorial Library</strong> — registered Mother Goose groups (toddlers and infants, Wednesday mornings from Jan 6) and a Babytime for walkers (12–23 months) on Thursdays — one for Gemma in a few months. <a href="https://westvanlibrary.ca" target="_blank" rel="noopener">westvanlibrary.ca ↗</a></p>
+        <p><strong>West Vancouver Memorial Library</strong> — registered Mother Goose groups (toddlers and infants, Wednesday mornings from Jan 6) and a Babytime for walkers (12–23 months) on Thursdays. <a href="https://westvanlibrary.ca" target="_blank" rel="noopener">westvanlibrary.ca ↗</a></p>
         <p>Library storytimes pause over the holidays — check the library calendar the week you go.</p>
       </div>
 
       <div class="src-panel hidden" id="src-panel-nsnh" data-src-panel="nsnh" role="tabpanel" aria-labelledby="src-tab-nsnh">
         <h3>North Shore Neighbourhood House (NSNH)</h3>
-        <p>Community house running free family programs in North Vancouver. On this page: <strong>Family Playgroup Drop In</strong> (free, ages up to 6, both kids) — winter 2027 at <strong>225 East 2nd St</strong>: Tuesdays and Thursdays Jan 5 – Mar 11, 10:00–11:30 AM and 12:30–2:00 PM, plus Saturdays Jan 9 – Mar 13, 10:00 AM–12:00 PM. <strong>Sunshine Song &amp; Play Time</strong> (free drop-in, birth–18 months, Gemma) runs Mondays Jan 11 – Mar 8, 2027, 10:00–11:30 AM (closed Feb 15). The <strong>Easter Bunny Breakfast</strong> (Sat Mar 13, 2027, 9:30–11:30 AM, both kids, $8 child / $15 adult, pre-register, space limited) is in the calendar as a one-off.</p>
+        <p>Community house running free family programs in North Vancouver. On this page: <strong>Family Playgroup Drop In</strong> (free, ages up to 6) — winter 2027 at <strong>225 East 2nd St</strong>: Tuesdays and Thursdays Jan 5 – Mar 11, 10:00–11:30 AM and 12:30–2:00 PM, plus Saturdays Jan 9 – Mar 13, 10:00 AM–12:00 PM. <strong>Sunshine Song &amp; Play Time</strong> (free drop-in, birth–18 months) runs Mondays Jan 11 – Mar 8, 2027, 10:00–11:30 AM (closed Feb 15). The <strong>Easter Bunny Breakfast</strong> (Sat Mar 13, 2027, 9:30–11:30 AM, $8 child / $15 adult, pre-register, space limited) is in the calendar as a one-off.</p>
         <p><a href="https://www.nsnh.bc.ca/family-programs/" target="_blank" rel="noopener">NSNH — Family Programs ↗</a> · <a href="https://www.nsnh.bc.ca/wp-content/uploads/2026/08/Family-Playgroup-Drop-In-Fall-2026-2.pdf" target="_blank" rel="noopener">Family Playgroup Drop In — Fall 2026 flyer (PDF) ↗</a> · <a href="https://www.nsnh.bc.ca/venue/nsnh-inman-room-2/" target="_blank" rel="noopener">NSNH — Inman Room ↗</a></p>
       </div>
 
       <div class="src-panel hidden" id="src-panel-capilano" data-src-panel="capilano" role="tabpanel" aria-labelledby="src-tab-capilano">
         <h3>Capilano Community Services</h3>
-        <p>Family and children's programs at <strong>Lions Gate Community Recreation Centre</strong>, <strong>by donation, first-come first-served</strong>. On this page: <strong>Family Playgroup, newborn–5</strong> (both kids) Mon &amp; Wed 10:30 AM–12:00 PM — Wednesday includes library storytime; <strong>Play &amp; Ask, newborn–30 months</strong> (both kids, Jasper at the upper age edge) Tue 10:30 AM–12:00 PM; <strong>Family Playgroup, newborn–30 months</strong> (both kids, Jasper at the upper age edge) Thu 10:30 AM–12:00 PM. Dates listed here run Dec 7, 2026 – Jan 28, 2027, including the holiday week (Mon Dec 21 &amp; 28, Tue Dec 22 &amp; 29, Wed Dec 23 &amp; 30, Thu Dec 24 &amp; 31) and January (Mon/Wed Jan 4, 6, 11, 13, 18, 20, 25, 27; Tue Jan 5, 12, 19, 26; Thu Jan 7, 14, 21, 28; none Fri Jan 1) — the live Capilano calendar lists them, so they are confirmed here (checked Dec 26, 2026). The series continue into February and March; later dates get added as the refresh reaches them. These are Capilano's own drop-ins at Lions Gate — they're distinct from NVRC's Parent Participation Playtime at the same centre, so both can appear on the same day without duplicating. <strong>Mother Goose, newborn–15 months</strong> (registered, Gemma) ended Nov 13, 2026 — listed as watched in Sign-ups with no new term invented.</p>
+        <p>Family and children's programs at <strong>Lions Gate Community Recreation Centre</strong>, <strong>by donation, first-come first-served</strong>. On this page: <strong>Family Playgroup, newborn–5</strong> Mon &amp; Wed 10:30 AM–12:00 PM — Wednesday includes library storytime; <strong>Play &amp; Ask, newborn–30 months</strong> Tue 10:30 AM–12:00 PM; <strong>Family Playgroup, newborn–30 months</strong> Thu 10:30 AM–12:00 PM. Dates listed here run Dec 7, 2026 – Jan 28, 2027, including the holiday week (Mon Dec 21 &amp; 28, Tue Dec 22 &amp; 29, Wed Dec 23 &amp; 30, Thu Dec 24 &amp; 31) and January (Mon/Wed Jan 4, 6, 11, 13, 18, 20, 25, 27; Tue Jan 5, 12, 19, 26; Thu Jan 7, 14, 21, 28; none Fri Jan 1) — the live Capilano calendar lists them, so they are confirmed here (checked Dec 26, 2026). The series continue into February and March; later dates get added as the refresh reaches them. These are Capilano's own drop-ins at Lions Gate — they're distinct from NVRC's Parent Participation Playtime at the same centre, so both can appear on the same day without duplicating. <strong>Mother Goose, newborn–15 months</strong> (registered) ended Nov 13, 2026 — listed as watched in Sign-ups with no new term invented.</p>
         <p><a href="https://www.capservices.ca/programs-services/family-and-children/" target="_blank" rel="noopener">Capilano Community Services — Family &amp; Children ↗</a></p>
       </div>
 
@@ -243,7 +245,7 @@
     </section>
 
 <footer class="footer">
-      <p><strong>Good to know:</strong> Gym playtime is $2 drop-in, parent participation — you stay and play. StrongStart, Thrive, Parkgate family programs and library baby times are free. Use the filters at the top to switch between Jasper, Gemma, or both kids, and to show only one source at a time. After Jan 5 the page keeps working as your standing week — gym playtime, swims, StrongStart, Thrive and the library baby sessions all continue; the Dec 18 – Jan 5 list is just the holiday layer on top.</p>
+      <p><strong>Good to know:</strong> Gym playtime is $2 drop-in, parent participation — you stay and play. StrongStart, Thrive, Parkgate family programs and library baby times are free. Use the filters at the top to narrow by age, and to show only one source at a time. After Jan 5 the page keeps working as your standing week — gym playtime, swims, StrongStart, Thrive and the library baby sessions all continue; the Dec 18 – Jan 5 list is just the holiday layer on top.</p>
       <p class="src-contact"><strong>NVRC</strong><br><a href="tel:6049877529">604-987-7529</a><br><span>North Vancouver Recreation &amp; Culture</span></p>
     </footer>
   </div>
