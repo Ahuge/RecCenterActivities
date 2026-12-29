@@ -211,6 +211,17 @@ times are reused; the others are extra requests, spaced by each host's
 - robots.txt: disallows WordPress system, search and feed paths. The visit page
   is allowed.
 
+## Addresses, coordinates and directions
+
+Venue addresses in `data/venues.json` were read by hand on December 29, 2026
+from the page each entry names; the scraper does not fetch them. Coordinates
+came from one-off requests to the
+[BC Address Geocoder](https://www2.gov.bc.ca/gov/content/data/geographic-data-services/location-services/geocoder)
+(geocoder.api.gov.bc.ca), whose responses name the Open Government Licence –
+British Columbia; the page carries its attribution. Map and transit links open
+Google Maps with the venue's address only; the page requests nothing from
+Google Maps itself.
+
 ## Adding or re-checking a source
 
 Add a `### host` section here for any new host in `data/sources.json` (a test

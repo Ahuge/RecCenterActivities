@@ -70,7 +70,9 @@ inject('/*__NOTICES__*/[]', safeJsonForScript(notices.notices));
 const venues = readJsonOrDefault(join(root, 'data', 'venues.json'), null);
 if (!venues) throw new Error('data/venues.json is missing');
 inject('/*__VENUES__*/{ checked: "", sources: {}, general: { support: [], programs: [] }, venues: [] }', safeJsonForScript(venues));
-const venuesSrc = readFileSync(join(root, 'scripts', 'venues.mjs'), 'utf8').replace(/^export /gm, '');
+const venuesSrc = ['nearby.mjs', 'venues.mjs']
+  .map((f) => readFileSync(join(root, 'scripts', f), 'utf8').replace(/^import .*\n/gm, '').replace(/^export /gm, ''))
+  .join('\n');
 inject('/*__VENUES_LIB__*/', venuesSrc);
 // Age filtering, saved-pick loading, calendar files and share links, shared with the tests the same way.
 for (const [token, file] of [['/*__AGES__*/', 'ages.mjs'], ['/*__PICKS__*/', 'picks.mjs'], ['/*__ICS__*/', 'ics.mjs'], ['/*__SHARE__*/', 'share.mjs']]) {
