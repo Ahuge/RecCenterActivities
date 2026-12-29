@@ -316,7 +316,8 @@ export function validateData(root) {
     const titles = new Set([
       ...(events.sessions ?? []).map((s) => `${s.centre} — ${s.label}`),
       ...(events.swimSessions ?? []).map((s) => `${s.centre} Pool — ${s.label}`),
-      ...[...(events.specialEvents ?? []), ...rules, ...(highlights?.signups ?? [])].map((e) => e.title),
+      // Some events carry their own offer.
+      ...[...(events.specialEvents ?? []).filter((e) => !e.offer), ...rules, ...(highlights?.signups ?? [])].map((e) => e.title),
       ...(highlights?.holidays ?? []).filter((h) => !h.always).map((h) => h.title),
     ]);
     for (const title of titles) {

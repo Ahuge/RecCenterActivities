@@ -385,5 +385,14 @@
   "filters.areaLabel": "601406fd",
   "area.all": "fb9aa724",
   "day.emptyArea": "e50c8914",
-  "print.area": "a61c37d5"
+  "print.area": "a61c37d5",
+  "source.community": "abbb58d5",
+  "source.communityChip": "abbb58d5",
+  "hint.community": "89237712",
+  "kind.community-event": "2f5d3c94",
+  "community.more": "b99ce50c",
+  "panel.community.title": "abbb58d5",
+  "panel.community.0": "9b2a6912",
+  "panel.community.1": "724c9324",
+  "panel.community.2": "d8e1cb63"
 }

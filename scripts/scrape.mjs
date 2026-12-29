@@ -26,7 +26,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { stripHtml, vancouverDateString } from './parsers.mjs';
+import { byDateAndStart, stripHtml, vancouverDateString } from './parsers.mjs';
 import { createFetcher } from './lib/utils.mjs';
 import { PROVIDERS } from './providers/index.mjs';
 import { runProviders } from './providers/runtime.mjs';
@@ -112,7 +112,7 @@ async function main() {
   catch (err) { joinUnreadable = [`join refresh failed: ${err.message ?? err}`]; }
   // Only rewrite data files whose content actually changed, and only then
   // move the `updated` stamp forward — a quiet day produces no git diff.
-  events.specialEvents.sort((a, b) => a.date.localeCompare(b.date) || a.start.localeCompare(b.start));
+  events.specialEvents.sort(byDateAndStart);
   const eventsChanged = stripUpdated(events) !== eventsBefore;
   if (eventsChanged) {
     events.updated = todayStr;

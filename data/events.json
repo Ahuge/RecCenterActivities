@@ -2580,6 +2580,33 @@
       "fees": "$3.00"
     },
     {
+      "title": "New Years at Noon",
+      "date": "2026-12-31",
+      "start": "10:00",
+      "end": "13:00",
+      "venue": "MONOVA, 115 Esplanade West · Pay what you can",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D213350466",
+      "auto": true,
+      "offer": {
+        "price": "Pay what you can",
+        "type": "drop-in",
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/new-years-at-noon-tickets-2003674813304"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D213350466",
+        "manual": []
+      },
+      "source": "community"
+    },
+    {
       "date": "2026-12-31",
       "title": "Family Playgroup (newborn–30 mo) — Capilano at Lions Gate",
       "venue": "Lions Gate Community Recreation Centre · Newborn–30 mo · By donation · First-come",
@@ -2741,6 +2768,64 @@
       "registration": "Advance registration required"
     },
     {
+      "title": "Join Us for New Year’s Eve at The Shipyards",
+      "date": "2026-12-31",
+      "start": "16:00",
+      "end": "21:15",
+      "venue": "The Shipyards, 125 Victory Ship Way, North Vancouver",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D214888126",
+      "auto": true,
+      "offer": {
+        "price": null,
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.cnv.org/TheShipyards"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D214888126",
+        "manual": [],
+        "unchecked": [
+          "price",
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
+      "title": "After Hours Thursdays",
+      "date": "2026-12-31",
+      "start": "17:00",
+      "end": "20:00",
+      "venue": "MONOVA, North Vancouver · Pay what you can",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D204791249",
+      "auto": true,
+      "offer": {
+        "price": "Pay what you can",
+        "type": "drop-in",
+        "booking": null,
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D204791249",
+        "manual": [],
+        "unchecked": [
+          "booking"
+        ]
+      },
+      "source": "community"
+    },
+    {
       "date": "2027-01-01",
       "title": "Extended Holiday Playtime — Ron Andrews",
       "venue": "Ron Andrews Rec Centre · $2 · Extended holiday session",
@@ -2787,6 +2872,36 @@
       "sourceId": "capilano-seniors",
       "url": "https://www.capservices.ca/event/backgammon/2027-01-01/",
       "auto": true
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-01-01",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170008",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170008",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
     },
     {
       "title": "$3 Table Tennis 16yrs+ JBCC — John Braithwaite",
@@ -3002,6 +3117,36 @@
       "adultParticipates": true,
       "kind": "Gym playtime",
       "source": "nvrc"
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-01-02",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170009",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170009",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
     },
     {
       "title": "$3 Women's Only Basketball 19yrs+ — Delbrook",
@@ -3294,6 +3439,36 @@
       "adultParticipates": true,
       "kind": "Gym playtime",
       "source": "nvrc"
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-01-03",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170010",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170010",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
     },
     {
       "title": "Badminton 8yrs+ — Delbrook",
@@ -4850,6 +5025,40 @@
       "auto": true
     },
     {
+      "title": "Wise Read Book Club",
+      "date": "2027-01-07",
+      "start": "12:00",
+      "end": "14:00",
+      "venue": "4840 Capilano road, North vancouver, Barrio Coffee",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D216004784",
+      "auto": true,
+      "offer": {
+        "price": null,
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.instagram.com/wisehuman.ca?avpt=Y2U2bTJ2a3k2ODR6"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D216004784",
+        "manual": [],
+        "unchecked": [
+          "price",
+          "type"
+        ]
+      },
+      "venueIds": [
+        "community-offsite"
+      ],
+      "source": "community"
+    },
+    {
       "date": "2027-01-07",
       "title": "Toddler & Me — Lynn Valley",
       "venue": "Lynn Valley Community Recreation Centre · Ages 1–5 · $5 · Advance registration · Listed full",
@@ -5226,6 +5435,36 @@
       "source": "libraries"
     },
     {
+      "title": "Campfire Storytime",
+      "date": "2027-01-08",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170011",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170011",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
       "title": "Pickleball 16yrs+ 10:45am-1245pm — Parkgate",
       "date": "2027-01-08",
       "start": "10:45",
@@ -5504,6 +5743,36 @@
       "fees": "$0.00, $3.00"
     },
     {
+      "title": "Campfire Storytime",
+      "date": "2027-01-09",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170012",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170012",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
       "title": "$3 Women's Only Basketball 19yrs+ — Delbrook",
       "date": "2027-01-09",
       "start": "11:00",
@@ -5692,6 +5961,36 @@
       "url": "https://www.nvrc.ca/programs-memberships/find-program/3-table-tennis-16yrs-jbcc-sunday-930-1130am-0",
       "auto": true,
       "fees": "$0.00, $3.00"
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-01-10",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170013",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170013",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
     },
     {
       "title": "Badminton 8yrs+ — Delbrook",
@@ -6314,6 +6613,40 @@
       "auto": true
     },
     {
+      "title": "Wise Read Book Club",
+      "date": "2027-01-14",
+      "start": "12:00",
+      "end": "14:00",
+      "venue": "4840 Capilano road, North vancouver, Barrio Coffee",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D216004785",
+      "auto": true,
+      "offer": {
+        "price": null,
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.instagram.com/wisehuman.ca?avpt=Y2U2bTJ2a3k2ODR6"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D216004785",
+        "manual": [],
+        "unchecked": [
+          "price",
+          "type"
+        ]
+      },
+      "venueIds": [
+        "community-offsite"
+      ],
+      "source": "community"
+    },
+    {
       "title": "North Shore Men’s Shed — Capilano seniors",
       "date": "2027-01-14",
       "start": "13:30",
@@ -6450,6 +6783,36 @@
       "source": "libraries"
     },
     {
+      "title": "Campfire Storytime",
+      "date": "2027-01-15",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170014",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170014",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
       "title": "Bridge — Capilano seniors",
       "date": "2027-01-15",
       "start": "13:00",
@@ -6503,6 +6866,70 @@
       "auto": true
     },
     {
+      "title": "Honouring Brilliance: Black Excellence in the Arts",
+      "date": "2027-01-15",
+      "start": "19:00",
+      "end": "21:00",
+      "venue": "Presentation House Theatre 333 Chesterfield Avenue, North Vancouver V7M3G9",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D215571437",
+      "auto": true,
+      "offer": {
+        "price": null,
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "http://www.bhmatters.ca/"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D215571437",
+        "manual": [],
+        "unchecked": [
+          "price",
+          "type"
+        ]
+      },
+      "venueIds": [
+        "community-offsite"
+      ],
+      "source": "community"
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-01-16",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170015",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170015",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
       "title": "Family Skate — Harry Jerome",
       "date": "2027-01-16",
       "start": "13:00",
@@ -6537,6 +6964,36 @@
       "source": "nvrc",
       "sourceId": "nvrc-skating",
       "auto": true
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-01-17",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170016",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170016",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
     },
     {
       "title": "Family Skate — Karen Magnussen",
@@ -6605,6 +7062,40 @@
       "source": "nvrc",
       "sourceId": "nvrc-skating",
       "auto": true
+    },
+    {
+      "title": "Secondary Enhanced Programs and Academies Open House",
+      "date": "2027-01-18",
+      "start": "18:00",
+      "end": "20:00",
+      "venue": "Carson Graham Secondary, 2145 Jones Avenue, North Vancouver",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D214888284",
+      "auto": true,
+      "offer": {
+        "price": null,
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.sd44.ca/programs--services/"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D214888284",
+        "manual": [],
+        "unchecked": [
+          "price",
+          "type"
+        ]
+      },
+      "venueIds": [
+        "community-offsite"
+      ],
+      "source": "community"
     },
     {
       "title": "Family Skate — Harry Jerome",
@@ -6915,6 +7406,40 @@
       "auto": true
     },
     {
+      "title": "Wise Read Book Club",
+      "date": "2027-01-21",
+      "start": "12:00",
+      "end": "14:00",
+      "venue": "4840 Capilano road, North vancouver, Barrio Coffee",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D216004786",
+      "auto": true,
+      "offer": {
+        "price": null,
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.instagram.com/wisehuman.ca?avpt=Y2U2bTJ2a3k2ODR6"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D216004786",
+        "manual": [],
+        "unchecked": [
+          "price",
+          "type"
+        ]
+      },
+      "venueIds": [
+        "community-offsite"
+      ],
+      "source": "community"
+    },
+    {
       "title": "North Shore Men’s Shed — Capilano seniors",
       "date": "2027-01-21",
       "start": "13:30",
@@ -7020,6 +7545,36 @@
       "auto": true
     },
     {
+      "title": "Campfire Storytime",
+      "date": "2027-01-22",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170017",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170017",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
       "title": "$2 Family Skate — Harry Jerome",
       "date": "2027-01-22",
       "start": "15:45",
@@ -7056,6 +7611,36 @@
       "auto": true
     },
     {
+      "title": "Campfire Storytime",
+      "date": "2027-01-23",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170018",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170018",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
       "title": "Family Skate — Harry Jerome",
       "date": "2027-01-23",
       "start": "13:00",
@@ -7090,6 +7675,70 @@
       "source": "nvrc",
       "sourceId": "nvrc-skating",
       "auto": true
+    },
+    {
+      "title": "Centennial Theatre presents Yuk Yuk’s featuring Wes Barker & Friends",
+      "date": "2027-01-23",
+      "start": "20:00",
+      "end": "22:00",
+      "venue": "Centennial Theatre - 2300 Lonsdale Avenue",
+      "ages": {
+        "min": 216,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D212198390",
+      "auto": true,
+      "offer": {
+        "price": null,
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.showpass.com/yuk-yuks/"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D212198390",
+        "manual": [],
+        "unchecked": [
+          "price",
+          "type"
+        ]
+      },
+      "venueIds": [
+        "community-offsite"
+      ],
+      "source": "community"
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-01-24",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170019",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170019",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
     },
     {
       "title": "Family Skate — Karen Magnussen",
@@ -7400,6 +8049,40 @@
       "auto": true
     },
     {
+      "title": "Wise Read Book Club",
+      "date": "2027-01-28",
+      "start": "12:00",
+      "end": "14:00",
+      "venue": "4840 Capilano road, North vancouver, Barrio Coffee",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D216004787",
+      "auto": true,
+      "offer": {
+        "price": null,
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.instagram.com/wisehuman.ca?avpt=Y2U2bTJ2a3k2ODR6"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D216004787",
+        "manual": [],
+        "unchecked": [
+          "price",
+          "type"
+        ]
+      },
+      "venueIds": [
+        "community-offsite"
+      ],
+      "source": "community"
+    },
+    {
       "title": "Family Lap Skate — Canlan Sports",
       "date": "2027-01-28",
       "start": "16:00",
@@ -7454,6 +8137,36 @@
       "auto": true
     },
     {
+      "title": "Campfire Storytime",
+      "date": "2027-01-29",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170020",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170020",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
       "title": "$2 Family Skate — Harry Jerome",
       "date": "2027-01-29",
       "start": "15:45",
@@ -7490,6 +8203,70 @@
       "auto": true
     },
     {
+      "title": "The Power of Song: A Black History Showcase",
+      "date": "2027-01-29",
+      "start": "19:30",
+      "end": "21:30",
+      "venue": "Capilano University Centre for the Performing Arts",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D206233937",
+      "auto": true,
+      "offer": {
+        "price": null,
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "http://purchase.capilanou.ca/"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D206233937",
+        "manual": [],
+        "unchecked": [
+          "price",
+          "type"
+        ]
+      },
+      "venueIds": [
+        "community-offsite"
+      ],
+      "source": "community"
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-01-30",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170021",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170021",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
       "title": "Family Skate — Harry Jerome",
       "date": "2027-01-30",
       "start": "13:00",
@@ -7524,6 +8301,36 @@
       "source": "nvrc",
       "sourceId": "nvrc-skating",
       "auto": true
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-01-31",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170022",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170022",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
     },
     {
       "title": "Family Skate — Karen Magnussen",
@@ -7742,6 +8549,40 @@
       "auto": true
     },
     {
+      "title": "Wise Read Book Club",
+      "date": "2027-02-04",
+      "start": "12:00",
+      "end": "14:00",
+      "venue": "4840 Capilano road, North vancouver, Barrio Coffee",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D216004788",
+      "auto": true,
+      "offer": {
+        "price": null,
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.instagram.com/wisehuman.ca?avpt=Y2U2bTJ2a3k2ODR6"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D216004788",
+        "manual": [],
+        "unchecked": [
+          "price",
+          "type"
+        ]
+      },
+      "venueIds": [
+        "community-offsite"
+      ],
+      "source": "community"
+    },
+    {
       "title": "Family Lap Skate — Canlan Sports",
       "date": "2027-02-04",
       "start": "16:00",
@@ -7796,6 +8637,70 @@
       "auto": true
     },
     {
+      "title": "World Premiere of Bella Luz, by playwright Alexandra Lainfiesta",
+      "date": "2027-02-04",
+      "start": "19:30",
+      "end": "21:30",
+      "venue": "Presentation House Theatre, 333 Chesterfield Ave, North Vancouver",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D215385043",
+      "auto": true,
+      "offer": {
+        "price": null,
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.rubyslippers.ca/bella-luz/"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D215385043",
+        "manual": [],
+        "unchecked": [
+          "price",
+          "type"
+        ]
+      },
+      "venueIds": [
+        "community-offsite"
+      ],
+      "source": "community"
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-02-05",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170023",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170023",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
       "title": "$2 Family Skate — Harry Jerome",
       "date": "2027-02-05",
       "start": "15:45",
@@ -7830,6 +8735,70 @@
       "source": "nvrc",
       "sourceId": "nvrc-skating",
       "auto": true
+    },
+    {
+      "title": "World Premiere of Bella Luz, by playwright Alexandra Lainfiesta",
+      "date": "2027-02-05",
+      "start": "19:30",
+      "end": "21:30",
+      "venue": "Presentation House Theatre, 333 Chesterfield Ave, North Vancouver",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D215385044",
+      "auto": true,
+      "offer": {
+        "price": null,
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.rubyslippers.ca/bella-luz/"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D215385044",
+        "manual": [],
+        "unchecked": [
+          "price",
+          "type"
+        ]
+      },
+      "venueIds": [
+        "community-offsite"
+      ],
+      "source": "community"
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-02-06",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170024",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170024",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
     },
     {
       "title": "Family Skate — Harry Jerome",
@@ -7868,6 +8837,100 @@
       "auto": true
     },
     {
+      "title": "World Premiere of Bella Luz, by playwright Alexandra Lainfiesta",
+      "date": "2027-02-06",
+      "start": "19:30",
+      "end": "21:30",
+      "venue": "Presentation House Theatre, 333 Chesterfield Ave, North Vancouver",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D215385045",
+      "auto": true,
+      "offer": {
+        "price": null,
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.rubyslippers.ca/bella-luz/"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D215385045",
+        "manual": [],
+        "unchecked": [
+          "price",
+          "type"
+        ]
+      },
+      "venueIds": [
+        "community-offsite"
+      ],
+      "source": "community"
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-02-07",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170025",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170025",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
+      "title": "C MARKET Community Market",
+      "date": "2027-02-07",
+      "start": "11:00",
+      "end": "19:00",
+      "venue": "The Pipe Shop, The Shipyards, 115 Victory Ship Way, North Vancouver, BC · Free",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D215140457",
+      "auto": true,
+      "offer": {
+        "price": "Free",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://adoragency.ca/c-market/"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D215140457",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
       "title": "Family Skate — Karen Magnussen",
       "date": "2027-02-07",
       "start": "13:15",
@@ -7902,6 +8965,40 @@
       "source": "nvrc",
       "sourceId": "nvrc-skating",
       "auto": true
+    },
+    {
+      "title": "World Premiere of Bella Luz, by playwright Alexandra Lainfiesta",
+      "date": "2027-02-07",
+      "start": "19:30",
+      "end": "21:30",
+      "venue": "Presentation House Theatre, 333 Chesterfield Ave, North Vancouver",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D215385046",
+      "auto": true,
+      "offer": {
+        "price": null,
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.rubyslippers.ca/bella-luz/"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D215385046",
+        "manual": [],
+        "unchecked": [
+          "price",
+          "type"
+        ]
+      },
+      "venueIds": [
+        "community-offsite"
+      ],
+      "source": "community"
     },
     {
       "title": "Adult Skate 19yrs+ — Karen Magnussen",
@@ -8048,6 +9145,40 @@
       "auto": true
     },
     {
+      "title": "Julius Caesar",
+      "date": "2027-02-10",
+      "start": "19:30",
+      "end": "21:30",
+      "venue": "Capilano University Centre for the Performing Arts",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D206235205",
+      "auto": true,
+      "offer": {
+        "price": null,
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "http://purchase.capilanou.ca/"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D206235205",
+        "manual": [],
+        "unchecked": [
+          "price",
+          "type"
+        ]
+      },
+      "venueIds": [
+        "community-offsite"
+      ],
+      "source": "community"
+    },
+    {
       "title": "Family Skate — Harry Jerome",
       "date": "2027-02-11",
       "start": "09:00",
@@ -8174,6 +9305,70 @@
       "auto": true
     },
     {
+      "title": "Julius Caesar",
+      "date": "2027-02-11",
+      "start": "19:30",
+      "end": "21:30",
+      "venue": "Capilano University Centre for the Performing Arts",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D206235206",
+      "auto": true,
+      "offer": {
+        "price": null,
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "http://purchase.capilanou.ca/"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D206235206",
+        "manual": [],
+        "unchecked": [
+          "price",
+          "type"
+        ]
+      },
+      "venueIds": [
+        "community-offsite"
+      ],
+      "source": "community"
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-02-12",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170026",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170026",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
       "title": "$2 Family Skate — Harry Jerome",
       "date": "2027-02-12",
       "start": "15:45",
@@ -8210,6 +9405,70 @@
       "auto": true
     },
     {
+      "title": "Julius Caesar",
+      "date": "2027-02-12",
+      "start": "19:30",
+      "end": "21:30",
+      "venue": "Capilano University Centre for the Performing Arts",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D206235207",
+      "auto": true,
+      "offer": {
+        "price": null,
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "http://purchase.capilanou.ca/"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D206235207",
+        "manual": [],
+        "unchecked": [
+          "price",
+          "type"
+        ]
+      },
+      "venueIds": [
+        "community-offsite"
+      ],
+      "source": "community"
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-02-13",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170027",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170027",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
       "title": "Family Skate — Harry Jerome",
       "date": "2027-02-13",
       "start": "13:00",
@@ -8244,6 +9503,70 @@
       "source": "nvrc",
       "sourceId": "nvrc-skating",
       "auto": true
+    },
+    {
+      "title": "Julius Caesar",
+      "date": "2027-02-13",
+      "start": "19:30",
+      "end": "21:30",
+      "venue": "Capilano University Centre for the Performing Arts",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D206235208",
+      "auto": true,
+      "offer": {
+        "price": null,
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "http://purchase.capilanou.ca/"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D206235208",
+        "manual": [],
+        "unchecked": [
+          "price",
+          "type"
+        ]
+      },
+      "venueIds": [
+        "community-offsite"
+      ],
+      "source": "community"
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-02-14",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170028",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170028",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
     },
     {
       "title": "Family Skate — Karen Magnussen",
@@ -8462,6 +9785,40 @@
       "auto": true
     },
     {
+      "title": "Donovan Woods",
+      "date": "2027-02-17",
+      "start": "19:30",
+      "end": "21:30",
+      "venue": "Capilano University Centre for the Performing Arts",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D206234040",
+      "auto": true,
+      "offer": {
+        "price": null,
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "http://purchase.capilanou.ca/"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D206234040",
+        "manual": [],
+        "unchecked": [
+          "price",
+          "type"
+        ]
+      },
+      "venueIds": [
+        "community-offsite"
+      ],
+      "source": "community"
+    },
+    {
       "title": "Family Skate — Harry Jerome",
       "date": "2027-02-18",
       "start": "09:00",
@@ -8588,6 +9945,70 @@
       "auto": true
     },
     {
+      "title": "Louisa May Alcott's Little Women",
+      "date": "2027-02-18",
+      "start": "19:30",
+      "end": "22:30",
+      "venue": "Capilano University Centre for the Performing Arts",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D206233934",
+      "auto": true,
+      "offer": {
+        "price": null,
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "http://purchase.capilanou.ca/"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D206233934",
+        "manual": [],
+        "unchecked": [
+          "price",
+          "type"
+        ]
+      },
+      "venueIds": [
+        "community-offsite"
+      ],
+      "source": "community"
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-02-19",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170029",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170029",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
       "title": "$2 Family Skate — Harry Jerome",
       "date": "2027-02-19",
       "start": "15:45",
@@ -8624,6 +10045,36 @@
       "auto": true
     },
     {
+      "title": "Campfire Storytime",
+      "date": "2027-02-20",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170030",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170030",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
       "title": "Family Skate — Harry Jerome",
       "date": "2027-02-20",
       "start": "13:00",
@@ -8658,6 +10109,36 @@
       "source": "nvrc",
       "sourceId": "nvrc-skating",
       "auto": true
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-02-21",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170031",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170031",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
     },
     {
       "title": "Family Skate — Karen Magnussen",
@@ -8966,6 +10447,36 @@
       "auto": true
     },
     {
+      "title": "Campfire Storytime",
+      "date": "2027-02-26",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170032",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170032",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
       "title": "$2 Family Skate — Harry Jerome",
       "date": "2027-02-26",
       "start": "15:45",
@@ -9002,6 +10513,36 @@
       "auto": true
     },
     {
+      "title": "Campfire Storytime",
+      "date": "2027-02-27",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170033",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170033",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
       "title": "Family Skate — Harry Jerome",
       "date": "2027-02-27",
       "start": "13:00",
@@ -9036,6 +10577,36 @@
       "source": "nvrc",
       "sourceId": "nvrc-skating",
       "auto": true
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-02-28",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170034",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170034",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
     },
     {
       "title": "Family Skate — Karen Magnussen",
@@ -9344,6 +10915,36 @@
       "auto": true
     },
     {
+      "title": "Campfire Storytime",
+      "date": "2027-03-05",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170035",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170035",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
       "title": "$2 Family Skate — Harry Jerome",
       "date": "2027-03-05",
       "start": "15:45",
@@ -9380,6 +10981,36 @@
       "auto": true
     },
     {
+      "title": "Campfire Storytime",
+      "date": "2027-03-06",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170036",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170036",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
       "title": "Family Skate — Harry Jerome",
       "date": "2027-03-06",
       "start": "13:00",
@@ -9414,6 +11045,36 @@
       "source": "nvrc",
       "sourceId": "nvrc-skating",
       "auto": true
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-03-07",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170037",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170037",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
     },
     {
       "title": "Family Skate — Karen Magnussen",
@@ -9722,6 +11383,36 @@
       "auto": true
     },
     {
+      "title": "Campfire Storytime",
+      "date": "2027-03-12",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170038",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170038",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
       "title": "$2 Family Skate — Harry Jerome",
       "date": "2027-03-12",
       "start": "15:45",
@@ -9758,6 +11449,40 @@
       "auto": true
     },
     {
+      "title": "Miki Yamanaka and CapU Jazz Ensembles",
+      "date": "2027-03-12",
+      "start": "19:30",
+      "end": "21:30",
+      "venue": "Capilano University Centre for the Performing Arts",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D206234041",
+      "auto": true,
+      "offer": {
+        "price": null,
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "http://purchase.capilanou.ca/"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D206234041",
+        "manual": [],
+        "unchecked": [
+          "price",
+          "type"
+        ]
+      },
+      "venueIds": [
+        "community-offsite"
+      ],
+      "source": "community"
+    },
+    {
       "date": "2027-03-13",
       "title": "Easter Bunny Breakfast — NSNH",
       "venue": "North Shore Neighbourhood House · $8 child / $15 adult · Pre-register, space limited",
@@ -9770,6 +11495,36 @@
       "adultParticipates": true,
       "kind": "Family event",
       "source": "nsnh"
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-03-13",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170039",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170039",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
     },
     {
       "title": "Family Skate — Harry Jerome",
@@ -9806,6 +11561,36 @@
       "source": "nvrc",
       "sourceId": "nvrc-skating",
       "auto": true
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-03-14",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170040",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170040",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
     },
     {
       "title": "Family Skate — Harry Jerome",
@@ -10024,6 +11809,96 @@
       "auto": true
     },
     {
+      "title": "Campfire Storytime",
+      "date": "2027-03-19",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170041",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170041",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-03-20",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170042",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170042",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-03-21",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170043",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170043",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
       "title": "Family Lap Skate — Canlan Sports",
       "date": "2027-03-25",
       "start": "16:00",
@@ -10058,6 +11933,1440 @@
       "source": "nvrc",
       "sourceId": "nvrc-skating",
       "auto": true
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-03-26",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170044",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170044",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-03-27",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170045",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170045",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-03-28",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170046",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170046",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
+      "title": "Anything Goes",
+      "date": "2027-03-30",
+      "start": "19:30",
+      "end": "21:30",
+      "venue": "Capilano University Centre for the Performing Arts",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D206235212",
+      "auto": true,
+      "offer": {
+        "price": null,
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "http://purchase.capilanou.ca/"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D206235212",
+        "manual": [],
+        "unchecked": [
+          "price",
+          "type"
+        ]
+      },
+      "venueIds": [
+        "community-offsite"
+      ],
+      "source": "community"
+    },
+    {
+      "title": "Anything Goes",
+      "date": "2027-03-31",
+      "start": "19:30",
+      "end": "21:30",
+      "venue": "Capilano University Centre for the Performing Arts",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D206235213",
+      "auto": true,
+      "offer": {
+        "price": null,
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "http://purchase.capilanou.ca/"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D206235213",
+        "manual": [],
+        "unchecked": [
+          "price",
+          "type"
+        ]
+      },
+      "venueIds": [
+        "community-offsite"
+      ],
+      "source": "community"
+    },
+    {
+      "title": "Anything Goes",
+      "date": "2027-04-01",
+      "start": "19:30",
+      "end": "21:30",
+      "venue": "Capilano University Centre for the Performing Arts",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D206235214",
+      "auto": true,
+      "offer": {
+        "price": null,
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "http://purchase.capilanou.ca/"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D206235214",
+        "manual": [],
+        "unchecked": [
+          "price",
+          "type"
+        ]
+      },
+      "venueIds": [
+        "community-offsite"
+      ],
+      "source": "community"
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-04-02",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170047",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170047",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
+      "title": "Anything Goes",
+      "date": "2027-04-02",
+      "start": "19:30",
+      "end": "21:30",
+      "venue": "Capilano University Centre for the Performing Arts",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D206235215",
+      "auto": true,
+      "offer": {
+        "price": null,
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "http://purchase.capilanou.ca/"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D206235215",
+        "manual": [],
+        "unchecked": [
+          "price",
+          "type"
+        ]
+      },
+      "venueIds": [
+        "community-offsite"
+      ],
+      "source": "community"
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-04-03",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170048",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170048",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
+      "title": "Anything Goes",
+      "date": "2027-04-03",
+      "start": "19:30",
+      "end": "21:30",
+      "venue": "Capilano University Centre for the Performing Arts",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D206235216",
+      "auto": true,
+      "offer": {
+        "price": null,
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "http://purchase.capilanou.ca/"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D206235216",
+        "manual": [],
+        "unchecked": [
+          "price",
+          "type"
+        ]
+      },
+      "venueIds": [
+        "community-offsite"
+      ],
+      "source": "community"
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-04-04",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170049",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170049",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-04-09",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170050",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170050",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-04-10",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170051",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170051",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-04-11",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170052",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170052",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-04-16",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170053",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170053",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-04-17",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170054",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170054",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-04-18",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170055",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170055",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
+      "title": "Florian Hoefner Trio",
+      "date": "2027-04-19",
+      "start": "19:30",
+      "end": "21:30",
+      "venue": "Capilano University Centre for the Performing Arts",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D206234262",
+      "auto": true,
+      "offer": {
+        "price": null,
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "http://purchase.capilanou.ca/"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D206234262",
+        "manual": [],
+        "unchecked": [
+          "price",
+          "type"
+        ]
+      },
+      "venueIds": [
+        "community-offsite"
+      ],
+      "source": "community"
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-04-23",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170056",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170056",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-04-24",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170057",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170057",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-04-25",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170058",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170058",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-04-30",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170059",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170059",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-05-01",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170060",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170060",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-05-02",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170061",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170061",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-05-07",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170062",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170062",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-05-08",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170063",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170063",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-05-09",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170064",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170064",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-05-14",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170065",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170065",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-05-15",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170066",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170066",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-05-16",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170067",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170067",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-05-21",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170068",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170068",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-05-22",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170069",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170069",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-05-23",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170070",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170070",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-05-28",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170071",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170071",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-05-29",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170072",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170072",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-05-30",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170073",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170073",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-06-04",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170074",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170074",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-06-05",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170075",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170075",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-06-06",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170076",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170076",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-06-11",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170077",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170077",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-06-12",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170078",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170078",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-06-13",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170079",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170079",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-06-18",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170080",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170080",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-06-19",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170081",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170081",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-06-20",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170082",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170082",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-06-25",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170083",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170083",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-06-26",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170084",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170084",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
     }
   ],
   "specialUrls": {
