@@ -42,6 +42,9 @@ Schedule sources for West Vancouver and Burnaby rec centres are in
 4. It publishes dated activities with `ctx.upsertActivity`, and weekly ones as
    standing rules with `"source": "<id>"`. For price and booking details, add
    offers to `data/join.json` (and a parser to `scripts/join-parsers.mjs`).
+5. A page parser that reads dates sets `check.reconciled` when it does, and its
+   name goes in `DATE_PARSERS` in `scripts/providers/runtime.mjs`, so the source
+   is flagged when it reads nothing.
 
 The page and the other providers need no change. An "About the sources" tab and
 the official-site link in `site/index.html` are hand-written copy to add too.
@@ -153,6 +156,7 @@ says "Age not listed"). Take ages from the source; never guess them.
   day events, timeline layout and sizing, calendar keyboard moves), shared by the page and the tests; the build
   inlines it into `site/app.js` the same way it inlines the rule evaluator.
 - `scripts/ages.mjs` — age ranges, the age filter and age labels.
+- `scripts/filters.mjs` — the day, time, free, drop-in and indoor/outdoor filters.
 - `scripts/picks.mjs` — loads saved and imported picks, including ones saved
   before age ranges. Both are inlined into the page like `rules.mjs`.
 - `scripts/ics.mjs`, `scripts/share.mjs` — calendar files, share links and the
@@ -243,11 +247,33 @@ calendars read are listed under `nvrcBooking` in `data/sources.json`.
   (`timeLabel` rules) become all-day entries with the published wording.
   Cancelled, closed, unlisted and past picks are left out. A file is a
   snapshot: it does not update.
-- **Share links**: `?day=&age=&adult=1&source=&area=` opens the same view.
+- **Share links**: `?day=&age=&adult=1&source=&area=` plus the filters below
+  opens the same view.
   `#plan=<pick ids>` offers someone's upcoming picks; they are looked up in the
   recipient's schedule and added only when the recipient asks.
 - **Print**: printing the page (button or browser menu) gives the Sunday–Saturday
   sheet for the selected day's week with the current filters.
+
+## Filters
+
+Age, source and area, plus (behind "More filters" on a phone) day of week, time of
+day, free, drop-in only and indoor/outdoor: `?days=0,6&time=morning,evening&free=1&dropin=1&setting=indoor`
+(`days` counts from Sunday = 0). The last choice is saved in the browser
+(`ppgt-filters-v1`, the area under `ppgt-area-v1`); a link that names any filter
+replaces it, and the widget ignores it (all but the area). `scripts/filters.mjs` holds the rules. An activity passes only on
+what is published:
+
+- **Time**: by start time (before noon, noon to 5 pm, 5 pm or later).
+- **Free**: the `data/join.json` price is "Free" (or, for camps and youth
+  centre drop-ins, the `data/camps.json` price is "No fee"). Where it "varies by program",
+  the activity's own line must say free and need no membership. "By donation",
+  "pay what you can", disagreeing sources and unpublished prices are not free.
+- **Drop-in only**: no booking ahead. Programs that ask for a form on the first
+  visit count.
+- **Indoor/outdoor**: only offers with a `setting` in `data/join.json`, quoted
+  from the provider and entered by hand. The Outdoor chip appears once one says so.
+
+Cards without a date or start time are hidden by the day or time filter.
 
 ## Freshness, cancellations and closures
 
@@ -260,6 +286,15 @@ Each activity in a day's list and in Your plan shows how current it is:
   it when someone really checked the page that day.
 - **Flagged** — the source blocked us or could not be read, lists no dates, or
   has not been checked for more than 3 days.
+
+A date parser that reads nothing (or fails) counts as "lists no dates", even
+though the page itself loaded: every activity from that source is flagged,
+hand-entered ones too, and the scrape log names it. The NSNH and NVDPL parsers
+only watch for new schedules, so they never flag. Since Dec 29, 2026 the Thrive
+calendar page prints the calendar plugin's shortcode (`[MEC id="11361"]`)
+instead of any events, so Thrive is flagged until the publisher restores it.
+The NVCL calendar is a JS app the scraper cannot read, so Baby Storytime is
+flagged too.
 
 A usual session that the source stops listing is shown as "Not listed by
 source" instead of disappearing. This covers the weekly gym times and standing
