@@ -58,7 +58,7 @@ function checkVenues(root, events, rules, err, warn) {
     if (ids.has(v.id)) err(where, `duplicate id ${v.id}`);
     ids.add(v.id);
     checkLocation(where, v, data.sources, err);
-    for (const { key } of VENUE_FIELDS) checkItems(`${where} ${key}`, v[key]);
+    for (const key of VENUE_FIELDS) checkItems(`${where} ${key}`, v[key]);
   }
   if (hasBadShape(data)) return;
   const listed = [

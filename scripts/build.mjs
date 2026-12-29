@@ -7,6 +7,7 @@
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { LANGS } from './i18n.mjs';
 import { readJsonOrDefault } from './read-json.mjs';
 import { validateData } from './validate-data.mjs';
 
@@ -30,6 +31,21 @@ const inject = (token, value) => {
   app = app.replace(token, () => value);
 };
 
+// Interface strings: English inside the module, the other languages added to it.
+const dictionary = (code) => {
+  const dict = readJsonOrDefault(join(root, 'site', 'i18n', `${code}.json`), null);
+  if (!dict) throw new Error(`site/i18n/${code}.json is missing`);
+  return dict;
+};
+const english = dictionary('en');
+const i18nSrc = readFileSync(join(root, 'scripts', 'i18n.mjs'), 'utf8')
+  .replace(/^import EN .*$/m, () => `const EN = ${safeJsonForScript(english)};`)
+  .replace(/^export /gm, '');
+const otherLangs = Object.keys(LANGS).filter((code) => code !== 'en')
+  .map((code) => `addDictionary('${code}', ${safeJsonForScript(dictionary(code))});`);
+inject('/*__I18N__*/', [i18nSrc, ...otherLangs].join('\n'));
+// The other shared modules get tr() and friends from the block above.
+const inlined = (file) => readFileSync(join(root, 'scripts', file), 'utf8').replace(/^import .*\n/gm, '').replace(/^export /gm, '');
 inject('/*__SESSIONS__*/[]', safeJsonForScript(events.sessions));
 inject('/*__SWIM_SESSIONS__*/[]', safeJsonForScript(events.swimSessions));
 inject('/*__SPECIAL_EVENTS__*/[]', safeJsonForScript(events.specialEvents));
@@ -44,21 +60,20 @@ inject('/*__RULES_EVAL__*/', rulesEvalSrc);
 const joinData = readJsonOrDefault(join(root, 'data', 'join.json'), null);
 if (!joinData) throw new Error('data/join.json is missing');
 inject('/*__JOIN__*/{ offers: {}, match: [], assistance: {} }', safeJsonForScript(joinData));
-inject('/*__JOIN_EVAL__*/', readFileSync(join(root, 'scripts', 'join.mjs'), 'utf8').replace(/^export /gm, ''));
+inject('/*__JOIN_EVAL__*/', inlined('join.mjs'));
 // The shared calendar logic (sessionEndOn, getEventsForDate, layoutTimeline)
 // is dependency-free too; same treatment. It takes its data as a ctx the
 // page assembles in PAGE_EVENTS_CTX, so the tests can feed it fixtures.
 const calendarSrc = readFileSync(join(root, 'scripts', 'calendar.mjs'), 'utf8').replace(/^export /gm, '');
 inject('/*__CALENDAR__*/', calendarSrc);
-const freshnessSrc = readFileSync(join(root, 'scripts', 'freshness.mjs'), 'utf8').replace(/^export /gm, '');
-inject('/*__FRESHNESS__*/', freshnessSrc);
+inject('/*__FRESHNESS__*/', inlined('freshness.mjs'));
 // Per-source verification dates, plus the names and hand-check dates from the registry.
 const sources = readJsonOrDefault(join(root, 'data', 'sources.json'), {});
 const checks = readJsonOrDefault(join(root, 'data', 'source-checks.json'), {}).byId ?? {};
 const sourceStatus = {};
 for (const w of sources.nvrc ?? []) {
   const id = `nvrc-${w.centre}-${w.day}-${w.start}`;
-  if (checks[id]) sourceStatus[id] = { ...checks[id], name: `NVRC ${w.centre} playtime (${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][w.day]} ${w.start})` };
+  if (checks[id]) sourceStatus[id] = { ...checks[id], centre: w.centre, day: w.day, start: w.start };
 }
 for (const p of sources.pages ?? []) {
   if (checks[p.id]) sourceStatus[p.id] = { ...checks[p.id], name: p.name, url: p.url, handVerified: p.handVerified };
@@ -70,19 +85,27 @@ inject('/*__NOTICES__*/[]', safeJsonForScript(notices.notices));
 const venues = readJsonOrDefault(join(root, 'data', 'venues.json'), null);
 if (!venues) throw new Error('data/venues.json is missing');
 inject('/*__VENUES__*/{ checked: "", sources: {}, general: { support: [], programs: [] }, venues: [] }', safeJsonForScript(venues));
-const venuesSrc = ['nearby.mjs', 'venues.mjs']
-  .map((f) => readFileSync(join(root, 'scripts', f), 'utf8').replace(/^import .*\n/gm, '').replace(/^export /gm, ''))
-  .join('\n');
+const venuesSrc = ['nearby.mjs', 'venues.mjs'].map(inlined).join('\n');
 inject('/*__VENUES_LIB__*/', venuesSrc);
 // Age filtering, saved-pick loading, calendar files and share links, shared with the tests the same way.
 for (const [token, file] of [['/*__AGES__*/', 'ages.mjs'], ['/*__PICKS__*/', 'picks.mjs'], ['/*__ICS__*/', 'ics.mjs'], ['/*__SHARE__*/', 'share.mjs']]) {
-  inject(token, readFileSync(join(root, 'scripts', file), 'utf8').replace(/^export /gm, ''));
+  inject(token, inlined(file));
 }
 const ruleExceptions = readJsonOrDefault(join(root, 'data', 'rule-exceptions.json'), {});
 inject('/*__RULE_EXCEPTIONS__*/{}', safeJsonForScript(ruleExceptions));
 const highlights = readJsonOrDefault(join(root, 'data', 'highlights.json'), null);
 if (!highlights) throw new Error('data/highlights.json is missing');
 inject('/*__HIGHLIGHTS__*/{ holidays: [], signups: [], notice: null }', safeJsonForScript(highlights));
+
+// The static text starts in English; app.js swaps it for the chosen language.
+const attr = (s) => s.replace(/"/g, '&quot;');
+const englishFor = (key) => {
+  if (typeof english[key] !== 'string') throw new Error(`site/i18n/en.json is missing "${key}"`);
+  return english[key];
+};
+html = html
+  .replace(/<(\w+)\b([^<>]*\bdata-i18n="([^"]+)"[^<>]*)><\/\1>/g, (_, tag, attrs, key) => `<${tag}${attrs}>${englishFor(key)}</${tag}>`)
+  .replace(/\bdata-i18n-label="([^"]+)"/g, (m, key) => `${m} aria-label="${attr(englishFor(key))}"`);
 
 // Inline the assets so the output is one file.
 if (!html.includes('<link rel="stylesheet" href="styles.css">')) throw new Error('site/index.html is missing the styles.css link');

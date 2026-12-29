@@ -93,6 +93,8 @@ says "Age not listed"). Take ages from the source; never guess them.
   page (network-first, so daily scrape updates still land), and installable
   icons. The build copies them into `dist/` next to `index.html`; the
   workflow already uploads `dist/` only, so no workflow change was needed.
+- `site/i18n/`, `scripts/i18n.mjs` — translations and date/time formats (see
+  "Languages").
 - `scripts/scrape.mjs` — the daily runner: fetches sources, writes data.
   Importing it runs nothing; only `main()` fetches and writes, behind an
   entrypoint guard.
@@ -231,6 +233,30 @@ Standing rules carried over from the original page:
   not follow you between devices by themselves, so Your Plan has Share my plan,
   Add to calendar, and Export / Import picks (.json) to move them.
 - Widget mode: open the page with `?widget=1` for the small glanceable view.
+
+## Languages
+
+The page is offered in English, Farsi (right-to-left) and Simplified Chinese,
+chosen with the buttons at the top or `?lang=fa` / `?lang=zh`, and saved in the
+browser (`ppgt-lang-v1`). It is not guessed from the browser's language.
+
+- Wording lives in `site/i18n/en.json`, `fa.json` and `zh.json`. `site/index.html`
+  holds only `data-i18n="key"` / `data-i18n-label="key"` (the build fills in
+  English); scripts use `tr('key')` from `scripts/i18n.mjs`. Never write
+  visible text straight into the page or a script.
+- What providers publish (activity names, venues, prices, notes, notices,
+  quoted accessibility details, `data/highlights.json`) is not translated. Wrap
+  it in `published()` or mark it `lang="en"`.
+- **Changing English:** update `fa.json` and `zh.json` to match, then run
+  `node scripts/i18n-stamp.mjs`. The tests fail on a missing key, a changed
+  English string that was not re-stamped, or a lost number, price or link.
+- **Review:** both translations are machine-made. While a file's `_meta.status`
+  is `machine-needs-review` the page says so. After a fluent reader has checked
+  one, set `status` to `reviewed` and `reviewedBy` to who did. Set it back if
+  you then change its wording.
+- Use logical CSS (`margin-inline-start`, `inset-inline-start`, `text-align:start`),
+  not left/right, so right-to-left keeps working.
+- The install name in `site/manifest.webmanifest` stays English.
 
 ## Accessibility
 
