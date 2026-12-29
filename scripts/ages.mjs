@@ -41,7 +41,9 @@ export function formatAges(ages) {
   if (!ages) return '';
   const { min, max } = ages;
   if (min === null && max === null) return 'Age not listed';
-  const inYears = (min === null || min % 12 === 0) && (max === null || max % 12 === 11);
+  // A range inside one year of age ("0–11 mo") would read "0–0 yrs": keep months.
+  const sameYear = max !== null && Math.floor(max / 12) === Math.floor((min ?? 0) / 12);
+  const inYears = !sameYear && (min === null || min % 12 === 0) && (max === null || max % 12 === 11);
   const lo = inYears ? (min ?? 0) / 12 : (min ?? 0);
   const unit = inYears ? 'yrs' : 'mo';
   if (max === null) {

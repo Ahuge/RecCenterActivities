@@ -42,6 +42,8 @@ test('formatAges labels months, years and open ends', () => {
   const label = (min, max) => formatAges({ min, max });
   assert.equal(label(0, 71), '0–5 yrs');
   assert.equal(label(0, 30), '0–30 mo');
+  assert.equal(label(0, 11), '0–11 mo');
+  assert.equal(label(12, 23), '12–23 mo');
   assert.equal(label(12, null), '1+ yrs');
   assert.equal(label(0, null), 'All ages');
   assert.equal(label(null, null), 'Age not listed');
