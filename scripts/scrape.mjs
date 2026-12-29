@@ -399,8 +399,8 @@ async function checkPage(page) {
 }
 
 // ---- How to join: price, drop-in or registration, booking link -------------
-// Refreshes data/join.json from the pages it was taken from. Sources are read
-// one at a time; the fetcher spaces requests to a host that asks for a delay.
+// Refreshes data/join.json from the pages it was taken from. Hosts are read in
+// parallel; the fetcher spaces requests to a host that asks for a delay.
 async function checkJoin() {
   const path = join(root, 'data', 'join.json');
   const joinData = JSON.parse(readFileSync(path, 'utf8'));

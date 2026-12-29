@@ -43,7 +43,7 @@ It does not act on terms of use or on `Content-Signal`.
 | sd44.ca | **robots.txt disallows all paths** for crawlers it does not name | StrongStart page fetched daily |
 | nvrc.ca (and, unconfirmed, nvrc.perfectmind.com) | Terms limit use of material to personal, non-commercial use (reuse limit; automation is not mentioned) | Main source of times, fetched daily and republished |
 | westvanlibrary.ca | Answers automated requests with HTTP 403 (bot challenge); robots.txt allows the home page | Fetched daily, always blocked |
-| parkgatesociety.ca | `Crawl-delay: 10`, which the scraper honours | Two pages fetched daily, 10 seconds apart |
+| parkgatesociety.ca | `Crawl-delay: 10`, which the scraper honours | Three pages fetched daily, 10 seconds apart |
 
 The daily run also reads price and booking details (`data/join.json`) from
 pages on nvrc.ca, sd44.ca, familyservices.bc.ca, parkgatesociety.ca,
@@ -65,15 +65,16 @@ times are reused; the others are extra requests, spaced by each host's
   information is accurate or current).
 - robots.txt: `User-agent: *` disallows admin, search, user and Drupal system
   paths. The program and drop-in schedule pages used here are not disallowed.
-- Scraper: fetches the program, drop-in schedule and accessibility pages daily;
-  no crawl delay is asked.
+- Scraper: fetches the program, drop-in schedule, accessibility, fees and
+  holiday event pages daily; no crawl delay is asked.
 
 ### nvrc.perfectmind.com
 
 - NVRC's booking system. No terms link found on the class page or the landing
   page. Whether NVRC's terms or the software vendor's apply is not confirmed.
 - robots.txt: none (HTTP 404).
-- Scraper: fetches the wired class pages daily, at most 4 at a time.
+- Scraper: fetches the wired class pages and one course page daily, at most 4
+  at a time.
 
 ### swimscout.ca
 
@@ -108,7 +109,7 @@ times are reused; the others are extra requests, spaced by each host's
 - No website terms found; only a
   [privacy policy](https://www.familyservices.bc.ca/privacy-policy/).
 - robots.txt: disallows one plugin file; the calendar is allowed.
-- Scraper: fetches the calendar daily.
+- Scraper: fetches the calendar and family programs pages daily.
 
 ### parkgatesociety.ca
 
@@ -116,8 +117,8 @@ times are reused; the others are extra requests, spaced by each host's
   [privacy policy](https://parkgatesociety.ca/privacy-policy/).
 - robots.txt: `User-agent: *`, `Crawl-delay: 10`, disallows `/_mm/`, `/_notes/`,
   `/_baks/`, `/MMWIP/`. The pages used here are allowed.
-- Scraper: fetches the program page and guide PDF daily, one at a time and 10
-  seconds apart.
+- Scraper: fetches the Mother Goose and family drop-in pages and the guide PDF
+  daily, one at a time and 10 seconds apart.
 
 ### nvdpl.ca
 
@@ -126,7 +127,8 @@ times are reused; the others are extra requests, spaced by each host's
   documents themselves were not read).
 - robots.txt: `Content-Signal: search=yes, ai-input=yes`, `Allow: /`,
   disallows `*?lightbox=`.
-- Scraper: fetches the December post and the RSS feed daily.
+- Scraper: fetches the December post, the RSS feed and the kids services page
+  daily.
 
 ### nvcl.ca
 
@@ -135,7 +137,8 @@ times are reused; the others are extra requests, spaced by each host's
   out.
 - robots.txt: Drupal defaults (admin, search, user and system paths). `/events/`
   is allowed.
-- Scraper: fetches the storytime and accessibility pages daily.
+- Scraper: fetches two storytime pages and the accessibility page daily. One
+  storytime address (`/events/baby-storytime-305`) redirects to `/calendar`.
 
 ### westvanlibrary.ca
 
@@ -150,7 +153,8 @@ times are reused; the others are extra requests, spaced by each host's
 - No website terms found.
 - robots.txt: disallows WordPress admin, shop logs and add-to-cart links. The
   pages and PDF used here are allowed.
-- Scraper: fetches the family-programs page and flyer PDF daily.
+- Scraper: fetches the family-programs page, flyer PDF and Easter breakfast
+  page daily.
 
 ### capservices.ca
 
