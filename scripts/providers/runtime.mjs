@@ -23,7 +23,7 @@ import { stripHtml } from '../parsers.mjs';
 import { venueFor } from '../venues.mjs';
 
 // Parsers that read session dates. The others only watch for a new schedule.
-const DATE_PARSERS = new Set(['thrive', 'capilano', 'nvcl', 'harry-jerome-swims', 'parkgate-seniors', 'capilano-seniors', 'nvrc-sports', 'cnv-events']);
+const DATE_PARSERS = new Set(['thrive', 'capilano', 'nvcl', 'nvcl-programs', 'harry-jerome-swims', 'parkgate-seniors', 'capilano-seniors', 'nvrc-sports', 'cnv-events']);
 
 // A date parser that could not reconcile anything (no dates read, or it threw)
 // marks the source, so the page says its dates are not confirmed.

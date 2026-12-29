@@ -21,7 +21,8 @@ and every activity has a venue: matched from its venue text, or named in
 
 The **area filter** shows only while more than one area has something still to
 come. It is remembered in the browser (`ppgt-area-v1`) and travels in links as
-`?area=`. Today West Vancouver's only listing is a library Mother Goose sign-up.
+`?area=`. Today West Vancouver's only listing is a library Mother Goose sign-up (the library's
+site returns 403, so its adult programs are not read).
 Schedule sources for West Vancouver and Burnaby rec centres are in
 [`docs/area-sources.md`](docs/area-sources.md).
 
@@ -148,6 +149,7 @@ says "Age not listed"). Take ages from the source; never guess them.
 - `scripts/lib/utils.mjs` — the scraper's fetcher: per-host limits and crawl
   delays, retries, `Retry-After`, and block detection.
 - `scripts/lib/robots.mjs` — pure `robots.txt` parsing.
+- `scripts/library.mjs` — pure parsers for the City Library's adult programs.
 - `scripts/seniors.mjs` — pure parsers for the seniors' sources (NVRC drop-in
   calendar, program pages, iCal feed) and the reconciling of their dated sessions.
 - `scripts/skating.mjs` — NVRC arena skates (see "Skating").
@@ -486,6 +488,24 @@ classes are left out. Silver Harbour is typed in by hand as `sh-*` rules in
 the scrape reports that its programs page changed: update those rules and
 `handVerified` in `data/sources.json`. What was found at each centre is in
 [`docs/source-terms.md`](docs/source-terms.md).
+
+## Libraries' adult programs
+
+`scripts/library.mjs` reads the City Library's calendar daily (90 days ahead)
+and each program's page. A program is listed when its event types include an
+adult-interest one and none for children, teens or tweens. Ages are set only
+from wording that states them ("seniors (55+)", "16+"); most programs state
+none. These carry `"audience": "adult"`, so the child age filters leave them
+out, and a `type` (`talks`, `clubs`, `tech-help`, `classes` or `programs`) for
+the type filter of issue #4.
+
+NVDPL's Books to Talk About dates are typed into `data/events.json`
+(`"sourceId": "nvdpl-book-clubs"`) from the schedule PDF linked on its
+[book clubs page](https://www.nvdpl.ca/book-clubs). No end time or age is
+published. When the scrape reports a new PDF, update those entries,
+`handVerified` in `data/sources.json` and `BOOK_CLUB_PDF` in
+`scripts/providers/libraries.mjs`. NVDPL's event pages and the West Vancouver
+library return HTTP 403, so their other adult programs are not read.
 
 ## Adding a new NVRC session
 
