@@ -32,6 +32,8 @@ morning at 8:00am Pacific and:
      (First catch, Dec 7, 2026: the Thrive calendar has no Learning
      Together at Maplewood on Thu Dec 10 or Thu Dec 17, and no Baby Basics
      on Dec 17, even though the standing rules said otherwise.)
+   - refreshes price, drop-in or registration and booking links in
+     `data/join.json` (see "How to join" below).
    - fetches every other source page, hashes its visible text, and records
      changes in the run log. It never invents event dates from a page it
      cannot parse.
@@ -100,6 +102,8 @@ says "Age not listed"). Take ages from the source; never guess them.
   and inlined into the page by the build.
 - `scripts/join.mjs` — turns an activity into its price, drop-in or
   registration and booking link, shared by the page and the tests.
+- `scripts/join-parsers.mjs`, `scripts/join-refresh.mjs` — the daily refresh of
+  `data/join.json`.
 - `scripts/validate-data.mjs` — data integrity checks; also run by the build.
 - `scripts/read-json.mjs` — JSON reads that fail loudly on corrupt files
   (only a missing file falls back to a default).
@@ -112,15 +116,23 @@ says "Age not listed"). Take ages from the source; never guess them.
 
 `data/join.json` holds what each provider publishes: `offers` (price, type,
 booking link, source page) and `match` (which offer an activity title gets;
-first match wins). `null` shows as "not published". List the field in
-`unchecked` when the source could not be read, which shows as "not checked".
-The daily scrape does not refresh this file: when you re-verify prices, update
-`checked`. `npm run validate` warns about titles with no offer. Fee assistance
-programs are under `assistance`. NVRC gym sessions link to their class page,
-built from the last ID in `data/sources.json`, only up to
-`offers.playtime.sessionBookingThrough` (the end of the term those pages
-cover); later dates link NVRC's general booking page. Move that date forward
-after adding and checking a new term's IDs.
+first match wins). `npm run validate` warns about titles with no offer. Fee
+assistance programs are under `assistance` (hand-entered).
+
+The daily scrape refreshes it. `scripts/join-parsers.mjs` has one parser per
+offer id, reading `read` (or else `source`); `scripts/join-refresh.mjs` applies
+the result. Parsers return only what they found, and put amounts into fixed
+sentences.
+
+- `manual`: fields the last scrape did not read (no parser, unfamiliar wording,
+  or a PDF). The recorded value is kept and the page says it was not read
+  automatically, with the date in `checked` (the offer's, else the file's).
+  When you re-verify one by hand, update the value and that date.
+- `unreadable`: why the last fetch failed. Values are kept.
+- `null` shows as "not published". Fields in `unchecked` show as "not checked":
+  the source could not give them at all.
+- `classPages`: the NVRC class page per weekly session, with the last date it
+  listed. Later dates link NVRC's general booking page.
 
 ## Sources
 

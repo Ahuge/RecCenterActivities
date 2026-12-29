@@ -199,28 +199,27 @@ function registerEvent(ev){
 /*__RULES_EVAL__*/
 /* How to join: price, drop-in or registration, booking (data/join.json). */
 const JOIN = /*__JOIN__*/{ offers: {}, match: [], assistance: {} };
-const SESSION_BOOKING = /*__SESSION_BOOKING__*/{};
 /*__JOIN_EVAL__*/
 function extLink(url, label){
   const safe=safeUrl(url);
   return safe?`<a href="${escapeHtml(safe)}" target="_blank" rel="noopener">${escapeHtml(label)}</a>`:"";
 }
 function joinHTML(activity){
-  const info=joinInfo(activity, JOIN, SESSION_BOOKING);
+  const info=joinInfo(activity, JOIN);
   return info.map(i=>{
     const help=JOIN.assistance[i.assistance];
     return `<div class="join">${info.length>1?`<b>${escapeHtml(i.name)}</b>`:""}
       <div>Price: ${escapeHtml(i.price)}</div>
       <div>How to join: ${escapeHtml(i.type)}${i.note?`. ${escapeHtml(i.note)}`:""}</div>
       <div>Booking link: ${i.booking?extLink(i.booking.url, i.booking.label):escapeHtml(i.bookingMissing)}</div>
+      ${i.provenance?`<div>${escapeHtml(i.provenance)}</div>`:""}
       <div class="join-links">${[extLink(i.source,"Source"), extLink(i.also,"Second source"), help?extLink(help.url,"Help with fees"):""].filter(Boolean).join(" · ")}</div></div>`;
   }).join("");
 }
 function renderFeeHelp(){
   const el=document.getElementById("feeHelp"); if(!el) return;
-  const d=parseDateStr(JOIN.checked);
   el.innerHTML=Object.values(JOIN.assistance).map(a=>`<p>${extLink(a.url,a.name)} — ${escapeHtml(a.about)}</p>`).join("")+
-    `<p class="src">This is the only fee assistance program we found among the providers listed here. Prices and booking details were checked ${MONTHS[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()} and are not updated daily. Confirm with the provider before you go.</p>`;
+    `<p class="src">This is the only fee assistance program we found among the providers listed here. A daily check reads prices and booking details where it can; each activity says what was not read automatically. Confirm with the provider before you go.</p>`;
 }
 /* Picks — saved in this browser only (localStorage, this device) */
 const PICKS_KEY="ppgt-picks-v1";
@@ -429,7 +428,7 @@ function renderPlan(){
     if(!picks.length) return;
     const lines=["Our plan — Parent Participation & family activities",""];
     let last="";
-    picks.forEach(p=>{ const d=parseDateStr(p.dateStr); const h=`${DAY_NAMES[d.getDay()]}, ${MONTHS_FULL[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`; if(h!==last){ lines.push(h); last=h; } lines.push(`  • ${p.timeLabel||""} — ${p.title}`); lines.push(`    ${p.venue}`); if(p.url) lines.push(`    ${p.url}`); for(const t of joinText(joinInfo(p, JOIN, SESSION_BOOKING))) lines.push(`    ${t}`); });
+    picks.forEach(p=>{ const d=parseDateStr(p.dateStr); const h=`${DAY_NAMES[d.getDay()]}, ${MONTHS_FULL[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`; if(h!==last){ lines.push(h); last=h; } lines.push(`  • ${p.timeLabel||""} — ${p.title}`); lines.push(`    ${p.venue}`); if(p.url) lines.push(`    ${p.url}`); for(const t of joinText(joinInfo(p, JOIN))) lines.push(`    ${t}`); });
     const blob=new Blob([lines.join("\n")],{type:"text/plain"});
     const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="our-plan.txt"; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(()=>URL.revokeObjectURL(a.href),2000);

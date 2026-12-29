@@ -20,6 +20,12 @@ to do about the restrictions below and whether to ask permission.
 
 The scraper (`scripts/scrape.mjs`) does not read `robots.txt`.
 
+The daily run also reads price and booking details (`data/join.json`) from
+pages on nvrc.ca, sd44.ca, familyservices.bc.ca, parkgatesociety.ca,
+nsnh.bc.ca, capservices.ca, nvcl.ca and nvdpl.ca. Pages it already fetched for
+times are reused; the others are extra requests. The one extra Parkgate request
+waits 10 seconds first.
+
 ## Per source
 
 ### nvrc.ca

@@ -7,7 +7,6 @@
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { sessionBookingUrls } from './join.mjs';
 import { readJsonOrDefault } from './read-json.mjs';
 import { validateData } from './validate-data.mjs';
 
@@ -45,8 +44,6 @@ inject('/*__RULES_EVAL__*/', rulesEvalSrc);
 const joinData = readJsonOrDefault(join(root, 'data', 'join.json'), null);
 if (!joinData) throw new Error('data/join.json is missing');
 inject('/*__JOIN__*/{ offers: {}, match: [], assistance: {} }', safeJsonForScript(joinData));
-const sources = readJsonOrDefault(join(root, 'data', 'sources.json'), {});
-inject('/*__SESSION_BOOKING__*/{}', safeJsonForScript(sessionBookingUrls(sources)));
 inject('/*__JOIN_EVAL__*/', readFileSync(join(root, 'scripts', 'join.mjs'), 'utf8').replace(/^export /gm, ''));
 // The shared calendar logic (sessionEndOn, getEventsForDate, layoutTimeline)
 // is dependency-free too; same treatment. It takes its data as a ctx the

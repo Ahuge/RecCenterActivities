@@ -167,6 +167,18 @@ export function validateData(root) {
   try { join = JSON.parse(readFileSync(joinPath(root, 'data', 'join.json'), 'utf8')); }
   catch (e) { err('data/join.json', `unreadable: ${e.message}`); }
   if (join) {
+    const fields = ['price', 'type', 'booking'];
+    for (const [id, o] of Object.entries(join.offers ?? {})) {
+      const where = `data/join.json offers.${id}`;
+      for (const f of fields) if (!(f in o)) err(where, `missing ${f}`);
+      for (const f of [...(o.manual ?? []), ...(o.unchecked ?? [])]) if (!fields.includes(f)) err(where, `unknown field ${f}`);
+      if (o.booking && !/^https:\/\//.test(o.booking.url)) err(where, 'booking url must be https');
+      if (o.checked && !isRealDate(o.checked)) err(where, `bad checked date ${o.checked}`);
+    }
+    if (!isRealDate(join.checked)) err('data/join.json', `bad checked date ${join.checked}`);
+    for (const [key, p] of Object.entries(join.classPages ?? {})) {
+      if (!isRealDate(p.through)) err(`data/join.json classPages ${key}`, `bad through date ${p.through}`);
+    }
     const titles = new Set([
       ...(events.sessions ?? []).map((s) => `${s.centre} — ${s.label}`),
       ...(events.swimSessions ?? []).map((s) => `${s.centre} Pool — ${s.label}`),

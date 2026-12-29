@@ -26,8 +26,9 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { iso, stripHtml, parsePerfectMindRows, parseThrive, parseCapilano, parseNsnh, parseNvcl, parseHarryJeromeSwims, to24, nextMonthName, vancouverDateString } from './parsers.mjs';
-import { fetchText, mapWithConcurrency } from './lib/utils.mjs';
+import { fetchText, mapWithConcurrency, sleep } from './lib/utils.mjs';
 import { ruleApplies } from './rules.mjs';
+import { refreshJoin, updateClassPages } from './join-refresh.mjs';
 import { readJsonOrDefault } from './read-json.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -59,6 +60,17 @@ const exceptionsBefore = JSON.stringify(ruleExceptions);
 const todayStr = vancouverDateString();
 const today = new Date(`${todayStr}T12:00:00`);
 const WIDGET_ID = 'a28b2c65-61af-407f-80d1-eaa58f30a94a';
+
+// Each URL is fetched once per run, so the join refresh reuses the pages the
+// schedule checks already read.
+const fetched = new Map();
+function fetchOnce(url) {
+  if (!fetched.has(url)) fetched.set(url, fetchText(url));
+  return fetched.get(url);
+}
+// What the NVRC class pages said, for the join refresh.
+const classPageText = [];
+const classPagesSeen = [];
 
 const changes = [];
 const sourceChecks = [];
@@ -95,7 +107,7 @@ async function checkNvrc(wired) {
     const observed = [];
     if (wired.scoutUrl) {
       check.url = wired.scoutUrl;
-      const { text } = await fetchText(wired.scoutUrl);
+      const { text } = await fetchOnce(wired.scoutUrl);
       // ScoutMySpot embeds a JSON-LD script block with Event entries.
       for (const m of text.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
         let data;
@@ -114,9 +126,12 @@ async function checkNvrc(wired) {
       check.url = `https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=${WIDGET_ID}&classId=${ids[0]}`;
       for (const classId of ids) {
         const url = `https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=${WIDGET_ID}&classId=${classId}`;
-        const { text } = await fetchText(url);
+        const { text } = await fetchOnce(url);
         const plain = stripHtml(text);
-        observed.push(...parsePerfectMindRows(plain));
+        const rows = parsePerfectMindRows(plain);
+        observed.push(...rows);
+        classPageText.push(plain);
+        classPagesSeen.push({ key: `${wired.centre}|${wired.day}|${wired.start}`, url, through: rows.map((r) => r.date).sort().at(-1) });
       }
     }
     check.status = 'ok';
@@ -333,7 +348,7 @@ const parsers = {
 async function checkPage(page) {
   const check = { id: page.id, name: page.name, url: page.url, kind: page.parser ? `page+${page.parser}` : 'page' };
   try {
-    const { text, buffer, contentType } = await fetchText(page.url);
+    const { text, buffer, contentType } = await fetchOnce(page.url);
     const plain = contentType.includes('pdf') ? '' : stripHtml(text);
     // Hash the visible text, not the raw HTML: some pages (Cloudflare
     // challenge scripts, rotating tokens) change on every fetch even when
@@ -368,6 +383,26 @@ async function checkPage(page) {
   return check;
 }
 
+// ---- How to join: price, drop-in or registration, booking link -------------
+// Refreshes data/join.json from the pages it was taken from. Sources are read
+// one at a time; Parkgate asks crawlers to wait 10 seconds between requests.
+async function checkJoin() {
+  const path = join(root, 'data', 'join.json');
+  const joinData = JSON.parse(readFileSync(path, 'utf8'));
+  const before = JSON.stringify(joinData);
+  const fetchPage = async (url) => {
+    if (!fetched.has(url) && new URL(url).hostname.endsWith('parkgatesociety.ca')) await sleep(10000);
+    const { text } = await fetchOnce(url);
+    return { html: text, plain: stripHtml(text) };
+  };
+  updateClassPages(joinData, classPagesSeen);
+  const result = await refreshJoin(joinData, { fetchPage, classPages: classPageText, today: todayStr });
+  changes.push(...result.changes);
+  if (JSON.stringify(joinData) !== before) writeJson(path, joinData);
+  else if (DRY_RUN) console.log('[dry-run] join.json unchanged');
+  return result.unreadable;
+}
+
 // The entrypoint. Importing this module loads the data and defines the
 // checkers but runs nothing — only main() fetches sources and writes files,
 // so a test can import it without triggering a scrape.
@@ -376,6 +411,10 @@ async function main() {
   sourceChecks.push(...nvrcResults);
   const pageResults = await mapWithConcurrency(sources.pages, 4, checkPage);
   sourceChecks.push(...pageResults);
+  // A problem here must not cost the day's schedule update.
+  let joinUnreadable = [];
+  try { joinUnreadable = await checkJoin(); }
+  catch (err) { joinUnreadable = [`join refresh failed: ${err.message ?? err}`]; }
   // Only rewrite data files whose content actually changed, and only then
   // move the `updated` stamp forward — a quiet day produces no git diff.
   events.specialEvents.sort((a, b) => a.date.localeCompare(b.date) || a.start.localeCompare(b.start));
@@ -395,6 +434,7 @@ async function main() {
     runDate: todayStr,
     changes,
     sources: sourceChecks,
+    joinUnreadable,
   };
   writeJson(join(root, 'data', 'scraped.json'), scraped);
   const byId = {};
@@ -406,6 +446,7 @@ async function main() {
 
   console.log(`Scrape ${todayStr}: ${changes.length} change(s), ${sourceChecks.filter((c) => c.status === 'ok').length}/${sourceChecks.length} sources ok`);
   for (const c of changes) console.log(' -', c);
+  for (const u of joinUnreadable) console.log(' ! join', u);
   for (const c of sourceChecks.filter((c) => c.status !== 'ok')) console.log(' !', c.id, c.error);
 }
 

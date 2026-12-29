@@ -3,13 +3,14 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { getEventsForDate } from './calendar.mjs';
-import { joinInfo, joinOfferIds, joinText, sessionBookingUrls } from './join.mjs';
+import { joinInfo, joinOfferIds, joinText } from './join.mjs';
 import { ruleApplies } from './rules.mjs';
 
 const read = (name) => JSON.parse(readFileSync(new URL(`../data/${name}.json`, import.meta.url), 'utf8'));
 const join = read('join');
 
 const fixture = {
+  checked: '2026-12-29',
   match: [{ title: 'Priced', offer: 'a' }, { title: 'Silent', offer: 'b' }, { title: 'Blocked', offer: 'c' }],
   offers: {
     a: { price: [{ to: '2027-01-03', text: '$1' }, { from: '2027-01-04', text: '$2' }], type: 'drop-in', booking: { label: 'Book', url: 'https://example.org/b' } },
@@ -28,20 +29,16 @@ test('unpublished and unchecked facts are told apart, and never left blank', () 
   for (const [title, words] of [['Silent', 'not published'], ['Blocked', 'not checked'], ['Unknown', 'not checked']]) {
     const i = one(title);
     assert.deepEqual([i.price, i.type, i.booking, i.bookingMissing], [words, words, null, words]);
-    assert.deepEqual(joinText([i]), [`Price: ${words}. How to join: ${words}. Booking link: ${words}`]);
+    assert.ok(joinText([i])[0].startsWith(`Price: ${words}. How to join: ${words}. Booking link: ${words}`), title);
   }
 });
 
-test('a weekly NVRC session links to its newest class page', () => {
-  const urls = sessionBookingUrls({ nvrc: [{ centre: 'Lynn Creek', day: 0, start: '12:15', perfectMindClassIds: ['old', 'new'] }] });
+test('a weekly NVRC session links to its class page up to the last date listed', () => {
+  const data = { ...join, classPages: { 'Lynn Creek|0|12:15': { url: 'https://example.org/class', through: '2027-01-03' } } };
   const title = 'Lynn Creek — Parent Participation Playtime';
-  const [own] = joinInfo({ title, dateStr: '2027-01-03', start: '12:15' }, join, urls);
-  assert.match(own.booking.url, /courseId=new$/);
-  const [other] = joinInfo({ title, dateStr: '2027-01-04', start: '12:15' }, join, urls);
-  assert.equal(other.booking.label, 'NVRC online booking');
-  // The next Sunday is past the term the class pages were checked for.
-  const [later] = joinInfo({ title, dateStr: '2027-01-10', start: '12:15' }, join, urls);
-  assert.equal(later.booking.label, 'NVRC online booking');
+  const label = (dateStr) => joinInfo({ title, dateStr, start: '12:15' }, data)[0].booking.label;
+  assert.equal(label('2027-01-03'), 'NVRC class page');
+  assert.equal(label('2027-01-10'), 'NVRC online booking');
 });
 
 test('every match points at an offer, and offers are complete', () => {
@@ -65,7 +62,7 @@ test('every activity on the calendar says price, how to join and booking', () =>
   let seen = 0;
   for (let d = new Date(2026, 11, 1); d <= new Date(2027, 2, 31); d.setDate(d.getDate() + 1)) {
     for (const activity of getEventsForDate(d, ctx)) {
-      for (const i of joinInfo(activity, join, sessionBookingUrls(read('sources')))) {
+      for (const i of joinInfo(activity, join)) {
         assert.ok(i.price && i.type && (i.booking || i.bookingMissing), activity.title);
       }
       seen++;
