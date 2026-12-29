@@ -11,6 +11,9 @@ const RULE_EXCEPTIONS = /*__RULE_EXCEPTIONS__*/{};
 /* Date the data was last checked, injected by the build (data/events.json). */
 const DATA_UPDATED = "__UPDATED__";
 /*__CALENDAR__*/
+/* Published accessibility details per venue (data/venues.json). */
+const VENUES = /*__VENUES__*/{ checked: "", sources: {}, general: { support: [], programs: [] }, venues: [] };
+/*__VENUES_LIB__*/
 /* Source pages behind each day-view item's title link. Gym sessions link to
    NVRC's own program page for that exact session where NVRC publishes one;
    the rest link to the North Shore toddler listings page, which lists every
@@ -297,6 +300,13 @@ function tlKindClass(kind){
   if(k.indexOf("library")>-1||k.indexOf("holiday")>-1) return "tl-lib";
   return "tl-misc";
 }
+function adaptiveTagHTML(title){
+  return isAdaptiveTitle(title) ? '<span class="tag tag-reg">Adaptive / accessible</span>' : '';
+}
+function venueLinkHTML(e){
+  const v=venueFor(e, VENUES.venues);
+  return v ? `<a class="venue-link" href="#venue-${escapeHtml(v.id)}">Accessibility: ${escapeHtml(v.name)}</a>` : '<span class="venue-link">Accessibility: unknown</span>';
+}
 function renderDayDetail(){
   const el=document.getElementById("dayDetail"); if(!el) return;
   const d=parseDateStr(selectedDateStr);
@@ -353,6 +363,7 @@ function renderDayDetail(){
       <div class="tl-ev-main">
         <span class="tl-ev-time">${escapeHtml(e.timeLabel || fmtRange(e))}</span>
         ${safe?`<a class="tl-ev-title" href="${escapeHtml(safe)}" target="_blank" rel="noopener" title="Open the page about this activity">${escapeHtml(e.title)} ↗</a>`:`<span class="tl-ev-title">${escapeHtml(e.title)}</span>`}
+        ${adaptiveTagHTML(e.title)}
         ${showVenue?`<span class="tl-ev-venue">${escapeHtml(e.kind)} • ${escapeHtml(e.venue)}</span>`:`<span class="tl-ev-venue">${escapeHtml(e.kind)}</span>`}
       </div>
       <button type="button" class="pick-btn ${picked?'picked':''}" data-pick-id="${escapeHtml(e.id)}" aria-pressed="${picked}" aria-label="${picked?'Remove':'Pick'} ${escapeHtml(e.title)}">${picked?'✓':'+ Pick'}</button>
@@ -363,7 +374,7 @@ function renderDayDetail(){
   const listRows=evs.map(e=>{
     const picked=isPicked(e.id);
     const safe = safeUrl(e.url);
-    return `<div class="ev-item ${picked?'picked':''}"><div class="up-info"><strong>${safe?`<a href="${escapeHtml(safe)}" target="_blank" rel="noopener">${escapeHtml(e.title)}</a>`:escapeHtml(e.title)} ${ageTagHTML(e)}</strong><span>${escapeHtml(e.kind)}${e.source&&SOURCE_LABELS[e.source]?` • ${SOURCE_LABELS[e.source]}`:""} • ${escapeHtml(e.timeLabel||fmtRange(e))} • ${escapeHtml(e.venue)}</span></div><button type="button" class="pick-btn ${picked?'picked':''}" data-pick-id="${escapeHtml(e.id)}" aria-pressed="${picked}" aria-label="${picked?'Remove':'Pick'} ${escapeHtml(e.title)}">${picked?'✓ Picked':'+ Pick'}</button></div>`;
+    return `<div class="ev-item ${picked?'picked':''}"><div class="up-info"><strong>${safe?`<a href="${escapeHtml(safe)}" target="_blank" rel="noopener">${escapeHtml(e.title)}</a>`:escapeHtml(e.title)} ${ageTagHTML(e)} ${adaptiveTagHTML(e.title)}</strong><span>${escapeHtml(e.kind)}${e.source&&SOURCE_LABELS[e.source]?` • ${SOURCE_LABELS[e.source]}`:""} • ${escapeHtml(e.timeLabel||fmtRange(e))} • ${escapeHtml(e.venue)}</span>${venueLinkHTML(e)}</div><button type="button" class="pick-btn ${picked?'picked':''}" data-pick-id="${escapeHtml(e.id)}" aria-pressed="${picked}" aria-label="${picked?'Remove':'Pick'} ${escapeHtml(e.title)}">${picked?'✓ Picked':'+ Pick'}</button></div>`;
   }).join("");
 
   el.innerHTML=`<div class="day-detail-head"><div class="day-title"><h3>${label}</h3><button type="button" class="day-link-btn" id="copyDayLink" aria-label="Copy link to ${label}">🔗</button></div><span class="badge">${evs.length} thing${evs.length>1?"s":""} on</span></div>
@@ -558,7 +569,29 @@ function renderSignups(){
   section.classList.toggle('hidden', !items.length && !noticeLive);
 }
 
+/* The venue cards do not depend on the filters, so they render once and keep
+   whatever the visitor has opened. A link to #venue-<id> opens that card. */
+function openLinkedVenue(){
+  const card = location.hash.startsWith('#venue-') && document.getElementById(location.hash.slice(1));
+  if (!card) return;
+  card.open = true;
+  card.scrollIntoView({ block: 'start' });
+}
+function renderVenues(){
+  const list = document.getElementById('venueList');
+  if (!list) return;
+  list.innerHTML = venuesHtml(VENUES, escapeHtml);
+  document.getElementById('venuesChecked').textContent = VENUES.checked;
+  window.addEventListener('hashchange', openLinkedVenue);
+  // A second tap on the same link does not change the hash.
+  document.addEventListener('click', (ev) => {
+    if (ev.target.closest('a.venue-link')) setTimeout(openLinkedVenue, 0);
+  });
+  openLinkedVenue();
+}
+
 render();
+renderVenues();
 
 // A ?day= deep link opens on that day's calendar and day detail, so jump
 // straight to it instead of landing at the top of the page.
