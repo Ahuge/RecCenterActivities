@@ -123,7 +123,8 @@ export async function fetchCamps(request, { widgetId, calendars }) {
   return [...camps.values()].sort((a, b) => a.dates[0].localeCompare(b.dates[0]) || a.title.localeCompare(b.title) || a.id.localeCompare(b.id));
 }
 
-export async function fetchDropIns(request, { widgetId, calendars }) {
+// `parse` reads one row; scripts/skating.mjs brings its own.
+export async function fetchDropIns(request, { widgetId, calendars }, parse = parseDropIn) {
   const found = new Map();
   for (const calendarId of calendars) {
     const post = await openCalendar(request, 'Classes', widgetId, calendarId);
@@ -132,7 +133,7 @@ export async function fetchDropIns(request, { widgetId, calendars }) {
       if (page === MAX_PAGES) throw new Error('classes list did not end');
       const reply = await post('BookMe4BookingPagesV2/ClassesV2', { page: String(page), ...(after && { after }) });
       for (const row of list(reply.classes, 'classes')) {
-        const s = parseDropIn(row, widgetId);
+        const s = parse(row, widgetId);
         // The same session is sometimes listed twice under two ids.
         const key = s && `${s.date}|${s.start}|${s.title}`;
         if (s && !found.has(key)) found.set(key, s);
