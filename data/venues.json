@@ -1,0 +1,613 @@
+{
+  "checked": "2026-12-29",
+  "sources": {
+    "nvrc-chart": {
+      "title": "NVRC facility accessibility chart",
+      "url": "https://www.nvrc.ca/facilities-fields/accessibility"
+    },
+    "nvrc-support": {
+      "title": "NVRC Access Services",
+      "url": "https://www.nvrc.ca/about-us/access-inclusion"
+    },
+    "nvrc-health": {
+      "title": "NVRC health management and rehabilitation",
+      "url": "https://www.nvrc.ca/programs-memberships/fitness-memberships-fees/health-management-rehabilitation"
+    },
+    "nvrc-accessible-swim": {
+      "title": "NVRC program page: Accessible Public Swim",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/2-accessible-public-swim-harry-jerome-leisure-pool-tuesday-1200"
+    },
+    "loc-delbrook": {
+      "title": "NVRC Delbrook location page",
+      "url": "https://www.nvrc.ca/facilities-fields/locations-hours/community-recreation-centres/delbrook-community-recreation-centre"
+    },
+    "loc-harry-jerome": {
+      "title": "NVRC Harry Jerome location page",
+      "url": "https://www.nvrc.ca/facilities-fields/locations-hours/community-recreation-centres/harry-jerome-community-recreation-0"
+    },
+    "loc-karen-magnussen": {
+      "title": "NVRC Karen Magnussen location page",
+      "url": "https://www.nvrc.ca/facilities-fields/locations-hours/community-recreation-centres/karen-magnussen-community-recreation"
+    },
+    "loc-ron-andrews": {
+      "title": "NVRC Ron Andrews location page",
+      "url": "https://www.nvrc.ca/facilities-fields/locations-hours/community-recreation-centres/ron-andrews-community-recreation"
+    },
+    "nvcl": {
+      "title": "North Vancouver City Library accessibility",
+      "url": "https://www.nvcl.ca/accessibility"
+    },
+    "nvdpl": {
+      "title": "District Public Library accessibility",
+      "url": "https://www.nvdpl.ca/accessibility"
+    },
+    "monova": {
+      "title": "MONOVA: plan your visit",
+      "url": "https://monova.ca/visit/"
+    }
+  },
+  "general": {
+    "support": [
+      {
+        "text": "NVRC welcomes and encourages support workers and caregivers. Support people are provided entry at no cost based on the information outlined below.",
+        "source": "nvrc-support"
+      }
+    ],
+    "programs": [
+      {
+        "name": "Aquafit Adapted",
+        "source": "nvrc-health"
+      },
+      {
+        "name": "Specialty Aquatic Rehabilitation",
+        "source": "nvrc-health"
+      }
+    ]
+  },
+  "venues": [
+    {
+      "id": "delbrook",
+      "name": "Delbrook Community Recreation Centre",
+      "match": [
+        "Delbrook"
+      ],
+      "access": [
+        {
+          "text": "Accessible parking stalls in the underground parking near the elevators.",
+          "source": "nvrc-chart"
+        },
+        {
+          "text": "Elevator access to all floors.",
+          "source": "nvrc-chart"
+        },
+        {
+          "text": "The main entrance is wheelchair accessible with a 15-minute drop-off zone on the south side of Queens Road.",
+          "source": "nvrc-chart"
+        },
+        {
+          "text": "Wheelchair accessible washrooms.",
+          "source": "nvrc-chart"
+        },
+        {
+          "text": "Aquatic wheelchair lift for the main pool: Out of order, awaiting repair. Walk-in entry for the leisure pool. Aquatic wheelchairs available.",
+          "source": "nvrc-chart"
+        }
+      ],
+      "changeRooms": [
+        {
+          "text": "Several accessible change rooms and showers including universal change rooms. One lift equipped change room with an adult-sized change table and slings available for loan.",
+          "source": "nvrc-chart"
+        }
+      ],
+      "other": [
+        {
+          "text": "Braille labels on room name signs.",
+          "source": "nvrc-chart"
+        },
+        {
+          "text": "Audio enhancement technology for people experiencing hearing loss in the multi-purpose/seniors space.",
+          "source": "nvrc-chart"
+        },
+        {
+          "text": "Accessible fitness centre layout",
+          "source": "nvrc-chart"
+        },
+        {
+          "text": "Music free fitness centre time from 1-3pm daily.",
+          "source": "nvrc-chart"
+        }
+      ],
+      "programs": [
+        {
+          "name": "Swim Adapted Lessons 3-12yrs",
+          "source": "loc-delbrook"
+        }
+      ]
+    },
+    {
+      "id": "harry-jerome",
+      "name": "Harry Jerome Community Recreation Centre",
+      "match": [
+        "Harry Jerome"
+      ],
+      "access": [
+        {
+          "text": "Accessible designated parking spaces",
+          "source": "nvrc-chart"
+        },
+        {
+          "text": "The pools will provide a range of access types including beach entry, ramp entry, transfer edge and lift, including ramps into the leisure pool and family hot pool",
+          "source": "nvrc-chart"
+        }
+      ],
+      "changeRooms": [],
+      "other": [
+        {
+          "text": "Accessible washrooms, showers and change rooms",
+          "source": "nvrc-chart"
+        },
+        {
+          "text": "Intermittent and dispersed seating in lobby, corridors and viewing areas",
+          "source": "nvrc-chart"
+        },
+        {
+          "text": "A variety of accessible fitness equipment to accommodate users with a variety of mobility needs",
+          "source": "nvrc-chart"
+        }
+      ],
+      "programs": [
+        {
+          "name": "Swim Adapted Lessons 3-12yrs",
+          "source": "loc-harry-jerome"
+        },
+        {
+          "name": "Swim Adapted Lessons 3-6yrs",
+          "source": "loc-harry-jerome"
+        },
+        {
+          "name": "Skate Adapted School Age",
+          "source": "loc-harry-jerome"
+        },
+        {
+          "name": "Accessible Public Swim",
+          "source": "nvrc-accessible-swim"
+        }
+      ]
+    },
+    {
+      "id": "john-braithwaite",
+      "name": "John Braithwaite Community Centre",
+      "match": [
+        "John Braithwaite"
+      ],
+      "access": [
+        {
+          "text": "Loading zone and ramped sidewalk",
+          "source": "nvrc-chart"
+        },
+        {
+          "text": "Elevator to all floors with Braille signage and voice enunciator",
+          "source": "nvrc-chart"
+        },
+        {
+          "text": "Wheelchair accessible gymnasium & art studio",
+          "source": "nvrc-chart"
+        },
+        {
+          "text": "Accessible access to the fitness centre. For equipment specific information, please contact 604-983-6475",
+          "source": "nvrc-chart"
+        }
+      ],
+      "changeRooms": [],
+      "other": [
+        {
+          "text": "Accessible washroom and change room cubicles",
+          "source": "nvrc-chart"
+        },
+        {
+          "text": "Four rooms equipped with assisted hearing loops & receivers for people who have an appropriate hearing aid, plus four receivers for people without a hearing aid",
+          "source": "nvrc-chart"
+        }
+      ],
+      "programs": []
+    },
+    {
+      "id": "karen-magnussen",
+      "name": "Karen Magnussen Community Recreation Centre",
+      "match": [
+        "Karen Magnussen"
+      ],
+      "access": [
+        {
+          "text": "Aquatic wheelchairs and a water walker available for in-pool use",
+          "source": "nvrc-chart"
+        },
+        {
+          "text": "Therapy pool with wheelchair ramp kept at body temperature",
+          "source": "nvrc-chart"
+        },
+        {
+          "text": "Gradual depth entry into main pool",
+          "source": "nvrc-chart"
+        },
+        {
+          "text": "Wheelchair accessible arena and ice surface, with wheelchair sled designed to accommodate wheel widths ranging from 42-62cm",
+          "source": "nvrc-chart"
+        }
+      ],
+      "changeRooms": [
+        {
+          "text": "Two wheelchair accessible family changerooms",
+          "source": "nvrc-chart"
+        },
+        {
+          "text": "Personal transfer lift for transfer from chair to chair or for transfer use in the family changeroom",
+          "source": "nvrc-chart"
+        }
+      ],
+      "other": [
+        {
+          "text": "Accessible washroom and changeroom cubicles",
+          "source": "nvrc-chart"
+        },
+        {
+          "text": "Accessible weight room",
+          "source": "nvrc-chart"
+        },
+        {
+          "text": "Main pool kept at warmer temperature",
+          "source": "nvrc-chart"
+        }
+      ],
+      "programs": [
+        {
+          "name": "Swim Adapted Lessons 3-12yrs",
+          "source": "loc-karen-magnussen"
+        },
+        {
+          "name": "Swim Adapted Lessons 3-6yrs",
+          "source": "loc-karen-magnussen"
+        },
+        {
+          "name": "Skate Adapted School Age",
+          "source": "loc-karen-magnussen"
+        }
+      ]
+    },
+    {
+      "id": "lions-gate",
+      "name": "Lions Gate Community Recreation Centre",
+      "match": [
+        "Lions Gate"
+      ],
+      "access": [
+        {
+          "text": "Elevator access from the underground parking to the main and second floors",
+          "source": "nvrc-chart"
+        }
+      ],
+      "changeRooms": [],
+      "other": [
+        {
+          "text": "Accessible washrooms and change room",
+          "source": "nvrc-chart"
+        },
+        {
+          "text": "Portable hearing loops",
+          "source": "nvrc-chart"
+        },
+        {
+          "text": "Braille for room and way finding",
+          "source": "nvrc-chart"
+        }
+      ],
+      "programs": []
+    },
+    {
+      "id": "lynn-creek",
+      "name": "Lynn Creek Community Recreation Centre",
+      "match": [
+        "Lynn Creek"
+      ],
+      "access": [
+        {
+          "text": "Accessible parking stalls in underground parking, plus 3 accessible street parking spaces close to the entrance",
+          "source": "nvrc-chart"
+        },
+        {
+          "text": "Elevator access from the underground car park to all floors with Braille signage",
+          "source": "nvrc-chart"
+        },
+        {
+          "text": "Wheelchair accessible entrance and pathway",
+          "source": "nvrc-chart"
+        },
+        {
+          "text": "Step-free access and automatic doors for easy navigation",
+          "source": "nvrc-chart"
+        }
+      ],
+      "changeRooms": [],
+      "other": [
+        {
+          "text": "Accessible washrooms and showers",
+          "source": "nvrc-chart"
+        },
+        {
+          "text": "One lift equipped shower to transfer from chair to chair or for use of shower with an adult-sized change table",
+          "source": "nvrc-chart"
+        },
+        {
+          "text": "Braille for room and way finding",
+          "source": "nvrc-chart"
+        },
+        {
+          "text": "Portable hearing loops available at the front desk for enhanced audio access.",
+          "source": "nvrc-chart"
+        }
+      ],
+      "programs": []
+    },
+    {
+      "id": "parkgate-centre",
+      "name": "Parkgate Community Centre",
+      "match": [
+        "Parkgate"
+      ],
+      "access": [
+        {
+          "text": "Elevator to all floors with Braille signage",
+          "source": "nvrc-chart"
+        },
+        {
+          "text": "Wheelchair accessible weight room",
+          "source": "nvrc-chart"
+        },
+        {
+          "text": "Accessible access to the fitness centre. For equipment specific information, please call 604-983-6355",
+          "source": "nvrc-chart"
+        }
+      ],
+      "changeRooms": [],
+      "other": [
+        {
+          "text": "Audio Frequency Induction Loop System (AFILS) for hearing assistance",
+          "source": "nvrc-chart"
+        }
+      ],
+      "programs": []
+    },
+    {
+      "id": "ron-andrews",
+      "name": "Ron Andrews Community Recreation Centre",
+      "match": [
+        "Ron Andrews"
+      ],
+      "access": [
+        {
+          "text": "Water wheelchair available for access to steam room and dry sauna",
+          "source": "nvrc-chart"
+        },
+        {
+          "text": "Pool lift for water access (must have trunk control)",
+          "source": "nvrc-chart"
+        }
+      ],
+      "changeRooms": [],
+      "other": [
+        {
+          "text": "Accessible washroom / changeroom",
+          "source": "nvrc-chart"
+        }
+      ],
+      "programs": [
+        {
+          "name": "Swim Adapted Lessons 3-12yrs",
+          "source": "loc-ron-andrews"
+        },
+        {
+          "name": "Swim Adapted Lessons 12-18yrs",
+          "source": "loc-ron-andrews"
+        }
+      ]
+    },
+    {
+      "id": "lynn-valley-centre",
+      "name": "Lynn Valley Community Recreation Centre",
+      "match": [
+        "Lynn Valley Community",
+        "Lynn Valley"
+      ],
+      "access": [],
+      "changeRooms": [],
+      "other": [],
+      "programs": []
+    },
+    {
+      "id": "city-library",
+      "name": "North Vancouver City Library",
+      "match": [
+        "City Library"
+      ],
+      "access": [
+        {
+          "text": "The library's main entrance is wheelchair accessible.",
+          "source": "nvcl"
+        },
+        {
+          "text": "Public washrooms on the second and third floors can accommodate wheelchairs. The washroom on the first floor is accessible with a key. Please request the key at the Welcome Desk.",
+          "source": "nvcl"
+        },
+        {
+          "text": "The parkade has an elevator that brings you to the outdoor Plaza level, close to the library's main entrance.",
+          "source": "nvcl"
+        }
+      ],
+      "changeRooms": [],
+      "other": [],
+      "programs": [
+        {
+          "name": "Sensory-friendly hour, Sundays 9 to 10 a.m.",
+          "source": "nvcl"
+        }
+      ]
+    },
+    {
+      "id": "capilano-library",
+      "name": "Capilano Library",
+      "match": [
+        "Capilano Library"
+      ],
+      "access": [],
+      "changeRooms": [],
+      "other": [
+        {
+          "text": "Wheelchair accessible computer stations are available at all NVDPL locations.",
+          "source": "nvdpl"
+        },
+        {
+          "text": "Information desks are equipped with AuraLoop devices for hearing assistance. These devices are compatible with Auracast and T-Coil, and can also be used by picking up the attached earpiece.",
+          "source": "nvdpl"
+        },
+        {
+          "text": "Ask staff if you would like to borrow items such as headphones, sunglasses, fidgets and more from the sensory kits. Kits for adults and children are available for in-library use.",
+          "source": "nvdpl"
+        }
+      ],
+      "programs": []
+    },
+    {
+      "id": "lynn-valley-library",
+      "name": "Lynn Valley Library",
+      "match": [
+        "Lynn Valley Library"
+      ],
+      "access": [],
+      "changeRooms": [],
+      "other": [
+        {
+          "text": "Wheelchair accessible computer stations are available at all NVDPL locations.",
+          "source": "nvdpl"
+        },
+        {
+          "text": "Information desks are equipped with AuraLoop devices for hearing assistance. These devices are compatible with Auracast and T-Coil, and can also be used by picking up the attached earpiece.",
+          "source": "nvdpl"
+        },
+        {
+          "text": "Ask staff if you would like to borrow items such as headphones, sunglasses, fidgets and more from the sensory kits. Kits for adults and children are available for in-library use.",
+          "source": "nvdpl"
+        }
+      ],
+      "programs": []
+    },
+    {
+      "id": "parkgate-library",
+      "name": "Parkgate Library",
+      "match": [
+        "Parkgate Library"
+      ],
+      "access": [],
+      "changeRooms": [],
+      "other": [
+        {
+          "text": "Wheelchair accessible computer stations are available at all NVDPL locations.",
+          "source": "nvdpl"
+        },
+        {
+          "text": "Information desks are equipped with AuraLoop devices for hearing assistance. These devices are compatible with Auracast and T-Coil, and can also be used by picking up the attached earpiece.",
+          "source": "nvdpl"
+        },
+        {
+          "text": "Ask staff if you would like to borrow items such as headphones, sunglasses, fidgets and more from the sensory kits. Kits for adults and children are available for in-library use.",
+          "source": "nvdpl"
+        }
+      ],
+      "programs": []
+    },
+    {
+      "id": "monova",
+      "name": "MONOVA: Museum of North Vancouver",
+      "match": [
+        "MONOVA"
+      ],
+      "access": [
+        {
+          "text": "Wheelchair accessible, with wheelchair accessible washrooms and baby changing facilities. Assistance dogs are welcome.",
+          "source": "monova"
+        }
+      ],
+      "changeRooms": [],
+      "other": [],
+      "programs": []
+    },
+    {
+      "id": "thrive-maplewood",
+      "name": "Thrive Maplewood, 399 Seymour River Place",
+      "match": [
+        "Thrive Maplewood",
+        "399 Seymour River Place",
+        "Maplewood"
+      ],
+      "access": [],
+      "changeRooms": [],
+      "other": [],
+      "programs": []
+    },
+    {
+      "id": "thrive-hub",
+      "name": "Thrive Community Hub, 943 Marine Dr",
+      "match": [
+        "Thrive Community Hub"
+      ],
+      "access": [],
+      "changeRooms": [],
+      "other": [],
+      "programs": []
+    },
+    {
+      "id": "nsnh",
+      "name": "North Shore Neighbourhood House, 225 East 2nd St",
+      "match": [
+        "North Shore Neighbourhood House"
+      ],
+      "access": [],
+      "changeRooms": [],
+      "other": [],
+      "programs": []
+    },
+    {
+      "id": "seylynn-playgroup",
+      "name": "Lynnmour / Seylynn Playgroup",
+      "match": [
+        "Lynnmour / Seylynn"
+      ],
+      "access": [],
+      "changeRooms": [],
+      "other": [],
+      "programs": []
+    },
+    {
+      "id": "strongstart",
+      "name": "StrongStart school centres (SD44)",
+      "match": [
+        "StrongStart"
+      ],
+      "access": [],
+      "changeRooms": [],
+      "other": [],
+      "programs": []
+    },
+    {
+      "id": "grouse-shipyards",
+      "name": "Grouse Mountain and the Shipyards",
+      "match": [
+        "Grouse Mountain",
+        "Shipyards"
+      ],
+      "access": [],
+      "changeRooms": [],
+      "other": [],
+      "programs": []
+    }
+  ]
+}

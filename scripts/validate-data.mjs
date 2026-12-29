@@ -4,6 +4,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { VENUE_FIELDS, venueFor } from './venues.mjs';
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
@@ -15,6 +16,47 @@ function isRealDate(s) {
   const dt = new Date(y, m - 1, d);
   return dt.getFullYear() === y && dt.getMonth() === m - 1 && dt.getDate() === d;
 }
+
+// Venue accessibility (data/venues.json): every published item needs a source
+// link. An event at an unlisted venue only warns, because the scraper can add
+// one and a failed build would stop the daily update.
+function checkVenues(root, events, rules, err, warn) {
+  let data;
+  try { data = JSON.parse(readFileSync(join(root, 'data', 'venues.json'), 'utf8')); }
+  catch (e) { err('data/venues.json', `unreadable: ${e.message}`); return; }
+  if (!isRealDate(data.checked)) err('data/venues.json', `bad checked date ${data.checked}`);
+  for (const [id, s] of Object.entries(data.sources ?? {})) {
+    if (!s.title || !/^https:\/\//.test(s.url ?? '')) err(`data/venues.json sources.${id}`, 'needs a title and an https url');
+  }
+  const checkItems = (where, items) => {
+    if (!Array.isArray(items)) { err(where, 'must be an array (empty when unknown)'); return; }
+    for (const item of items) {
+      if (!(item.text || item.name)) err(where, 'item needs text or name');
+      if (!data.sources?.[item.source]) err(where, `unknown source ${JSON.stringify(item.source)}`);
+    }
+  };
+  checkItems('data/venues.json general.support', data.general?.support);
+  checkItems('data/venues.json general.programs', data.general?.programs);
+  const ids = new Set();
+  for (const [i, v] of (data.venues ?? []).entries()) {
+    const where = `data/venues.json venues[${i}] (${v.id ?? '?'})`;
+    if (!v.id || !v.name || !Array.isArray(v.match) || !v.match.length) err(where, 'missing id/name/match');
+    if (ids.has(v.id)) err(where, `duplicate id ${v.id}`);
+    ids.add(v.id);
+    for (const { key } of VENUE_FIELDS) checkItems(`${where} ${key}`, v[key]);
+  }
+  if (hasBadShape(data)) return;
+  const listed = [
+    ...(events.sessions ?? []).map((s) => ({ venue: s.full, title: s.centre })),
+    ...(events.swimSessions ?? []).map((s) => ({ venue: s.full, title: s.centre })),
+    ...(events.specialEvents ?? []),
+    ...rules,
+  ];
+  const unmatched = new Set(listed.filter((e) => !venueFor(e, data.venues)).map((e) => e.venue));
+  for (const venue of unmatched) warn('data/venues.json', `no venue entry for ${JSON.stringify(venue)}`);
+}
+
+const hasBadShape = (data) => !Array.isArray(data.venues) || data.venues.some((v) => !Array.isArray(v.match));
 
 export function validateData(root) {
   const errors = [];
@@ -142,6 +184,8 @@ export function validateData(root) {
       if (!Array.isArray(s.source) || s.source.some((x) => !KNOWN_SOURCES.has(x))) err(where, 'unknown source');
     }
   }
+
+  checkVenues(root, events, rules, err, warn);
 
   // Warnings, not errors: sessions without a source page fall back to momiga.
   // gymUrls is keyed "centre|day|start".

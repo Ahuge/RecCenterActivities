@@ -46,6 +46,11 @@ inject('/*__RULES_EVAL__*/', rulesEvalSrc);
 // page assembles in PAGE_EVENTS_CTX, so the tests can feed it fixtures.
 const calendarSrc = readFileSync(join(root, 'scripts', 'calendar.mjs'), 'utf8').replace(/^export /gm, '');
 inject('/*__CALENDAR__*/', calendarSrc);
+const venues = readJsonOrDefault(join(root, 'data', 'venues.json'), null);
+if (!venues) throw new Error('data/venues.json is missing');
+inject('/*__VENUES__*/{ checked: "", sources: {}, general: { support: [], programs: [] }, venues: [] }', safeJsonForScript(venues));
+const venuesSrc = readFileSync(join(root, 'scripts', 'venues.mjs'), 'utf8').replace(/^export /gm, '');
+inject('/*__VENUES_LIB__*/', venuesSrc);
 const ruleExceptions = readJsonOrDefault(join(root, 'data', 'rule-exceptions.json'), {});
 inject('/*__RULE_EXCEPTIONS__*/{}', safeJsonForScript(ruleExceptions));
 const highlights = readJsonOrDefault(join(root, 'data', 'highlights.json'), null);
