@@ -52,16 +52,6 @@ const parsers = {
     // The feed stops at 30 events, which can cut its last day short.
     applySeniors(ctx, check, found, { partialLastDay: listed.length >= 30 });
   },
-  async 'nvdpl-rss'(check) {
-    // The December post is a JS-rendered Wix page, so watch the RSS feed
-    // for a new post about next month instead.
-    const { text } = await fetchText('https://www.nvdpl.ca/blog-feed.xml');
-    const titles = [...text.matchAll(/<item>[\s\S]*?<title><!\[CDATA\[([^\]]+)\]\]><\/title>/g)].map((m) => m[1]);
-    check.parsed = { latestPosts: titles.slice(0, 5) };
-    const nextMonth = nextMonthName(today);
-    const post = titles.find((t) => new RegExp(nextMonth, 'i').test(t));
-    if (post) changes.push(`NVDPL: new post "${post}" — review for new Baby Social / Babytime / Family Funtime dates`);
-  },
 };
 
 export default {
