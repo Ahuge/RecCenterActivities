@@ -133,14 +133,15 @@ The scraper (`scripts/scrape.mjs`) does not read `robots.txt`.
 - **Terms not read**: the home page and guessed terms addresses returned
   HTTP 403.
 - robots.txt: `User-agent: *` allows the camp page. It blocks named AI training
-  and SEO crawlers from the whole site.
+  crawlers, and some SEO crawlers, from the whole site; other SEO crawlers from
+  the camp and provider pages.
 
 ### vancouversnorthshore.com
 
 - Third-party tourism site, linked for one holiday event.
 - No terms of use page found. The
-  [disclaimer](https://www.vancouversnorthshore.com/about-us/disclaimer/) says
-  text "may be copied provided that it is copied accurately or in its entirely
+  [privacy policy](https://www.vancouversnorthshore.com/about-us/privacy-policy/),
+  under "Copying Information", says text "may be copied provided that it is copied accurately or in its entirely
   and credit is given to the source"; photos are restricted.
 - robots.txt: disallows WordPress admin and one plugin file.
 
