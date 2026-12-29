@@ -3,10 +3,37 @@
 Checked **December 29, 2026** from an agent pod, by reading each host's
 `robots.txt` and the terms and policy pages linked from its home page (plus
 guesses such as `/terms` and `/disclaimer`). This records what was published.
-It is not legal advice, and **no decision has been made**: a person decides what
-to do about the restrictions below and whether to ask permission.
+It is not legal advice.
 
 "No terms found" means none turned up in those places. It is not permission.
+
+## Decision (Alex, December 29, 2026)
+
+- **Honour requests about *how* to fetch**, such as crawl delays and rate limits.
+- **Keep fetching sources whose terms or robots.txt disallow scraping**
+  (ScoutMySpot, sd44.ca).
+
+The decision is about fetching. It does not settle the reuse limits below or
+whether to ask any source for permission.
+
+## What the scraper does for every host
+
+`scripts/scrape.mjs`, through `scripts/lib/utils.mjs`:
+
+- Reads `robots.txt` once per run and waits the `Crawl-delay` between requests
+  to that host, the `robots.txt` request included. Without one, it has at most
+  4 requests to a host in flight. If `robots.txt` cannot be read, no delay is
+  applied and the run log says so.
+- Logs a `Disallow` that covers a fetched page once per host per run, as a
+  known, accepted restriction, and fetches the page.
+- On HTTP 429 or 503 waits for `Retry-After` before retrying (at most two
+  retries).
+- If a `Retry-After` or `Crawl-delay` asks for more than 60 seconds, sends that
+  host nothing more in that run; its sources are recorded as errors.
+- Sends `ParentParticipationGymTimes/1.0
+  (+https://github.com/Ahuge/RecCenterActivities)` as its User-Agent.
+
+It does not act on terms of use or on `Content-Signal`.
 
 ## Restrictions on automated collection or reuse
 
@@ -16,15 +43,13 @@ to do about the restrictions below and whether to ask permission.
 | sd44.ca | **robots.txt disallows all paths** for crawlers it does not name | StrongStart page fetched daily |
 | nvrc.ca (and, unconfirmed, nvrc.perfectmind.com) | Terms limit use of material to personal, non-commercial use (reuse limit; automation is not mentioned) | Main source of times, fetched daily and republished |
 | westvanlibrary.ca | Answers automated requests with HTTP 403 (bot challenge); robots.txt allows the home page | Fetched daily, always blocked |
-| parkgatesociety.ca | `Crawl-delay: 10`, which the scraper does not apply | Two pages fetched daily, possibly at the same time |
-
-The scraper (`scripts/scrape.mjs`) does not read `robots.txt`.
+| parkgatesociety.ca | `Crawl-delay: 10`, which the scraper honours | Two pages fetched daily, 10 seconds apart |
 
 The daily run also reads price and booking details (`data/join.json`) from
 pages on nvrc.ca, sd44.ca, familyservices.bc.ca, parkgatesociety.ca,
 nsnh.bc.ca, capservices.ca, nvcl.ca and nvdpl.ca. Pages it already fetched for
-times are reused; the others are extra requests. The one extra Parkgate request
-waits 10 seconds first.
+times are reused; the others are extra requests, spaced by each host's
+`Crawl-delay` like the rest.
 
 ## Per source
 
@@ -40,18 +65,22 @@ waits 10 seconds first.
   information is accurate or current).
 - robots.txt: `User-agent: *` disallows admin, search, user and Drupal system
   paths. The program and drop-in schedule pages used here are not disallowed.
+- Scraper: fetches the program, drop-in schedule and accessibility pages daily;
+  no crawl delay is asked.
 
 ### nvrc.perfectmind.com
 
 - NVRC's booking system. No terms link found on the class page or the landing
   page. Whether NVRC's terms or the software vendor's apply is not confirmed.
 - robots.txt: none (HTTP 404).
+- Scraper: fetches the wired class pages daily, at most 4 at a time.
 
 ### swimscout.ca
 
 - Third-party listing, not run by any city or pool. No terms found; only a
   [privacy page](https://swimscout.ca/privacy/).
 - robots.txt: `User-agent: *`, `Allow: /`.
+- Scraper: fetches one pool page daily.
 
 ### scoutmyspot.com
 
@@ -61,6 +90,8 @@ waits 10 seconds first.
   without permission".
 - robots.txt: allows the listing page used here (account and checkout paths are
   disallowed). The terms still forbid scraping.
+- Scraper: fetches the one listing page daily despite the terms (decision
+  above). The disallow log does not mention it, since robots.txt allows it.
 
 ### sd44.ca
 
@@ -68,12 +99,16 @@ waits 10 seconds first.
   School District".
 - robots.txt: names googlebot, bingbot, msnbot, duckduckbot and its own site
   search spider; everyone else gets `User-agent: *`, `Disallow: /`.
+- Scraper: fetches the StrongStart page daily despite the disallow (decision
+  above) and logs it. The `Crawl-delay: 2` for named search engines does not
+  apply to this scraper.
 
 ### familyservices.bc.ca
 
 - No website terms found; only a
   [privacy policy](https://www.familyservices.bc.ca/privacy-policy/).
 - robots.txt: disallows one plugin file; the calendar is allowed.
+- Scraper: fetches the calendar daily.
 
 ### parkgatesociety.ca
 
@@ -81,6 +116,8 @@ waits 10 seconds first.
   [privacy policy](https://parkgatesociety.ca/privacy-policy/).
 - robots.txt: `User-agent: *`, `Crawl-delay: 10`, disallows `/_mm/`, `/_notes/`,
   `/_baks/`, `/MMWIP/`. The pages used here are allowed.
+- Scraper: fetches the program page and guide PDF daily, one at a time and 10
+  seconds apart.
 
 ### nvdpl.ca
 
@@ -89,6 +126,7 @@ waits 10 seconds first.
   documents themselves were not read).
 - robots.txt: `Content-Signal: search=yes, ai-input=yes`, `Allow: /`,
   disallows `*?lightbox=`.
+- Scraper: fetches the December post and the RSS feed daily.
 
 ### nvcl.ca
 
@@ -97,18 +135,22 @@ waits 10 seconds first.
   out.
 - robots.txt: Drupal defaults (admin, search, user and system paths). `/events/`
   is allowed.
+- Scraper: fetches the storytime and accessibility pages daily.
 
 ### westvanlibrary.ca
 
 - **Terms not read**: the home page and every guessed terms address returned
   HTTP 403 (bot challenge).
 - robots.txt: disallows `/wp-admin/` only.
+- Scraper: requests the home page once a day. The 403 is final, so it is not
+  retried.
 
 ### nsnh.bc.ca
 
 - No website terms found.
 - robots.txt: disallows WordPress admin, shop logs and add-to-cart links. The
   pages and PDF used here are allowed.
+- Scraper: fetches the family-programs page and flyer PDF daily.
 
 ### capservices.ca
 
@@ -118,6 +160,8 @@ waits 10 seconds first.
 - robots.txt: `User-agent: *`, nothing disallowed.
 - The daily run has been redirected to google.com (see the README), which the
   scraper records as blocked. This check was not redirected.
+- Scraper: fetches the family page daily; a redirect to google.com is recorded
+  as blocked and not followed.
 
 ### unitedstrangerscoffee.com
 
@@ -125,6 +169,7 @@ waits 10 seconds first.
 - robots.txt: Squarespace defaults. One group covers `*` and a list of AI and
   other crawlers; it disallows `/config`, `/search`, `/account`, `/api/` and
   some query strings. The events page is allowed.
+- Scraper: fetches the events page daily.
 
 ## Linked to but not fetched
 

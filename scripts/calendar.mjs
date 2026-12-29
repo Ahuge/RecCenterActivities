@@ -6,7 +6,10 @@
 // getEventsForDate takes its data as a context object so the tests can
 // feed it small fixtures instead of the whole data set:
 //   { sessions, swimSessions, specialEvents, specialUrls, standingRules,
-//     ruleExceptions, gymUrls, gymFallbackUrl, swimUrl, register, ruleApplies }
+//     ruleExceptions, gymUrls, gymFallbackUrl, swimUrl, register, ruleApplies,
+//     notices, noticeApplies }
+// Activities that are cancelled, closed or missing from the source schedule
+// are returned with a `state` (and are not running), not dropped.
 
 export function dateStrOf(d) {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -19,9 +22,19 @@ export function sessionEndOn(s, ds) {
   return (s.endOverrides?.[ds]) || s.end;
 }
 
-function ruleOff(ruleExceptions, id, ds) {
+function ruleState(ruleExceptions, id, ds) {
   const e = ruleExceptions[id];
-  return !!(e?.off && e.off.indexOf(ds) > -1);
+  if (e?.cancelled?.includes(ds)) return 'cancelled';
+  return e?.off?.includes(ds) ? 'unlisted' : undefined;
+}
+
+// Which source record dates a one-off event (scripts/freshness.mjs).
+function specialSource(e, url) {
+  if (e.sourceId) return e.sourceId;
+  if (e.source === 'capilano') return 'capilano-family';
+  if (e.source === 'thrive') return 'thrive-calendar';
+  if (e.source === 'nsnh') return 'nsnh-family';
+  return url.includes('nvdpl.ca/post/december') ? 'nvdpl-december' : undefined;
 }
 
 function gymUrl(ctx, s) {
@@ -34,9 +47,11 @@ export function getEventsForDate(date, ctx) {
   // Gym playtime (weekly, with the verified per-date exceptions on each session)
   if (!closedDay) {
     ctx.sessions.filter((s) => s.day === dow).forEach((s) => {
-      const effEnd = sessionEndOn(s, ds);
-      if (!effEnd) return;
-      out.push({ dateStr: ds, title: `${s.centre} — ${s.label}`, venue: s.full, start: s.start, end: effEnd, ages: s.ages, adultParticipates: s.adultParticipates, kind: 'Gym playtime', source: 'nvrc', url: gymUrl(ctx, s) });
+      // `only` sessions were never scheduled off their dates; a skipped date
+      // is a usual week the source no longer lists.
+      if (s.only && !s.only.includes(ds)) return;
+      const state = s.skip?.includes(ds) ? 'unlisted' : undefined;
+      out.push({ dateStr: ds, title: `${s.centre} — ${s.label}`, venue: s.full, start: s.start, end: s.endOverrides?.[ds] || s.end, ages: s.ages, adultParticipates: s.adultParticipates, kind: 'Gym playtime', source: 'nvrc', url: gymUrl(ctx, s), centre: s.centre, label: s.label, sourceId: `nvrc-${s.centre}-${s.day}-${s.start}`, auto: true, state });
     });
   }
   // Pool swims. A swim session is either weekly (day) or dated (dates).
@@ -50,19 +65,24 @@ export function getEventsForDate(date, ctx) {
     }).forEach((s) => {
       const centre = s.centre || 'Karen Magnussen';
       const full = s.full || 'Karen Magnussen Community Recreation Centre';
-      out.push({ dateStr: ds, title: `${centre} Pool — ${s.label}`, venue: `${full} · Pool${s.note ? ` · ${s.note}` : ''}`, start: s.start, end: s.end, ages: s.ages, adultParticipates: s.adultParticipates, kind: 'Pool swim', source: 'nvrc', url: s.url || ctx.swimUrl });
+      out.push({ dateStr: ds, title: `${centre} Pool — ${s.label}`, venue: `${full} · Pool${s.note ? ` · ${s.note}` : ''}`, start: s.start, end: s.end, ages: s.ages, adultParticipates: s.adultParticipates, kind: 'Pool swim', source: 'nvrc', url: s.url || ctx.swimUrl, centre, label: s.label, sourceId: centre === 'Harry Jerome' ? 'nvrc-harry-jerome-swims' : 'nvrc-karen-magnussen-swims', auto: centre === 'Harry Jerome' && !!s.dates, state: s.cancelled ? 'cancelled' : undefined });
     });
   }
   // Standing weekly rules from data/standing-rules.json (shared with the
   // scraper). Rule exceptions from the daily scrape hide a rule on a date
   // the live calendar does not list.
   for (const rule of ctx.standingRules) {
-    if (ctx.ruleApplies(rule, ds) && !ruleOff(ctx.ruleExceptions, rule.id, ds)) {
-      out.push({ dateStr: ds, title: rule.title, venue: rule.venue, start: rule.start, end: rule.end, timeLabel: rule.timeLabel, ages: rule.ages, adultParticipates: rule.adultParticipates, kind: rule.kind, source: rule.source, url: rule.url });
+    if (ctx.ruleApplies(rule, ds)) {
+      out.push({ dateStr: ds, title: rule.title, venue: rule.venue, start: rule.start, end: rule.end, timeLabel: rule.timeLabel, unclearTimes: !!rule.timeLabel, ages: rule.ages, adultParticipates: rule.adultParticipates, kind: rule.kind, source: rule.source, url: rule.url, ruleId: rule.id, sourceId: rule.sourceId, auto: !!rule.autoChecked, state: ruleState(ctx.ruleExceptions, rule.id, ds) });
     }
   }
   for (const e of ctx.specialEvents.filter((e) => e.date === ds)) {
-    out.push({ dateStr: ds, title: e.title, venue: e.venue, start: e.start, end: e.end, ages: e.ages, adultParticipates: e.adultParticipates, kind: e.kind, source: e.source || 'other', url: ctx.specialUrls[e.title] || '' });
+    out.push({ dateStr: ds, title: e.title, venue: e.venue, start: e.start, end: e.end, ages: e.ages, adultParticipates: e.adultParticipates, kind: e.kind, source: e.source || 'other', url: ctx.specialUrls[e.title] || '', sourceId: specialSource(e, ctx.specialUrls[e.title] || ''), auto: e.source === 'capilano', state: e.cancelled ? 'cancelled' : undefined });
+  }
+  const inForce = (ctx.notices ?? []).filter((n) => ds >= n.from && ds <= n.to);
+  for (const ev of out) {
+    const notice = inForce.find((n) => ctx.noticeApplies(n, ev));
+    if (notice) ev.state = notice.type;
   }
   return out.map(ctx.register).sort((a, b) => (a.start || '99').localeCompare(b.start || '99'));
 }
@@ -92,4 +112,25 @@ export function layoutTimeline(items) {
   });
   flush();
   return sorted;
+}
+
+/* The day a key press moves to in the calendar grid (the ARIA grid pattern),
+   or null when the key isn't one of the grid's. */
+export function calendarKeyTarget(ds, key) {
+  const [y, m, day] = ds.split('-').map(Number);
+  const dow = new Date(y, m - 1, day).getDay();
+  const days = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7, Home: -dow, End: 6 - dow }[key];
+  if (days !== undefined) return dateStrOf(new Date(y, m - 1, day + days));
+  const months = { PageUp: -1, PageDown: 1 }[key];
+  if (months === undefined) return null;
+  // Jan 31 + one month is the last day of February, not early March.
+  const lastDay = new Date(y, m + months, 0).getDate();
+  return dateStrOf(new Date(y, m - 1 + months, Math.min(day, lastDay)));
+}
+
+/* Pixels per hour for the day timeline: at least basePx, tall enough that
+   every block fits its measured content, and never above maxPx. */
+export function fitHourPx(blocks, basePx, maxPx) {
+  const needed = blocks.map((b) => ((b.height + 4) * 60) / b.minutes);
+  return Math.min(Math.max(basePx, maxPx), Math.ceil(Math.max(basePx, ...needed)));
 }

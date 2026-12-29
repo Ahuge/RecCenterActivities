@@ -1,6 +1,8 @@
 // Pure parsers for the gym-times scraper, kept free of I/O so they can be
 // tested (scripts/scrape.test.mjs). Every function that resolves a
 // month/day to a year takes `today` (a Date) explicitly.
+import { CANCELLED_RE } from './freshness.mjs';
+
 export const MONTHS = { January: 0, February: 1, March: 2, April: 3, May: 4, June: 5, July: 6, August: 7, September: 8, October: 9, November: 10, December: 11 };
 
 export const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -84,20 +86,24 @@ export function parseThrive(plain, today) {
     blocks.push({ date: ds, body, empty: /^\s*No Events/.test(body) });
   }
   const programs = { pancakes: [], learningTogether: [], babyBasics: [] };
+  const cancelled = { pancakes: [], learningTogether: [], babyBasics: [] };
   for (const b of blocks) {
     if (b.empty) continue;
     const entries = [...b.body.matchAll(/(\d{1,2}:\d{2}\s*[ap]m)\s*-\s*(\d{1,2}:\d{2}\s*[ap]m)\s+([^0-9]+?)(?=\d{1,2}:\d{2}\s*[ap]m|$)/gi)]
       .map((e) => ({ start: e[1].trim(), title: e[3].trim() }));
     for (const { start, title } of entries) {
-      if (/Pancakes/.test(title)) programs.pancakes.push(b.date);
-      else if (/Learning Together Through Play/.test(title) && /Maplewood/.test(title) && /Morning/.test(title)) programs.learningTogether.push(b.date);
+      // An entry published as cancelled is not a session that runs.
+      const into = CANCELLED_RE.test(title) ? cancelled : programs;
+      if (/Pancakes/.test(title)) into.pancakes.push(b.date);
+      else if (/Learning Together Through Play/.test(title) && /Maplewood/.test(title) && /Morning/.test(title)) into.learningTogether.push(b.date);
       // Baby Basics runs twice some Thursdays (morning + afternoon); the
       // page's standing entry is the 1:00-2:30 afternoon session.
-      else if (/Baby Basics/.test(title) && /Maplewood/.test(title) && (/Afternoon/.test(title) || /^1:00 pm/.test(start))) programs.babyBasics.push(b.date);
+      else if (/Baby Basics/.test(title) && /Maplewood/.test(title) && (/Afternoon/.test(title) || /^1:00 pm/.test(start))) into.babyBasics.push(b.date);
     }
   }
   for (const k of Object.keys(programs)) programs[k] = [...new Set(programs[k])].sort();
-  return { blocks, programs };
+  for (const k of Object.keys(cancelled)) cancelled[k] = [...new Set(cancelled[k])].sort();
+  return { blocks, programs, cancelled };
 }
 
 // Capilano: the Tribe calendar lists "December 7 @ 10:30 am - 12:00 pm" then
@@ -192,6 +198,7 @@ export function parseHarryJeromeSwims(html) {
       label,
       facility,
       url: e.url ? new URL(e.url, 'https://www.nvrc.ca').href : null,
+      ...(CANCELLED_RE.test(e.title) && { cancelled: true }),
     });
   }
   sessions.sort((a, b) => a.date.localeCompare(b.date) || a.start.localeCompare(b.start));

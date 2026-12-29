@@ -2,7 +2,7 @@
 // (or: npm run validate). build.mjs runs it before building, and CI runs it
 // on every push. Errors exit non-zero; warnings are printed but pass.
 import { readdirSync, readFileSync } from 'node:fs';
-import { dirname, join as joinPath } from 'node:path';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { joinOfferIds } from './join.mjs';
 import { VENUE_FIELDS, venueFor } from './venues.mjs';
@@ -23,7 +23,7 @@ function isRealDate(s) {
 // one and a failed build would stop the daily update.
 function checkVenues(root, events, rules, err, warn) {
   let data;
-  try { data = JSON.parse(readFileSync(joinPath(root, 'data', 'venues.json'), 'utf8')); }
+  try { data = JSON.parse(readFileSync(join(root, 'data', 'venues.json'), 'utf8')); }
   catch (e) { err('data/venues.json', `unreadable: ${e.message}`); return; }
   if (!isRealDate(data.checked)) err('data/venues.json', `bad checked date ${data.checked}`);
   for (const [id, s] of Object.entries(data.sources ?? {})) {
@@ -66,11 +66,11 @@ export function validateData(root) {
   const warn = (where, msg) => warnings.push(`${where}: ${msg}`);
 
   let sources, events, exceptions = {};
-  try { sources = JSON.parse(readFileSync(joinPath(root, 'data', 'sources.json'), 'utf8')); }
+  try { sources = JSON.parse(readFileSync(join(root, 'data', 'sources.json'), 'utf8')); }
   catch (e) { err('data/sources.json', `unreadable: ${e.message}`); return { errors, warnings }; }
-  try { events = JSON.parse(readFileSync(joinPath(root, 'data', 'events.json'), 'utf8')); }
+  try { events = JSON.parse(readFileSync(join(root, 'data', 'events.json'), 'utf8')); }
   catch (e) { err('data/events.json', `unreadable: ${e.message}`); return { errors, warnings }; }
-  try { exceptions = JSON.parse(readFileSync(joinPath(root, 'data', 'rule-exceptions.json'), 'utf8')); }
+  try { exceptions = JSON.parse(readFileSync(join(root, 'data', 'rule-exceptions.json'), 'utf8')); }
   catch (e) { if (e.code !== 'ENOENT') err('data/rule-exceptions.json', `unreadable: ${e.message}`); }
 
   // NVRC registry and sessions must match by (centre, day, start).
@@ -138,12 +138,13 @@ export function validateData(root) {
   }
   for (const [id, ex] of Object.entries(exceptions)) {
     checkDates(`data/rule-exceptions.json ${id}`, ex.off);
+    checkDates(`data/rule-exceptions.json ${id}`, ex.cancelled);
     if (typeof ex.coverage !== 'string') err(`data/rule-exceptions.json ${id}`, 'missing coverage string');
   }
 
   // Standing rules: ids unique, fields present, dates/times valid.
   let rules = [];
-  try { rules = JSON.parse(readFileSync(joinPath(root, 'data', 'standing-rules.json'), 'utf8')).rules ?? []; }
+  try { rules = JSON.parse(readFileSync(join(root, 'data', 'standing-rules.json'), 'utf8')).rules ?? []; }
   catch (e) { err('data/standing-rules.json', `unreadable: ${e.message}`); }
   const ruleIds = new Set();
   for (const [i, r] of rules.entries()) {
@@ -169,9 +170,31 @@ export function validateData(root) {
     if (!ruleIds.has(id)) err(`data/rule-exceptions.json ${id}`, 'no matching standing rule');
   }
 
+  // Verification dates and published closures (scripts/freshness.mjs).
+  const pageIds = new Set((sources.pages ?? []).map((p) => p.id));
+  for (const r of rules) {
+    if (!pageIds.has(r.sourceId)) err(`data/standing-rules.json ${r.id}`, `unknown sourceId ${JSON.stringify(r.sourceId)}`);
+  }
+  for (const p of sources.pages ?? []) checkDates(`data/sources.json ${p.id}`, p.handVerified ? [p.handVerified] : []);
+  try {
+    const { byId } = JSON.parse(readFileSync(join(root, 'data', 'source-checks.json'), 'utf8'));
+    for (const [id, c] of Object.entries(byId ?? {})) checkDates(`data/source-checks.json ${id}`, [c.lastRead, c.lastVerified, c.through].filter(Boolean));
+  } catch (e) { if (e.code !== 'ENOENT') err('data/source-checks.json', `unreadable: ${e.message}`); }
+  try {
+    const { notices } = JSON.parse(readFileSync(join(root, 'data', 'notices.json'), 'utf8'));
+    for (const [i, n] of notices.entries()) {
+      const where = `data/notices.json notices[${i}]`;
+      if (!['closed', 'cancelled'].includes(n.type)) err(where, 'type must be closed or cancelled');
+      if (!isRealDate(n.from) || !isRealDate(n.to) || n.from > n.to) err(where, 'bad from/to');
+      if (!n.message || !/^https:\/\//.test(n.url ?? '')) err(where, 'needs a message and the https source url');
+      if (!Object.keys(n.match ?? {}).length) err(where, 'needs a match');
+      for (const id of n.match?.ruleIds ?? []) if (!ruleIds.has(id)) err(where, `unknown rule ${id}`);
+    }
+  } catch (e) { if (e.code !== 'ENOENT') err('data/notices.json', `unreadable: ${e.message}`); }
+
   // Highlights: holiday items and sign-up cards.
   let highlights = null;
-  try { highlights = JSON.parse(readFileSync(joinPath(root, 'data', 'highlights.json'), 'utf8')); }
+  try { highlights = JSON.parse(readFileSync(join(root, 'data', 'highlights.json'), 'utf8')); }
   catch (e) { err('data/highlights.json', `unreadable: ${e.message}`); }
   if (highlights) {
     for (const [i, h] of (highlights.holidays ?? []).entries()) {
@@ -207,20 +230,20 @@ export function validateData(root) {
 
   // A title join.json does not cover renders as "not checked". A warning,
   // not an error: the daily scrape must not stop on a new event title.
-  let join = null;
-  try { join = JSON.parse(readFileSync(joinPath(root, 'data', 'join.json'), 'utf8')); }
+  let joinData = null;
+  try { joinData = JSON.parse(readFileSync(join(root, 'data', 'join.json'), 'utf8')); }
   catch (e) { err('data/join.json', `unreadable: ${e.message}`); }
-  if (join) {
+  if (joinData) {
     const fields = ['price', 'type', 'booking'];
-    for (const [id, o] of Object.entries(join.offers ?? {})) {
+    for (const [id, o] of Object.entries(joinData.offers ?? {})) {
       const where = `data/join.json offers.${id}`;
       for (const f of fields) if (!(f in o)) err(where, `missing ${f}`);
       for (const f of [...(o.manual ?? []), ...(o.unchecked ?? [])]) if (!fields.includes(f)) err(where, `unknown field ${f}`);
       if (o.booking && !/^https:\/\//.test(o.booking.url)) err(where, 'booking url must be https');
       if (o.checked && !isRealDate(o.checked)) err(where, `bad checked date ${o.checked}`);
     }
-    if (!isRealDate(join.checked)) err('data/join.json', `bad checked date ${join.checked}`);
-    for (const [key, p] of Object.entries(join.classPages ?? {})) {
+    if (!isRealDate(joinData.checked)) err('data/join.json', `bad checked date ${joinData.checked}`);
+    for (const [key, p] of Object.entries(joinData.classPages ?? {})) {
       if (!isRealDate(p.through)) err(`data/join.json classPages ${key}`, `bad through date ${p.through}`);
     }
     const titles = new Set([
@@ -230,13 +253,13 @@ export function validateData(root) {
       ...(highlights?.holidays ?? []).filter((h) => !h.always).map((h) => h.title),
     ]);
     for (const title of titles) {
-      if (!joinOfferIds(title, join).length) warn('data/join.json', `no offer for "${title}"; page says price and booking are not checked`);
+      if (!joinOfferIds(title, joinData).length) warn('data/join.json', `no offer for "${title}"; page says price and booking are not checked`);
     }
   }
 
   // Every data/*.json file must be 2-space pretty-printed (keeps diffs readable).
-  for (const f of readdirSync(joinPath(root, 'data')).filter((n) => n.endsWith('.json'))) {
-    const raw = readFileSync(joinPath(root, 'data', f), 'utf8');
+  for (const f of readdirSync(join(root, 'data')).filter((n) => n.endsWith('.json'))) {
+    const raw = readFileSync(join(root, 'data', f), 'utf8');
     let parsed;
     try { parsed = JSON.parse(raw); } catch { continue; } // unreadable already reported above
     if (raw !== `${JSON.stringify(parsed, null, 2)}\n`) err(`data/${f}`, 'not 2-space pretty-printed; run the formatter');
@@ -247,7 +270,7 @@ export function validateData(root) {
 
 const isMain = process.argv[1] === fileURLToPath(import.meta.url);
 if (isMain) {
-  const root = joinPath(dirname(fileURLToPath(import.meta.url)), '..');
+  const root = join(dirname(fileURLToPath(import.meta.url)), '..');
   const { errors, warnings } = validateData(root);
   for (const w of warnings) console.log(`warning: ${w}`);
   if (errors.length) {
