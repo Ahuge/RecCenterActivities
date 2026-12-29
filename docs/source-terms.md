@@ -76,7 +76,11 @@ times are reused; the others are extra requests, spaced by each host's
   page. Whether NVRC's terms or the software vendor's apply is not confirmed.
 - robots.txt: none (HTTP 404).
 - Scraper: fetches the wired class pages and one course page daily, at most 4
-  at a time.
+  at a time. It also
+  reads the day camp and youth centre calendars daily: each calendar page, then
+  POSTs to the unauthenticated JSON endpoints that page itself calls
+  (`BookMe4BookingPages/Services`, `BookMe4BookingPagesV2/CoursesV2` and
+  `ClassesV2`), about 55 requests in all.
 
 ### swimscout.ca
 
@@ -253,6 +257,14 @@ came from one-off requests to the
 British Columbia; the page carries its attribution. Map and transit links open
 Google Maps with the venue's address only; the page requests nothing from
 Google Maps itself.
+
+## Sources read once by hand
+
+The West Vancouver Memorial Library's address comes from its 2022 financial
+information filing on www2.gov.bc.ca, because the library's own site returns 403.
+
+West Vancouver and Burnaby rec centre sources, which the scraper does not fetch,
+are in [`area-sources.md`](area-sources.md).
 
 ## Adding or re-checking a source
 

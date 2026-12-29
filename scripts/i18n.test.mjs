@@ -5,10 +5,12 @@ import { readFileSync } from 'node:fs';
 import { afterEach, test } from 'node:test';
 import { calendarKeyTarget } from './calendar.mjs';
 import { addDictionary, fmtDate, fmtTime, LANGS, needsReview, setLang, tr } from './i18n.mjs';
+import { PROVIDERS, providerFilters } from './providers/index.mjs';
+import { fillNames } from './site-names.mjs';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 const json = (code) => JSON.parse(read(`site/i18n/${code}.json`));
-const en = json('en');
+const en = fillNames(json('en'), JSON.parse(read('data/site.json')));
 const others = Object.keys(LANGS).filter((code) => code !== 'en');
 for (const code of others) addDictionary(code, json(code));
 afterEach(() => setLang('en'));
@@ -57,8 +59,15 @@ test('translations are marked until a fluent reader has checked them', () => {
   assert.equal(needsReview(), false);
 });
 
+test('every provider with a filter chip in the registry is in the catalogue', () => {
+  for (const { id, label } of providerFilters(PROVIDERS)) {
+    if (label) continue; // brings its own English
+    for (const key of [`source.${id}`, `hint.${id}`]) assert.ok(key in en, key);
+  }
+});
+
 test('every key the code asks for exists', () => {
-  const files = ['site/app.js', ...['ages', 'freshness', 'join', 'nearby', 'share', 'venues'].map((f) => `scripts/${f}.mjs`)];
+  const files = ['site/app.js', ...['ages', 'camps', 'freshness', 'join', 'nearby', 'share', 'venues'].map((f) => `scripts/${f}.mjs`)];
   for (const file of files) {
     for (const [, key] of read(file).matchAll(/\btr\('([\w.-]+)'/g)) assert.ok(key in en, `${file}: ${key}`);
   }

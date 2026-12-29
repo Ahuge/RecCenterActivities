@@ -1,0 +1,4160 @@
+{
+  "registration": {
+    "url": "https://www.nvrc.ca/programs-memberships/register-program",
+    "note": "Winter program registration Registration for our winter programs is on now."
+  },
+  "camps": [
+    {
+      "id": "00461087",
+      "title": "Art Exploration Camp 6-8yrs",
+      "venue": "Parkgate Community Centre",
+      "dates": [
+        "2026-12-28",
+        "2026-12-30",
+        "2026-12-31"
+      ],
+      "start": "09:00",
+      "end": "11:30",
+      "ages": {
+        "min": 72,
+        "max": 107
+      },
+      "price": "$100.62",
+      "status": "closed",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=6163a254-d7fd-40eb-9931-b986812c0873"
+    },
+    {
+      "id": "00441317",
+      "title": "Camp Delbrook Little Campers Winter Break 3-5yrs",
+      "venue": "Delbrook Community Recreation Centre",
+      "dates": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30"
+      ],
+      "start": "11:45",
+      "end": "14:45",
+      "ages": {
+        "min": 36,
+        "max": 71
+      },
+      "price": "$103.41",
+      "status": "waitlist",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=39b48905-49ee-4f44-9e25-3e56017a679c"
+    },
+    {
+      "id": "00441315",
+      "title": "Camp Delbrook Littlest Campers Winter Break 2-3yrs",
+      "venue": "Delbrook Community Recreation Centre",
+      "dates": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30"
+      ],
+      "start": "09:15",
+      "end": "11:15",
+      "ages": {
+        "min": 24,
+        "max": 47
+      },
+      "price": "$68.94",
+      "status": "waitlist",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=2ac612f6-c500-4add-854b-967b48a83a10"
+    },
+    {
+      "id": "00444038",
+      "title": "Camp Delbrook Winter Break 7yrs-12yrs",
+      "venue": "Delbrook Community Recreation Centre",
+      "dates": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31"
+      ],
+      "start": "08:45",
+      "end": "16:15",
+      "ages": {
+        "min": 84,
+        "max": 155
+      },
+      "price": "$237.28",
+      "status": "waitlist",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=1abed569-f038-4c10-bee5-ef9971c62ff4"
+    },
+    {
+      "id": "00471995",
+      "title": "Camp Harry Jerome 6-9yrs",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "dates": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31"
+      ],
+      "start": "08:45",
+      "end": "16:15",
+      "ages": {
+        "min": 72,
+        "max": 119
+      },
+      "price": "$237.28",
+      "status": "waitlist",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=7f9675c7-45fd-4165-b6bb-f6d2d29a7897"
+    },
+    {
+      "id": "00461032",
+      "title": "Camp Harry Jerome Little Campers 3-5yrs",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "dates": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31"
+      ],
+      "start": "09:15",
+      "end": "11:15",
+      "ages": {
+        "min": 36,
+        "max": 71
+      },
+      "price": "$91.92",
+      "status": "waitlist",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=635bb49b-c3ac-4989-bada-f7e5e5dbb2b4"
+    },
+    {
+      "id": "00461034",
+      "title": "Camp Harry Jerome Little Campers 3-5yrs",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "dates": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31"
+      ],
+      "start": "11:45",
+      "end": "13:45",
+      "ages": {
+        "min": 36,
+        "max": 71
+      },
+      "price": "$91.92",
+      "status": "waitlist",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=d1ea34f4-1280-43f1-a03c-48e27c8b1178"
+    },
+    {
+      "id": "00442486",
+      "title": "Camp Lions Gate Winter Break School Age 5-7yrs",
+      "venue": "Lions Gate Community Recreation Centre",
+      "dates": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31"
+      ],
+      "start": "08:45",
+      "end": "16:15",
+      "ages": {
+        "min": 60,
+        "max": 95
+      },
+      "price": "$237.28",
+      "status": "waitlist",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=db963b59-5f40-41f9-80a1-a9e67b157afa"
+    },
+    {
+      "id": "00441393",
+      "title": "Camp Lynn Creek Winter Break 7-12yrs",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "dates": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31"
+      ],
+      "start": "08:45",
+      "end": "16:15",
+      "ages": {
+        "min": 84,
+        "max": 155
+      },
+      "price": "$237.28",
+      "status": "closed",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=82c984a1-3c01-464f-843d-93d003bf3f55"
+    },
+    {
+      "id": "00468178",
+      "title": "Camp Delbrook Professional Day 5yrs-12yrs",
+      "venue": "Delbrook Community Recreation Centre",
+      "dates": [
+        "2027-02-12"
+      ],
+      "start": "08:45",
+      "end": "16:15",
+      "ages": {
+        "min": 54,
+        "max": 155
+      },
+      "price": "$68.32",
+      "status": "waitlist",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=b7cde35f-b5fa-4188-ad7c-ace09847ace9"
+    },
+    {
+      "id": "00478931",
+      "title": "Art & Chess Camp 8-12yrs",
+      "venue": "Parkgate Community Centre",
+      "dates": [
+        "2027-03-15",
+        "2027-03-16",
+        "2027-03-17",
+        "2027-03-18",
+        "2027-03-19"
+      ],
+      "start": "10:00",
+      "end": "14:00",
+      "ages": {
+        "min": 96,
+        "max": 155
+      },
+      "price": "$230.20",
+      "status": "open",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=49299673-38c3-457f-bd55-55f81967d820"
+    },
+    {
+      "id": "00473919",
+      "title": "Basketball Camp 6-9yrs",
+      "venue": "Lions Gate Community Recreation Centre",
+      "dates": [
+        "2027-03-15",
+        "2027-03-16",
+        "2027-03-17",
+        "2027-03-18",
+        "2027-03-19"
+      ],
+      "start": "13:30",
+      "end": "16:30",
+      "ages": {
+        "min": 72,
+        "max": 119
+      },
+      "price": "$144.60",
+      "status": "open",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=f02c0b4c-d6c0-4e43-b659-cc639540ebab"
+    },
+    {
+      "id": "00459230",
+      "title": "Camp Delbrook Little Campers Spring Break 3-5yrs",
+      "venue": "Delbrook Community Recreation Centre",
+      "dates": [
+        "2027-03-15",
+        "2027-03-16",
+        "2027-03-17",
+        "2027-03-18",
+        "2027-03-19"
+      ],
+      "start": "11:45",
+      "end": "14:45",
+      "ages": {
+        "min": 36,
+        "max": 71
+      },
+      "price": "$172.35",
+      "status": "open",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=41ebd2f5-1ac1-466d-8641-49fc7d4fa9c9"
+    },
+    {
+      "id": "00459228",
+      "title": "Camp Delbrook Littlest Campers Spring Break 2-3yrs",
+      "venue": "Delbrook Community Recreation Centre",
+      "dates": [
+        "2027-03-15",
+        "2027-03-16",
+        "2027-03-17",
+        "2027-03-18",
+        "2027-03-19"
+      ],
+      "start": "09:15",
+      "end": "11:15",
+      "ages": {
+        "min": 24,
+        "max": 47
+      },
+      "price": "$114.90",
+      "status": "open",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=55b278c5-010e-47a5-82b8-b609741baac2"
+    },
+    {
+      "id": "00468060",
+      "title": "Camp Delbrook Spring Break 6-9yrs",
+      "venue": "Delbrook Community Recreation Centre",
+      "dates": [
+        "2027-03-15",
+        "2027-03-16",
+        "2027-03-17",
+        "2027-03-18",
+        "2027-03-19"
+      ],
+      "start": "08:45",
+      "end": "16:15",
+      "ages": {
+        "min": 72,
+        "max": 119
+      },
+      "price": "$296.60",
+      "status": "waitlist",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=9c6174f0-6e09-440a-a6e8-07e5c774ea3e"
+    },
+    {
+      "id": "00468041",
+      "title": "Camp Delbrook Spring Break 9-12yrs",
+      "venue": "Delbrook Community Recreation Centre",
+      "dates": [
+        "2027-03-15",
+        "2027-03-16",
+        "2027-03-17",
+        "2027-03-18",
+        "2027-03-19"
+      ],
+      "start": "08:45",
+      "end": "16:15",
+      "ages": {
+        "min": 108,
+        "max": 155
+      },
+      "price": "$296.60",
+      "status": "open",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=55fcb2bd-ef0c-44ab-bae2-84b95d524241"
+    },
+    {
+      "id": "00461036",
+      "title": "Camp Harry Jerome Little Campers 3-5yrs",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "dates": [
+        "2027-03-15",
+        "2027-03-16",
+        "2027-03-17",
+        "2027-03-18",
+        "2027-03-19"
+      ],
+      "start": "09:15",
+      "end": "12:15",
+      "ages": {
+        "min": 36,
+        "max": 71
+      },
+      "price": "$172.35",
+      "status": "open",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=f2c8f55c-8f95-457a-be8f-41b7b22f30d0"
+    },
+    {
+      "id": "00479253",
+      "title": "Camp Harry Jerome Spring Break 6-9yrs",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "dates": [
+        "2027-03-15",
+        "2027-03-16",
+        "2027-03-17",
+        "2027-03-18",
+        "2027-03-19"
+      ],
+      "start": "08:45",
+      "end": "16:15",
+      "ages": {
+        "min": 72,
+        "max": 119
+      },
+      "price": "$296.60",
+      "status": "waitlist",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=1bdbf6cc-739b-494e-8b26-98caabec19a5"
+    },
+    {
+      "id": "00479256",
+      "title": "Camp Harry Jerome Spring Break 9-12yrs",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "dates": [
+        "2027-03-15",
+        "2027-03-16",
+        "2027-03-17",
+        "2027-03-18",
+        "2027-03-19"
+      ],
+      "start": "08:45",
+      "end": "16:15",
+      "ages": {
+        "min": 108,
+        "max": 155
+      },
+      "price": "$296.60",
+      "status": "open",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=13504458-49a4-463e-b14b-193b07b5c6f3"
+    },
+    {
+      "id": "00459257",
+      "title": "Camp JBCC Spring Break 6-10yrs",
+      "venue": "John Braithwaite Community Centre",
+      "dates": [
+        "2027-03-15",
+        "2027-03-16",
+        "2027-03-17",
+        "2027-03-18",
+        "2027-03-19"
+      ],
+      "start": "08:45",
+      "end": "16:15",
+      "ages": {
+        "min": 72,
+        "max": 131
+      },
+      "price": "$296.60",
+      "status": "open",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=4b78bb41-7b18-46ea-ba46-660441b767f0"
+    },
+    {
+      "id": "00465479",
+      "title": "Camp Karen Magnussen Spring Break 6-10yrs",
+      "venue": "Karen Magnussen Community Recreation Centre",
+      "dates": [
+        "2027-03-15",
+        "2027-03-16",
+        "2027-03-17",
+        "2027-03-18",
+        "2027-03-19"
+      ],
+      "start": "08:45",
+      "end": "16:15",
+      "ages": {
+        "min": 72,
+        "max": 131
+      },
+      "price": "$296.60",
+      "status": "open",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=849b8ce9-1aea-490f-bb6a-d9fe674b96f7"
+    },
+    {
+      "id": "00460010",
+      "title": "Camp Lions Gate Spring Break School Age 5-7yrs",
+      "venue": "Lions Gate Community Recreation Centre",
+      "dates": [
+        "2027-03-15",
+        "2027-03-16",
+        "2027-03-17",
+        "2027-03-18",
+        "2027-03-19"
+      ],
+      "start": "08:45",
+      "end": "16:15",
+      "ages": {
+        "min": 60,
+        "max": 95
+      },
+      "price": "$296.60",
+      "status": "open",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=52c86bf2-527c-48ab-9883-2d1cb32dd864"
+    },
+    {
+      "id": "00470682",
+      "title": "Camp Lynn Creek Spring Break 7-12yrs",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "dates": [
+        "2027-03-15",
+        "2027-03-16",
+        "2027-03-17",
+        "2027-03-18",
+        "2027-03-19"
+      ],
+      "start": "08:45",
+      "end": "16:15",
+      "ages": {
+        "min": 84,
+        "max": 155
+      },
+      "price": "$296.60",
+      "status": "open",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=fd3db2e3-38c4-49fa-9063-adf2f0532a11"
+    },
+    {
+      "id": "00461146",
+      "title": "Camp Ron Andrews Spring Break 5-7yrs",
+      "venue": "Ron Andrews Community Recreation Centre",
+      "dates": [
+        "2027-03-15",
+        "2027-03-16",
+        "2027-03-17",
+        "2027-03-18",
+        "2027-03-19"
+      ],
+      "start": "09:00",
+      "end": "15:00",
+      "ages": {
+        "min": 60,
+        "max": 95
+      },
+      "price": "$270.65",
+      "status": "open",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=5a4cc78f-6480-4614-88b4-38c1ead01fa0"
+    },
+    {
+      "id": "00478951",
+      "title": "Pottery Camp 6-8yrs",
+      "venue": "Parkgate Community Centre",
+      "dates": [
+        "2027-03-15",
+        "2027-03-16",
+        "2027-03-17",
+        "2027-03-18",
+        "2027-03-19"
+      ],
+      "start": "09:00",
+      "end": "11:30",
+      "ages": {
+        "min": 72,
+        "max": 107
+      },
+      "price": "$177.90",
+      "status": "open",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=ec6e21b2-c55d-4bbb-9ab4-5bce9f75ec90"
+    },
+    {
+      "id": "00461511",
+      "title": "Spring Pottery Camp 9-12yrs",
+      "venue": "Delbrook Community Recreation Centre",
+      "dates": [
+        "2027-03-15",
+        "2027-03-16",
+        "2027-03-17",
+        "2027-03-18",
+        "2027-03-19"
+      ],
+      "start": "10:00",
+      "end": "13:00",
+      "ages": {
+        "min": 108,
+        "max": 155
+      },
+      "price": "$213.45",
+      "status": "open",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=b1d0741d-555f-4868-a23f-b047d5672326"
+    },
+    {
+      "id": "00478940",
+      "title": "Art Exploration Camp 6-8yrs",
+      "venue": "Parkgate Community Centre",
+      "dates": [
+        "2027-03-22",
+        "2027-03-23",
+        "2027-03-24",
+        "2027-03-25",
+        "2027-03-26"
+      ],
+      "start": "09:00",
+      "end": "11:30",
+      "ages": {
+        "min": 72,
+        "max": 107
+      },
+      "price": "$167.70",
+      "status": "open",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=ede2aac2-84d4-4a9f-b155-b1e33ab93c96"
+    },
+    {
+      "id": "00478946",
+      "title": "Art Exploration Camp 9-12yrs",
+      "venue": "Parkgate Community Centre",
+      "dates": [
+        "2027-03-22",
+        "2027-03-23",
+        "2027-03-24",
+        "2027-03-25",
+        "2027-03-26"
+      ],
+      "start": "12:30",
+      "end": "15:00",
+      "ages": {
+        "min": 108,
+        "max": 155
+      },
+      "price": "$167.70",
+      "status": "open",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=6e74d7a9-2b1f-44c4-abb3-33d443e5c24a"
+    },
+    {
+      "id": "00473921",
+      "title": "Basketball Camp 6-9yrs",
+      "venue": "Lions Gate Community Recreation Centre",
+      "dates": [
+        "2027-03-22",
+        "2027-03-23",
+        "2027-03-24",
+        "2027-03-25"
+      ],
+      "start": "13:30",
+      "end": "16:30",
+      "ages": {
+        "min": 72,
+        "max": 119
+      },
+      "price": "$115.68",
+      "status": "open",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=1c25dfe4-4978-4bff-9d93-a329ef998458"
+    },
+    {
+      "id": "00459232",
+      "title": "Camp Delbrook Little Campers Spring Break 3-5yrs",
+      "venue": "Delbrook Community Recreation Centre",
+      "dates": [
+        "2027-03-22",
+        "2027-03-23",
+        "2027-03-24",
+        "2027-03-25"
+      ],
+      "start": "11:45",
+      "end": "14:45",
+      "ages": {
+        "min": 36,
+        "max": 71
+      },
+      "price": "$137.88",
+      "status": "open",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=2d325e8a-ef39-47fc-98b4-bbdec6309b8e"
+    },
+    {
+      "id": "00459231",
+      "title": "Camp Delbrook Littlest Campers Spring Break 2-3yrs",
+      "venue": "Delbrook Community Recreation Centre",
+      "dates": [
+        "2027-03-22",
+        "2027-03-23",
+        "2027-03-24",
+        "2027-03-25"
+      ],
+      "start": "09:15",
+      "end": "11:15",
+      "ages": {
+        "min": 24,
+        "max": 47
+      },
+      "price": "$91.92",
+      "status": "open",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=5d274bc9-2b3d-4f38-af9b-63aefb3254f3"
+    },
+    {
+      "id": "00468063",
+      "title": "Camp Delbrook Spring Break 6-9yrs",
+      "venue": "Delbrook Community Recreation Centre",
+      "dates": [
+        "2027-03-22",
+        "2027-03-23",
+        "2027-03-24",
+        "2027-03-25"
+      ],
+      "start": "08:45",
+      "end": "16:15",
+      "ages": {
+        "min": 72,
+        "max": 119
+      },
+      "price": "$237.28",
+      "status": "open",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=ac2eaab6-8d36-4c83-bca0-ada4f8bdd3d0"
+    },
+    {
+      "id": "00468064",
+      "title": "Camp Delbrook Spring Break 9-12yrs",
+      "venue": "Delbrook Community Recreation Centre",
+      "dates": [
+        "2027-03-22",
+        "2027-03-23",
+        "2027-03-24",
+        "2027-03-25"
+      ],
+      "start": "08:45",
+      "end": "16:15",
+      "ages": {
+        "min": 108,
+        "max": 155
+      },
+      "price": "$237.28",
+      "status": "open",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=bef73301-1a78-4f98-8954-cd847a0a120c"
+    },
+    {
+      "id": "00461037",
+      "title": "Camp Harry Jerome Little Campers 3-5yrs",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "dates": [
+        "2027-03-22",
+        "2027-03-23",
+        "2027-03-24",
+        "2027-03-25",
+        "2027-03-26"
+      ],
+      "start": "09:15",
+      "end": "12:15",
+      "ages": {
+        "min": 36,
+        "max": 71
+      },
+      "price": "$172.35",
+      "status": "open",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=97d87250-a2b7-4c86-b272-a135f9e9431e"
+    },
+    {
+      "id": "00479259",
+      "title": "Camp Harry Jerome Spring Break 6-9yrs",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "dates": [
+        "2027-03-22",
+        "2027-03-23",
+        "2027-03-24",
+        "2027-03-25"
+      ],
+      "start": "08:45",
+      "end": "16:15",
+      "ages": {
+        "min": 72,
+        "max": 119
+      },
+      "price": "$237.28",
+      "status": "waitlist",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=bbe36b46-92f1-478a-918d-13a93aefedc6"
+    },
+    {
+      "id": "00479263",
+      "title": "Camp Harry Jerome Spring Break 9-12yrs",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "dates": [
+        "2027-03-22",
+        "2027-03-23",
+        "2027-03-24",
+        "2027-03-25"
+      ],
+      "start": "08:45",
+      "end": "16:15",
+      "ages": {
+        "min": 108,
+        "max": 155
+      },
+      "price": "$237.28",
+      "status": "open",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=03476078-5833-4c84-b28d-05ba75e7c710"
+    },
+    {
+      "id": "00459259",
+      "title": "Camp JBCC Spring Break 6-10yrs",
+      "venue": "John Braithwaite Community Centre",
+      "dates": [
+        "2027-03-22",
+        "2027-03-23",
+        "2027-03-24",
+        "2027-03-25"
+      ],
+      "start": "08:45",
+      "end": "16:15",
+      "ages": {
+        "min": 72,
+        "max": 131
+      },
+      "price": "$237.28",
+      "status": "open",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=cc3d218f-124e-49b3-8992-3b362d7854d9"
+    },
+    {
+      "id": "00465491",
+      "title": "Camp Karen Magnussen Spring Break 6-10yrs",
+      "venue": "Karen Magnussen Community Recreation Centre",
+      "dates": [
+        "2027-03-22",
+        "2027-03-23",
+        "2027-03-24",
+        "2027-03-25"
+      ],
+      "start": "08:45",
+      "end": "16:15",
+      "ages": {
+        "min": 72,
+        "max": 131
+      },
+      "price": "$237.28",
+      "status": "open",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=861f5642-7c42-47a0-8c14-1dd479654609"
+    },
+    {
+      "id": "00460011",
+      "title": "Camp Lions Gate Spring Break School Age 5-7yrs",
+      "venue": "Lions Gate Community Recreation Centre",
+      "dates": [
+        "2027-03-22",
+        "2027-03-23",
+        "2027-03-24",
+        "2027-03-25"
+      ],
+      "start": "08:45",
+      "end": "16:15",
+      "ages": {
+        "min": 60,
+        "max": 95
+      },
+      "price": "$237.28",
+      "status": "open",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=197c1456-fdbe-454a-836c-9b18d608a35e"
+    },
+    {
+      "id": "00470683",
+      "title": "Camp Lynn Creek Spring Break 7-12yrs",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "dates": [
+        "2027-03-22",
+        "2027-03-23",
+        "2027-03-24",
+        "2027-03-25"
+      ],
+      "start": "08:45",
+      "end": "16:15",
+      "ages": {
+        "min": 84,
+        "max": 155
+      },
+      "price": "$237.28",
+      "status": "open",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=a49d418f-c732-4049-a2e1-6f573d3aeb8e"
+    },
+    {
+      "id": "00461148",
+      "title": "Camp Ron Andrews Spring Break 5-7yrs",
+      "venue": "Ron Andrews Community Recreation Centre",
+      "dates": [
+        "2027-03-22",
+        "2027-03-23",
+        "2027-03-24",
+        "2027-03-25"
+      ],
+      "start": "09:00",
+      "end": "15:00",
+      "ages": {
+        "min": 60,
+        "max": 95
+      },
+      "price": "$216.52",
+      "status": "open",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=bbafa579-4839-4fa0-9ef7-ba21c69a3c79"
+    },
+    {
+      "id": "00461512",
+      "title": "Mixed Media Spring Break Camp 8-11yrs",
+      "venue": "Delbrook Community Recreation Centre",
+      "dates": [
+        "2027-03-22",
+        "2027-03-23",
+        "2027-03-24",
+        "2027-03-25"
+      ],
+      "start": "10:15",
+      "end": "13:15",
+      "ages": {
+        "min": 96,
+        "max": 143
+      },
+      "price": "$160.96",
+      "status": "open",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=6659eb86-383a-43fc-8e6d-85d2f77a8153"
+    },
+    {
+      "id": "00478952",
+      "title": "Pottery Camp 9-12yrs",
+      "venue": "Parkgate Community Centre",
+      "dates": [
+        "2027-03-22",
+        "2027-03-23",
+        "2027-03-24",
+        "2027-03-25",
+        "2027-03-26"
+      ],
+      "start": "09:00",
+      "end": "11:30",
+      "ages": {
+        "min": 108,
+        "max": 155
+      },
+      "price": "$177.90",
+      "status": "open",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=50ce8b46-4687-495c-a3ab-043f43e8d909"
+    }
+  ],
+  "teen": [
+    {
+      "title": "Lynn Creek Youth Centre Tuesday 3:30pm-5:30pm (Grade 4-7)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2026-12-29",
+      "start": "15:30",
+      "end": "17:30",
+      "grades": "Grades 4-7",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=2176d740-dad3-46c6-96cf-e6223e73820d&occurrenceDate=20261229"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 5+) Tuesdays 4:00-8:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2026-12-29",
+      "start": "16:00",
+      "end": "20:00",
+      "grades": "Grades 5+",
+      "ages": {
+        "min": 120,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=f8f1165a-6648-1747-49dc-feb85ea9995d&occurrenceDate=20261229"
+    },
+    {
+      "title": "Lynn Creek Youth Centre Tuesday 5:30pm-7:30pm (Grade 7+)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2026-12-29",
+      "start": "17:30",
+      "end": "19:30",
+      "grades": "Grades 7+",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=b1eea6f3-5b3e-4577-af18-e58694330750&occurrenceDate=20261229"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 5+) Wednesdays 4:00-8:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2026-12-30",
+      "start": "16:00",
+      "end": "20:00",
+      "grades": "Grades 5+",
+      "ages": {
+        "min": 120,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=1aa9c280-c198-4862-1e62-49805979e09e&occurrenceDate=20261230"
+    },
+    {
+      "title": "Harry Jerome Youth Centre (Grades 4+) Saturday 4:00-9:00pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-01-02",
+      "start": "16:00",
+      "end": "21:00",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=27ec3271-f557-4ad2-b04f-1f4028f36ecc&occurrenceDate=20270102"
+    },
+    {
+      "title": "Harry Jerome Youth Centre Gymnasium (Grades 4+) Saturday 5:30-7:30pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-01-02",
+      "start": "17:30",
+      "end": "19:30",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=342e57bb-f07e-4ee1-9b4f-03af80cf56ab&occurrenceDate=20270102"
+    },
+    {
+      "title": "Harry Jerome Youth Centre (Grades 4+) Monday 4:00-8:00pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-01-04",
+      "start": "16:00",
+      "end": "20:00",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=a7a35ec0-29d9-490a-886e-b4a346e7198e&occurrenceDate=20270104"
+    },
+    {
+      "title": "Harry Jerome Youth Centre Gymnasium (Grades 4+) Monday 6:00-7:30pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-01-04",
+      "start": "18:00",
+      "end": "19:30",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=c380d625-1136-469c-a8d9-68fcbbed1149&occurrenceDate=20270104"
+    },
+    {
+      "title": "Lynn Creek Youth Centre Tuesday 3:30pm-5:30pm (Grade 4-7)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2027-01-05",
+      "start": "15:30",
+      "end": "17:30",
+      "grades": "Grades 4-7",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=19db657c-052c-42b6-86b7-ad7899671a06&occurrenceDate=20270105"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 5+) Tuesdays 4:00-8:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-01-05",
+      "start": "16:00",
+      "end": "20:00",
+      "grades": "Grades 5+",
+      "ages": {
+        "min": 120,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=7eec088f-566d-459b-a95b-26d7dc968328&occurrenceDate=20270105"
+    },
+    {
+      "title": "Lynn Creek Youth Centre Tuesday 5:30pm-7:30pm (Grade 7+)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2027-01-05",
+      "start": "17:30",
+      "end": "19:30",
+      "grades": "Grades 7+",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=38f8896b-5f9b-47ac-80c2-5814bdf90c54&occurrenceDate=20270105"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 5+) Wednesdays 4:00-8:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-01-06",
+      "start": "16:00",
+      "end": "20:00",
+      "grades": "Grades 5+",
+      "ages": {
+        "min": 120,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=d7682a76-2f90-4353-a635-43108f2e734a&occurrenceDate=20270106"
+    },
+    {
+      "title": "Harry Jerome Youth Centre (Grades 4+) Wednesday 4:00-8:00pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-01-06",
+      "start": "16:00",
+      "end": "20:00",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=d7123f2d-26f7-45e9-b1af-eb49c996731a&occurrenceDate=20270106"
+    },
+    {
+      "title": "Lynn Creek Youth Centre Thursday 3:30pm-5:30pm (Grade 4-7)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2027-01-07",
+      "start": "15:30",
+      "end": "17:30",
+      "grades": "Grades 4-7",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=597b5793-2cc1-4b6e-bdaf-92b020998cbc&occurrenceDate=20270107"
+    },
+    {
+      "title": "Lynn Creek Youth Centre Thursday 5:30pm-7:30pm (Grade 7+)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2027-01-07",
+      "start": "17:30",
+      "end": "19:30",
+      "grades": "Grades 7+",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=f8c5bfcd-4f11-4192-acf3-ab81da4041ef&occurrenceDate=20270107"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 5-7) Fridays 4:00-6:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-01-08",
+      "start": "16:00",
+      "end": "18:00",
+      "grades": "Grades 5-7",
+      "ages": {
+        "min": 120,
+        "max": 179
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=6eb4dd85-1492-4299-81ef-1666cf67141a&occurrenceDate=20270108"
+    },
+    {
+      "title": "Harry Jerome Youth Centre (Grades 4+) Friday 4:00-9:00pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-01-08",
+      "start": "16:00",
+      "end": "21:00",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=028804a8-0ef0-4bc0-9ddf-012b92582254&occurrenceDate=20270108"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 7+) Fridays 6:00-9:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-01-08",
+      "start": "18:00",
+      "end": "21:00",
+      "grades": "Grades 7+",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=24dea21c-4658-4354-a4f4-6e3dd24334c2&occurrenceDate=20270108"
+    },
+    {
+      "title": "Harry Jerome Youth Centre Gymnasium (Grades 4+) Friday 6:15-7:30pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-01-08",
+      "start": "18:15",
+      "end": "19:30",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=8f18f824-19fe-4999-80ca-ead36652f6aa&occurrenceDate=20270108"
+    },
+    {
+      "title": "$6 Youth Night Ron Andrews (Grades 6-9) Friday 8:00-10:00pm",
+      "venue": "Ron Andrews Community Recreation Centre",
+      "date": "2027-01-08",
+      "start": "20:00",
+      "end": "22:00",
+      "grades": "Grades 6-9",
+      "ages": {
+        "min": 120,
+        "max": 179
+      },
+      "price": "$6",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=4e1ed824-aa58-4a3d-b342-017ad224ad2b&occurrenceDate=20270108"
+    },
+    {
+      "title": "Harry Jerome Youth Centre (Grades 4+) Saturday 2:00-7:00pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-01-09",
+      "start": "14:00",
+      "end": "19:00",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=414a07d9-58bb-45a1-b50b-d880bf416691&occurrenceDate=20270109"
+    },
+    {
+      "title": "Harry Jerome Youth Centre Gymnasium (Grades 4+) Saturday 6:15-7:30pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-01-09",
+      "start": "18:15",
+      "end": "19:30",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=3d7390e2-3f00-4af8-9e29-76aa31d01b1d&occurrenceDate=20270109"
+    },
+    {
+      "title": "$6 Youth Night Lynn Creek Saturday 6:30-8:30pm (Grade 6-9)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2027-01-09",
+      "start": "18:30",
+      "end": "20:30",
+      "grades": "Grades 6-9",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "$6",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=c57138fa-714a-4d9d-b8e7-f9dfb8057391&occurrenceDate=20270109"
+    },
+    {
+      "title": "Harry Jerome Youth Centre (Grades 4+) Monday 4:00-8:00pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-01-11",
+      "start": "16:00",
+      "end": "20:00",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=a7a35ec0-29d9-490a-886e-b4a346e7198e&occurrenceDate=20270111"
+    },
+    {
+      "title": "Harry Jerome Youth Centre Gymnasium (Grades 4+) Monday 6:00-7:30pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-01-11",
+      "start": "18:00",
+      "end": "19:30",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=c380d625-1136-469c-a8d9-68fcbbed1149&occurrenceDate=20270111"
+    },
+    {
+      "title": "Lynn Creek Youth Centre Tuesday 3:30pm-5:30pm (Grade 4-7)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2027-01-12",
+      "start": "15:30",
+      "end": "17:30",
+      "grades": "Grades 4-7",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=19db657c-052c-42b6-86b7-ad7899671a06&occurrenceDate=20270112"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 5+) Tuesdays 4:00-8:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-01-12",
+      "start": "16:00",
+      "end": "20:00",
+      "grades": "Grades 5+",
+      "ages": {
+        "min": 120,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=7eec088f-566d-459b-a95b-26d7dc968328&occurrenceDate=20270112"
+    },
+    {
+      "title": "Lynn Creek Youth Centre Tuesday 5:30pm-7:30pm (Grade 7+)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2027-01-12",
+      "start": "17:30",
+      "end": "19:30",
+      "grades": "Grades 7+",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=38f8896b-5f9b-47ac-80c2-5814bdf90c54&occurrenceDate=20270112"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 5+) Wednesdays 4:00-8:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-01-13",
+      "start": "16:00",
+      "end": "20:00",
+      "grades": "Grades 5+",
+      "ages": {
+        "min": 120,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=d7682a76-2f90-4353-a635-43108f2e734a&occurrenceDate=20270113"
+    },
+    {
+      "title": "Harry Jerome Youth Centre (Grades 4+) Wednesday 4:00-8:00pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-01-13",
+      "start": "16:00",
+      "end": "20:00",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=d7123f2d-26f7-45e9-b1af-eb49c996731a&occurrenceDate=20270113"
+    },
+    {
+      "title": "Lynn Creek Youth Centre Thursday 3:30pm-5:30pm (Grade 4-7)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2027-01-14",
+      "start": "15:30",
+      "end": "17:30",
+      "grades": "Grades 4-7",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=597b5793-2cc1-4b6e-bdaf-92b020998cbc&occurrenceDate=20270114"
+    },
+    {
+      "title": "Lynn Creek Youth Centre Thursday 5:30pm-7:30pm (Grade 7+)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2027-01-14",
+      "start": "17:30",
+      "end": "19:30",
+      "grades": "Grades 7+",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=f8c5bfcd-4f11-4192-acf3-ab81da4041ef&occurrenceDate=20270114"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 5-7) Fridays 4:00-6:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-01-15",
+      "start": "16:00",
+      "end": "18:00",
+      "grades": "Grades 5-7",
+      "ages": {
+        "min": 120,
+        "max": 179
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=6eb4dd85-1492-4299-81ef-1666cf67141a&occurrenceDate=20270115"
+    },
+    {
+      "title": "Harry Jerome Youth Centre (Grades 4+) Friday 4:00-9:00pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-01-15",
+      "start": "16:00",
+      "end": "21:00",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=028804a8-0ef0-4bc0-9ddf-012b92582254&occurrenceDate=20270115"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 7+) Fridays 6:00-9:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-01-15",
+      "start": "18:00",
+      "end": "21:00",
+      "grades": "Grades 7+",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=24dea21c-4658-4354-a4f4-6e3dd24334c2&occurrenceDate=20270115"
+    },
+    {
+      "title": "Harry Jerome Youth Centre Gymnasium (Grades 4+) Friday 6:15-7:30pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-01-15",
+      "start": "18:15",
+      "end": "19:30",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=8f18f824-19fe-4999-80ca-ead36652f6aa&occurrenceDate=20270115"
+    },
+    {
+      "title": "$6 Youth Night Ron Andrews (Grades 6-9) Friday 8:00-10:00pm",
+      "venue": "Ron Andrews Community Recreation Centre",
+      "date": "2027-01-15",
+      "start": "20:00",
+      "end": "22:00",
+      "grades": "Grades 6-9",
+      "ages": {
+        "min": 120,
+        "max": 179
+      },
+      "price": "$6",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=4e1ed824-aa58-4a3d-b342-017ad224ad2b&occurrenceDate=20270115"
+    },
+    {
+      "title": "Harry Jerome Youth Centre (Grades 4+) Saturday 2:00-7:00pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-01-16",
+      "start": "14:00",
+      "end": "19:00",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=414a07d9-58bb-45a1-b50b-d880bf416691&occurrenceDate=20270116"
+    },
+    {
+      "title": "Harry Jerome Youth Centre Gymnasium (Grades 4+) Saturday 6:15-7:30pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-01-16",
+      "start": "18:15",
+      "end": "19:30",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=3d7390e2-3f00-4af8-9e29-76aa31d01b1d&occurrenceDate=20270116"
+    },
+    {
+      "title": "$6 Youth Night Lynn Creek Saturday 6:30-8:30pm (Grade 6-9)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2027-01-16",
+      "start": "18:30",
+      "end": "20:30",
+      "grades": "Grades 6-9",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "$6",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=c57138fa-714a-4d9d-b8e7-f9dfb8057391&occurrenceDate=20270116"
+    },
+    {
+      "title": "Harry Jerome Youth Centre (Grades 4+) Monday 4:00-8:00pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-01-18",
+      "start": "16:00",
+      "end": "20:00",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=a7a35ec0-29d9-490a-886e-b4a346e7198e&occurrenceDate=20270118"
+    },
+    {
+      "title": "Harry Jerome Youth Centre Gymnasium (Grades 4+) Monday 6:00-7:30pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-01-18",
+      "start": "18:00",
+      "end": "19:30",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=c380d625-1136-469c-a8d9-68fcbbed1149&occurrenceDate=20270118"
+    },
+    {
+      "title": "Lynn Creek Youth Centre Tuesday 3:30pm-5:30pm (Grade 4-7)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2027-01-19",
+      "start": "15:30",
+      "end": "17:30",
+      "grades": "Grades 4-7",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=19db657c-052c-42b6-86b7-ad7899671a06&occurrenceDate=20270119"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 5+) Tuesdays 4:00-8:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-01-19",
+      "start": "16:00",
+      "end": "20:00",
+      "grades": "Grades 5+",
+      "ages": {
+        "min": 120,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=7eec088f-566d-459b-a95b-26d7dc968328&occurrenceDate=20270119"
+    },
+    {
+      "title": "Lynn Creek Youth Centre Tuesday 5:30pm-7:30pm (Grade 7+)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2027-01-19",
+      "start": "17:30",
+      "end": "19:30",
+      "grades": "Grades 7+",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=38f8896b-5f9b-47ac-80c2-5814bdf90c54&occurrenceDate=20270119"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 5+) Wednesdays 4:00-8:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-01-20",
+      "start": "16:00",
+      "end": "20:00",
+      "grades": "Grades 5+",
+      "ages": {
+        "min": 120,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=d7682a76-2f90-4353-a635-43108f2e734a&occurrenceDate=20270120"
+    },
+    {
+      "title": "Harry Jerome Youth Centre (Grades 4+) Wednesday 4:00-8:00pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-01-20",
+      "start": "16:00",
+      "end": "20:00",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=d7123f2d-26f7-45e9-b1af-eb49c996731a&occurrenceDate=20270120"
+    },
+    {
+      "title": "Lynn Creek Youth Centre Thursday 3:30pm-5:30pm (Grade 4-7)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2027-01-21",
+      "start": "15:30",
+      "end": "17:30",
+      "grades": "Grades 4-7",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=597b5793-2cc1-4b6e-bdaf-92b020998cbc&occurrenceDate=20270121"
+    },
+    {
+      "title": "Lynn Creek Youth Centre Thursday 5:30pm-7:30pm (Grade 7+)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2027-01-21",
+      "start": "17:30",
+      "end": "19:30",
+      "grades": "Grades 7+",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=f8c5bfcd-4f11-4192-acf3-ab81da4041ef&occurrenceDate=20270121"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 5-7) Fridays 4:00-6:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-01-22",
+      "start": "16:00",
+      "end": "18:00",
+      "grades": "Grades 5-7",
+      "ages": {
+        "min": 120,
+        "max": 179
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=6eb4dd85-1492-4299-81ef-1666cf67141a&occurrenceDate=20270122"
+    },
+    {
+      "title": "Harry Jerome Youth Centre (Grades 4+) Friday 4:00-9:00pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-01-22",
+      "start": "16:00",
+      "end": "21:00",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=028804a8-0ef0-4bc0-9ddf-012b92582254&occurrenceDate=20270122"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 7+) Fridays 6:00-9:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-01-22",
+      "start": "18:00",
+      "end": "21:00",
+      "grades": "Grades 7+",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=24dea21c-4658-4354-a4f4-6e3dd24334c2&occurrenceDate=20270122"
+    },
+    {
+      "title": "Harry Jerome Youth Centre Gymnasium (Grades 4+) Friday 6:15-7:30pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-01-22",
+      "start": "18:15",
+      "end": "19:30",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=8f18f824-19fe-4999-80ca-ead36652f6aa&occurrenceDate=20270122"
+    },
+    {
+      "title": "$6 Youth Night Ron Andrews (Grades 6-9) Friday 8:00-10:00pm",
+      "venue": "Ron Andrews Community Recreation Centre",
+      "date": "2027-01-22",
+      "start": "20:00",
+      "end": "22:00",
+      "grades": "Grades 6-9",
+      "ages": {
+        "min": 120,
+        "max": 179
+      },
+      "price": "$6",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=4e1ed824-aa58-4a3d-b342-017ad224ad2b&occurrenceDate=20270122"
+    },
+    {
+      "title": "Harry Jerome Youth Centre (Grades 4+) Saturday 2:00-7:00pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-01-23",
+      "start": "14:00",
+      "end": "19:00",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=414a07d9-58bb-45a1-b50b-d880bf416691&occurrenceDate=20270123"
+    },
+    {
+      "title": "Harry Jerome Youth Centre Gymnasium (Grades 4+) Saturday 6:15-7:30pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-01-23",
+      "start": "18:15",
+      "end": "19:30",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=3d7390e2-3f00-4af8-9e29-76aa31d01b1d&occurrenceDate=20270123"
+    },
+    {
+      "title": "$6 Youth Night Lynn Creek Saturday 6:30-8:30pm (Grade 6-9)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2027-01-23",
+      "start": "18:30",
+      "end": "20:30",
+      "grades": "Grades 6-9",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "$6",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=c57138fa-714a-4d9d-b8e7-f9dfb8057391&occurrenceDate=20270123"
+    },
+    {
+      "title": "Harry Jerome Youth Centre (Grades 4+) Monday 4:00-8:00pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-01-25",
+      "start": "16:00",
+      "end": "20:00",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=a7a35ec0-29d9-490a-886e-b4a346e7198e&occurrenceDate=20270125"
+    },
+    {
+      "title": "Harry Jerome Youth Centre Gymnasium (Grades 4+) Monday 6:00-7:30pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-01-25",
+      "start": "18:00",
+      "end": "19:30",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=c380d625-1136-469c-a8d9-68fcbbed1149&occurrenceDate=20270125"
+    },
+    {
+      "title": "Lynn Creek Youth Centre Tuesday 3:30pm-5:30pm (Grade 4-7)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2027-01-26",
+      "start": "15:30",
+      "end": "17:30",
+      "grades": "Grades 4-7",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=19db657c-052c-42b6-86b7-ad7899671a06&occurrenceDate=20270126"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 5+) Tuesdays 4:00-8:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-01-26",
+      "start": "16:00",
+      "end": "20:00",
+      "grades": "Grades 5+",
+      "ages": {
+        "min": 120,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=7eec088f-566d-459b-a95b-26d7dc968328&occurrenceDate=20270126"
+    },
+    {
+      "title": "Lynn Creek Youth Centre Tuesday 5:30pm-7:30pm (Grade 7+)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2027-01-26",
+      "start": "17:30",
+      "end": "19:30",
+      "grades": "Grades 7+",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=38f8896b-5f9b-47ac-80c2-5814bdf90c54&occurrenceDate=20270126"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 5+) Wednesdays 4:00-8:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-01-27",
+      "start": "16:00",
+      "end": "20:00",
+      "grades": "Grades 5+",
+      "ages": {
+        "min": 120,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=d7682a76-2f90-4353-a635-43108f2e734a&occurrenceDate=20270127"
+    },
+    {
+      "title": "Harry Jerome Youth Centre (Grades 4+) Wednesday 4:00-8:00pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-01-27",
+      "start": "16:00",
+      "end": "20:00",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=d7123f2d-26f7-45e9-b1af-eb49c996731a&occurrenceDate=20270127"
+    },
+    {
+      "title": "Lynn Creek Youth Centre Thursday 3:30pm-5:30pm (Grade 4-7)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2027-01-28",
+      "start": "15:30",
+      "end": "17:30",
+      "grades": "Grades 4-7",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=597b5793-2cc1-4b6e-bdaf-92b020998cbc&occurrenceDate=20270128"
+    },
+    {
+      "title": "Lynn Creek Youth Centre Thursday 5:30pm-7:30pm (Grade 7+)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2027-01-28",
+      "start": "17:30",
+      "end": "19:30",
+      "grades": "Grades 7+",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=f8c5bfcd-4f11-4192-acf3-ab81da4041ef&occurrenceDate=20270128"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 5-7) Fridays 4:00-6:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-01-29",
+      "start": "16:00",
+      "end": "18:00",
+      "grades": "Grades 5-7",
+      "ages": {
+        "min": 120,
+        "max": 179
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=6eb4dd85-1492-4299-81ef-1666cf67141a&occurrenceDate=20270129"
+    },
+    {
+      "title": "Harry Jerome Youth Centre (Grades 4+) Friday 4:00-9:00pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-01-29",
+      "start": "16:00",
+      "end": "21:00",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=028804a8-0ef0-4bc0-9ddf-012b92582254&occurrenceDate=20270129"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 7+) Fridays 6:00-9:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-01-29",
+      "start": "18:00",
+      "end": "21:00",
+      "grades": "Grades 7+",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=24dea21c-4658-4354-a4f4-6e3dd24334c2&occurrenceDate=20270129"
+    },
+    {
+      "title": "Harry Jerome Youth Centre Gymnasium (Grades 4+) Friday 6:15-7:30pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-01-29",
+      "start": "18:15",
+      "end": "19:30",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=8f18f824-19fe-4999-80ca-ead36652f6aa&occurrenceDate=20270129"
+    },
+    {
+      "title": "$6 Youth Night Ron Andrews (Grades 6-9) Friday 8:00-10:00pm",
+      "venue": "Ron Andrews Community Recreation Centre",
+      "date": "2027-01-29",
+      "start": "20:00",
+      "end": "22:00",
+      "grades": "Grades 6-9",
+      "ages": {
+        "min": 120,
+        "max": 179
+      },
+      "price": "$6",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=4e1ed824-aa58-4a3d-b342-017ad224ad2b&occurrenceDate=20270129"
+    },
+    {
+      "title": "Harry Jerome Youth Centre (Grades 4+) Saturday 2:00-7:00pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-01-30",
+      "start": "14:00",
+      "end": "19:00",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=414a07d9-58bb-45a1-b50b-d880bf416691&occurrenceDate=20270130"
+    },
+    {
+      "title": "Harry Jerome Youth Centre Gymnasium (Grades 4+) Saturday 6:15-7:30pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-01-30",
+      "start": "18:15",
+      "end": "19:30",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=3d7390e2-3f00-4af8-9e29-76aa31d01b1d&occurrenceDate=20270130"
+    },
+    {
+      "title": "$6 Youth Night Lynn Creek Saturday 6:30-8:30pm (Grade 6-9)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2027-01-30",
+      "start": "18:30",
+      "end": "20:30",
+      "grades": "Grades 6-9",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "$6",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=c57138fa-714a-4d9d-b8e7-f9dfb8057391&occurrenceDate=20270130"
+    },
+    {
+      "title": "Harry Jerome Youth Centre (Grades 4+) Monday 4:00-8:00pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-02-01",
+      "start": "16:00",
+      "end": "20:00",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=a7a35ec0-29d9-490a-886e-b4a346e7198e&occurrenceDate=20270201"
+    },
+    {
+      "title": "Harry Jerome Youth Centre Gymnasium (Grades 4+) Monday 6:00-7:30pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-02-01",
+      "start": "18:00",
+      "end": "19:30",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=c380d625-1136-469c-a8d9-68fcbbed1149&occurrenceDate=20270201"
+    },
+    {
+      "title": "Lynn Creek Youth Centre Tuesday 3:30pm-5:30pm (Grade 4-7)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2027-02-02",
+      "start": "15:30",
+      "end": "17:30",
+      "grades": "Grades 4-7",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=19db657c-052c-42b6-86b7-ad7899671a06&occurrenceDate=20270202"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 5+) Tuesdays 4:00-8:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-02-02",
+      "start": "16:00",
+      "end": "20:00",
+      "grades": "Grades 5+",
+      "ages": {
+        "min": 120,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=7eec088f-566d-459b-a95b-26d7dc968328&occurrenceDate=20270202"
+    },
+    {
+      "title": "Lynn Creek Youth Centre Tuesday 5:30pm-7:30pm (Grade 7+)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2027-02-02",
+      "start": "17:30",
+      "end": "19:30",
+      "grades": "Grades 7+",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=38f8896b-5f9b-47ac-80c2-5814bdf90c54&occurrenceDate=20270202"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 5+) Wednesdays 4:00-8:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-02-03",
+      "start": "16:00",
+      "end": "20:00",
+      "grades": "Grades 5+",
+      "ages": {
+        "min": 120,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=d7682a76-2f90-4353-a635-43108f2e734a&occurrenceDate=20270203"
+    },
+    {
+      "title": "Harry Jerome Youth Centre (Grades 4+) Wednesday 4:00-8:00pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-02-03",
+      "start": "16:00",
+      "end": "20:00",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=d7123f2d-26f7-45e9-b1af-eb49c996731a&occurrenceDate=20270203"
+    },
+    {
+      "title": "Lynn Creek Youth Centre Thursday 3:30pm-5:30pm (Grade 4-7)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2027-02-04",
+      "start": "15:30",
+      "end": "17:30",
+      "grades": "Grades 4-7",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=597b5793-2cc1-4b6e-bdaf-92b020998cbc&occurrenceDate=20270204"
+    },
+    {
+      "title": "Lynn Creek Youth Centre Thursday 5:30pm-7:30pm (Grade 7+)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2027-02-04",
+      "start": "17:30",
+      "end": "19:30",
+      "grades": "Grades 7+",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=f8c5bfcd-4f11-4192-acf3-ab81da4041ef&occurrenceDate=20270204"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 5-7) Fridays 4:00-6:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-02-05",
+      "start": "16:00",
+      "end": "18:00",
+      "grades": "Grades 5-7",
+      "ages": {
+        "min": 120,
+        "max": 179
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=6eb4dd85-1492-4299-81ef-1666cf67141a&occurrenceDate=20270205"
+    },
+    {
+      "title": "Harry Jerome Youth Centre (Grades 4+) Friday 4:00-9:00pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-02-05",
+      "start": "16:00",
+      "end": "21:00",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=028804a8-0ef0-4bc0-9ddf-012b92582254&occurrenceDate=20270205"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 7+) Fridays 6:00-9:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-02-05",
+      "start": "18:00",
+      "end": "21:00",
+      "grades": "Grades 7+",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=24dea21c-4658-4354-a4f4-6e3dd24334c2&occurrenceDate=20270205"
+    },
+    {
+      "title": "Harry Jerome Youth Centre Gymnasium (Grades 4+) Friday 6:15-7:30pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-02-05",
+      "start": "18:15",
+      "end": "19:30",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=8f18f824-19fe-4999-80ca-ead36652f6aa&occurrenceDate=20270205"
+    },
+    {
+      "title": "$6 Youth Night Ron Andrews (Grades 6-9) Friday 8:00-10:00pm",
+      "venue": "Ron Andrews Community Recreation Centre",
+      "date": "2027-02-05",
+      "start": "20:00",
+      "end": "22:00",
+      "grades": "Grades 6-9",
+      "ages": {
+        "min": 120,
+        "max": 179
+      },
+      "price": "$6",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=4e1ed824-aa58-4a3d-b342-017ad224ad2b&occurrenceDate=20270205"
+    },
+    {
+      "title": "Harry Jerome Youth Centre (Grades 4+) Saturday 2:00-7:00pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-02-06",
+      "start": "14:00",
+      "end": "19:00",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=414a07d9-58bb-45a1-b50b-d880bf416691&occurrenceDate=20270206"
+    },
+    {
+      "title": "Harry Jerome Youth Centre Gymnasium (Grades 4+) Saturday 6:15-7:30pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-02-06",
+      "start": "18:15",
+      "end": "19:30",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=3d7390e2-3f00-4af8-9e29-76aa31d01b1d&occurrenceDate=20270206"
+    },
+    {
+      "title": "$6 Youth Night Lynn Creek Saturday 6:30-8:30pm (Grade 6-9)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2027-02-06",
+      "start": "18:30",
+      "end": "20:30",
+      "grades": "Grades 6-9",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "$6",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=c57138fa-714a-4d9d-b8e7-f9dfb8057391&occurrenceDate=20270206"
+    },
+    {
+      "title": "Harry Jerome Youth Centre (Grades 4+) Monday 4:00-8:00pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-02-08",
+      "start": "16:00",
+      "end": "20:00",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=a7a35ec0-29d9-490a-886e-b4a346e7198e&occurrenceDate=20270208"
+    },
+    {
+      "title": "Harry Jerome Youth Centre Gymnasium (Grades 4+) Monday 6:00-7:30pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-02-08",
+      "start": "18:00",
+      "end": "19:30",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=c380d625-1136-469c-a8d9-68fcbbed1149&occurrenceDate=20270208"
+    },
+    {
+      "title": "Lynn Creek Youth Centre Tuesday 3:30pm-5:30pm (Grade 4-7)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2027-02-09",
+      "start": "15:30",
+      "end": "17:30",
+      "grades": "Grades 4-7",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=19db657c-052c-42b6-86b7-ad7899671a06&occurrenceDate=20270209"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 5+) Tuesdays 4:00-8:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-02-09",
+      "start": "16:00",
+      "end": "20:00",
+      "grades": "Grades 5+",
+      "ages": {
+        "min": 120,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=7eec088f-566d-459b-a95b-26d7dc968328&occurrenceDate=20270209"
+    },
+    {
+      "title": "Lynn Creek Youth Centre Tuesday 5:30pm-7:30pm (Grade 7+)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2027-02-09",
+      "start": "17:30",
+      "end": "19:30",
+      "grades": "Grades 7+",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=38f8896b-5f9b-47ac-80c2-5814bdf90c54&occurrenceDate=20270209"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 5+) Wednesdays 4:00-8:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-02-10",
+      "start": "16:00",
+      "end": "20:00",
+      "grades": "Grades 5+",
+      "ages": {
+        "min": 120,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=d7682a76-2f90-4353-a635-43108f2e734a&occurrenceDate=20270210"
+    },
+    {
+      "title": "Harry Jerome Youth Centre (Grades 4+) Wednesday 4:00-8:00pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-02-10",
+      "start": "16:00",
+      "end": "20:00",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=d7123f2d-26f7-45e9-b1af-eb49c996731a&occurrenceDate=20270210"
+    },
+    {
+      "title": "Lynn Creek Youth Centre Thursday 3:30pm-5:30pm (Grade 4-7)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2027-02-11",
+      "start": "15:30",
+      "end": "17:30",
+      "grades": "Grades 4-7",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=597b5793-2cc1-4b6e-bdaf-92b020998cbc&occurrenceDate=20270211"
+    },
+    {
+      "title": "Lynn Creek Youth Centre Thursday 5:30pm-7:30pm (Grade 7+)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2027-02-11",
+      "start": "17:30",
+      "end": "19:30",
+      "grades": "Grades 7+",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=f8c5bfcd-4f11-4192-acf3-ab81da4041ef&occurrenceDate=20270211"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 5-7) Fridays 4:00-6:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-02-12",
+      "start": "16:00",
+      "end": "18:00",
+      "grades": "Grades 5-7",
+      "ages": {
+        "min": 120,
+        "max": 179
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=6eb4dd85-1492-4299-81ef-1666cf67141a&occurrenceDate=20270212"
+    },
+    {
+      "title": "Harry Jerome Youth Centre (Grades 4+) Friday 4:00-9:00pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-02-12",
+      "start": "16:00",
+      "end": "21:00",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=028804a8-0ef0-4bc0-9ddf-012b92582254&occurrenceDate=20270212"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 7+) Fridays 6:00-9:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-02-12",
+      "start": "18:00",
+      "end": "21:00",
+      "grades": "Grades 7+",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=24dea21c-4658-4354-a4f4-6e3dd24334c2&occurrenceDate=20270212"
+    },
+    {
+      "title": "Harry Jerome Youth Centre Gymnasium (Grades 4+) Friday 6:15-7:30pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-02-12",
+      "start": "18:15",
+      "end": "19:30",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=8f18f824-19fe-4999-80ca-ead36652f6aa&occurrenceDate=20270212"
+    },
+    {
+      "title": "$6 Youth Night Ron Andrews (Grades 6-9) Friday 8:00-10:00pm",
+      "venue": "Ron Andrews Community Recreation Centre",
+      "date": "2027-02-12",
+      "start": "20:00",
+      "end": "22:00",
+      "grades": "Grades 6-9",
+      "ages": {
+        "min": 120,
+        "max": 179
+      },
+      "price": "$6",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=4e1ed824-aa58-4a3d-b342-017ad224ad2b&occurrenceDate=20270212"
+    },
+    {
+      "title": "Harry Jerome Youth Centre (Grades 4+) Saturday 2:00-7:00pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-02-13",
+      "start": "14:00",
+      "end": "19:00",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=414a07d9-58bb-45a1-b50b-d880bf416691&occurrenceDate=20270213"
+    },
+    {
+      "title": "Harry Jerome Youth Centre Gymnasium (Grades 4+) Saturday 6:15-7:30pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-02-13",
+      "start": "18:15",
+      "end": "19:30",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=3d7390e2-3f00-4af8-9e29-76aa31d01b1d&occurrenceDate=20270213"
+    },
+    {
+      "title": "$6 Youth Night Lynn Creek Saturday 6:30-8:30pm (Grade 6-9)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2027-02-13",
+      "start": "18:30",
+      "end": "20:30",
+      "grades": "Grades 6-9",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "$6",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=c57138fa-714a-4d9d-b8e7-f9dfb8057391&occurrenceDate=20270213"
+    },
+    {
+      "title": "Harry Jerome Youth Centre (Grades 4+) Monday 4:00-8:00pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-02-15",
+      "start": "16:00",
+      "end": "20:00",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=a7a35ec0-29d9-490a-886e-b4a346e7198e&occurrenceDate=20270215"
+    },
+    {
+      "title": "Harry Jerome Youth Centre Gymnasium (Grades 4+) Monday 6:00-7:30pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-02-15",
+      "start": "18:00",
+      "end": "19:30",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=c380d625-1136-469c-a8d9-68fcbbed1149&occurrenceDate=20270215"
+    },
+    {
+      "title": "Lynn Creek Youth Centre Tuesday 3:30pm-5:30pm (Grade 4-7)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2027-02-16",
+      "start": "15:30",
+      "end": "17:30",
+      "grades": "Grades 4-7",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=19db657c-052c-42b6-86b7-ad7899671a06&occurrenceDate=20270216"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 5+) Tuesdays 4:00-8:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-02-16",
+      "start": "16:00",
+      "end": "20:00",
+      "grades": "Grades 5+",
+      "ages": {
+        "min": 120,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=7eec088f-566d-459b-a95b-26d7dc968328&occurrenceDate=20270216"
+    },
+    {
+      "title": "Lynn Creek Youth Centre Tuesday 5:30pm-7:30pm (Grade 7+)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2027-02-16",
+      "start": "17:30",
+      "end": "19:30",
+      "grades": "Grades 7+",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=38f8896b-5f9b-47ac-80c2-5814bdf90c54&occurrenceDate=20270216"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 5+) Wednesdays 4:00-8:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-02-17",
+      "start": "16:00",
+      "end": "20:00",
+      "grades": "Grades 5+",
+      "ages": {
+        "min": 120,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=d7682a76-2f90-4353-a635-43108f2e734a&occurrenceDate=20270217"
+    },
+    {
+      "title": "Harry Jerome Youth Centre (Grades 4+) Wednesday 4:00-8:00pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-02-17",
+      "start": "16:00",
+      "end": "20:00",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=d7123f2d-26f7-45e9-b1af-eb49c996731a&occurrenceDate=20270217"
+    },
+    {
+      "title": "Lynn Creek Youth Centre Thursday 3:30pm-5:30pm (Grade 4-7)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2027-02-18",
+      "start": "15:30",
+      "end": "17:30",
+      "grades": "Grades 4-7",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=597b5793-2cc1-4b6e-bdaf-92b020998cbc&occurrenceDate=20270218"
+    },
+    {
+      "title": "Lynn Creek Youth Centre Thursday 5:30pm-7:30pm (Grade 7+)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2027-02-18",
+      "start": "17:30",
+      "end": "19:30",
+      "grades": "Grades 7+",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=f8c5bfcd-4f11-4192-acf3-ab81da4041ef&occurrenceDate=20270218"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 5-7) Fridays 4:00-6:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-02-19",
+      "start": "16:00",
+      "end": "18:00",
+      "grades": "Grades 5-7",
+      "ages": {
+        "min": 120,
+        "max": 179
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=6eb4dd85-1492-4299-81ef-1666cf67141a&occurrenceDate=20270219"
+    },
+    {
+      "title": "Harry Jerome Youth Centre (Grades 4+) Friday 4:00-9:00pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-02-19",
+      "start": "16:00",
+      "end": "21:00",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=028804a8-0ef0-4bc0-9ddf-012b92582254&occurrenceDate=20270219"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 7+) Fridays 6:00-9:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-02-19",
+      "start": "18:00",
+      "end": "21:00",
+      "grades": "Grades 7+",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=24dea21c-4658-4354-a4f4-6e3dd24334c2&occurrenceDate=20270219"
+    },
+    {
+      "title": "Harry Jerome Youth Centre Gymnasium (Grades 4+) Friday 6:15-7:30pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-02-19",
+      "start": "18:15",
+      "end": "19:30",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=8f18f824-19fe-4999-80ca-ead36652f6aa&occurrenceDate=20270219"
+    },
+    {
+      "title": "$6 Youth Night Ron Andrews (Grades 6-9) Friday 8:00-10:00pm",
+      "venue": "Ron Andrews Community Recreation Centre",
+      "date": "2027-02-19",
+      "start": "20:00",
+      "end": "22:00",
+      "grades": "Grades 6-9",
+      "ages": {
+        "min": 120,
+        "max": 179
+      },
+      "price": "$6",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=4e1ed824-aa58-4a3d-b342-017ad224ad2b&occurrenceDate=20270219"
+    },
+    {
+      "title": "Harry Jerome Youth Centre (Grades 4+) Saturday 2:00-7:00pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-02-20",
+      "start": "14:00",
+      "end": "19:00",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=414a07d9-58bb-45a1-b50b-d880bf416691&occurrenceDate=20270220"
+    },
+    {
+      "title": "Harry Jerome Youth Centre Gymnasium (Grades 4+) Saturday 6:15-7:30pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-02-20",
+      "start": "18:15",
+      "end": "19:30",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=3d7390e2-3f00-4af8-9e29-76aa31d01b1d&occurrenceDate=20270220"
+    },
+    {
+      "title": "$6 Youth Night Lynn Creek Saturday 6:30-8:30pm (Grade 6-9)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2027-02-20",
+      "start": "18:30",
+      "end": "20:30",
+      "grades": "Grades 6-9",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "$6",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=c57138fa-714a-4d9d-b8e7-f9dfb8057391&occurrenceDate=20270220"
+    },
+    {
+      "title": "Harry Jerome Youth Centre (Grades 4+) Monday 4:00-8:00pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-02-22",
+      "start": "16:00",
+      "end": "20:00",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=a7a35ec0-29d9-490a-886e-b4a346e7198e&occurrenceDate=20270222"
+    },
+    {
+      "title": "Harry Jerome Youth Centre Gymnasium (Grades 4+) Monday 6:00-7:30pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-02-22",
+      "start": "18:00",
+      "end": "19:30",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=c380d625-1136-469c-a8d9-68fcbbed1149&occurrenceDate=20270222"
+    },
+    {
+      "title": "Lynn Creek Youth Centre Tuesday 3:30pm-5:30pm (Grade 4-7)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2027-02-23",
+      "start": "15:30",
+      "end": "17:30",
+      "grades": "Grades 4-7",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=19db657c-052c-42b6-86b7-ad7899671a06&occurrenceDate=20270223"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 5+) Tuesdays 4:00-8:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-02-23",
+      "start": "16:00",
+      "end": "20:00",
+      "grades": "Grades 5+",
+      "ages": {
+        "min": 120,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=7eec088f-566d-459b-a95b-26d7dc968328&occurrenceDate=20270223"
+    },
+    {
+      "title": "Lynn Creek Youth Centre Tuesday 5:30pm-7:30pm (Grade 7+)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2027-02-23",
+      "start": "17:30",
+      "end": "19:30",
+      "grades": "Grades 7+",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=38f8896b-5f9b-47ac-80c2-5814bdf90c54&occurrenceDate=20270223"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 5+) Wednesdays 4:00-8:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-02-24",
+      "start": "16:00",
+      "end": "20:00",
+      "grades": "Grades 5+",
+      "ages": {
+        "min": 120,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=d7682a76-2f90-4353-a635-43108f2e734a&occurrenceDate=20270224"
+    },
+    {
+      "title": "Harry Jerome Youth Centre (Grades 4+) Wednesday 4:00-8:00pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-02-24",
+      "start": "16:00",
+      "end": "20:00",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=d7123f2d-26f7-45e9-b1af-eb49c996731a&occurrenceDate=20270224"
+    },
+    {
+      "title": "Lynn Creek Youth Centre Thursday 3:30pm-5:30pm (Grade 4-7)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2027-02-25",
+      "start": "15:30",
+      "end": "17:30",
+      "grades": "Grades 4-7",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=597b5793-2cc1-4b6e-bdaf-92b020998cbc&occurrenceDate=20270225"
+    },
+    {
+      "title": "Lynn Creek Youth Centre Thursday 5:30pm-7:30pm (Grade 7+)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2027-02-25",
+      "start": "17:30",
+      "end": "19:30",
+      "grades": "Grades 7+",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=f8c5bfcd-4f11-4192-acf3-ab81da4041ef&occurrenceDate=20270225"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 5-7) Fridays 4:00-6:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-02-26",
+      "start": "16:00",
+      "end": "18:00",
+      "grades": "Grades 5-7",
+      "ages": {
+        "min": 120,
+        "max": 179
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=6eb4dd85-1492-4299-81ef-1666cf67141a&occurrenceDate=20270226"
+    },
+    {
+      "title": "Harry Jerome Youth Centre (Grades 4+) Friday 4:00-9:00pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-02-26",
+      "start": "16:00",
+      "end": "21:00",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=028804a8-0ef0-4bc0-9ddf-012b92582254&occurrenceDate=20270226"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 7+) Fridays 6:00-9:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-02-26",
+      "start": "18:00",
+      "end": "21:00",
+      "grades": "Grades 7+",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=24dea21c-4658-4354-a4f4-6e3dd24334c2&occurrenceDate=20270226"
+    },
+    {
+      "title": "Harry Jerome Youth Centre Gymnasium (Grades 4+) Friday 6:15-7:30pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-02-26",
+      "start": "18:15",
+      "end": "19:30",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=8f18f824-19fe-4999-80ca-ead36652f6aa&occurrenceDate=20270226"
+    },
+    {
+      "title": "$6 Youth Night Ron Andrews (Grades 6-9) Friday 8:00-10:00pm",
+      "venue": "Ron Andrews Community Recreation Centre",
+      "date": "2027-02-26",
+      "start": "20:00",
+      "end": "22:00",
+      "grades": "Grades 6-9",
+      "ages": {
+        "min": 120,
+        "max": 179
+      },
+      "price": "$6",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=4e1ed824-aa58-4a3d-b342-017ad224ad2b&occurrenceDate=20270226"
+    },
+    {
+      "title": "Harry Jerome Youth Centre (Grades 4+) Saturday 2:00-7:00pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-02-27",
+      "start": "14:00",
+      "end": "19:00",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=414a07d9-58bb-45a1-b50b-d880bf416691&occurrenceDate=20270227"
+    },
+    {
+      "title": "Harry Jerome Youth Centre Gymnasium (Grades 4+) Saturday 6:15-7:30pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-02-27",
+      "start": "18:15",
+      "end": "19:30",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=3d7390e2-3f00-4af8-9e29-76aa31d01b1d&occurrenceDate=20270227"
+    },
+    {
+      "title": "$6 Youth Night Lynn Creek Saturday 6:30-8:30pm (Grade 6-9)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2027-02-27",
+      "start": "18:30",
+      "end": "20:30",
+      "grades": "Grades 6-9",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "$6",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=c57138fa-714a-4d9d-b8e7-f9dfb8057391&occurrenceDate=20270227"
+    },
+    {
+      "title": "Harry Jerome Youth Centre (Grades 4+) Monday 4:00-8:00pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-03-01",
+      "start": "16:00",
+      "end": "20:00",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=a7a35ec0-29d9-490a-886e-b4a346e7198e&occurrenceDate=20270301"
+    },
+    {
+      "title": "Harry Jerome Youth Centre Gymnasium (Grades 4+) Monday 6:00-7:30pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-03-01",
+      "start": "18:00",
+      "end": "19:30",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=c380d625-1136-469c-a8d9-68fcbbed1149&occurrenceDate=20270301"
+    },
+    {
+      "title": "Lynn Creek Youth Centre Tuesday 3:30pm-5:30pm (Grade 4-7)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2027-03-02",
+      "start": "15:30",
+      "end": "17:30",
+      "grades": "Grades 4-7",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=19db657c-052c-42b6-86b7-ad7899671a06&occurrenceDate=20270302"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 5+) Tuesdays 4:00-8:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-03-02",
+      "start": "16:00",
+      "end": "20:00",
+      "grades": "Grades 5+",
+      "ages": {
+        "min": 120,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=7eec088f-566d-459b-a95b-26d7dc968328&occurrenceDate=20270302"
+    },
+    {
+      "title": "Lynn Creek Youth Centre Tuesday 5:30pm-7:30pm (Grade 7+)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2027-03-02",
+      "start": "17:30",
+      "end": "19:30",
+      "grades": "Grades 7+",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=38f8896b-5f9b-47ac-80c2-5814bdf90c54&occurrenceDate=20270302"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 5+) Wednesdays 4:00-8:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-03-03",
+      "start": "16:00",
+      "end": "20:00",
+      "grades": "Grades 5+",
+      "ages": {
+        "min": 120,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=d7682a76-2f90-4353-a635-43108f2e734a&occurrenceDate=20270303"
+    },
+    {
+      "title": "Harry Jerome Youth Centre (Grades 4+) Wednesday 4:00-8:00pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-03-03",
+      "start": "16:00",
+      "end": "20:00",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=d7123f2d-26f7-45e9-b1af-eb49c996731a&occurrenceDate=20270303"
+    },
+    {
+      "title": "Lynn Creek Youth Centre Thursday 3:30pm-5:30pm (Grade 4-7)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2027-03-04",
+      "start": "15:30",
+      "end": "17:30",
+      "grades": "Grades 4-7",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=597b5793-2cc1-4b6e-bdaf-92b020998cbc&occurrenceDate=20270304"
+    },
+    {
+      "title": "Lynn Creek Youth Centre Thursday 5:30pm-7:30pm (Grade 7+)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2027-03-04",
+      "start": "17:30",
+      "end": "19:30",
+      "grades": "Grades 7+",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=f8c5bfcd-4f11-4192-acf3-ab81da4041ef&occurrenceDate=20270304"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 5-7) Fridays 4:00-6:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-03-05",
+      "start": "16:00",
+      "end": "18:00",
+      "grades": "Grades 5-7",
+      "ages": {
+        "min": 120,
+        "max": 179
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=6eb4dd85-1492-4299-81ef-1666cf67141a&occurrenceDate=20270305"
+    },
+    {
+      "title": "Harry Jerome Youth Centre (Grades 4+) Friday 4:00-9:00pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-03-05",
+      "start": "16:00",
+      "end": "21:00",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=028804a8-0ef0-4bc0-9ddf-012b92582254&occurrenceDate=20270305"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 7+) Fridays 6:00-9:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-03-05",
+      "start": "18:00",
+      "end": "21:00",
+      "grades": "Grades 7+",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=24dea21c-4658-4354-a4f4-6e3dd24334c2&occurrenceDate=20270305"
+    },
+    {
+      "title": "Harry Jerome Youth Centre Gymnasium (Grades 4+) Friday 6:15-7:30pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-03-05",
+      "start": "18:15",
+      "end": "19:30",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=8f18f824-19fe-4999-80ca-ead36652f6aa&occurrenceDate=20270305"
+    },
+    {
+      "title": "$6 Youth Night Ron Andrews (Grades 6-9) Friday 8:00-10:00pm",
+      "venue": "Ron Andrews Community Recreation Centre",
+      "date": "2027-03-05",
+      "start": "20:00",
+      "end": "22:00",
+      "grades": "Grades 6-9",
+      "ages": {
+        "min": 120,
+        "max": 179
+      },
+      "price": "$6",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=4e1ed824-aa58-4a3d-b342-017ad224ad2b&occurrenceDate=20270305"
+    },
+    {
+      "title": "Harry Jerome Youth Centre (Grades 4+) Saturday 2:00-7:00pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-03-06",
+      "start": "14:00",
+      "end": "19:00",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=414a07d9-58bb-45a1-b50b-d880bf416691&occurrenceDate=20270306"
+    },
+    {
+      "title": "Harry Jerome Youth Centre Gymnasium (Grades 4+) Saturday 6:15-7:30pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-03-06",
+      "start": "18:15",
+      "end": "19:30",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=3d7390e2-3f00-4af8-9e29-76aa31d01b1d&occurrenceDate=20270306"
+    },
+    {
+      "title": "$6 Youth Night Lynn Creek Saturday 6:30-8:30pm (Grade 6-9)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2027-03-06",
+      "start": "18:30",
+      "end": "20:30",
+      "grades": "Grades 6-9",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "$6",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=c57138fa-714a-4d9d-b8e7-f9dfb8057391&occurrenceDate=20270306"
+    },
+    {
+      "title": "Harry Jerome Youth Centre (Grades 4+) Monday 4:00-8:00pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-03-08",
+      "start": "16:00",
+      "end": "20:00",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=a7a35ec0-29d9-490a-886e-b4a346e7198e&occurrenceDate=20270308"
+    },
+    {
+      "title": "Harry Jerome Youth Centre Gymnasium (Grades 4+) Monday 6:00-7:30pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-03-08",
+      "start": "18:00",
+      "end": "19:30",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=c380d625-1136-469c-a8d9-68fcbbed1149&occurrenceDate=20270308"
+    },
+    {
+      "title": "Lynn Creek Youth Centre Tuesday 3:30pm-5:30pm (Grade 4-7)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2027-03-09",
+      "start": "15:30",
+      "end": "17:30",
+      "grades": "Grades 4-7",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=19db657c-052c-42b6-86b7-ad7899671a06&occurrenceDate=20270309"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 5+) Tuesdays 4:00-8:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-03-09",
+      "start": "16:00",
+      "end": "20:00",
+      "grades": "Grades 5+",
+      "ages": {
+        "min": 120,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=7eec088f-566d-459b-a95b-26d7dc968328&occurrenceDate=20270309"
+    },
+    {
+      "title": "Lynn Creek Youth Centre Tuesday 5:30pm-7:30pm (Grade 7+)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2027-03-09",
+      "start": "17:30",
+      "end": "19:30",
+      "grades": "Grades 7+",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=38f8896b-5f9b-47ac-80c2-5814bdf90c54&occurrenceDate=20270309"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 5+) Wednesdays 4:00-8:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-03-10",
+      "start": "16:00",
+      "end": "20:00",
+      "grades": "Grades 5+",
+      "ages": {
+        "min": 120,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=d7682a76-2f90-4353-a635-43108f2e734a&occurrenceDate=20270310"
+    },
+    {
+      "title": "Harry Jerome Youth Centre (Grades 4+) Wednesday 4:00-8:00pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-03-10",
+      "start": "16:00",
+      "end": "20:00",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=d7123f2d-26f7-45e9-b1af-eb49c996731a&occurrenceDate=20270310"
+    },
+    {
+      "title": "Lynn Creek Youth Centre Thursday 3:30pm-5:30pm (Grade 4-7)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2027-03-11",
+      "start": "15:30",
+      "end": "17:30",
+      "grades": "Grades 4-7",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=597b5793-2cc1-4b6e-bdaf-92b020998cbc&occurrenceDate=20270311"
+    },
+    {
+      "title": "Lynn Creek Youth Centre Thursday 5:30pm-7:30pm (Grade 7+)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2027-03-11",
+      "start": "17:30",
+      "end": "19:30",
+      "grades": "Grades 7+",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=f8c5bfcd-4f11-4192-acf3-ab81da4041ef&occurrenceDate=20270311"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 5-7) Fridays 4:00-6:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-03-12",
+      "start": "16:00",
+      "end": "18:00",
+      "grades": "Grades 5-7",
+      "ages": {
+        "min": 120,
+        "max": 179
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=6eb4dd85-1492-4299-81ef-1666cf67141a&occurrenceDate=20270312"
+    },
+    {
+      "title": "Harry Jerome Youth Centre (Grades 4+) Friday 4:00-9:00pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-03-12",
+      "start": "16:00",
+      "end": "21:00",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=028804a8-0ef0-4bc0-9ddf-012b92582254&occurrenceDate=20270312"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 7+) Fridays 6:00-9:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-03-12",
+      "start": "18:00",
+      "end": "21:00",
+      "grades": "Grades 7+",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=24dea21c-4658-4354-a4f4-6e3dd24334c2&occurrenceDate=20270312"
+    },
+    {
+      "title": "Harry Jerome Youth Centre Gymnasium (Grades 4+) Friday 6:15-7:30pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-03-12",
+      "start": "18:15",
+      "end": "19:30",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=8f18f824-19fe-4999-80ca-ead36652f6aa&occurrenceDate=20270312"
+    },
+    {
+      "title": "$6 Youth Night Ron Andrews (Grades 6-9) Friday 8:00-10:00pm",
+      "venue": "Ron Andrews Community Recreation Centre",
+      "date": "2027-03-12",
+      "start": "20:00",
+      "end": "22:00",
+      "grades": "Grades 6-9",
+      "ages": {
+        "min": 120,
+        "max": 179
+      },
+      "price": "$6",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=4e1ed824-aa58-4a3d-b342-017ad224ad2b&occurrenceDate=20270312"
+    },
+    {
+      "title": "Harry Jerome Youth Centre (Grades 4+) Saturday 2:00-7:00pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-03-13",
+      "start": "14:00",
+      "end": "19:00",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=414a07d9-58bb-45a1-b50b-d880bf416691&occurrenceDate=20270313"
+    },
+    {
+      "title": "Harry Jerome Youth Centre Gymnasium (Grades 4+) Saturday 6:15-7:30pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-03-13",
+      "start": "18:15",
+      "end": "19:30",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=3d7390e2-3f00-4af8-9e29-76aa31d01b1d&occurrenceDate=20270313"
+    },
+    {
+      "title": "$6 Youth Night Lynn Creek Saturday 6:30-8:30pm (Grade 6-9)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2027-03-13",
+      "start": "18:30",
+      "end": "20:30",
+      "grades": "Grades 6-9",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "$6",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=c57138fa-714a-4d9d-b8e7-f9dfb8057391&occurrenceDate=20270313"
+    },
+    {
+      "title": "Harry Jerome Youth Centre (Grades 4+) Monday 4:30-8:30pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-03-15",
+      "start": "16:30",
+      "end": "20:30",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=6314a2f9-717d-4765-9a4c-0449c9714508&occurrenceDate=20270315"
+    },
+    {
+      "title": "Harry Jerome Youth Centre Gymnasium (Grades 4+) Monday 6:00-7:30pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-03-15",
+      "start": "18:00",
+      "end": "19:30",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=c380d625-1136-469c-a8d9-68fcbbed1149&occurrenceDate=20270315"
+    },
+    {
+      "title": "Lynn Creek Youth Centre Tuesday 3:30pm-5:30pm (Grade 4-7)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2027-03-16",
+      "start": "15:30",
+      "end": "17:30",
+      "grades": "Grades 4-7",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=19db657c-052c-42b6-86b7-ad7899671a06&occurrenceDate=20270316"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 5+) Tuesdays 4:00-8:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-03-16",
+      "start": "16:00",
+      "end": "20:00",
+      "grades": "Grades 5+",
+      "ages": {
+        "min": 120,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=7eec088f-566d-459b-a95b-26d7dc968328&occurrenceDate=20270316"
+    },
+    {
+      "title": "Lynn Creek Youth Centre Tuesday 5:30pm-7:30pm (Grade 7+)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2027-03-16",
+      "start": "17:30",
+      "end": "19:30",
+      "grades": "Grades 7+",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=38f8896b-5f9b-47ac-80c2-5814bdf90c54&occurrenceDate=20270316"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 5+) Wednesdays 4:00-8:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-03-17",
+      "start": "16:00",
+      "end": "20:00",
+      "grades": "Grades 5+",
+      "ages": {
+        "min": 120,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=d7682a76-2f90-4353-a635-43108f2e734a&occurrenceDate=20270317"
+    },
+    {
+      "title": "Harry Jerome Youth Centre (Grades 4+) Wednesday 4:30-8:30pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-03-17",
+      "start": "16:30",
+      "end": "20:30",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=9ce9f3bd-dc51-43a1-8e39-024dd8f94cd0&occurrenceDate=20270317"
+    },
+    {
+      "title": "Lynn Creek Youth Centre Thursday 3:30pm-5:30pm (Grade 4-7)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2027-03-18",
+      "start": "15:30",
+      "end": "17:30",
+      "grades": "Grades 4-7",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=597b5793-2cc1-4b6e-bdaf-92b020998cbc&occurrenceDate=20270318"
+    },
+    {
+      "title": "Lynn Creek Youth Centre Thursday 5:30pm-7:30pm (Grade 7+)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2027-03-18",
+      "start": "17:30",
+      "end": "19:30",
+      "grades": "Grades 7+",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=f8c5bfcd-4f11-4192-acf3-ab81da4041ef&occurrenceDate=20270318"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 5-7) Fridays 4:00-6:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-03-19",
+      "start": "16:00",
+      "end": "18:00",
+      "grades": "Grades 5-7",
+      "ages": {
+        "min": 120,
+        "max": 179
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=6eb4dd85-1492-4299-81ef-1666cf67141a&occurrenceDate=20270319"
+    },
+    {
+      "title": "Harry Jerome Youth Centre (Grades 4+) Friday 4:30-9:00pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-03-19",
+      "start": "16:30",
+      "end": "21:00",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=ff9d33aa-0474-4a50-b6c0-717f302334fa&occurrenceDate=20270319"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 7+) Fridays 6:00-9:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-03-19",
+      "start": "18:00",
+      "end": "21:00",
+      "grades": "Grades 7+",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=24dea21c-4658-4354-a4f4-6e3dd24334c2&occurrenceDate=20270319"
+    },
+    {
+      "title": "Harry Jerome Youth Centre (Grades 4+) Saturday 2:00-7:00pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-03-20",
+      "start": "14:00",
+      "end": "19:00",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=414a07d9-58bb-45a1-b50b-d880bf416691&occurrenceDate=20270320"
+    },
+    {
+      "title": "Harry Jerome Youth Centre Gymnasium (Grades 4+) Saturday 6:15-7:30pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-03-20",
+      "start": "18:15",
+      "end": "19:30",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=3d7390e2-3f00-4af8-9e29-76aa31d01b1d&occurrenceDate=20270320"
+    },
+    {
+      "title": "$6 Youth Night Lynn Creek Saturday 6:30-8:30pm (Grade 6-9)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2027-03-20",
+      "start": "18:30",
+      "end": "20:30",
+      "grades": "Grades 6-9",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "$6",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=c57138fa-714a-4d9d-b8e7-f9dfb8057391&occurrenceDate=20270320"
+    },
+    {
+      "title": "Harry Jerome Youth Centre (Grades 4+) Monday 4:30-8:30pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-03-22",
+      "start": "16:30",
+      "end": "20:30",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=6314a2f9-717d-4765-9a4c-0449c9714508&occurrenceDate=20270322"
+    },
+    {
+      "title": "Harry Jerome Youth Centre Gymnasium (Grades 4+) Monday 6:00-7:30pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-03-22",
+      "start": "18:00",
+      "end": "19:30",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=c380d625-1136-469c-a8d9-68fcbbed1149&occurrenceDate=20270322"
+    },
+    {
+      "title": "Lynn Creek Youth Centre Tuesday 3:30pm-5:30pm (Grade 4-7)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2027-03-23",
+      "start": "15:30",
+      "end": "17:30",
+      "grades": "Grades 4-7",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=19db657c-052c-42b6-86b7-ad7899671a06&occurrenceDate=20270323"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 5+) Tuesdays 4:00-8:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-03-23",
+      "start": "16:00",
+      "end": "20:00",
+      "grades": "Grades 5+",
+      "ages": {
+        "min": 120,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=7eec088f-566d-459b-a95b-26d7dc968328&occurrenceDate=20270323"
+    },
+    {
+      "title": "Lynn Creek Youth Centre Tuesday 5:30pm-7:30pm (Grade 7+)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2027-03-23",
+      "start": "17:30",
+      "end": "19:30",
+      "grades": "Grades 7+",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=38f8896b-5f9b-47ac-80c2-5814bdf90c54&occurrenceDate=20270323"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 5+) Wednesdays 4:00-8:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-03-24",
+      "start": "16:00",
+      "end": "20:00",
+      "grades": "Grades 5+",
+      "ages": {
+        "min": 120,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=d7682a76-2f90-4353-a635-43108f2e734a&occurrenceDate=20270324"
+    },
+    {
+      "title": "Harry Jerome Youth Centre (Grades 4+) Wednesday 4:30-8:30pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-03-24",
+      "start": "16:30",
+      "end": "20:30",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=9ce9f3bd-dc51-43a1-8e39-024dd8f94cd0&occurrenceDate=20270324"
+    },
+    {
+      "title": "Lynn Creek Youth Centre Thursday 3:30pm-5:30pm (Grade 4-7)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2027-03-25",
+      "start": "15:30",
+      "end": "17:30",
+      "grades": "Grades 4-7",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=597b5793-2cc1-4b6e-bdaf-92b020998cbc&occurrenceDate=20270325"
+    },
+    {
+      "title": "Lynn Creek Youth Centre Thursday 5:30pm-7:30pm (Grade 7+)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2027-03-25",
+      "start": "17:30",
+      "end": "19:30",
+      "grades": "Grades 7+",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=f8c5bfcd-4f11-4192-acf3-ab81da4041ef&occurrenceDate=20270325"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 5-7) Fridays 4:00-6:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-03-26",
+      "start": "16:00",
+      "end": "18:00",
+      "grades": "Grades 5-7",
+      "ages": {
+        "min": 120,
+        "max": 179
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=6eb4dd85-1492-4299-81ef-1666cf67141a&occurrenceDate=20270326"
+    },
+    {
+      "title": "Harry Jerome Youth Centre (Grades 4+) Friday 4:30-9:00pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-03-26",
+      "start": "16:30",
+      "end": "21:00",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=ff9d33aa-0474-4a50-b6c0-717f302334fa&occurrenceDate=20270326"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 7+) Fridays 6:00-9:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-03-26",
+      "start": "18:00",
+      "end": "21:00",
+      "grades": "Grades 7+",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=24dea21c-4658-4354-a4f4-6e3dd24334c2&occurrenceDate=20270326"
+    },
+    {
+      "title": "Harry Jerome Youth Centre (Grades 4+) Saturday 2:00-7:00pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-03-27",
+      "start": "14:00",
+      "end": "19:00",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=414a07d9-58bb-45a1-b50b-d880bf416691&occurrenceDate=20270327"
+    },
+    {
+      "title": "Harry Jerome Youth Centre Gymnasium (Grades 4+) Saturday 6:15-7:30pm",
+      "venue": "Harry Jerome Community Recreation Centre",
+      "date": "2027-03-27",
+      "start": "18:15",
+      "end": "19:30",
+      "grades": "Grades 4+",
+      "ages": {
+        "min": 108,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=3d7390e2-3f00-4af8-9e29-76aa31d01b1d&occurrenceDate=20270327"
+    },
+    {
+      "title": "$6 Youth Night Lynn Creek Saturday 6:30-8:30pm (Grade 6-9)",
+      "venue": "Lynn Creek Community Recreation Centre",
+      "date": "2027-03-27",
+      "start": "18:30",
+      "end": "20:30",
+      "grades": "Grades 6-9",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "$6",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=c57138fa-714a-4d9d-b8e7-f9dfb8057391&occurrenceDate=20270327"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 5+) Tuesdays 4:00-8:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-03-30",
+      "start": "16:00",
+      "end": "20:00",
+      "grades": "Grades 5+",
+      "ages": {
+        "min": 120,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=7eec088f-566d-459b-a95b-26d7dc968328&occurrenceDate=20270330"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 5+) Wednesdays 4:00-8:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-03-31",
+      "start": "16:00",
+      "end": "20:00",
+      "grades": "Grades 5+",
+      "ages": {
+        "min": 120,
+        "max": 227
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=13fa354d-b9b2-4c82-a645-14e052979888&occurrenceDate=20270331"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 5-7) Fridays 4:00-6:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-04-02",
+      "start": "16:00",
+      "end": "18:00",
+      "grades": "Grades 5-7",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=2541474e-abe7-478b-91bb-2f794b1a6fc6&occurrenceDate=20270402"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 7+) Fridays 6:00-9:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-04-02",
+      "start": "18:00",
+      "end": "21:00",
+      "grades": "Grades 7+",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=24dea21c-4658-4354-a4f4-6e3dd24334c2&occurrenceDate=20270402"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 5-7) Fridays 4:00-6:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-04-09",
+      "start": "16:00",
+      "end": "18:00",
+      "grades": "Grades 5-7",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=2541474e-abe7-478b-91bb-2f794b1a6fc6&occurrenceDate=20270409"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 7+) Fridays 6:00-9:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-04-09",
+      "start": "18:00",
+      "end": "21:00",
+      "grades": "Grades 7+",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=24dea21c-4658-4354-a4f4-6e3dd24334c2&occurrenceDate=20270409"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 5-7) Fridays 4:00-6:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-04-16",
+      "start": "16:00",
+      "end": "18:00",
+      "grades": "Grades 5-7",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=2541474e-abe7-478b-91bb-2f794b1a6fc6&occurrenceDate=20270416"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 7+) Fridays 6:00-9:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-04-16",
+      "start": "18:00",
+      "end": "21:00",
+      "grades": "Grades 7+",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=24dea21c-4658-4354-a4f4-6e3dd24334c2&occurrenceDate=20270416"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 5-7) Fridays 4:00-6:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-04-23",
+      "start": "16:00",
+      "end": "18:00",
+      "grades": "Grades 5-7",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=2541474e-abe7-478b-91bb-2f794b1a6fc6&occurrenceDate=20270423"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 7+) Fridays 6:00-9:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-04-23",
+      "start": "18:00",
+      "end": "21:00",
+      "grades": "Grades 7+",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=24dea21c-4658-4354-a4f4-6e3dd24334c2&occurrenceDate=20270423"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 5-7) Fridays 4:00-6:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-04-30",
+      "start": "16:00",
+      "end": "18:00",
+      "grades": "Grades 5-7",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=2541474e-abe7-478b-91bb-2f794b1a6fc6&occurrenceDate=20270430"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 7+) Fridays 6:00-9:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-04-30",
+      "start": "18:00",
+      "end": "21:00",
+      "grades": "Grades 7+",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=24dea21c-4658-4354-a4f4-6e3dd24334c2&occurrenceDate=20270430"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 5-7) Fridays 4:00-6:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-05-07",
+      "start": "16:00",
+      "end": "18:00",
+      "grades": "Grades 5-7",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=2541474e-abe7-478b-91bb-2f794b1a6fc6&occurrenceDate=20270507"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 7+) Fridays 6:00-9:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-05-07",
+      "start": "18:00",
+      "end": "21:00",
+      "grades": "Grades 7+",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=24dea21c-4658-4354-a4f4-6e3dd24334c2&occurrenceDate=20270507"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 5-7) Fridays 4:00-6:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-05-14",
+      "start": "16:00",
+      "end": "18:00",
+      "grades": "Grades 5-7",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=2541474e-abe7-478b-91bb-2f794b1a6fc6&occurrenceDate=20270514"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 7+) Fridays 6:00-9:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-05-14",
+      "start": "18:00",
+      "end": "21:00",
+      "grades": "Grades 7+",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=24dea21c-4658-4354-a4f4-6e3dd24334c2&occurrenceDate=20270514"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 5-7) Fridays 4:00-6:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-05-21",
+      "start": "16:00",
+      "end": "18:00",
+      "grades": "Grades 5-7",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=2541474e-abe7-478b-91bb-2f794b1a6fc6&occurrenceDate=20270521"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 7+) Fridays 6:00-9:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-05-21",
+      "start": "18:00",
+      "end": "21:00",
+      "grades": "Grades 7+",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=24dea21c-4658-4354-a4f4-6e3dd24334c2&occurrenceDate=20270521"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 5-7) Fridays 4:00-6:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-05-28",
+      "start": "16:00",
+      "end": "18:00",
+      "grades": "Grades 5-7",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=2541474e-abe7-478b-91bb-2f794b1a6fc6&occurrenceDate=20270528"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 7+) Fridays 6:00-9:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-05-28",
+      "start": "18:00",
+      "end": "21:00",
+      "grades": "Grades 7+",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=24dea21c-4658-4354-a4f4-6e3dd24334c2&occurrenceDate=20270528"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 5-7) Fridays 4:00-6:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-06-04",
+      "start": "16:00",
+      "end": "18:00",
+      "grades": "Grades 5-7",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=2541474e-abe7-478b-91bb-2f794b1a6fc6&occurrenceDate=20270604"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 7+) Fridays 6:00-9:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-06-04",
+      "start": "18:00",
+      "end": "21:00",
+      "grades": "Grades 7+",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=24dea21c-4658-4354-a4f4-6e3dd24334c2&occurrenceDate=20270604"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 5-7) Fridays 4:00-6:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-06-11",
+      "start": "16:00",
+      "end": "18:00",
+      "grades": "Grades 5-7",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=2541474e-abe7-478b-91bb-2f794b1a6fc6&occurrenceDate=20270611"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 7+) Fridays 6:00-9:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-06-11",
+      "start": "18:00",
+      "end": "21:00",
+      "grades": "Grades 7+",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=24dea21c-4658-4354-a4f4-6e3dd24334c2&occurrenceDate=20270611"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 5-7) Fridays 4:00-6:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-06-18",
+      "start": "16:00",
+      "end": "18:00",
+      "grades": "Grades 5-7",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=2541474e-abe7-478b-91bb-2f794b1a6fc6&occurrenceDate=20270618"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 7+) Fridays 6:00-9:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-06-18",
+      "start": "18:00",
+      "end": "21:00",
+      "grades": "Grades 7+",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=24dea21c-4658-4354-a4f4-6e3dd24334c2&occurrenceDate=20270618"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 5-7) Fridays 4:00-6:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-06-25",
+      "start": "16:00",
+      "end": "18:00",
+      "grades": "Grades 5-7",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=2541474e-abe7-478b-91bb-2f794b1a6fc6&occurrenceDate=20270625"
+    },
+    {
+      "title": "Delbrook Youth Centre (Grades 7+) Fridays 6:00-9:00pm",
+      "venue": "Delbrook Community Recreation Centre",
+      "date": "2027-06-25",
+      "start": "18:00",
+      "end": "21:00",
+      "grades": "Grades 7+",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "price": "No fee",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=24dea21c-4658-4354-a4f4-6e3dd24334c2&occurrenceDate=20270625"
+    }
+  ]
+}

@@ -35,7 +35,8 @@ function retryAfterMs(value, now) {
 // when a 429/503 asks for longer. 403/404 and other client errors are final,
 // and a redirect onto google.com is a bot block, not a success — Capilano
 // does this, so it is reported as blocked and the last verified dates are
-// kept. A robots.txt Disallow is logged, not obeyed (docs/source-terms.md).
+// kept. init ({ method, body, headers }) makes it a POST; Set-Cookie headers
+// come back as `cookies`. A robots.txt Disallow is logged, not obeyed (docs/source-terms.md).
 export function createFetcher({ fetch: request = globalThis.fetch, sleep: wait = sleep, now = Date.now, log = console.log } = {}) {
   const hosts = new Map();
   const robotsByOrigin = new Map();
@@ -48,7 +49,7 @@ export function createFetcher({ fetch: request = globalThis.fetch, sleep: wait =
 
   // One request, once the host is ready for it. A host with a crawl delay
   // gets one request at a time, the delay counted from the end of the last.
-  async function send(url, timeoutMs) {
+  async function send(url, timeoutMs, init = {}) {
     const host = hostState(url.host);
     while (host.active >= (host.delayMs ? 1 : MAX_PER_HOST)) await new Promise((r) => host.queue.push(r));
     host.active++;
@@ -62,8 +63,10 @@ export function createFetcher({ fetch: request = globalThis.fetch, sleep: wait =
       try {
         const res = await request(url.href, {
           redirect: 'manual',
+          method: init.method ?? 'GET',
+          body: init.body,
           signal: AbortSignal.timeout(timeoutMs),
-          headers: { 'user-agent': USER_AGENT, accept: 'text/html,application/pdf,*/*' },
+          headers: { 'user-agent': USER_AGENT, accept: 'text/html,application/pdf,*/*', ...init.headers },
         });
         if (res.status === 429 || res.status === 503) {
           const asked = retryAfterMs(res.headers.get('retry-after'), now());
@@ -81,11 +84,13 @@ export function createFetcher({ fetch: request = globalThis.fetch, sleep: wait =
   }
 
   // One attempt: follows redirects by hand, so each hop is spaced too.
-  async function follow(start, timeoutMs, readRobots) {
+  async function follow(start, timeoutMs, readRobots, init) {
     let url = new URL(start);
+    const cookies = [];
     for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
       if (readRobots) await checkRobots(url);
-      const { res, buffer } = await send(url, timeoutMs);
+      const { res, buffer } = await send(url, timeoutMs, init);
+      cookies.push(...(res.headers.getSetCookie?.() ?? []));
       const location = res.headers.get('location');
       if (res.status >= 300 && res.status < 400 && location) {
         url = new URL(location, url);
@@ -94,15 +99,15 @@ export function createFetcher({ fetch: request = globalThis.fetch, sleep: wait =
       }
       if (res.status === 429 || res.status >= 500) throw new Error(`HTTP ${res.status}`);
       if (!res.ok) throw final(`HTTP ${res.status}`);
-      return { status: res.status, buffer, contentType: res.headers.get('content-type') ?? '' };
+      return { status: res.status, buffer, contentType: res.headers.get('content-type') ?? '', cookies };
     }
     throw final('too many redirects');
   }
 
-  async function withRetries(url, timeoutMs, retries, readRobots) {
+  async function withRetries(url, timeoutMs, retries, readRobots, init) {
     for (let attempt = 0; ; attempt++) {
       try {
-        return await follow(url, timeoutMs, readRobots);
+        return await follow(url, timeoutMs, readRobots, init);
       } catch (err) {
         if (err.final || attempt >= retries) throw err;
         await wait(1000 * (attempt + 1));
@@ -139,10 +144,10 @@ export function createFetcher({ fetch: request = globalThis.fetch, sleep: wait =
     }
   }
 
-  return async function fetchText(url, timeoutMs = 20000, retries = 2) {
-    const { status, buffer, contentType } = await withRetries(url, timeoutMs, retries, true);
+  return async function fetchText(url, timeoutMs = 20000, retries = 2, init = undefined) {
+    const { status, buffer, contentType, cookies } = await withRetries(url, timeoutMs, retries, true, init);
     // PDFs are binary: keep the raw bytes for hashing instead of a lossy
     // UTF-8 decode. HTML/XML/text decode as UTF-8.
-    return { status, text: contentType.includes('pdf') ? '' : buffer.toString('utf8'), buffer, contentType };
+    return { status, text: contentType.includes('pdf') ? '' : buffer.toString('utf8'), buffer, contentType, cookies };
   };
 }

@@ -4,19 +4,36 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { freshness, nextSourceRecord } from './freshness.mjs';
-import { stripHtml } from './parsers.mjs';
-import { runParser } from './scrape.mjs';
+import { PROVIDERS } from './providers/index.mjs';
+import { runProviders } from './providers/runtime.mjs';
 
 const TODAY = '2026-12-29';
 // The <main> element of the live Thrive calendar page on 2026-12-29: the
 // calendar plugin's shortcode is printed as text and no events are listed.
 const thriveHtml = readFileSync(new URL('./fixtures/thrive-calendar-2026-12-29.html', import.meta.url), 'utf8');
 
-async function record(parser, html, prev) {
-  const check = { id: 's', status: 'ok' };
-  await runParser(parser, check, stripHtml(html), html);
-  return nextSourceRecord(prev, check, TODAY);
+const { rules } = JSON.parse(readFileSync(new URL('../data/standing-rules.json', import.meta.url), 'utf8'));
+const OWNER = { thrive: 'thrive', capilano: 'capilano', nvcl: 'libraries', nsnh: 'nsnh', 'harry-jerome-swims': 'nvrc', 'parkgate-seniors': 'seniors', 'capilano-seniors': 'seniors' };
+
+// One source, read by its real provider from a canned response.
+async function run(parser, html, standingRules = rules) {
+  const provider = PROVIDERS.find((p) => p.id === OWNER[parser]);
+  const { checks } = await runProviders([provider], {
+    sources: { pages: [{ id: 's', provider: provider.id, parser, name: parser, url: 'https://source.example/' }] },
+    events: { sessions: [], swimSessions: [], specialEvents: [] },
+    camps: { registration: null, camps: [], teen: [] },
+    exceptions: {},
+    standingRules,
+    venues: [],
+    today: new Date(`${TODAY}T12:00:00`),
+    todayStr: TODAY,
+    previousChecks: {},
+    fetch: async () => ({ text: html, buffer: Buffer.from(html), contentType: 'text/html' }),
+  });
+  return checks.find((c) => c.id === 's');
 }
+
+const record = async (parser, html, prev) => nextSourceRecord(prev, await run(parser, html), TODAY);
 
 test('the real Thrive page with no calendar flags every activity from that source', async () => {
   const rec = await record('thrive', thriveHtml, { lastVerified: '2026-12-28' });
@@ -39,8 +56,8 @@ test('every date parser that reads nothing, or throws, flags its source', async 
   for (const parser of ['capilano', 'nvcl', 'harry-jerome-swims', 'parkgate-seniors', 'capilano-seniors']) {
     assert.equal((await record(parser, '<p>nothing here</p>')).noDates, true, parser);
   }
-  const check = { id: 's', status: 'ok' };
-  await runParser('harry-jerome-swims', check, '', null);
+  // With no standing rules to compare against, the Thrive parser throws.
+  const check = await run('thrive', 'Events for December 30th No Events', []);
   assert.ok(check.parserError);
   assert.equal(check.noDates, true);
 });

@@ -14,7 +14,10 @@
       "tag": "Free",
       "tagClass": "tag-free",
       "date": "2026-12-18",
-      "expiresAfter": "2026-12-18"
+      "expiresAfter": "2026-12-18",
+      "venueIds": [
+        "capilano-library"
+      ]
     },
     {
       "title": "Baby Social — Parkgate Library",
@@ -30,7 +33,10 @@
       "tag": "Free",
       "tagClass": "tag-free",
       "date": "2026-12-22",
-      "expiresAfter": "2026-12-22"
+      "expiresAfter": "2026-12-22",
+      "venueIds": [
+        "parkgate-library"
+      ]
     },
     {
       "title": "The Enchanted Delbrook Family Holiday Event",
@@ -46,7 +52,10 @@
       "tag": "$5",
       "tagClass": "tag-paid",
       "date": "2026-12-19",
-      "expiresAfter": "2026-12-19"
+      "expiresAfter": "2026-12-19",
+      "venueIds": [
+        "delbrook"
+      ]
     },
     {
       "title": "Winter Storytime & Craft — Capilano Library",
@@ -62,7 +71,10 @@
       "tag": "Free",
       "tagClass": "tag-free",
       "date": "2026-12-19",
-      "expiresAfter": "2026-12-19"
+      "expiresAfter": "2026-12-19",
+      "venueIds": [
+        "capilano-library"
+      ]
     },
     {
       "title": "Pancakes & Play — Thrive Maplewood",
@@ -78,7 +90,10 @@
       "tag": "Free",
       "tagClass": "tag-free",
       "date": "2026-12-20",
-      "expiresAfter": "2026-12-20"
+      "expiresAfter": "2026-12-20",
+      "venueIds": [
+        "thrive-maplewood"
+      ]
     },
     {
       "title": "Thrive: Learning Together Through Play — Maplewood",
@@ -94,7 +109,10 @@
       "tag": "Free",
       "tagClass": "tag-free",
       "date": "2026-12-21",
-      "expiresAfter": "2026-12-21"
+      "expiresAfter": "2026-12-21",
+      "venueIds": [
+        "thrive-maplewood"
+      ]
     },
     {
       "title": "Camp Delbrook: Littlest Campers, Winter Break (2–3 yrs)",
@@ -110,7 +128,10 @@
       "tag": "Register · $68.94",
       "tagClass": "tag-reg",
       "date": "2026-12-21",
-      "expiresAfter": "2026-12-21"
+      "expiresAfter": "2026-12-21",
+      "venueIds": [
+        "delbrook"
+      ]
     },
     {
       "title": "Last day: Peak of Christmas & Shipyards Market",
@@ -126,7 +147,10 @@
       "tag": "Paid",
       "tagClass": "tag-paid",
       "date": "2026-12-24",
-      "expiresAfter": "2026-12-24"
+      "expiresAfter": "2026-12-24",
+      "venueIds": [
+        "grouse-shipyards"
+      ]
     },
     {
       "title": "Extended holiday playtime — Ron Andrews, Dec 28–Jan 3",
@@ -143,7 +167,10 @@
       "tagClass": "tag-paid",
       "date": "2026-12-28",
       "expiresAfter": "2027-01-03",
-      "dateBox": "<span>Dec</span><b>28–3</b><span>Jan</span>"
+      "dateBox": "<span>Dec</span><b>28–3</b><span>Jan</span>",
+      "venueIds": [
+        "ron-andrews"
+      ]
     },
     {
       "title": "Sunday playtime carries on",
@@ -159,7 +186,15 @@
       "tag": "$2",
       "tagClass": "tag-paid",
       "date": "2026-12-27",
-      "expiresAfter": "2026-12-27"
+      "expiresAfter": "2026-12-27",
+      "venueIds": [
+        "lynn-creek",
+        "delbrook",
+        "john-braithwaite",
+        "ron-andrews",
+        "harry-jerome",
+        "lions-gate"
+      ]
     },
     {
       "title": "New Years at Noon — MONOVA",
@@ -175,7 +210,10 @@
       "tag": "Pay-what-you-can",
       "tagClass": "tag-free",
       "date": "2026-12-31",
-      "expiresAfter": "2026-12-31"
+      "expiresAfter": "2026-12-31",
+      "venueIds": [
+        "monova"
+      ]
     },
     {
       "title": "New Year's Day playtime — Ron Andrews and John Braithwaite",
@@ -191,7 +229,11 @@
       "tag": "$2",
       "tagClass": "tag-paid",
       "date": "2027-01-01",
-      "expiresAfter": "2027-01-01"
+      "expiresAfter": "2027-01-01",
+      "venueIds": [
+        "ron-andrews",
+        "john-braithwaite"
+      ]
     },
     {
       "title": "What's closed over the break",
@@ -218,7 +260,11 @@
       "tag": "Free",
       "tagClass": "tag-free",
       "date": "2027-01-04",
-      "expiresAfter": "2027-01-04"
+      "expiresAfter": "2027-01-04",
+      "venueIds": [
+        "strongstart",
+        "parkgate-centre"
+      ]
     }
   ],
   "signups": [
@@ -235,7 +281,10 @@
       "when": "Registered · $68.94 total · Mon–Wed Dec 28–30, 9:15–11:15 AM · Delbrook · Full / sold out",
       "body": "A short morning camp for ages 2–3 — imagination, arts &amp; crafts, songs, stories and play. It runs <b>Mon–Wed Dec 28–30</b> and is <b>full / sold out</b>, so this is waitlist-only now. <a href=\"https://campmatch.ca/camp/north-vancouver-recreation/camp-delbrook-littlest-campers-winter-break-2-3yrs-north-vancouver\" target=\"_blank\" rel=\"noopener\">Camp details ↗</a>",
       "sourceLabel": "NVRC",
-      "expiresAfter": "2026-12-28"
+      "expiresAfter": "2026-12-28",
+      "venueIds": [
+        "delbrook"
+      ]
     },
     {
       "title": "Mother Goose — Parkgate",
@@ -250,7 +299,10 @@
       "when": "Registered · Free · Mon 10:00–11:00 AM · Parkgate Community Centre",
       "body": "Free <b>10-week</b> Parent-Child Mother Goose, <b>best suited for pre-crawlers</b> — rhymes, songs and stories for language development and bonding. Blocks run <b>Sep 14–Nov 30, 2026 · Jan 4–Mar 8, 2027 · Apr 5–Jun 14, 2027</b> (no class on stat holidays). <b>Pre-registration required:</b> contact Alicia at <a href=\"mailto:atodhunter@parkgatesociety.ca\">atodhunter@parkgatesociety.ca</a> · 604-924-7300. <a href=\"https://parkgatesociety.ca/family/mother-goose/\" target=\"_blank\" rel=\"noopener\">Parkgate Mother Goose ↗</a>",
       "sourceLabel": "Parkgate",
-      "expiresAfter": "2027-06-14"
+      "expiresAfter": "2027-06-14",
+      "venueIds": [
+        "parkgate-centre"
+      ]
     },
     {
       "title": "Mother Goose — City Library, Infants",
@@ -266,7 +318,10 @@
       "when": "Registered · Free · Tue Jan 12 – Mar 9, 2027, 11:00 AM–12:00 PM · North Vancouver City Library",
       "body": "Parent-Child Mother Goose for infants, run via Thrive / Family Services at the City Library. Registered and in high demand — December registration is open now, and the form asks whether you can commit to all ten sessions. <a href=\"https://www.familyservices.bc.ca/find-support/thrive-family-programs/\" target=\"_blank\" rel=\"noopener\">Thrive Family Programs ↗</a>",
       "sourceLabel": "City Library · via Thrive",
-      "expiresAfter": "2027-03-09"
+      "expiresAfter": "2027-03-09",
+      "venueIds": [
+        "city-library"
+      ]
     },
     {
       "title": "Mother Goose — City Library, Toddlers",
@@ -282,7 +337,10 @@
       "when": "Registered · Free · Tue Jan 12 – Mar 9, 2027, 9:45–10:45 AM · North Vancouver City Library",
       "body": "The toddler companion to the infants' group above — same Tuesdays, the hour before, so one trip can cover a toddler and a baby if you book both places. Registered via Thrive / Family Services; register in December. <a href=\"https://www.familyservices.bc.ca/find-support/thrive-family-programs/\" target=\"_blank\" rel=\"noopener\">Thrive Family Programs ↗</a>",
       "sourceLabel": "City Library · via Thrive",
-      "expiresAfter": "2027-03-09"
+      "expiresAfter": "2027-03-09",
+      "venueIds": [
+        "city-library"
+      ]
     },
     {
       "title": "Mother Goose — West Vancouver Memorial Library",
@@ -297,7 +355,10 @@
       "when": "Registered · Free · Wed Jan 6 – Mar 10, 2027 · Toddlers 10:15–11:15 AM · Infants 11:30 AM–12:30 PM",
       "body": "Back-to-back toddler and infant groups on Wednesday mornings — toddlers first, then infants. Both are registered and in high demand, so register in December. <a href=\"https://westvanlibrary.ca\" target=\"_blank\" rel=\"noopener\">West Vancouver Memorial Library ↗</a>",
       "sourceLabel": "West Van Library",
-      "expiresAfter": "2027-03-10"
+      "expiresAfter": "2027-03-10",
+      "venueIds": [
+        "west-vancouver-library"
+      ]
     },
     {
       "title": "StrongStart — one-time registration",
@@ -311,7 +372,10 @@
       ],
       "when": "Register once · Free · Drop-in after that · School days, mornings",
       "body": "StrongStart itself is drop-in, but you <b>register once at the centre you'll use most</b>: bring the completed StrongStart registration form to the facilitator on your first visit (don't email it in) and check in with them when you arrive. It is for children from birth to age five. Questions: <a href=\"mailto:earlylearning@sd44.ca\">earlylearning@sd44.ca</a>. <a href=\"https://www.sd44.ca/programs--services/early-learning/strongstart/\" target=\"_blank\" rel=\"noopener\">SD44 — StrongStart ↗</a>",
-      "sourceLabel": "StrongStart · SD44"
+      "sourceLabel": "StrongStart · SD44",
+      "venueIds": [
+        "strongstart"
+      ]
     },
     {
       "title": "Sunshine Song & Play Time — NSNH",
@@ -326,7 +390,10 @@
       "when": "Free drop-in · Mondays Jan 11 – Mar 8, 2027, 10:00–11:30 AM · Newborn–18 months · NSNH",
       "body": "Free drop-in song and play time for newborn to 18 months at North Shore Neighbourhood House. The winter series runs <b>Mondays Jan 11 – Mar 8, 2027</b> (closed Feb 15) and is in the calendar. <a href=\"https://www.nsnh.bc.ca/family-programs/\" target=\"_blank\" rel=\"noopener\">NSNH — Family Programs ↗</a>",
       "sourceLabel": "NS Neighbourhood House",
-      "expiresAfter": "2027-03-08"
+      "expiresAfter": "2027-03-08",
+      "venueIds": [
+        "nsnh"
+      ]
     },
     {
       "title": "Mother Goose — Capilano Community Services",
@@ -340,7 +407,10 @@
       ],
       "when": "Watched · Registered · Newborn–15 months · No current dates · Lions Gate",
       "body": "Parent-Child Mother Goose for newborn to 15 months, run by Capilano Community Services at Lions Gate Community Recreation Centre. The fall series <b>ended Nov 13, 2026</b> and <b>no new term is posted yet</b> — don't plan on a January start until Capilano confirms one. Watch their family programs page for the next block. <a href=\"https://www.capservices.ca/programs-services/family-and-children/\" target=\"_blank\" rel=\"noopener\">Capilano — Family &amp; Children ↗</a>",
-      "sourceLabel": "Capilano Community Services"
+      "sourceLabel": "Capilano Community Services",
+      "venueIds": [
+        "lions-gate"
+      ]
     },
     {
       "title": "Easter Bunny Breakfast — NSNH",
@@ -355,7 +425,10 @@
       "when": "Registered · $8 child / $15 adult · Sat Mar 13, 2027, 9:30–11:30 AM · NSNH · Space limited",
       "body": "Family one-off Easter Bunny Breakfast at North Shore Neighbourhood House — <b>$8 per child / $15 per adult, pre-register, space limited</b>. Also in the calendar on Mar 13, 2027 so you can pick it there. <a href=\"https://www.nsnh.bc.ca/activity/easter-bunny-breakfast-families-sat-mar-13-930-1130am/\" target=\"_blank\" rel=\"noopener\">NSNH — Easter Bunny Breakfast ↗</a>",
       "sourceLabel": "NS Neighbourhood House",
-      "expiresAfter": "2027-03-13"
+      "expiresAfter": "2027-03-13",
+      "venueIds": [
+        "nsnh"
+      ]
     }
   ],
   "notice": {
