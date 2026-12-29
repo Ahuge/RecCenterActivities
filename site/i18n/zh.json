@@ -384,5 +384,10 @@
     "other": "其中 {n} 个日间营"
   },
   "kind.day-camp": "日间营",
-  "kind.teen-drop-in": "青少年免报名活动"
+  "kind.teen-drop-in": "青少年免报名活动",
+  "filters.areaHeading": "哪个地区？",
+  "filters.areaLabel": "按地区筛选",
+  "area.all": "所有地区",
+  "day.emptyArea": "您也可以将地区筛选设为“所有地区”。",
+  "print.area": " · 地区：{area}"
 }

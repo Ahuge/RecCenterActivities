@@ -1,0 +1,17 @@
+{
+  "name": "Parent Participation Gym Times",
+  "nameAccent": "Gym Times",
+  "shortName": "Gym Times",
+  "widgetName": "Parent Gym",
+  "homeArea": "north-vancouver",
+  "areas": [
+    {
+      "id": "north-vancouver",
+      "name": "North Vancouver"
+    },
+    {
+      "id": "west-vancouver",
+      "name": "West Vancouver"
+    }
+  ]
+}
