@@ -150,6 +150,7 @@ says "Age not listed"). Take ages from the source; never guess them.
 - `scripts/lib/robots.mjs` — pure `robots.txt` parsing.
 - `scripts/seniors.mjs` — pure parsers for the seniors' sources (NVRC drop-in
   calendar, program pages, iCal feed) and the reconciling of their dated sessions.
+- `scripts/skating.mjs` — NVRC arena skates (see "Skating").
 - `scripts/sports.mjs` — NVRC drop-in sports (see "Drop-in sports"); the
   fetcher is passed in.
 - `scripts/parsers.mjs` — pure, I/O-free parsers and helpers (importable by
@@ -331,7 +332,7 @@ See `data/sources.json` for the full registry. Each source's
 terms of use and robots rules, and which of them restrict automated collection,
 are in [`docs/source-terms.md`](docs/source-terms.md). The page says it is not
 affiliated with any of them. The page covers NVRC Parent
-Participation Playtime and Karen Magnussen and Harry Jerome swims, SD44 StrongStart, Thrive,
+Participation Playtime, Karen Magnussen and Harry Jerome swims, arena skates, SD44 StrongStart, Thrive,
 Parkgate Society, NVDPL / NVCL / West Vancouver library programs, North Shore
 Neighbourhood House, Capilano Community Services, United Strangers
 (currently paused), NVRC drop-in sports, and seniors' programs (Silver Harbour, Parkgate, Capilano).
@@ -350,7 +351,7 @@ Known fetch limits (recorded, not silently skipped):
 
 Standing rules carried over from the original page:
 
-- Family listings at least partially inside 8:00am–5:00pm are shown (Alex's rule, Dec 8, 2026) — a swim running 1–6pm counts because 1–5pm is in the window. This is why the weekend public swims appear. The window is set per audience (`WINDOWS` in `scripts/parsers.mjs`); adult drop-ins have none.
+- Family listings at least partially inside 8:00am–5:00pm are shown (Alex's rule, Dec 8, 2026) — a swim running 1–6pm counts because 1–5pm is in the window. This is why the weekend public swims appear. The window is set per audience (`WINDOWS` in `scripts/parsers.mjs`); adult drop-ins have none. Skates, like camps and youth drop-ins, are not limited to it.
 - Never add NSNH ballet or yoga, Capilano Move With Me, or United Strangers
   while its meetup is paused.
 - Picks are stored per browser (localStorage key `ppgt-picks-v1`). They do
@@ -420,6 +421,21 @@ data. Dates are computed in America/Vancouver (the scraper runs on UTC
 runners), PDFs are hashed from their raw bytes, and event fields are
 HTML-escaped at render with `javascript:` URLs rejected, so a malicious pick
 file cannot inject markup.
+
+## Skating
+
+NVRC's "Skate Schedules" booking calendar (under `nvrcBooking` in
+`data/sources.json`) is read daily into `specialEvents` with `"type": "skating"`
+and `"sourceId": "nvrc-skating"`. It covers Harry Jerome, Karen Magnussen and
+Canlan Ice Sports North Shore, further ahead than nvrc.ca's drop-in calendar,
+which leaves out Canlan. The skate type is NVRC's name for the session. The age
+is the listing's restriction, else the one in the name; "no age restriction" is
+the "0+" its program pages print. The listing's "No fee" means no booking fee,
+not free: prices come from `data/join.json` (day-visit rates, or $2 where the
+name says so). A list that cannot be read keeps the last one. Skates show at any
+hour; the daytime rule below does not apply to them. No 55+ skate was listed on
+December 29, 2026. Stick and puck, hockey and figure skating (the Ice Arena
+calendar) are not read.
 
 ## Drop-in sports
 
