@@ -157,3 +157,11 @@ test('fetchDropIns follows nextKey and drops repeated sessions', async () => {
   assert.deepEqual(found.map((s) => s.date), ['2027-01-05', '2027-01-12']);
   assert.equal(posts[1].body.after, '2027-01-11');
 });
+
+test('fetchDropIns reads past an empty fortnight and fails rather than cut a list short', async () => {
+  const drop = { EventId: 'e2', EventName: 'Youth Centre (Grades 5+)', OccurrenceDate: '20270622', Location: 'Delbrook Community Recreation Centre', FormattedStartTime: '04:00 PM', FormattedEndTime: '08:00 PM' };
+  const gap = fakeBooking((_url, body) => ({ classes: body.page === '1' ? [drop] : [], nextKey: body.page === '1' ? '0001-01-01' : '2027-06-22' }));
+  assert.equal((await fetchDropIns(gap.request, { widgetId: 'W', calendars: ['cal'] })).length, 1);
+  const endless = fakeBooking(() => ({ classes: [drop], nextKey: '2027-06-22' }));
+  await assert.rejects(fetchDropIns(endless.request, { widgetId: 'W', calendars: ['cal'] }), /did not end/);
+});

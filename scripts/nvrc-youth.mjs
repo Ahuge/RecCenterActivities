@@ -6,7 +6,8 @@
 import { stripHtml, to24, vancouverDateString } from './parsers.mjs';
 
 const BASE = 'https://nvrc.perfectmind.com/23734/Clients/';
-const MAX_PAGES = 8;
+// A guard against a list that never ends; a term of drop-ins is about 14 pages.
+const MAX_PAGES = 40;
 
 export function parseAges(row) {
   if (row.NoAgeRestriction || (row.MinAge == null && row.MaxAge == null)) return { min: null, max: null };
@@ -101,7 +102,9 @@ export async function fetchCamps(request, { widgetId, calendars }) {
   for (const calendarId of calendars) {
     const post = await openCalendar(request, 'BookingCoursesPage', widgetId, calendarId);
     for (const service of list(await post('BookMe4BookingPages/Services', {}), 'services')) {
-      for (let page = 0; page < MAX_PAGES; page++) {
+      for (let page = 0; ; page++) {
+        // A list cut short must not replace the last full one.
+        if (page === MAX_PAGES) throw new Error('courses list did not end');
         const reply = await post('BookMe4BookingPagesV2/CoursesV2', {
           bookingMode: '0',
           page: String(page),
@@ -125,7 +128,8 @@ export async function fetchDropIns(request, { widgetId, calendars }) {
   for (const calendarId of calendars) {
     const post = await openCalendar(request, 'Classes', widgetId, calendarId);
     let after = '';
-    for (let page = 0; page < MAX_PAGES; page++) {
+    for (let page = 0; ; page++) {
+      if (page === MAX_PAGES) throw new Error('classes list did not end');
       const reply = await post('BookMe4BookingPagesV2/ClassesV2', { page: String(page), ...(after && { after }) });
       for (const row of list(reply.classes, 'classes')) {
         const s = parseDropIn(row, widgetId);
@@ -134,7 +138,7 @@ export async function fetchDropIns(request, { widgetId, calendars }) {
         if (s && !found.has(key)) found.set(key, s);
       }
       after = String(reply.nextKey ?? '');
-      if (!reply.classes.length || !after || after.startsWith('0001')) break;
+      if (!after || after.startsWith('0001')) break;
     }
   }
   return [...found.values()].sort((a, b) => a.date.localeCompare(b.date) || a.start.localeCompare(b.start) || a.title.localeCompare(b.title));
