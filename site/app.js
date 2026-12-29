@@ -510,16 +510,19 @@ function renderCalendar(){
     const evs=getEventsForDate(d, PAGE_EVENTS_CTX).filter(e=>ageFilterMatch(e) && sourceMatch(e.source));
     const pickedCount=evs.filter(e=>isPicked(e.id)).length;
     const running=evs.filter(e=>!e.state), off=evs.length-running.length;
+    const camps=running.filter(e=>e.type==='camp').length;
+    const others=running.filter(e=>e.type!=='camp');
+    const more=others.length-2;
     const label=[fmtDate(d,'monthDay'), fmtDate(d,'weekday'),
       running.length ? tr('cal.activities',{n:running.length}) : tr('cal.nothingLabel'),
       camps ? tr('cal.campsLabel',{n:camps}) : "",
-     off ? tr('cal.offLabel',{n:off}) : "",
+      off ? tr('cal.offLabel',{n:off}) : "",
       pickedCount ? tr('cal.pickedLabel',{n:pickedCount}) : "", ds===todayStr ? tr('cal.todayLabel') : ""].filter(Boolean).join(tr('cal.labelSeparator'));
     if(i%7===0) html+='<div class="cal-row" role="row">';
     html+=`<div class="cal-slot" role="gridcell" aria-selected="${ds===selectedDateStr}"><button type="button" class="cal-cell ${outside?'outside':''} ${ds===todayStr?'today':''} ${ds===selectedDateStr?'selected':''}" data-cal-date="${ds}" tabindex="${ds===tabStop?0:-1}"${ds===todayStr?' aria-current="date"':''} aria-label="${escapeHtml(label)}">
       <span class="cal-num">${d.getDate()}</span>${pickedCount?`<span class="cal-picked">✓ ${pickedCount}<span class="cal-picked-word"> ${tr('cal.pickedWord')}</span></span>`:""}
       ${camps?`<span class="cal-camps">${tr('cal.camps',{n:camps})}</span>`:""}
-       ${others.slice(0,2).map((e,idx)=>`<span class="cal-ev ${idx===0?'first':''}"><b>${e.start?fmtTime(e.start):''}</b> ${published(e.title.split(" — ")[0])}</span>`).join("")}
+      ${others.slice(0,2).map((e,idx)=>`<span class="cal-ev ${idx===0?'first':''}"><b>${e.start?fmtTime(e.start):''}</b> ${published(e.title.split(" — ")[0])}</span>`).join("")}
       ${more>0?`<span class="cal-more">${tr('cal.more',{n:more})}</span>`:""}
       ${running.length===0?`<span class="cal-ev first">${tr('cal.nothing')}</span>`:""}
       <span class="cal-count">${running.length||"–"}</span>
