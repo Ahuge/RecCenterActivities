@@ -77,7 +77,8 @@ test('parseCapilano reads dated drop-ins and flags the Wednesday storytime', () 
   // Dec 23, 2026 is a Wednesday, so the venue carries the storytime note.
   assert.match(out[2].venue, /storytime/);
   assert.doesNotMatch(out[0].venue, /storytime/);
-  for (const e of out) assert.deepEqual(e.kids, ['jasper', 'gemma']);
+  assert.deepEqual(out.map((e) => e.ages.max), [71, 30, 71, 30]);
+  for (const e of out) assert.deepEqual([e.ages.min, e.adultParticipates], [0, true]);
 });
 
 test('parseNsnh finds month/day mentions', () => {
@@ -196,7 +197,7 @@ test('parseHarryJeromeSwims reads NVRC calendar events and applies the time rule
           ev('$2 Public Swim Whole Pool', '2027-01-02T13:00:00', '2027-01-02T16:00:00', 'Aquatic Space'),
           // NVRC's Dec 22, 2026 typo: still a public swim, label normalized.
           ev('$2 Pubic Swim Whole Pool', '2027-01-02T16:00:00', '2027-01-02T17:00:00', 'Aquatic Space'),
-          // Adult/Early Years swims fit both kids; keep them too.
+          // Adult/Early Years swims are for young children; keep them too.
           ev('Adult/Early Years (0-6yrs) Swim Leisure Pool', '2027-01-02T07:00:00', '2027-01-02T09:00:00'),
         ],
       }),
