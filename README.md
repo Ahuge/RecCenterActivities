@@ -17,7 +17,7 @@ morning at 8:00am Pacific and:
    (`node scripts/validate-data.mjs`): sessions and sources must match, dates
    and times must be valid, and every data file must be 2-space pretty-printed.
 2. Runs `node scripts/scrape.mjs`, which
-   - fetches the 20 wired NVRC sessions (up to 4 at a time) and reconciles
+   - fetches the 20 wired NVRC sessions and reconciles
      the weekly session dates they list against `data/events.json`
      (adding/removing `skip` dates and updating `only` dates). A class gets
      a new PerfectMind ID each term, so `data/sources.json` can list several
@@ -25,6 +25,12 @@ morning at 8:00am Pacific and:
      is a course with a new ID every week, so it is read from ScoutMySpot's
      JSON-LD instead. Fetches retry twice on network errors and HTTP
      429/5xx; 403/404 and blocks are final.
+   - is polite about *how* it fetches: each host's `robots.txt` is read once
+     per run and its `Crawl-delay` honoured (Parkgate asks for 10 s), with at
+     most 4 requests in flight per host and other hosts in parallel. A
+     `Retry-After` on 429/503 is waited out, and the User-Agent links to this repo. `Disallow` is
+     logged, not obeyed. A host asking for a wait over 60 s (either way) gets
+     no more requests that run: see [`docs/source-terms.md`](docs/source-terms.md).
    - parses Thrive, Capilano, NSNH and NVCL structurally: dated events are
      merged into `data/events.json`, and dates a standing weekly rule would
      show but the live calendar does not list become rule exceptions in
@@ -88,8 +94,9 @@ says "Age not listed"). Take ages from the source; never guess them.
 - `scripts/scrape.mjs` — the daily runner: fetches sources, writes data.
   Importing it runs nothing; only `main()` fetches and writes, behind an
   entrypoint guard.
-- `scripts/lib/utils.mjs` — generic helpers: bounded-concurrency fetching,
-  retries, and the fetch-with-block-detection used by the scraper.
+- `scripts/lib/utils.mjs` — the scraper's fetcher: per-host limits and crawl
+  delays, retries, `Retry-After`, and block detection.
+- `scripts/lib/robots.mjs` — pure `robots.txt` parsing.
 - `scripts/parsers.mjs` — pure, I/O-free parsers and helpers (importable by
   the tests without network or filesystem side effects).
 - `scripts/calendar.mjs` — the page's calendar logic (session end dates,
