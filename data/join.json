@@ -1,5 +1,5 @@
 {
-  "notes": "How to join each activity, as published by the provider. The daily scrape refreshes it (scripts/join-refresh.mjs) from `read`, or else `source`. price/type/booking null means the source does not publish it; `unchecked` lists fields the source could not give at all. `manual` lists fields the last scrape did not read: their values were entered by hand, as of `checked` (the offer's, else the file's). `unreadable` says why the last fetch failed.",
+  "notes": "How to join each activity, as published by the provider. The daily scrape refreshes it (scripts/join-refresh.mjs) from `read`, or else `source`. price/type/booking null means the source does not publish it; `unchecked` lists fields the source could not give at all. `manual` lists fields the last scrape did not read: their values were entered by hand, as of `checked` (the offer's, else the file's). `unreadable` says why the last fetch failed. `setting` (indoor/outdoor, hand-entered) is set only where the provider says so, with the words quoted.",
   "checked": "2026-12-29",
   "assistance": {
     "nvrc": {
@@ -21,7 +21,13 @@
       "assistance": "nvrc",
       "classPages": true,
       "manual": [],
-      "checked": "2026-12-29"
+      "checked": "2026-12-29",
+      "setting": {
+        "value": "indoor",
+        "source": "https://www.nvrc.ca/drop-in-schedules?activity=512&location=1922&service=All",
+        "quote": "Indoor Playtime (Parent Participation)",
+        "checked": "2026-12-29"
+      }
     },
     "toddlerAndMe": {
       "name": "NVRC Toddler & Me",
@@ -204,7 +210,13 @@
       },
       "source": "https://parkgatesociety.ca/family/mother-goose/",
       "manual": [],
-      "checked": "2026-12-29"
+      "checked": "2026-12-29",
+      "setting": {
+        "value": "indoor",
+        "source": "https://parkgatesociety.ca/family/mother-goose/",
+        "quote": "Sessions take place indoors at Parkgate Community Centre",
+        "checked": "2026-12-29"
+      }
     },
     "gooseCapilano": {
       "name": "Mother Goose, Capilano Community Services",

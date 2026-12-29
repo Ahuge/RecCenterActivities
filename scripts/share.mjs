@@ -1,33 +1,65 @@
 // Share links and the printed weekly sheet. Pure: no DOM, no network. The
 // build inlines this file into the page script (stripping the exports); its
-// only dependency is scripts/i18n.mjs, inlined before it.
+// dependencies are scripts/i18n.mjs and scripts/filters.mjs.
 
+import { NO_EXTRA_FILTERS, SETTINGS, TIMES } from './filters.mjs';
 import { tr } from './i18n.mjs';
+
+const FILTER_PARAMS = ['age', 'adult', 'source', 'days', 'time', 'free', 'dropin', 'setting'];
 
 // Enough for months of picks, and a bound on what a pasted link can ask for.
 const MAX_SHARED_PICKS = 100;
 
 /* A link to one day with the current filters. `base` is the page address
    without its query or fragment. */
-export function viewLink(base, { day, age = 'any', adult = false, source = 'all' }) {
+export function viewLink(base, { day, age = 'any', adult = false, source = 'all', days = [], times = [], free = false, dropin = false, setting = '' }) {
   const params = new URLSearchParams();
   if (day) params.set('day', day.replaceAll('-', ''));
   if (age !== 'any') params.set('age', age);
   if (adult) params.set('adult', '1');
   if (source !== 'all') params.set('source', source);
-  const query = params.toString();
+  if (days.length) params.set('days', days.join(','));
+  if (times.length) params.set('time', times.join(','));
+  if (free) params.set('free', '1');
+  if (dropin) params.set('dropin', '1');
+  if (setting) params.set('setting', setting);
+  // Commas are safe in a query, and a shared link reads better with them.
+  const query = params.toString().replaceAll('%2C', ',');
   return query ? `${base}?${query}` : base;
 }
 
 /* The filters a link asks for; anything unknown falls back to showing all. */
-export function filtersFromQuery(search, ageKeys, sourceKeys) {
+export function filtersFromQuery(search, ageKeys, sourceKeys, settingKeys = SETTINGS) {
   const params = new URLSearchParams(search);
-  const age = params.get('age'), source = params.get('source');
+  const age = params.get('age'), source = params.get('source'), setting = params.get('setting');
+  const list = (key) => (params.get(key) ?? '').split(',');
+  const days = list('days'), times = list('time');
   return {
+    ...NO_EXTRA_FILTERS,
+    days: [0, 1, 2, 3, 4, 5, 6].filter((d) => days.includes(String(d))),
+    times: TIMES.filter((t) => times.includes(t)),
+    free: params.get('free') === '1',
+    dropin: params.get('dropin') === '1',
+    setting: settingKeys.includes(setting) ? setting : '',
     age: ageKeys.includes(age) ? age : 'any',
     adult: params.get('adult') === '1',
     source: sourceKeys.includes(source) ? source : 'all',
   };
+}
+
+/* The query to start from: a link that names any filter is taken as it is,
+   otherwise the filters last chosen in this browser. */
+export function startingQuery(search, saved) {
+  const params = new URLSearchParams(search);
+  return FILTER_PARAMS.some((key) => params.has(key)) ? search : (saved ?? '');
+}
+
+/* `href` with its filter parameters replaced, keeping the others. */
+export function withFilters(href, filters) {
+  const url = new URL(href);
+  for (const key of FILTER_PARAMS) url.searchParams.delete(key);
+  for (const [key, value] of new URL(viewLink('http://x/', { ...filters, day: '' })).searchParams) url.searchParams.set(key, value);
+  return url.href.replaceAll('%2C', ',');
 }
 
 /* Saved picks travel as their ids in the fragment, which browsers do not send
