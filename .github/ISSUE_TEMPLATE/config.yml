@@ -1,0 +1,2 @@
+# The page's "Report a mistake" link opens a blank prefilled issue, so keep these on.
+blank_issues_enabled: true

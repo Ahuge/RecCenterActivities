@@ -1865,6 +1865,24 @@
       "source": "nvrc"
     },
     {
+      "title": "Public Skate — Harry Jerome",
+      "date": "2026-12-29",
+      "start": "13:45",
+      "end": "15:15",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=045e5bf6-c5de-4aef-baa2-e09156e94266&occurrenceDate=20261229",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "Pickleball 16yrs+ — Harry Jerome",
       "date": "2026-12-29",
       "start": "14:00",
@@ -1921,6 +1939,24 @@
       "auto": true,
       "fees": "$6.02, $8.19",
       "registration": "Advance registration required"
+    },
+    {
+      "title": "Family Skate — Karen Magnussen",
+      "date": "2026-12-29",
+      "start": "17:00",
+      "end": "18:30",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=e56d442a-60b6-49ea-ae06-e967ef488daf&occurrenceDate=20261229",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
     },
     {
       "title": "$3 Table Tennis 16yrs+ — Delbrook",
@@ -2176,6 +2212,24 @@
       "fees": "$3.00"
     },
     {
+      "title": "Family Skate — Karen Magnussen",
+      "date": "2026-12-30",
+      "start": "11:45",
+      "end": "13:15",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=17dcb56f-8d4d-4390-9886-1f45aac19e63&occurrenceDate=20261230",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "$3 Pickleball Beginners Play 16yrs+ — Parkgate",
       "date": "2026-12-30",
       "start": "13:00",
@@ -2210,6 +2264,24 @@
       "source": "seniors",
       "sourceId": "capilano-seniors",
       "url": "https://www.capservices.ca/event/coffee-mates-city-of-north-vancouver/2026-12-30/",
+      "auto": true
+    },
+    {
+      "title": "Public Skate — Karen Magnussen",
+      "date": "2026-12-30",
+      "start": "13:45",
+      "end": "15:15",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=5bdbbbe8-ec5f-4d48-bb8e-9dab1cb194dc&occurrenceDate=20261230",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
       "auto": true
     },
     {
@@ -2250,6 +2322,24 @@
       "auto": true,
       "fees": "$6.02, $8.19",
       "registration": "See NVRC registration note"
+    },
+    {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2026-12-30",
+      "start": "16:00",
+      "end": "17:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=410ebf2f-bb79-486a-bd6d-219a64b739ee&occurrenceDate=20261230",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
     },
     {
       "title": "$3 Table Tennis 16yrs+ JBCC — John Braithwaite",
@@ -2307,6 +2397,24 @@
       "url": "https://www.nvrc.ca/programs-memberships/find-program/3-table-tennis-16yrs-delbrook-wednesday-600-800pm",
       "auto": true,
       "fees": "$0.00, $3.00"
+    },
+    {
+      "title": "Public Skate — Harry Jerome",
+      "date": "2026-12-30",
+      "start": "18:00",
+      "end": "19:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=8d342e17-d64c-4cc5-8f7c-041aaf58b931&occurrenceDate=20261230",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
     },
     {
       "title": "$3 Volleyball Youth 11-15yrs — Parkgate",
@@ -2505,6 +2613,42 @@
       "source": "capilano"
     },
     {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2026-12-31",
+      "start": "11:45",
+      "end": "13:15",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=a65cf1c9-f6e8-4341-9832-bce07fff632a&occurrenceDate=20261231",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Family Skate — Karen Magnussen",
+      "date": "2026-12-31",
+      "start": "11:45",
+      "end": "13:15",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=40231544-8b9e-49b6-9cab-0f866d74e8b6&occurrenceDate=20261231",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "$3 Badminton 16yrs+ — Lions Gate",
       "date": "2026-12-31",
       "start": "13:00",
@@ -2557,6 +2701,42 @@
       "source": "seniors",
       "sourceId": "capilano-seniors",
       "url": "https://www.capservices.ca/event/north-shore-mens-shed/2026-12-31/",
+      "auto": true
+    },
+    {
+      "title": "Public Skate — Harry Jerome",
+      "date": "2026-12-31",
+      "start": "13:45",
+      "end": "15:15",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=75af66dc-8503-4d42-bfd2-b3952e0cf671&occurrenceDate=20261231",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Public Skate — Karen Magnussen",
+      "date": "2026-12-31",
+      "start": "13:45",
+      "end": "15:15",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=14463413-3967-477a-8f3b-2f2eccddba23&occurrenceDate=20261231",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
       "auto": true
     },
     {
@@ -2722,6 +2902,24 @@
       "auto": true
     },
     {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2027-01-01",
+      "start": "13:45",
+      "end": "15:15",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=fbc0e9c0-45d3-4cea-87ab-d392495505a6&occurrenceDate=20270101",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "Badminton Family 6yrs+ — Parkgate",
       "date": "2027-01-01",
       "start": "14:45",
@@ -2758,6 +2956,24 @@
       "url": "https://www.nvrc.ca/programs-memberships/find-program/pickleball-16yrs-harry-jerome-friday-300-500pm",
       "auto": true,
       "fees": "$6.02, $8.19"
+    },
+    {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2027-01-01",
+      "start": "15:45",
+      "end": "17:15",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=c612586a-05ff-47df-89c5-46743d0b6c7f&occurrenceDate=20270101",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
     },
     {
       "date": "2027-01-02",
@@ -2846,6 +3062,24 @@
       "registration": "Advance registration required"
     },
     {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2027-01-02",
+      "start": "11:45",
+      "end": "13:15",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=535969a3-c7be-430d-8152-41d99509132f&occurrenceDate=20270102",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "Badminton Family 6yrs+ — Harry Jerome",
       "date": "2027-01-02",
       "start": "12:30",
@@ -2902,6 +3136,24 @@
       "url": "https://www.nvrc.ca/programs-memberships/find-program/volleyball-10-17yrs-lynn-creek-saturday-130-300pm",
       "auto": true,
       "fees": "$3.61"
+    },
+    {
+      "title": "Public Skate — Harry Jerome",
+      "date": "2027-01-02",
+      "start": "13:45",
+      "end": "15:15",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=fe50ab33-1d9a-4c09-9a86-40a52b9973f8&occurrenceDate=20270102",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
     },
     {
       "title": "$3 Table Tennis 16yrs+ — Delbrook",
@@ -2961,6 +3213,24 @@
       "fees": "$0.00, $3.00"
     },
     {
+      "title": "Family Skate — Karen Magnussen",
+      "date": "2027-01-02",
+      "start": "16:00",
+      "end": "17:30",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=91e00eff-9249-484d-98d7-ae19293609cc&occurrenceDate=20270102",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "Basketball 8yrs+ — Delbrook",
       "date": "2027-01-02",
       "start": "18:00",
@@ -2978,6 +3248,24 @@
       "url": "https://www.nvrc.ca/programs-memberships/find-program/basketball-8yrs-delbrook-saturday-600-800pm",
       "auto": true,
       "fees": "$3.61, $6.02, $8.19"
+    },
+    {
+      "title": "Public Skate — Karen Magnussen",
+      "date": "2027-01-02",
+      "start": "18:00",
+      "end": "19:30",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=0a590f56-824e-47b8-8e0c-534652c3cfad&occurrenceDate=20270102",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
     },
     {
       "title": "Basketball 19yrs+ — Harry Jerome",
@@ -3065,6 +3353,24 @@
       "fees": "$3.61, $6.02, $8.19"
     },
     {
+      "title": "Family Skate — Karen Magnussen",
+      "date": "2027-01-03",
+      "start": "11:45",
+      "end": "13:15",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=47094b30-0c62-4fe3-83ed-33474fee6468&occurrenceDate=20270103",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "Pickleball Beginners Play 16yrs+ — Parkgate",
       "date": "2027-01-03",
       "start": "12:15",
@@ -3104,6 +3410,24 @@
       "source": "libraries"
     },
     {
+      "title": "Public Skate — Karen Magnussen",
+      "date": "2027-01-03",
+      "start": "13:45",
+      "end": "15:15",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=7c7f0636-9762-be8c-1a2b-7ef602ec9a03&occurrenceDate=20270103",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "Badminton Family 6yrs+ — Parkgate",
       "date": "2027-01-03",
       "start": "14:45",
@@ -3140,6 +3464,42 @@
       "url": "https://www.nvrc.ca/programs-memberships/find-program/volleyball-all-levels-16-delbrook-sunday-400pm-600pm-0",
       "auto": true,
       "fees": "$6.02, $8.19"
+    },
+    {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2027-01-03",
+      "start": "16:00",
+      "end": "17:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=e035abf6-7f05-4c9c-8a72-3efa93f2f3dc&occurrenceDate=20270103",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Public Skate — Harry Jerome",
+      "date": "2027-01-03",
+      "start": "18:00",
+      "end": "19:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=ff60da4c-9139-49ac-87dc-2f1096017a67&occurrenceDate=20270103",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
     },
     {
       "title": "Pickleball 16yrs+ — Harry Jerome",
@@ -3261,6 +3621,24 @@
       "auto": true,
       "fees": "$6.02, $8.19",
       "registration": "Advance registration required"
+    },
+    {
+      "title": "Adult Skate 19yrs+ — Karen Magnussen",
+      "date": "2027-01-04",
+      "start": "11:00",
+      "end": "12:15",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 228,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=bd07a4e6-1138-4906-a43d-6369a3886c62&occurrenceDate=20270104",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
     },
     {
       "title": "$3 Badminton 16yrs + — Delbrook",
@@ -3542,6 +3920,24 @@
       "fees": "$0.00, $3.00"
     },
     {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2027-01-05",
+      "start": "09:00",
+      "end": "10:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=681e91da-f612-4bc2-9ca9-bc7defdf9ba8&occurrenceDate=20270105",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "date": "2027-01-05",
       "title": "Toddler & Me — Lynn Valley",
       "venue": "Lynn Valley Community Recreation Centre · Ages 1–5 · $5 · Advance registration · Listed full",
@@ -3694,6 +4090,24 @@
       "url": "https://www.nvrc.ca/programs-memberships/find-program/badminton-16yrs-harry-jerome-tuesday-1100am-1230pm",
       "auto": true,
       "fees": "$6.02, $8.19"
+    },
+    {
+      "title": "Public Skate — Harry Jerome",
+      "date": "2027-01-05",
+      "start": "11:00",
+      "end": "12:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=714e818f-a579-4faa-887d-1edce1b4634c&occurrenceDate=20270105",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
     },
     {
       "title": "Persian Community Circle — Capilano seniors",
@@ -3941,6 +4355,24 @@
       "registration": "See NVRC registration note"
     },
     {
+      "title": "$2 Parent Participation Skate — Harry Jerome",
+      "date": "2027-01-06",
+      "start": "09:00",
+      "end": "10:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": 83
+      },
+      "adultParticipates": true,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=ef57ed0a-aec3-49f8-8c6a-1d5ac218a4bf&occurrenceDate=20270106",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "Open door community hub — City Library",
       "date": "2027-01-06",
       "start": "09:00",
@@ -4039,6 +4471,24 @@
       "url": "https://www.nvrc.ca/programs-memberships/find-program/pickleball-16yrs-parkgate-wednesday-1045am-1245pm-1",
       "auto": true,
       "fees": "$6.02, $8.09"
+    },
+    {
+      "title": "$2 Family Skate — Harry Jerome",
+      "date": "2027-01-06",
+      "start": "11:00",
+      "end": "12:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=db662f50-2c5b-40d6-a98b-8afb077e9f99&occurrenceDate=20270106",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
     },
     {
       "title": "$3 Badminton 16yrs+ — Delbrook",
@@ -4151,6 +4601,42 @@
       "registration": "See NVRC registration note"
     },
     {
+      "title": "$2 Family Skate — Karen Magnussen",
+      "date": "2027-01-06",
+      "start": "15:45",
+      "end": "17:15",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=7d8bb359-d378-b330-7621-cd1c43af2396&occurrenceDate=20270106",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Family Skate — Karen Magnussen",
+      "date": "2027-01-06",
+      "start": "17:30",
+      "end": "18:45",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=984239e1-61e9-4054-aa15-62e990d08ca4&occurrenceDate=20270106",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "$3 Table Tennis 16yrs+ JBCC — John Braithwaite",
       "date": "2027-01-06",
       "start": "17:45",
@@ -4226,6 +4712,24 @@
       "url": "https://www.nvrc.ca/programs-memberships/find-program/soccer-30yrs-lynn-creek-wednesday-700-900pm-1",
       "auto": true,
       "fees": "$6.02, $8.19"
+    },
+    {
+      "title": "Adult Skate 19yrs+ — Karen Magnussen",
+      "date": "2027-01-06",
+      "start": "19:00",
+      "end": "20:00",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 228,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=9168aa8e-1ac6-46ca-b53e-df53b52b95d2&occurrenceDate=20270106",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
     },
     {
       "title": "$3 Table Tennis 16yrs+ — Delbrook",
@@ -4305,6 +4809,24 @@
       "registration": "Advance registration required"
     },
     {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2027-01-07",
+      "start": "09:00",
+      "end": "10:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=2874dc3b-5fef-4cc3-9521-9b190d8f5513&occurrenceDate=20270107",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "date": "2027-01-07",
       "title": "Toddler & Me — Lynn Valley",
       "venue": "Lynn Valley Community Recreation Centre · Ages 1–5 · $5 · Advance registration · Listed full",
@@ -4317,6 +4839,24 @@
       "adultParticipates": true,
       "kind": "Gym playtime",
       "source": "nvrc"
+    },
+    {
+      "title": "Early Years/ Family Skate 0-6yrs Skate — Karen Magnussen",
+      "date": "2027-01-07",
+      "start": "09:30",
+      "end": "10:30",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": 83
+      },
+      "adultParticipates": true,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=6db1ef58-6280-43c2-b750-168ecdcfa224&occurrenceDate=20270107",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
     },
     {
       "title": "iPad Club — Parkgate seniors",
@@ -4367,6 +4907,42 @@
       "adultParticipates": true,
       "kind": "Family playgroup",
       "source": "capilano"
+    },
+    {
+      "title": "Adult Skate 19yrs+ — Karen Magnussen",
+      "date": "2027-01-07",
+      "start": "10:45",
+      "end": "12:15",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 228,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=aa34236e-44ca-47e0-aea0-d8957cfe3cdc&occurrenceDate=20270107",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Public Skate — Harry Jerome",
+      "date": "2027-01-07",
+      "start": "11:00",
+      "end": "12:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=2e2a1bc5-2165-4997-988f-85e465f5aacd&occurrenceDate=20270107",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
     },
     {
       "date": "2027-01-07",
@@ -4511,6 +5087,24 @@
       "url": "https://www.nvrc.ca/programs-memberships/find-program/volleyball-all-levels-16yrs-lions-gate-thursday-645-745pm",
       "auto": true,
       "fees": "$6.02, $8.19"
+    },
+    {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2027-01-07",
+      "start": "18:45",
+      "end": "20:45",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=1cf816cd-ab4e-4260-86ad-6fc8b0789fde&occurrenceDate=20270107",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
     },
     {
       "title": "Basketball 19yrs+ — Lynn Creek",
@@ -4915,6 +5509,24 @@
       "source": "libraries"
     },
     {
+      "title": "$2 Family Skate — Harry Jerome",
+      "date": "2027-01-08",
+      "start": "15:45",
+      "end": "17:45",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=e8aed7d9-2a08-4bd9-85ed-1bc3b35ab3fa&occurrenceDate=20270108",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "$3 Table Tennis 16yrs+ JBCC — John Braithwaite",
       "date": "2027-01-08",
       "start": "16:30",
@@ -4932,6 +5544,24 @@
       "url": "https://www.nvrc.ca/programs-memberships/find-program/3-table-tennis-16yrs-jbcc-friday-430-630pm",
       "auto": true,
       "fees": "$0.00, $3.00"
+    },
+    {
+      "title": "Public Skate — Harry Jerome",
+      "date": "2027-01-08",
+      "start": "18:15",
+      "end": "19:45",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=a121a9e2-6cd4-4080-ab63-3652a97785ee&occurrenceDate=20270108",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
     },
     {
       "title": "Basketball 40yrs+ — Lynn Creek",
@@ -5088,6 +5718,24 @@
       "registration": "See NVRC registration note"
     },
     {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2027-01-09",
+      "start": "13:00",
+      "end": "14:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=52960c38-e5fb-43ce-aaee-f4a540181bd0&occurrenceDate=20270109",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "Volleyball 10-17yrs — Lynn Creek",
       "date": "2027-01-09",
       "start": "13:30",
@@ -5124,6 +5772,24 @@
       "url": "https://www.nvrc.ca/programs-memberships/find-program/badminton-family-6yrs-harry-jerome-saturday-145-315pm",
       "auto": true,
       "fees": "$3.61"
+    },
+    {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2027-01-09",
+      "start": "15:00",
+      "end": "16:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=b5459efc-d1f8-491f-9cab-f0bdb254a508&occurrenceDate=20270109",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
     },
     {
       "title": "$3 Table Tennis 16yrs+ — Delbrook",
@@ -5241,6 +5907,24 @@
       "source": "libraries"
     },
     {
+      "title": "Family Skate — Karen Magnussen",
+      "date": "2027-01-10",
+      "start": "13:15",
+      "end": "14:45",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=79da1d2a-c435-4f5c-805e-f03d42b3c113&occurrenceDate=20270110",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "North Shore knitters — City Library",
       "date": "2027-01-10",
       "start": "14:00",
@@ -5277,6 +5961,24 @@
       "url": "https://www.nvrc.ca/programs-memberships/find-program/badminton-family-6yrs-parkgate-sunday-245-445pm-1",
       "auto": true,
       "fees": "$3.61"
+    },
+    {
+      "title": "Public Skate — Karen Magnussen",
+      "date": "2027-01-10",
+      "start": "15:15",
+      "end": "17:15",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=c28adc3f-f4a8-7fb9-9ee3-2642582d0cd0&occurrenceDate=20270110",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
     },
     {
       "title": "Volleyball All Levels 16+ — Delbrook",
@@ -5424,6 +6126,24 @@
       "registration": "Advance registration required"
     },
     {
+      "title": "Adult Skate 19yrs+ — Karen Magnussen",
+      "date": "2027-01-11",
+      "start": "11:00",
+      "end": "12:15",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 228,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=bd07a4e6-1138-4906-a43d-6369a3886c62&occurrenceDate=20270111",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "$3 Badminton 16yrs + — Delbrook",
       "date": "2027-01-11",
       "start": "11:30",
@@ -5496,6 +6216,24 @@
       "auto": true
     },
     {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2027-01-12",
+      "start": "09:00",
+      "end": "10:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=681e91da-f612-4bc2-9ca9-bc7defdf9ba8&occurrenceDate=20270112",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "Seniors’ Gathering: Navigating transitions — City Library",
       "date": "2027-01-12",
       "start": "10:00",
@@ -5543,6 +6281,24 @@
       "source": "seniors",
       "sourceId": "capilano-seniors",
       "url": "https://www.capservices.ca/event/english-language-learners-ell-class/2027-01-12/",
+      "auto": true
+    },
+    {
+      "title": "Public Skate — Harry Jerome",
+      "date": "2027-01-12",
+      "start": "11:00",
+      "end": "12:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=714e818f-a579-4faa-887d-1edce1b4634c&occurrenceDate=20270112",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
       "auto": true
     },
     {
@@ -5623,6 +6379,24 @@
       "source": "libraries"
     },
     {
+      "title": "$2 Parent Participation Skate — Harry Jerome",
+      "date": "2027-01-13",
+      "start": "09:00",
+      "end": "10:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": 83
+      },
+      "adultParticipates": true,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=ef57ed0a-aec3-49f8-8c6a-1d5ac218a4bf&occurrenceDate=20270113",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "Open door community hub — City Library",
       "date": "2027-01-13",
       "start": "09:00",
@@ -5656,6 +6430,24 @@
       "source": "capilano"
     },
     {
+      "title": "$2 Family Skate — Harry Jerome",
+      "date": "2027-01-13",
+      "start": "11:00",
+      "end": "12:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=db662f50-2c5b-40d6-a98b-8afb077e9f99&occurrenceDate=20270113",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "Coffee Mates (City of North Vancouver) — Capilano seniors",
       "date": "2027-01-13",
       "start": "13:30",
@@ -5670,6 +6462,60 @@
       "source": "seniors",
       "sourceId": "capilano-seniors",
       "url": "https://www.capservices.ca/event/coffee-mates-city-of-north-vancouver/2027-01-13/",
+      "auto": true
+    },
+    {
+      "title": "$2 Family Skate — Karen Magnussen",
+      "date": "2027-01-13",
+      "start": "15:45",
+      "end": "17:15",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=0571455f-e1d4-48f7-8a61-ce3fa29232a8&occurrenceDate=20270113",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Family Skate — Karen Magnussen",
+      "date": "2027-01-13",
+      "start": "17:30",
+      "end": "18:45",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=984239e1-61e9-4054-aa15-62e990d08ca4&occurrenceDate=20270113",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Adult Skate 19yrs+ — Karen Magnussen",
+      "date": "2027-01-13",
+      "start": "19:00",
+      "end": "20:00",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 228,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=9168aa8e-1ac6-46ca-b53e-df53b52b95d2&occurrenceDate=20270113",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
       "auto": true
     },
     {
@@ -5711,6 +6557,42 @@
       "source": "libraries"
     },
     {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2027-01-14",
+      "start": "09:00",
+      "end": "10:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=2874dc3b-5fef-4cc3-9521-9b190d8f5513&occurrenceDate=20270114",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Early Years/ Family Skate 0-6yrs Skate — Karen Magnussen",
+      "date": "2027-01-14",
+      "start": "09:30",
+      "end": "10:30",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": 83
+      },
+      "adultParticipates": true,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=6db1ef58-6280-43c2-b750-168ecdcfa224&occurrenceDate=20270114",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "Family Playgroup (newborn–30 mo) — Capilano at Lions Gate",
       "venue": "Lions Gate Community Recreation Centre · Newborn–30 mo · By donation · First-come",
       "date": "2027-01-14",
@@ -5723,6 +6605,42 @@
       "adultParticipates": true,
       "kind": "Family playgroup",
       "source": "capilano"
+    },
+    {
+      "title": "Adult Skate 19yrs+ — Karen Magnussen",
+      "date": "2027-01-14",
+      "start": "10:45",
+      "end": "12:15",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 228,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=aa34236e-44ca-47e0-aea0-d8957cfe3cdc&occurrenceDate=20270114",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Public Skate — Harry Jerome",
+      "date": "2027-01-14",
+      "start": "11:00",
+      "end": "12:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=2e2a1bc5-2165-4997-988f-85e465f5aacd&occurrenceDate=20270114",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
     },
     {
       "title": "North Shore Men’s Shed — Capilano seniors",
@@ -5756,6 +6674,24 @@
       "source": "seniors",
       "sourceId": "capilano-seniors",
       "url": "https://www.capservices.ca/event/the-senior-social/2027-01-14/",
+      "auto": true
+    },
+    {
+      "title": "Family Lap Skate — Canlan Sports",
+      "date": "2027-01-14",
+      "start": "16:00",
+      "end": "17:35",
+      "venue": "Canlan Sports · Arena Rink 2",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=520e2884-9270-4443-b146-7ea4fa8ac38d&occurrenceDate=20270114",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
       "auto": true
     },
     {
@@ -5798,6 +6734,42 @@
       "url": "https://www.nvcl.ca/events/learn-knit",
       "auto": true,
       "source": "libraries"
+    },
+    {
+      "title": "Adult Skate — Canlan Sports",
+      "date": "2027-01-14",
+      "start": "18:45",
+      "end": "19:35",
+      "venue": "Canlan Sports · Arena Rink 2",
+      "ages": {
+        "min": 228,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=d4bac635-4a4a-4438-9608-0db38ea16879&occurrenceDate=20270114",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2027-01-14",
+      "start": "18:45",
+      "end": "20:45",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=1cf816cd-ab4e-4260-86ad-6fc8b0789fde&occurrenceDate=20270114",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
     },
     {
       "title": "Friday Morning Community Breakfast — Capilano seniors",
@@ -5906,6 +6878,42 @@
       "source": "libraries"
     },
     {
+      "title": "$2 Family Skate — Harry Jerome",
+      "date": "2027-01-15",
+      "start": "15:45",
+      "end": "17:45",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=e8aed7d9-2a08-4bd9-85ed-1bc3b35ab3fa&occurrenceDate=20270115",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Public Skate — Harry Jerome",
+      "date": "2027-01-15",
+      "start": "18:15",
+      "end": "19:45",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=a121a9e2-6cd4-4080-ab63-3652a97785ee&occurrenceDate=20270115",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "Silent writing group — City Library",
       "date": "2027-01-16",
       "start": "10:00",
@@ -5925,6 +6933,42 @@
       "source": "libraries"
     },
     {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2027-01-16",
+      "start": "13:00",
+      "end": "14:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=52960c38-e5fb-43ce-aaee-f4a540181bd0&occurrenceDate=20270116",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2027-01-16",
+      "start": "15:00",
+      "end": "16:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=b5459efc-d1f8-491f-9cab-f0bdb254a508&occurrenceDate=20270116",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "Open door community hub — City Library",
       "date": "2027-01-17",
       "start": "13:00",
@@ -5942,6 +6986,42 @@
       "url": "https://www.nvcl.ca/events/open-door-community-hub-103",
       "auto": true,
       "source": "libraries"
+    },
+    {
+      "title": "Family Skate — Karen Magnussen",
+      "date": "2027-01-17",
+      "start": "13:15",
+      "end": "14:45",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=79da1d2a-c435-4f5c-805e-f03d42b3c113&occurrenceDate=20270117",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Public Skate — Karen Magnussen",
+      "date": "2027-01-17",
+      "start": "15:15",
+      "end": "17:15",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=4619b703-de91-45b7-9202-72a8b224cbe7&occurrenceDate=20270117",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
     },
     {
       "title": "iPhone and iPad help — City Library",
@@ -5975,6 +7055,24 @@
       "adultParticipates": true,
       "kind": "Family playgroup",
       "source": "capilano"
+    },
+    {
+      "title": "Adult Skate 19yrs+ — Karen Magnussen",
+      "date": "2027-01-18",
+      "start": "11:00",
+      "end": "12:15",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 228,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=bd07a4e6-1138-4906-a43d-6369a3886c62&occurrenceDate=20270118",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
     },
     {
       "title": "Drop-in technology help — City Library",
@@ -6016,6 +7114,24 @@
       "url": "https://www.nvcl.ca/events/citizenship-test-preparation-workshop-0",
       "auto": true,
       "source": "libraries"
+    },
+    {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2027-01-19",
+      "start": "09:00",
+      "end": "10:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=681e91da-f612-4bc2-9ca9-bc7defdf9ba8&occurrenceDate=20270119",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
     },
     {
       "title": "Seniors’ Gathering: Navigating transitions — City Library",
@@ -6065,6 +7181,24 @@
       "source": "seniors",
       "sourceId": "capilano-seniors",
       "url": "https://www.capservices.ca/event/english-language-learners-ell-class/2027-01-19/",
+      "auto": true
+    },
+    {
+      "title": "Public Skate — Harry Jerome",
+      "date": "2027-01-19",
+      "start": "11:00",
+      "end": "12:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=714e818f-a579-4faa-887d-1edce1b4634c&occurrenceDate=20270119",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
       "auto": true
     },
     {
@@ -6164,6 +7298,24 @@
       "source": "libraries"
     },
     {
+      "title": "$2 Parent Participation Skate — Harry Jerome",
+      "date": "2027-01-20",
+      "start": "09:00",
+      "end": "10:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": 83
+      },
+      "adultParticipates": true,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=ef57ed0a-aec3-49f8-8c6a-1d5ac218a4bf&occurrenceDate=20270120",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "Open door community hub — City Library",
       "date": "2027-01-20",
       "start": "09:00",
@@ -6214,6 +7366,24 @@
       "adultParticipates": true,
       "kind": "Family playgroup",
       "source": "capilano"
+    },
+    {
+      "title": "$2 Family Skate — Harry Jerome",
+      "date": "2027-01-20",
+      "start": "11:00",
+      "end": "12:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=db662f50-2c5b-40d6-a98b-8afb077e9f99&occurrenceDate=20270120",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
     },
     {
       "title": "Coffee Mates (City of North Vancouver) — Capilano seniors",
@@ -6274,6 +7444,42 @@
       "source": "libraries"
     },
     {
+      "title": "$2 Family Skate — Karen Magnussen",
+      "date": "2027-01-20",
+      "start": "15:45",
+      "end": "17:15",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=0571455f-e1d4-48f7-8a61-ce3fa29232a8&occurrenceDate=20270120",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Family Skate — Karen Magnussen",
+      "date": "2027-01-20",
+      "start": "17:30",
+      "end": "18:45",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=984239e1-61e9-4054-aa15-62e990d08ca4&occurrenceDate=20270120",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "Open sewing studio — City Library",
       "date": "2027-01-20",
       "start": "17:30",
@@ -6293,6 +7499,42 @@
       "source": "libraries"
     },
     {
+      "title": "Adult Skate 19yrs+ — Karen Magnussen",
+      "date": "2027-01-20",
+      "start": "19:00",
+      "end": "20:00",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 228,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=9168aa8e-1ac6-46ca-b53e-df53b52b95d2&occurrenceDate=20270120",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2027-01-21",
+      "start": "09:00",
+      "end": "10:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=2874dc3b-5fef-4cc3-9521-9b190d8f5513&occurrenceDate=20270121",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "Quilting Social — Capilano seniors",
       "date": "2027-01-21",
       "start": "09:30",
@@ -6310,6 +7552,24 @@
       "auto": true
     },
     {
+      "title": "Early Years/ Family Skate 0-6yrs Skate — Karen Magnussen",
+      "date": "2027-01-21",
+      "start": "09:30",
+      "end": "10:30",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": 83
+      },
+      "adultParticipates": true,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=6db1ef58-6280-43c2-b750-168ecdcfa224&occurrenceDate=20270121",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "Family Playgroup (newborn–30 mo) — Capilano at Lions Gate",
       "venue": "Lions Gate Community Recreation Centre · Newborn–30 mo · By donation · First-come",
       "date": "2027-01-21",
@@ -6322,6 +7582,42 @@
       "adultParticipates": true,
       "kind": "Family playgroup",
       "source": "capilano"
+    },
+    {
+      "title": "Adult Skate 19yrs+ — Karen Magnussen",
+      "date": "2027-01-21",
+      "start": "10:45",
+      "end": "12:15",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 228,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=aa34236e-44ca-47e0-aea0-d8957cfe3cdc&occurrenceDate=20270121",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Public Skate — Harry Jerome",
+      "date": "2027-01-21",
+      "start": "11:00",
+      "end": "12:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=2e2a1bc5-2165-4997-988f-85e465f5aacd&occurrenceDate=20270121",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
     },
     {
       "title": "North Shore Men’s Shed — Capilano seniors",
@@ -6401,6 +7697,24 @@
       "source": "libraries"
     },
     {
+      "title": "Family Lap Skate — Canlan Sports",
+      "date": "2027-01-21",
+      "start": "16:00",
+      "end": "17:35",
+      "venue": "Canlan Sports · Arena Rink 2",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=520e2884-9270-4443-b146-7ea4fa8ac38d&occurrenceDate=20270121",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "AI for school and learning — City Library",
       "date": "2027-01-21",
       "start": "18:30",
@@ -6418,6 +7732,42 @@
       "url": "https://www.nvcl.ca/events/ai-school-and-learning-0",
       "auto": true,
       "source": "libraries"
+    },
+    {
+      "title": "Adult Skate — Canlan Sports",
+      "date": "2027-01-21",
+      "start": "18:45",
+      "end": "19:35",
+      "venue": "Canlan Sports · Arena Rink 2",
+      "ages": {
+        "min": 228,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=d4bac635-4a4a-4438-9608-0db38ea16879&occurrenceDate=20270121",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2027-01-21",
+      "start": "18:45",
+      "end": "20:45",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=1cf816cd-ab4e-4260-86ad-6fc8b0789fde&occurrenceDate=20270121",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
     },
     {
       "title": "North Shore knitters — City Library",
@@ -6514,6 +7864,78 @@
       "source": "libraries"
     },
     {
+      "title": "$2 Family Skate — Harry Jerome",
+      "date": "2027-01-22",
+      "start": "15:45",
+      "end": "17:45",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=e8aed7d9-2a08-4bd9-85ed-1bc3b35ab3fa&occurrenceDate=20270122",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Public Skate — Harry Jerome",
+      "date": "2027-01-22",
+      "start": "18:15",
+      "end": "19:45",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=a121a9e2-6cd4-4080-ab63-3652a97785ee&occurrenceDate=20270122",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2027-01-23",
+      "start": "13:00",
+      "end": "14:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=52960c38-e5fb-43ce-aaee-f4a540181bd0&occurrenceDate=20270123",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2027-01-23",
+      "start": "15:00",
+      "end": "16:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=b5459efc-d1f8-491f-9cab-f0bdb254a508&occurrenceDate=20270123",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "Open door community hub — City Library",
       "date": "2027-01-24",
       "start": "13:00",
@@ -6533,6 +7955,24 @@
       "source": "libraries"
     },
     {
+      "title": "Family Skate — Karen Magnussen",
+      "date": "2027-01-24",
+      "start": "13:15",
+      "end": "14:45",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=79da1d2a-c435-4f5c-805e-f03d42b3c113&occurrenceDate=20270124",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "North Shore knitters — City Library",
       "date": "2027-01-24",
       "start": "14:00",
@@ -6550,6 +7990,24 @@
       "url": "https://www.nvcl.ca/events/north-shore-knitters-47",
       "auto": true,
       "source": "libraries"
+    },
+    {
+      "title": "Public Skate — Karen Magnussen",
+      "date": "2027-01-24",
+      "start": "15:15",
+      "end": "17:15",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=4619b703-de91-45b7-9202-72a8b224cbe7&occurrenceDate=20270124",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
     },
     {
       "title": "iPhone and iPad help — City Library",
@@ -6585,6 +8043,24 @@
       "source": "capilano"
     },
     {
+      "title": "Adult Skate 19yrs+ — Karen Magnussen",
+      "date": "2027-01-25",
+      "start": "11:00",
+      "end": "12:15",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 228,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=bd07a4e6-1138-4906-a43d-6369a3886c62&occurrenceDate=20270125",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "Drop-in technology help — City Library",
       "date": "2027-01-25",
       "start": "14:00",
@@ -6602,6 +8078,24 @@
       "url": "https://www.nvcl.ca/events/drop-technology-help-27",
       "auto": true,
       "source": "libraries"
+    },
+    {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2027-01-26",
+      "start": "09:00",
+      "end": "10:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=681e91da-f612-4bc2-9ca9-bc7defdf9ba8&occurrenceDate=20270126",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
     },
     {
       "title": "Seniors’ Gathering: Navigating transitions — City Library",
@@ -6635,6 +8129,24 @@
       "adultParticipates": true,
       "kind": "Family playgroup",
       "source": "capilano"
+    },
+    {
+      "title": "Public Skate — Harry Jerome",
+      "date": "2027-01-26",
+      "start": "11:00",
+      "end": "12:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=714e818f-a579-4faa-887d-1edce1b4634c&occurrenceDate=20270126",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
     },
     {
       "title": "Drop-in technology help — City Library",
@@ -6713,6 +8225,24 @@
       "source": "libraries"
     },
     {
+      "title": "$2 Parent Participation Skate — Harry Jerome",
+      "date": "2027-01-27",
+      "start": "09:00",
+      "end": "10:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": 83
+      },
+      "adultParticipates": true,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=ef57ed0a-aec3-49f8-8c6a-1d5ac218a4bf&occurrenceDate=20270127",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "Open door community hub — City Library",
       "date": "2027-01-27",
       "start": "09:00",
@@ -6765,6 +8295,60 @@
       "source": "capilano"
     },
     {
+      "title": "$2 Family Skate — Harry Jerome",
+      "date": "2027-01-27",
+      "start": "11:00",
+      "end": "12:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=db662f50-2c5b-40d6-a98b-8afb077e9f99&occurrenceDate=20270127",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "$2 Family Skate — Karen Magnussen",
+      "date": "2027-01-27",
+      "start": "15:45",
+      "end": "17:15",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=0571455f-e1d4-48f7-8a61-ce3fa29232a8&occurrenceDate=20270127",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Family Skate — Karen Magnussen",
+      "date": "2027-01-27",
+      "start": "17:30",
+      "end": "18:45",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=984239e1-61e9-4054-aa15-62e990d08ca4&occurrenceDate=20270127",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "North Shore Reads - Searching for the Best Place on Earth: Justin McElroy — City Library",
       "date": "2027-01-27",
       "start": "18:30",
@@ -6806,6 +8390,60 @@
       "source": "libraries"
     },
     {
+      "title": "Adult Skate 19yrs+ — Karen Magnussen",
+      "date": "2027-01-27",
+      "start": "19:00",
+      "end": "20:00",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 228,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=9168aa8e-1ac6-46ca-b53e-df53b52b95d2&occurrenceDate=20270127",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2027-01-28",
+      "start": "09:00",
+      "end": "10:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=2874dc3b-5fef-4cc3-9521-9b190d8f5513&occurrenceDate=20270128",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Early Years/ Family Skate 0-6yrs Skate — Karen Magnussen",
+      "date": "2027-01-28",
+      "start": "09:30",
+      "end": "10:30",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": 83
+      },
+      "adultParticipates": true,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=6db1ef58-6280-43c2-b750-168ecdcfa224&occurrenceDate=20270128",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "Family Playgroup (newborn–30 mo) — Capilano at Lions Gate",
       "venue": "Lions Gate Community Recreation Centre · Newborn–30 mo · By donation · First-come",
       "date": "2027-01-28",
@@ -6818,6 +8456,42 @@
       "adultParticipates": true,
       "kind": "Family playgroup",
       "source": "capilano"
+    },
+    {
+      "title": "Adult Skate 19yrs+ — Karen Magnussen",
+      "date": "2027-01-28",
+      "start": "10:45",
+      "end": "12:15",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 228,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=aa34236e-44ca-47e0-aea0-d8957cfe3cdc&occurrenceDate=20270128",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Public Skate — Harry Jerome",
+      "date": "2027-01-28",
+      "start": "11:00",
+      "end": "12:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=2e2a1bc5-2165-4997-988f-85e465f5aacd&occurrenceDate=20270128",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
     },
     {
       "title": "Drop-in technology help in Farsi کمک به رفع اشکال تکنولوژی به زبان فارسی — City Library",
@@ -6839,6 +8513,24 @@
       "source": "libraries"
     },
     {
+      "title": "Family Lap Skate — Canlan Sports",
+      "date": "2027-01-28",
+      "start": "16:00",
+      "end": "17:35",
+      "venue": "Canlan Sports · Arena Rink 2",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=520e2884-9270-4443-b146-7ea4fa8ac38d&occurrenceDate=20270128",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "Indigenous short films screening — City Library",
       "date": "2027-01-28",
       "start": "18:30",
@@ -6856,6 +8548,42 @@
       "url": "https://www.nvcl.ca/events/indigenous-short-films-screening",
       "auto": true,
       "source": "libraries"
+    },
+    {
+      "title": "Adult Skate — Canlan Sports",
+      "date": "2027-01-28",
+      "start": "18:45",
+      "end": "19:35",
+      "venue": "Canlan Sports · Arena Rink 2",
+      "ages": {
+        "min": 228,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=d4bac635-4a4a-4438-9608-0db38ea16879&occurrenceDate=20270128",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2027-01-28",
+      "start": "18:45",
+      "end": "20:45",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=1cf816cd-ab4e-4260-86ad-6fc8b0789fde&occurrenceDate=20270128",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
     },
     {
       "title": "English Corner (virtual) — January 2027 — City Library",
@@ -6899,6 +8627,78 @@
       "source": "libraries"
     },
     {
+      "title": "$2 Family Skate — Harry Jerome",
+      "date": "2027-01-29",
+      "start": "15:45",
+      "end": "17:45",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=e8aed7d9-2a08-4bd9-85ed-1bc3b35ab3fa&occurrenceDate=20270129",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Public Skate — Harry Jerome",
+      "date": "2027-01-29",
+      "start": "18:15",
+      "end": "19:45",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=a121a9e2-6cd4-4080-ab63-3652a97785ee&occurrenceDate=20270129",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2027-01-30",
+      "start": "13:00",
+      "end": "14:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=52960c38-e5fb-43ce-aaee-f4a540181bd0&occurrenceDate=20270130",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2027-01-30",
+      "start": "15:00",
+      "end": "16:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=b5459efc-d1f8-491f-9cab-f0bdb254a508&occurrenceDate=20270130",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "Open door community hub — City Library",
       "date": "2027-01-31",
       "start": "13:00",
@@ -6916,6 +8716,60 @@
       "url": "https://www.nvcl.ca/events/open-door-community-hub-105",
       "auto": true,
       "source": "libraries"
+    },
+    {
+      "title": "Family Skate — Karen Magnussen",
+      "date": "2027-01-31",
+      "start": "13:15",
+      "end": "14:45",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=79da1d2a-c435-4f5c-805e-f03d42b3c113&occurrenceDate=20270131",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Public Skate — Karen Magnussen",
+      "date": "2027-01-31",
+      "start": "15:15",
+      "end": "17:15",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=4619b703-de91-45b7-9202-72a8b224cbe7&occurrenceDate=20270131",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Adult Skate 19yrs+ — Karen Magnussen",
+      "date": "2027-02-01",
+      "start": "11:00",
+      "end": "12:15",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 228,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=bd07a4e6-1138-4906-a43d-6369a3886c62&occurrenceDate=20270201",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
     },
     {
       "title": "Conversation circles for community connection - Intermediate — City Library",
@@ -7016,6 +8870,24 @@
       "source": "libraries"
     },
     {
+      "title": "$2 Parent Participation Skate — Harry Jerome",
+      "date": "2027-02-03",
+      "start": "09:00",
+      "end": "10:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": 83
+      },
+      "adultParticipates": true,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=ef57ed0a-aec3-49f8-8c6a-1d5ac218a4bf&occurrenceDate=20270203",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "Open door community hub — City Library",
       "date": "2027-02-03",
       "start": "09:00",
@@ -7033,6 +8905,24 @@
       "url": "https://www.nvcl.ca/events/open-door-community-hub-131",
       "auto": true,
       "source": "libraries"
+    },
+    {
+      "title": "$2 Family Skate — Harry Jerome",
+      "date": "2027-02-03",
+      "start": "11:00",
+      "end": "12:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=db662f50-2c5b-40d6-a98b-8afb077e9f99&occurrenceDate=20270203",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
     },
     {
       "title": "Books to Talk About: The High Mountains of Portugal — NVDPL",
@@ -7092,6 +8982,42 @@
       "source": "libraries"
     },
     {
+      "title": "$2 Family Skate — Karen Magnussen",
+      "date": "2027-02-03",
+      "start": "15:45",
+      "end": "17:15",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=0571455f-e1d4-48f7-8a61-ce3fa29232a8&occurrenceDate=20270203",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Family Skate — Karen Magnussen",
+      "date": "2027-02-03",
+      "start": "17:30",
+      "end": "18:45",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=984239e1-61e9-4054-aa15-62e990d08ca4&occurrenceDate=20270203",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "Workplace culture and language training – Intermediate — City Library",
       "date": "2027-02-03",
       "start": "18:00",
@@ -7114,6 +9040,96 @@
       "source": "libraries"
     },
     {
+      "title": "Adult Skate 19yrs+ — Karen Magnussen",
+      "date": "2027-02-03",
+      "start": "19:00",
+      "end": "20:00",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 228,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=9168aa8e-1ac6-46ca-b53e-df53b52b95d2&occurrenceDate=20270203",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2027-02-04",
+      "start": "09:00",
+      "end": "10:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=2874dc3b-5fef-4cc3-9521-9b190d8f5513&occurrenceDate=20270204",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Early Years/ Family Skate 0-6yrs Skate — Karen Magnussen",
+      "date": "2027-02-04",
+      "start": "09:30",
+      "end": "10:30",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": 83
+      },
+      "adultParticipates": true,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=6db1ef58-6280-43c2-b750-168ecdcfa224&occurrenceDate=20270204",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Adult Skate 19yrs+ — Karen Magnussen",
+      "date": "2027-02-04",
+      "start": "10:45",
+      "end": "12:15",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 228,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=aa34236e-44ca-47e0-aea0-d8957cfe3cdc&occurrenceDate=20270204",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Public Skate — Harry Jerome",
+      "date": "2027-02-04",
+      "start": "11:00",
+      "end": "12:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=2e2a1bc5-2165-4997-988f-85e465f5aacd&occurrenceDate=20270204",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "Conversation circles for the workplace – Basic — City Library",
       "date": "2027-02-04",
       "start": "13:00",
@@ -7131,6 +9147,60 @@
       "url": "https://www.nvcl.ca/events/conversation-circles-workplace-basic-54",
       "auto": true,
       "source": "libraries"
+    },
+    {
+      "title": "Family Lap Skate — Canlan Sports",
+      "date": "2027-02-04",
+      "start": "16:00",
+      "end": "17:35",
+      "venue": "Canlan Sports · Arena Rink 2",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=520e2884-9270-4443-b146-7ea4fa8ac38d&occurrenceDate=20270204",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Adult Skate — Canlan Sports",
+      "date": "2027-02-04",
+      "start": "18:45",
+      "end": "19:35",
+      "venue": "Canlan Sports · Arena Rink 2",
+      "ages": {
+        "min": 228,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=d4bac635-4a4a-4438-9608-0db38ea16879&occurrenceDate=20270204",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2027-02-04",
+      "start": "18:45",
+      "end": "20:45",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=1cf816cd-ab4e-4260-86ad-6fc8b0789fde&occurrenceDate=20270204",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
     },
     {
       "title": "North Shore knitters — City Library",
@@ -7152,6 +9222,42 @@
       "source": "libraries"
     },
     {
+      "title": "$2 Family Skate — Harry Jerome",
+      "date": "2027-02-05",
+      "start": "15:45",
+      "end": "17:45",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=e8aed7d9-2a08-4bd9-85ed-1bc3b35ab3fa&occurrenceDate=20270205",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Public Skate — Harry Jerome",
+      "date": "2027-02-05",
+      "start": "18:15",
+      "end": "19:45",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=a121a9e2-6cd4-4080-ab63-3652a97785ee&occurrenceDate=20270205",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "Silent writing group — City Library",
       "date": "2027-02-06",
       "start": "10:00",
@@ -7171,6 +9277,42 @@
       "source": "libraries"
     },
     {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2027-02-06",
+      "start": "13:00",
+      "end": "14:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=52960c38-e5fb-43ce-aaee-f4a540181bd0&occurrenceDate=20270206",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2027-02-06",
+      "start": "15:00",
+      "end": "16:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=b5459efc-d1f8-491f-9cab-f0bdb254a508&occurrenceDate=20270206",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "Open door community hub — City Library",
       "date": "2027-02-07",
       "start": "13:00",
@@ -7188,6 +9330,60 @@
       "url": "https://www.nvcl.ca/events/open-door-community-hub-106",
       "auto": true,
       "source": "libraries"
+    },
+    {
+      "title": "Family Skate — Karen Magnussen",
+      "date": "2027-02-07",
+      "start": "13:15",
+      "end": "14:45",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=79da1d2a-c435-4f5c-805e-f03d42b3c113&occurrenceDate=20270207",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Public Skate — Karen Magnussen",
+      "date": "2027-02-07",
+      "start": "15:15",
+      "end": "17:15",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=4619b703-de91-45b7-9202-72a8b224cbe7&occurrenceDate=20270207",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Adult Skate 19yrs+ — Karen Magnussen",
+      "date": "2027-02-08",
+      "start": "11:00",
+      "end": "12:15",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 228,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=bd07a4e6-1138-4906-a43d-6369a3886c62&occurrenceDate=20270208",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
     },
     {
       "title": "Conversation circles for community connection - Intermediate — City Library",
@@ -7231,6 +9427,24 @@
       "source": "libraries"
     },
     {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2027-02-09",
+      "start": "09:00",
+      "end": "10:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=681e91da-f612-4bc2-9ca9-bc7defdf9ba8&occurrenceDate=20270209",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "Seniors’ Gathering: Navigating transitions — City Library",
       "date": "2027-02-09",
       "start": "10:00",
@@ -7248,6 +9462,24 @@
       "url": "https://www.nvcl.ca/events/seniors-gathering-navigating-transitions-3",
       "auto": true,
       "source": "libraries"
+    },
+    {
+      "title": "Public Skate — Harry Jerome",
+      "date": "2027-02-09",
+      "start": "11:00",
+      "end": "12:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=714e818f-a579-4faa-887d-1edce1b4634c&occurrenceDate=20270209",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
     },
     {
       "title": "Books to Talk About: Brief History of a Long War — NVDPL",
@@ -7310,6 +9542,24 @@
       "source": "libraries"
     },
     {
+      "title": "$2 Parent Participation Skate — Harry Jerome",
+      "date": "2027-02-10",
+      "start": "09:00",
+      "end": "10:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": 83
+      },
+      "adultParticipates": true,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=ef57ed0a-aec3-49f8-8c6a-1d5ac218a4bf&occurrenceDate=20270210",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "Open door community hub — City Library",
       "date": "2027-02-10",
       "start": "09:00",
@@ -7327,6 +9577,24 @@
       "url": "https://www.nvcl.ca/events/open-door-community-hub-132",
       "auto": true,
       "source": "libraries"
+    },
+    {
+      "title": "$2 Family Skate — Harry Jerome",
+      "date": "2027-02-10",
+      "start": "11:00",
+      "end": "12:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=db662f50-2c5b-40d6-a98b-8afb077e9f99&occurrenceDate=20270210",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
     },
     {
       "title": "Conversation circles for community connection - Intermediate — City Library",
@@ -7367,6 +9635,42 @@
       "source": "libraries"
     },
     {
+      "title": "$2 Family Skate — Karen Magnussen",
+      "date": "2027-02-10",
+      "start": "15:45",
+      "end": "17:15",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=0571455f-e1d4-48f7-8a61-ce3fa29232a8&occurrenceDate=20270210",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Family Skate — Karen Magnussen",
+      "date": "2027-02-10",
+      "start": "17:30",
+      "end": "18:45",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=984239e1-61e9-4054-aa15-62e990d08ca4&occurrenceDate=20270210",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "Workplace culture and language training – Intermediate — City Library",
       "date": "2027-02-10",
       "start": "18:00",
@@ -7387,6 +9691,24 @@
       "url": "https://www.nvcl.ca/events/workplace-culture-and-language-training-intermediate-24",
       "auto": true,
       "source": "libraries"
+    },
+    {
+      "title": "Adult Skate 19yrs+ — Karen Magnussen",
+      "date": "2027-02-10",
+      "start": "19:00",
+      "end": "20:00",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 228,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=9168aa8e-1ac6-46ca-b53e-df53b52b95d2&occurrenceDate=20270210",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
     },
     {
       "title": "Books to Talk About: The Names — NVDPL",
@@ -7427,6 +9749,78 @@
       "source": "libraries"
     },
     {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2027-02-11",
+      "start": "09:00",
+      "end": "10:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=2874dc3b-5fef-4cc3-9521-9b190d8f5513&occurrenceDate=20270211",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Early Years/ Family Skate 0-6yrs Skate — Karen Magnussen",
+      "date": "2027-02-11",
+      "start": "09:30",
+      "end": "10:30",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": 83
+      },
+      "adultParticipates": true,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=6db1ef58-6280-43c2-b750-168ecdcfa224&occurrenceDate=20270211",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Adult Skate 19yrs+ — Karen Magnussen",
+      "date": "2027-02-11",
+      "start": "10:45",
+      "end": "12:15",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 228,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=aa34236e-44ca-47e0-aea0-d8957cfe3cdc&occurrenceDate=20270211",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Public Skate — Harry Jerome",
+      "date": "2027-02-11",
+      "start": "11:00",
+      "end": "12:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=2e2a1bc5-2165-4997-988f-85e465f5aacd&occurrenceDate=20270211",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "Conversation circles for the workplace – Basic — City Library",
       "date": "2027-02-11",
       "start": "13:00",
@@ -7444,6 +9838,132 @@
       "url": "https://www.nvcl.ca/events/conversation-circles-workplace-basic-55",
       "auto": true,
       "source": "libraries"
+    },
+    {
+      "title": "Family Lap Skate — Canlan Sports",
+      "date": "2027-02-11",
+      "start": "16:00",
+      "end": "17:35",
+      "venue": "Canlan Sports · Arena Rink 2",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=520e2884-9270-4443-b146-7ea4fa8ac38d&occurrenceDate=20270211",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Adult Skate — Canlan Sports",
+      "date": "2027-02-11",
+      "start": "18:45",
+      "end": "19:35",
+      "venue": "Canlan Sports · Arena Rink 2",
+      "ages": {
+        "min": 228,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=d4bac635-4a4a-4438-9608-0db38ea16879&occurrenceDate=20270211",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2027-02-11",
+      "start": "18:45",
+      "end": "20:45",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=1cf816cd-ab4e-4260-86ad-6fc8b0789fde&occurrenceDate=20270211",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "$2 Family Skate — Harry Jerome",
+      "date": "2027-02-12",
+      "start": "15:45",
+      "end": "17:45",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=e8aed7d9-2a08-4bd9-85ed-1bc3b35ab3fa&occurrenceDate=20270212",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Public Skate — Harry Jerome",
+      "date": "2027-02-12",
+      "start": "18:15",
+      "end": "19:45",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=a121a9e2-6cd4-4080-ab63-3652a97785ee&occurrenceDate=20270212",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2027-02-13",
+      "start": "13:00",
+      "end": "14:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=52960c38-e5fb-43ce-aaee-f4a540181bd0&occurrenceDate=20270213",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2027-02-13",
+      "start": "15:00",
+      "end": "16:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=b5459efc-d1f8-491f-9cab-f0bdb254a508&occurrenceDate=20270213",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
     },
     {
       "title": "Open door community hub — City Library",
@@ -7465,6 +9985,24 @@
       "source": "libraries"
     },
     {
+      "title": "Family Skate — Karen Magnussen",
+      "date": "2027-02-14",
+      "start": "13:15",
+      "end": "14:45",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=79da1d2a-c435-4f5c-805e-f03d42b3c113&occurrenceDate=20270214",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "North Shore knitters — City Library",
       "date": "2027-02-14",
       "start": "14:00",
@@ -7482,6 +10020,114 @@
       "url": "https://www.nvcl.ca/events/north-shore-knitters-38",
       "auto": true,
       "source": "libraries"
+    },
+    {
+      "title": "Public Skate — Karen Magnussen",
+      "date": "2027-02-14",
+      "start": "15:15",
+      "end": "17:15",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=4619b703-de91-45b7-9202-72a8b224cbe7&occurrenceDate=20270214",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Public Skate — Karen Magnussen",
+      "date": "2027-02-15",
+      "start": "10:30",
+      "end": "12:00",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=798e3afd-c035-4ddd-835d-f6074ff00eaf&occurrenceDate=20270215",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Family Skate — Karen Magnussen",
+      "date": "2027-02-15",
+      "start": "12:30",
+      "end": "14:00",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=60e457b1-0f74-45a3-9758-535298c45e95&occurrenceDate=20270215",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "$2 Queer All Ages Skate — Karen Magnussen",
+      "date": "2027-02-15",
+      "start": "14:30",
+      "end": "15:45",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=73020b78-ffb1-4836-a8e5-2857a1baf2b0&occurrenceDate=20270215",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2027-02-16",
+      "start": "09:00",
+      "end": "10:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=681e91da-f612-4bc2-9ca9-bc7defdf9ba8&occurrenceDate=20270216",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Public Skate — Harry Jerome",
+      "date": "2027-02-16",
+      "start": "11:00",
+      "end": "12:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=714e818f-a579-4faa-887d-1edce1b4634c&occurrenceDate=20270216",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
     },
     {
       "title": "Conversation circles for the workplace – Basic — City Library",
@@ -7522,6 +10168,24 @@
       "source": "libraries"
     },
     {
+      "title": "$2 Parent Participation Skate — Harry Jerome",
+      "date": "2027-02-17",
+      "start": "09:00",
+      "end": "10:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": 83
+      },
+      "adultParticipates": true,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=ef57ed0a-aec3-49f8-8c6a-1d5ac218a4bf&occurrenceDate=20270217",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "Open door community hub — City Library",
       "date": "2027-02-17",
       "start": "09:00",
@@ -7539,6 +10203,24 @@
       "url": "https://www.nvcl.ca/events/open-door-community-hub-133",
       "auto": true,
       "source": "libraries"
+    },
+    {
+      "title": "$2 Family Skate — Harry Jerome",
+      "date": "2027-02-17",
+      "start": "11:00",
+      "end": "12:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=db662f50-2c5b-40d6-a98b-8afb077e9f99&occurrenceDate=20270217",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
     },
     {
       "title": "Conversation circles for community connection - Intermediate — City Library",
@@ -7579,6 +10261,42 @@
       "source": "libraries"
     },
     {
+      "title": "$2 Family Skate — Karen Magnussen",
+      "date": "2027-02-17",
+      "start": "15:45",
+      "end": "17:15",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=0571455f-e1d4-48f7-8a61-ce3fa29232a8&occurrenceDate=20270217",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Family Skate — Karen Magnussen",
+      "date": "2027-02-17",
+      "start": "17:30",
+      "end": "18:45",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=984239e1-61e9-4054-aa15-62e990d08ca4&occurrenceDate=20270217",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "Workplace culture and language training – Intermediate — City Library",
       "date": "2027-02-17",
       "start": "18:00",
@@ -7599,6 +10317,96 @@
       "url": "https://www.nvcl.ca/events/workplace-culture-and-language-training-intermediate-25",
       "auto": true,
       "source": "libraries"
+    },
+    {
+      "title": "Adult Skate 19yrs+ — Karen Magnussen",
+      "date": "2027-02-17",
+      "start": "19:00",
+      "end": "20:00",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 228,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=9168aa8e-1ac6-46ca-b53e-df53b52b95d2&occurrenceDate=20270217",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2027-02-18",
+      "start": "09:00",
+      "end": "10:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=2874dc3b-5fef-4cc3-9521-9b190d8f5513&occurrenceDate=20270218",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Early Years/ Family Skate 0-6yrs Skate — Karen Magnussen",
+      "date": "2027-02-18",
+      "start": "09:30",
+      "end": "10:30",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": 83
+      },
+      "adultParticipates": true,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=6db1ef58-6280-43c2-b750-168ecdcfa224&occurrenceDate=20270218",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Adult Skate 19yrs+ — Karen Magnussen",
+      "date": "2027-02-18",
+      "start": "10:45",
+      "end": "12:15",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 228,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=aa34236e-44ca-47e0-aea0-d8957cfe3cdc&occurrenceDate=20270218",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Public Skate — Harry Jerome",
+      "date": "2027-02-18",
+      "start": "11:00",
+      "end": "12:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=2e2a1bc5-2165-4997-988f-85e465f5aacd&occurrenceDate=20270218",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
     },
     {
       "title": "Conversation circles for the workplace – Basic — City Library",
@@ -7639,6 +10447,60 @@
       "url": "https://www.nvdpl.ca/book-clubs"
     },
     {
+      "title": "Family Lap Skate — Canlan Sports",
+      "date": "2027-02-18",
+      "start": "16:00",
+      "end": "17:35",
+      "venue": "Canlan Sports · Arena Rink 2",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=520e2884-9270-4443-b146-7ea4fa8ac38d&occurrenceDate=20270218",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Adult Skate — Canlan Sports",
+      "date": "2027-02-18",
+      "start": "18:45",
+      "end": "19:35",
+      "venue": "Canlan Sports · Arena Rink 2",
+      "ages": {
+        "min": 228,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=d4bac635-4a4a-4438-9608-0db38ea16879&occurrenceDate=20270218",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2027-02-18",
+      "start": "18:45",
+      "end": "20:45",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=1cf816cd-ab4e-4260-86ad-6fc8b0789fde&occurrenceDate=20270218",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "North Shore knitters — City Library",
       "date": "2027-02-18",
       "start": "19:00",
@@ -7656,6 +10518,42 @@
       "url": "https://www.nvcl.ca/events/north-shore-knitters-67",
       "auto": true,
       "source": "libraries"
+    },
+    {
+      "title": "$2 Family Skate — Harry Jerome",
+      "date": "2027-02-19",
+      "start": "15:45",
+      "end": "17:45",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=e8aed7d9-2a08-4bd9-85ed-1bc3b35ab3fa&occurrenceDate=20270219",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Public Skate — Harry Jerome",
+      "date": "2027-02-19",
+      "start": "18:15",
+      "end": "19:45",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=a121a9e2-6cd4-4080-ab63-3652a97785ee&occurrenceDate=20270219",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
     },
     {
       "title": "Silent writing group — City Library",
@@ -7677,6 +10575,42 @@
       "source": "libraries"
     },
     {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2027-02-20",
+      "start": "13:00",
+      "end": "14:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=52960c38-e5fb-43ce-aaee-f4a540181bd0&occurrenceDate=20270220",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2027-02-20",
+      "start": "15:00",
+      "end": "16:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=b5459efc-d1f8-491f-9cab-f0bdb254a508&occurrenceDate=20270220",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "Open door community hub — City Library",
       "date": "2027-02-21",
       "start": "13:00",
@@ -7694,6 +10628,60 @@
       "url": "https://www.nvcl.ca/events/open-door-community-hub-108",
       "auto": true,
       "source": "libraries"
+    },
+    {
+      "title": "Family Skate — Karen Magnussen",
+      "date": "2027-02-21",
+      "start": "13:15",
+      "end": "14:45",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=79da1d2a-c435-4f5c-805e-f03d42b3c113&occurrenceDate=20270221",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Public Skate — Karen Magnussen",
+      "date": "2027-02-21",
+      "start": "15:15",
+      "end": "17:15",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=4619b703-de91-45b7-9202-72a8b224cbe7&occurrenceDate=20270221",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Adult Skate 19yrs+ — Karen Magnussen",
+      "date": "2027-02-22",
+      "start": "11:00",
+      "end": "12:15",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 228,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=bd07a4e6-1138-4906-a43d-6369a3886c62&occurrenceDate=20270222",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
     },
     {
       "title": "Conversation circles for community connection - Intermediate — City Library",
@@ -7737,6 +10725,24 @@
       "source": "libraries"
     },
     {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2027-02-23",
+      "start": "09:00",
+      "end": "10:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=681e91da-f612-4bc2-9ca9-bc7defdf9ba8&occurrenceDate=20270223",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "Building connections: networking event — City Library",
       "date": "2027-02-23",
       "start": "10:00",
@@ -7754,6 +10760,24 @@
       "url": "https://www.nvcl.ca/events/building-connections-networking-event",
       "auto": true,
       "source": "libraries"
+    },
+    {
+      "title": "Public Skate — Harry Jerome",
+      "date": "2027-02-23",
+      "start": "11:00",
+      "end": "12:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=714e818f-a579-4faa-887d-1edce1b4634c&occurrenceDate=20270223",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
     },
     {
       "title": "Conversation circles for the workplace – Basic — City Library",
@@ -7794,6 +10818,24 @@
       "source": "libraries"
     },
     {
+      "title": "$2 Parent Participation Skate — Harry Jerome",
+      "date": "2027-02-24",
+      "start": "09:00",
+      "end": "10:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": 83
+      },
+      "adultParticipates": true,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=ef57ed0a-aec3-49f8-8c6a-1d5ac218a4bf&occurrenceDate=20270224",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "Open door community hub — City Library",
       "date": "2027-02-24",
       "start": "09:00",
@@ -7811,6 +10853,24 @@
       "url": "https://www.nvcl.ca/events/open-door-community-hub-134",
       "auto": true,
       "source": "libraries"
+    },
+    {
+      "title": "$2 Family Skate — Harry Jerome",
+      "date": "2027-02-24",
+      "start": "11:00",
+      "end": "12:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=db662f50-2c5b-40d6-a98b-8afb077e9f99&occurrenceDate=20270224",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
     },
     {
       "title": "Conversation circles for community connection - Intermediate — City Library",
@@ -7851,6 +10911,42 @@
       "source": "libraries"
     },
     {
+      "title": "$2 Family Skate — Karen Magnussen",
+      "date": "2027-02-24",
+      "start": "15:45",
+      "end": "17:15",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=0571455f-e1d4-48f7-8a61-ce3fa29232a8&occurrenceDate=20270224",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Family Skate — Karen Magnussen",
+      "date": "2027-02-24",
+      "start": "17:30",
+      "end": "18:45",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=984239e1-61e9-4054-aa15-62e990d08ca4&occurrenceDate=20270224",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "Workplace culture and language training – Intermediate — City Library",
       "date": "2027-02-24",
       "start": "18:00",
@@ -7873,6 +10969,24 @@
       "source": "libraries"
     },
     {
+      "title": "Adult Skate 19yrs+ — Karen Magnussen",
+      "date": "2027-02-24",
+      "start": "19:00",
+      "end": "20:00",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 228,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=9168aa8e-1ac6-46ca-b53e-df53b52b95d2&occurrenceDate=20270224",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "Adult book club: The Stone Angel — City Library",
       "date": "2027-02-24",
       "start": "19:00",
@@ -7890,6 +11004,78 @@
       "url": "https://www.nvcl.ca/events/adult-book-club-stone-angel",
       "auto": true,
       "source": "libraries"
+    },
+    {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2027-02-25",
+      "start": "09:00",
+      "end": "10:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=2874dc3b-5fef-4cc3-9521-9b190d8f5513&occurrenceDate=20270225",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Early Years/ Family Skate 0-6yrs Skate — Karen Magnussen",
+      "date": "2027-02-25",
+      "start": "09:30",
+      "end": "10:30",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": 83
+      },
+      "adultParticipates": true,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=6db1ef58-6280-43c2-b750-168ecdcfa224&occurrenceDate=20270225",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Adult Skate 19yrs+ — Karen Magnussen",
+      "date": "2027-02-25",
+      "start": "10:45",
+      "end": "12:15",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 228,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=aa34236e-44ca-47e0-aea0-d8957cfe3cdc&occurrenceDate=20270225",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Public Skate — Harry Jerome",
+      "date": "2027-02-25",
+      "start": "11:00",
+      "end": "12:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=2e2a1bc5-2165-4997-988f-85e465f5aacd&occurrenceDate=20270225",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
     },
     {
       "title": "Conversation circles for the workplace – Basic — City Library",
@@ -7911,6 +11097,24 @@
       "source": "libraries"
     },
     {
+      "title": "Family Lap Skate — Canlan Sports",
+      "date": "2027-02-25",
+      "start": "16:00",
+      "end": "17:35",
+      "venue": "Canlan Sports · Arena Rink 2",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=520e2884-9270-4443-b146-7ea4fa8ac38d&occurrenceDate=20270225",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "Open sewing studio — City Library",
       "date": "2027-02-25",
       "start": "17:00",
@@ -7928,6 +11132,114 @@
       "url": "https://www.nvcl.ca/events/open-sewing-studio-3",
       "auto": true,
       "source": "libraries"
+    },
+    {
+      "title": "Adult Skate — Canlan Sports",
+      "date": "2027-02-25",
+      "start": "18:45",
+      "end": "19:35",
+      "venue": "Canlan Sports · Arena Rink 2",
+      "ages": {
+        "min": 228,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=d4bac635-4a4a-4438-9608-0db38ea16879&occurrenceDate=20270225",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2027-02-25",
+      "start": "18:45",
+      "end": "20:45",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=1cf816cd-ab4e-4260-86ad-6fc8b0789fde&occurrenceDate=20270225",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "$2 Family Skate — Harry Jerome",
+      "date": "2027-02-26",
+      "start": "15:45",
+      "end": "17:45",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=e8aed7d9-2a08-4bd9-85ed-1bc3b35ab3fa&occurrenceDate=20270226",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Public Skate — Harry Jerome",
+      "date": "2027-02-26",
+      "start": "18:15",
+      "end": "19:45",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=a121a9e2-6cd4-4080-ab63-3652a97785ee&occurrenceDate=20270226",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2027-02-27",
+      "start": "13:00",
+      "end": "14:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=52960c38-e5fb-43ce-aaee-f4a540181bd0&occurrenceDate=20270227",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2027-02-27",
+      "start": "15:00",
+      "end": "16:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=b5459efc-d1f8-491f-9cab-f0bdb254a508&occurrenceDate=20270227",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
     },
     {
       "title": "Open door community hub — City Library",
@@ -7949,6 +11261,24 @@
       "source": "libraries"
     },
     {
+      "title": "Family Skate — Karen Magnussen",
+      "date": "2027-02-28",
+      "start": "13:15",
+      "end": "14:45",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=79da1d2a-c435-4f5c-805e-f03d42b3c113&occurrenceDate=20270228",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "North Shore knitters — City Library",
       "date": "2027-02-28",
       "start": "14:00",
@@ -7966,6 +11296,42 @@
       "url": "https://www.nvcl.ca/events/north-shore-knitters-48",
       "auto": true,
       "source": "libraries"
+    },
+    {
+      "title": "Public Skate — Karen Magnussen",
+      "date": "2027-02-28",
+      "start": "15:15",
+      "end": "17:15",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=4619b703-de91-45b7-9202-72a8b224cbe7&occurrenceDate=20270228",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Adult Skate 19yrs+ — Karen Magnussen",
+      "date": "2027-03-01",
+      "start": "11:00",
+      "end": "12:15",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 228,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=bd07a4e6-1138-4906-a43d-6369a3886c62&occurrenceDate=20270301",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
     },
     {
       "title": "Workplace culture and language training – Intermediate — City Library",
@@ -7990,6 +11356,42 @@
       "source": "libraries"
     },
     {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2027-03-02",
+      "start": "09:00",
+      "end": "10:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=681e91da-f612-4bc2-9ca9-bc7defdf9ba8&occurrenceDate=20270302",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Public Skate — Harry Jerome",
+      "date": "2027-03-02",
+      "start": "11:00",
+      "end": "12:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=714e818f-a579-4faa-887d-1edce1b4634c&occurrenceDate=20270302",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "Seniors Learning Circle (Beginner/Basic Level — City Library",
       "date": "2027-03-02",
       "start": "13:00",
@@ -8007,6 +11409,24 @@
       "url": "https://www.nvcl.ca/events/seniors-learning-circle-beginnerbasic-level-6",
       "auto": true,
       "source": "libraries"
+    },
+    {
+      "title": "$2 Parent Participation Skate — Harry Jerome",
+      "date": "2027-03-03",
+      "start": "09:00",
+      "end": "10:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": 83
+      },
+      "adultParticipates": true,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=ef57ed0a-aec3-49f8-8c6a-1d5ac218a4bf&occurrenceDate=20270303",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
     },
     {
       "title": "Open door community hub — City Library",
@@ -8028,6 +11448,24 @@
       "source": "libraries"
     },
     {
+      "title": "$2 Family Skate — Harry Jerome",
+      "date": "2027-03-03",
+      "start": "11:00",
+      "end": "12:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=db662f50-2c5b-40d6-a98b-8afb077e9f99&occurrenceDate=20270303",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "Books to Talk About: On the Calculation of Volume I — NVDPL",
       "date": "2027-03-03",
       "start": "13:00",
@@ -8045,6 +11483,42 @@
       "source": "libraries",
       "sourceId": "nvdpl-book-clubs",
       "url": "https://www.nvdpl.ca/book-clubs"
+    },
+    {
+      "title": "$2 Family Skate — Karen Magnussen",
+      "date": "2027-03-03",
+      "start": "15:45",
+      "end": "17:15",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=0571455f-e1d4-48f7-8a61-ce3fa29232a8&occurrenceDate=20270303",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Family Skate — Karen Magnussen",
+      "date": "2027-03-03",
+      "start": "17:30",
+      "end": "18:45",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=984239e1-61e9-4054-aa15-62e990d08ca4&occurrenceDate=20270303",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
     },
     {
       "title": "Workplace culture and language training – Intermediate — City Library",
@@ -8069,6 +11543,150 @@
       "source": "libraries"
     },
     {
+      "title": "Adult Skate 19yrs+ — Karen Magnussen",
+      "date": "2027-03-03",
+      "start": "19:00",
+      "end": "20:00",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 228,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=9168aa8e-1ac6-46ca-b53e-df53b52b95d2&occurrenceDate=20270303",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2027-03-04",
+      "start": "09:00",
+      "end": "10:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=2874dc3b-5fef-4cc3-9521-9b190d8f5513&occurrenceDate=20270304",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Early Years/ Family Skate 0-6yrs Skate — Karen Magnussen",
+      "date": "2027-03-04",
+      "start": "09:30",
+      "end": "10:30",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": 83
+      },
+      "adultParticipates": true,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=6db1ef58-6280-43c2-b750-168ecdcfa224&occurrenceDate=20270304",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Adult Skate 19yrs+ — Karen Magnussen",
+      "date": "2027-03-04",
+      "start": "10:45",
+      "end": "12:15",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 228,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=aa34236e-44ca-47e0-aea0-d8957cfe3cdc&occurrenceDate=20270304",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Public Skate — Harry Jerome",
+      "date": "2027-03-04",
+      "start": "11:00",
+      "end": "12:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=2e2a1bc5-2165-4997-988f-85e465f5aacd&occurrenceDate=20270304",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Family Lap Skate — Canlan Sports",
+      "date": "2027-03-04",
+      "start": "16:00",
+      "end": "17:35",
+      "venue": "Canlan Sports · Arena Rink 2",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=520e2884-9270-4443-b146-7ea4fa8ac38d&occurrenceDate=20270304",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Adult Skate — Canlan Sports",
+      "date": "2027-03-04",
+      "start": "18:45",
+      "end": "19:35",
+      "venue": "Canlan Sports · Arena Rink 2",
+      "ages": {
+        "min": 228,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=d4bac635-4a4a-4438-9608-0db38ea16879&occurrenceDate=20270304",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2027-03-04",
+      "start": "18:45",
+      "end": "20:45",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=1cf816cd-ab4e-4260-86ad-6fc8b0789fde&occurrenceDate=20270304",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "North Shore knitters — City Library",
       "date": "2027-03-04",
       "start": "19:00",
@@ -8086,6 +11704,42 @@
       "url": "https://www.nvcl.ca/events/north-shore-knitters-58",
       "auto": true,
       "source": "libraries"
+    },
+    {
+      "title": "$2 Family Skate — Harry Jerome",
+      "date": "2027-03-05",
+      "start": "15:45",
+      "end": "17:45",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=e8aed7d9-2a08-4bd9-85ed-1bc3b35ab3fa&occurrenceDate=20270305",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Public Skate — Harry Jerome",
+      "date": "2027-03-05",
+      "start": "18:15",
+      "end": "19:45",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=a121a9e2-6cd4-4080-ab63-3652a97785ee&occurrenceDate=20270305",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
     },
     {
       "title": "Silent writing group — City Library",
@@ -8107,6 +11761,42 @@
       "source": "libraries"
     },
     {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2027-03-06",
+      "start": "13:00",
+      "end": "14:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=52960c38-e5fb-43ce-aaee-f4a540181bd0&occurrenceDate=20270306",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2027-03-06",
+      "start": "15:00",
+      "end": "16:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=b5459efc-d1f8-491f-9cab-f0bdb254a508&occurrenceDate=20270306",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "Open door community hub — City Library",
       "date": "2027-03-07",
       "start": "13:00",
@@ -8126,6 +11816,78 @@
       "source": "libraries"
     },
     {
+      "title": "Family Skate — Karen Magnussen",
+      "date": "2027-03-07",
+      "start": "13:15",
+      "end": "14:45",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=79da1d2a-c435-4f5c-805e-f03d42b3c113&occurrenceDate=20270307",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Public Skate — Karen Magnussen",
+      "date": "2027-03-07",
+      "start": "15:15",
+      "end": "17:15",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=4619b703-de91-45b7-9202-72a8b224cbe7&occurrenceDate=20270307",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Adult Skate 19yrs+ — Karen Magnussen",
+      "date": "2027-03-08",
+      "start": "11:00",
+      "end": "12:15",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 228,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=bd07a4e6-1138-4906-a43d-6369a3886c62&occurrenceDate=20270308",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2027-03-09",
+      "start": "09:00",
+      "end": "10:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=681e91da-f612-4bc2-9ca9-bc7defdf9ba8&occurrenceDate=20270309",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "Seniors’ gathering: Tax basics — City Library",
       "date": "2027-03-09",
       "start": "10:00",
@@ -8143,6 +11905,24 @@
       "url": "https://www.nvcl.ca/events/seniors-gathering-tax-basics",
       "auto": true,
       "source": "libraries"
+    },
+    {
+      "title": "Public Skate — Harry Jerome",
+      "date": "2027-03-09",
+      "start": "11:00",
+      "end": "12:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=714e818f-a579-4faa-887d-1edce1b4634c&occurrenceDate=20270309",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
     },
     {
       "title": "Books to Talk About: The Serviceberry — NVDPL",
@@ -8167,6 +11947,24 @@
       "url": "https://www.nvdpl.ca/book-clubs"
     },
     {
+      "title": "$2 Parent Participation Skate — Harry Jerome",
+      "date": "2027-03-10",
+      "start": "09:00",
+      "end": "10:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": 83
+      },
+      "adultParticipates": true,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=ef57ed0a-aec3-49f8-8c6a-1d5ac218a4bf&occurrenceDate=20270310",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "Open door community hub — City Library",
       "date": "2027-03-10",
       "start": "09:00",
@@ -8184,6 +11982,78 @@
       "url": "https://www.nvcl.ca/events/open-door-community-hub-136",
       "auto": true,
       "source": "libraries"
+    },
+    {
+      "title": "$2 Family Skate — Harry Jerome",
+      "date": "2027-03-10",
+      "start": "11:00",
+      "end": "12:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=db662f50-2c5b-40d6-a98b-8afb077e9f99&occurrenceDate=20270310",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "$2 Family Skate — Karen Magnussen",
+      "date": "2027-03-10",
+      "start": "15:45",
+      "end": "17:15",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=0571455f-e1d4-48f7-8a61-ce3fa29232a8&occurrenceDate=20270310",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Family Skate — Karen Magnussen",
+      "date": "2027-03-10",
+      "start": "17:30",
+      "end": "18:45",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=984239e1-61e9-4054-aa15-62e990d08ca4&occurrenceDate=20270310",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Adult Skate 19yrs+ — Karen Magnussen",
+      "date": "2027-03-10",
+      "start": "19:00",
+      "end": "20:00",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 228,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=9168aa8e-1ac6-46ca-b53e-df53b52b95d2&occurrenceDate=20270310",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
     },
     {
       "title": "Books to Talk About: At a Loss for Words — NVDPL",
@@ -8205,6 +12075,168 @@
       "url": "https://www.nvdpl.ca/book-clubs"
     },
     {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2027-03-11",
+      "start": "09:00",
+      "end": "10:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=2874dc3b-5fef-4cc3-9521-9b190d8f5513&occurrenceDate=20270311",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Early Years/ Family Skate 0-6yrs Skate — Karen Magnussen",
+      "date": "2027-03-11",
+      "start": "09:30",
+      "end": "10:30",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": 83
+      },
+      "adultParticipates": true,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=6db1ef58-6280-43c2-b750-168ecdcfa224&occurrenceDate=20270311",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Adult Skate 19yrs+ — Karen Magnussen",
+      "date": "2027-03-11",
+      "start": "10:45",
+      "end": "12:15",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 228,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=aa34236e-44ca-47e0-aea0-d8957cfe3cdc&occurrenceDate=20270311",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Public Skate — Harry Jerome",
+      "date": "2027-03-11",
+      "start": "11:00",
+      "end": "12:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=2e2a1bc5-2165-4997-988f-85e465f5aacd&occurrenceDate=20270311",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Family Lap Skate — Canlan Sports",
+      "date": "2027-03-11",
+      "start": "16:00",
+      "end": "17:35",
+      "venue": "Canlan Sports · Arena Rink 2",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=520e2884-9270-4443-b146-7ea4fa8ac38d&occurrenceDate=20270311",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Adult Skate — Canlan Sports",
+      "date": "2027-03-11",
+      "start": "18:45",
+      "end": "19:35",
+      "venue": "Canlan Sports · Arena Rink 2",
+      "ages": {
+        "min": 228,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=d4bac635-4a4a-4438-9608-0db38ea16879&occurrenceDate=20270311",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2027-03-11",
+      "start": "18:45",
+      "end": "20:45",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=1cf816cd-ab4e-4260-86ad-6fc8b0789fde&occurrenceDate=20270311",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "$2 Family Skate — Harry Jerome",
+      "date": "2027-03-12",
+      "start": "15:45",
+      "end": "17:45",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=e8aed7d9-2a08-4bd9-85ed-1bc3b35ab3fa&occurrenceDate=20270312",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Public Skate — Harry Jerome",
+      "date": "2027-03-12",
+      "start": "18:15",
+      "end": "19:45",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=a121a9e2-6cd4-4080-ab63-3652a97785ee&occurrenceDate=20270312",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "date": "2027-03-13",
       "title": "Easter Bunny Breakfast — NSNH",
       "venue": "North Shore Neighbourhood House · $8 child / $15 adult · Pre-register, space limited",
@@ -8217,6 +12249,42 @@
       "adultParticipates": true,
       "kind": "Family event",
       "source": "nsnh"
+    },
+    {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2027-03-13",
+      "start": "11:45",
+      "end": "13:15",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=fef1ae28-5a92-465c-947a-d0ca00abcec7&occurrenceDate=20270313",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Public Skate — Harry Jerome",
+      "date": "2027-03-13",
+      "start": "13:45",
+      "end": "15:15",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=4f56bfb5-0c0c-45a6-98e2-da5b15461118&occurrenceDate=20270313",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
     },
     {
       "title": "Open door community hub — City Library",
@@ -8257,6 +12325,114 @@
       "source": "libraries"
     },
     {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2027-03-14",
+      "start": "16:00",
+      "end": "17:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=b0fe7390-c4af-4b21-b86d-875012609cf7&occurrenceDate=20270314",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Public Skate — Harry Jerome",
+      "date": "2027-03-14",
+      "start": "18:00",
+      "end": "19:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=174468e3-5b94-4906-8afa-4f9deebbf8df&occurrenceDate=20270314",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2027-03-15",
+      "start": "11:45",
+      "end": "13:15",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=27441d9f-6a78-4d0f-b53f-670e034691b2&occurrenceDate=20270315",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Public Skate — Harry Jerome",
+      "date": "2027-03-15",
+      "start": "13:45",
+      "end": "15:15",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=e15ca666-bcc9-4bba-89d5-84e5e87acbcd&occurrenceDate=20270315",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2027-03-16",
+      "start": "16:00",
+      "end": "17:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=fe5af7df-5d41-405a-9a8e-3139dd96264f&occurrenceDate=20270316",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Public Skate — Harry Jerome",
+      "date": "2027-03-16",
+      "start": "18:00",
+      "end": "19:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=d2ac9f62-2f43-49a8-926c-d01d3bb308a4&occurrenceDate=20270316",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "Open door community hub — City Library",
       "date": "2027-03-17",
       "start": "09:00",
@@ -8276,6 +12452,42 @@
       "source": "libraries"
     },
     {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2027-03-17",
+      "start": "11:45",
+      "end": "13:15",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=8c3bbbb0-8a8b-4bde-ab6d-7f8086ebb8fb&occurrenceDate=20270317",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Public Skate — Harry Jerome",
+      "date": "2027-03-17",
+      "start": "13:45",
+      "end": "15:15",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=295e22f3-748a-4953-bef2-c32dcd8b5591&occurrenceDate=20270317",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "Books to Talk About: James — NVDPL",
       "date": "2027-03-18",
       "start": "14:00",
@@ -8293,6 +12505,78 @@
       "source": "libraries",
       "sourceId": "nvdpl-book-clubs",
       "url": "https://www.nvdpl.ca/book-clubs"
+    },
+    {
+      "title": "Family Lap Skate — Canlan Sports",
+      "date": "2027-03-18",
+      "start": "16:00",
+      "end": "17:35",
+      "venue": "Canlan Sports · Arena Rink 2",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=520e2884-9270-4443-b146-7ea4fa8ac38d&occurrenceDate=20270318",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2027-03-18",
+      "start": "16:00",
+      "end": "17:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=4a0eead2-def7-4fe0-a0ac-05f142e30bd2&occurrenceDate=20270318",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Public Skate — Harry Jerome",
+      "date": "2027-03-18",
+      "start": "18:00",
+      "end": "19:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=c454410f-aa0c-48a0-b41f-a3936297c7f8&occurrenceDate=20270318",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Adult Skate — Canlan Sports",
+      "date": "2027-03-18",
+      "start": "18:45",
+      "end": "19:35",
+      "venue": "Canlan Sports · Arena Rink 2",
+      "ages": {
+        "min": 228,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=d4bac635-4a4a-4438-9608-0db38ea16879&occurrenceDate=20270318",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
     },
     {
       "title": "North Shore knitters — City Library",
@@ -8369,6 +12653,42 @@
       "url": "https://www.nvcl.ca/events/open-door-community-hub-138",
       "auto": true,
       "source": "libraries"
+    },
+    {
+      "title": "Family Lap Skate — Canlan Sports",
+      "date": "2027-03-25",
+      "start": "16:00",
+      "end": "17:35",
+      "venue": "Canlan Sports · Arena Rink 2",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=520e2884-9270-4443-b146-7ea4fa8ac38d&occurrenceDate=20270325",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Adult Skate — Canlan Sports",
+      "date": "2027-03-25",
+      "start": "18:45",
+      "end": "19:35",
+      "venue": "Canlan Sports · Arena Rink 2",
+      "ages": {
+        "min": 228,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=d4bac635-4a4a-4438-9608-0db38ea16879&occurrenceDate=20270325",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
     },
     {
       "title": "Open door community hub — City Library",

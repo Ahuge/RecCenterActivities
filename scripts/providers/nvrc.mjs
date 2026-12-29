@@ -1,7 +1,9 @@
 // North Vancouver Recreation & Culture: weekly gym sessions (the `nvrc` list in
-// data/sources.json, plus events.json sessions), pool swims, drop-in sports
-// (scripts/sports.mjs), and day camps and youth centre drop-ins (data/camps.json).
+// data/sources.json, plus events.json sessions), pool swims, arena skates,
+// drop-in sports (scripts/sports.mjs), and day camps and youth centre drop-ins
+// (data/camps.json).
 import { fetchCamps, fetchDropIns, parseRegistration } from '../nvrc-youth.mjs';
+import { fetchSkates, replaceSkates } from '../skating.mjs';
 import { iso, stripHtml, parsePerfectMindRows, parseHarryJeromeSwims, to24 } from '../parsers.mjs';
 import { reconcileDated } from '../seniors.mjs';
 import { readSports } from '../sports.mjs';
@@ -185,10 +187,11 @@ const parsers = {
   },
 };
 
-// ---- Day camps and youth centre drop-ins (data/camps.json) ----------------
+// ---- Booking calendars: skates (events.json specialEvents), day camps and
+// youth centre drop-ins (data/camps.json) ----------------------------------
 // A list is replaced only when it was read in full and every item is at a known
 // venue; otherwise the last one is kept and the source is flagged.
-async function checkYouth(ctx) {
+async function checkBookings(ctx) {
   const data = ctx.camps;
   const before = JSON.stringify(data);
   const checks = [];
@@ -198,13 +201,27 @@ async function checkYouth(ctx) {
     try {
       const options = { widgetId: WIDGET_ID, calendars: source.calendars };
       const key = source.list;
-      const items = await (key === 'camps' ? fetchCamps : fetchDropIns)(ctx.request, options);
+      const skating = key === 'skating';
+      const read = { camps: fetchCamps, teen: fetchDropIns, skating: fetchSkates }[key];
+      const items = await read(ctx.request, options);
+      const previous = skating ? ctx.events.specialEvents.filter((e) => e.sourceId === source.id) : data[key];
       const lastDay = (i) => i.date ?? i.dates.at(-1);
       // Nothing at all while the last read still has days to come looks like a broken read.
-      if (!items.length && data[key].some((i) => lastDay(i) >= ctx.todayStr)) throw new Error('nothing parsed; kept the last list');
+      if (!items.length && previous.some((i) => lastDay(i) >= ctx.todayStr)) throw new Error('nothing parsed; kept the last list');
       const unplaced = items.find((i) => !ctx.hasVenue(i));
       if (unplaced) throw new Error(`no venue in data/venues.json for ${JSON.stringify(unplaced.venue)}; kept the last list`);
-      data[key] = items;
+      if (skating) {
+        const next = replaceSkates(ctx.events.specialEvents, items, { sourceId: source.id, today: ctx.todayStr });
+        const listed = (list) => JSON.stringify(list.filter((e) => e.sourceId === source.id).map((e) => JSON.stringify(e)).sort());
+        // Swapping the list in moves it to the end of events.json, so only a real
+        // change does it (as for drop-in sports above).
+        if (listed(next) !== listed(ctx.events.specialEvents)) {
+          ctx.events.specialEvents = next;
+          ctx.change(`${source.name}: ${items.length} session(s) listed`);
+        }
+      } else {
+        data[key] = items;
+      }
       check.status = 'ok';
       check.observedSessions = items.length;
       if (items.length) {
@@ -237,11 +254,11 @@ export default {
   check: async (ctx) => {
     // Sessions are independent, so they run concurrently with the pages; the
     // fetcher limits and spaces the requests per host.
-    const [sessions, pages, youth] = await Promise.all([
+    const [sessions, pages, bookings] = await Promise.all([
       Promise.all((ctx.sources.nvrc ?? []).map((wired) => checkSession(wired, ctx))),
       ctx.checkPages(parsers),
-      checkYouth(ctx),
+      checkBookings(ctx),
     ]);
-    return [...sessions, ...pages, ...youth];
+    return [...sessions, ...pages, ...bookings];
   },
 };

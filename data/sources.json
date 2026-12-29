@@ -439,6 +439,15 @@
       "calendars": [
         "829acf32-dd84-43cd-9401-6ef950a813a4"
       ]
+    },
+    {
+      "id": "nvrc-skating",
+      "name": "NVRC arena skates",
+      "list": "skating",
+      "url": "https://www.nvrc.ca/programs-memberships/program-directory/skating",
+      "calendars": [
+        "9290cb7e-d450-4972-b327-b89aa12b2a69"
+      ]
     }
   ]
 }

@@ -79,10 +79,10 @@ times are reused; the others are extra requests, spaced by each host's
 - robots.txt: none (HTTP 404).
 - Scraper: fetches the wired class pages and one course page daily, at most 4
   at a time. It also
-  reads the day camp and youth centre calendars daily: each calendar page, then
+  reads the day camp, youth centre and skate calendars daily: each calendar page, then
   POSTs to the unauthenticated JSON endpoints that page itself calls
   (`BookMe4BookingPages/Services`, `BookMe4BookingPagesV2/CoursesV2` and
-  `ClassesV2`), about 55 requests in all.
+  `ClassesV2`), about 65 requests in all.
 
 ### swimscout.ca
 
