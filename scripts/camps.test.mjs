@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { ageMatches } from './ages.mjs';
 import { getEventsForDate, layoutTimeline } from './calendar.mjs';
 import { calendarEntries, campBreaks, campEventsOn, dateRange, teenEventsOn, unpublishedSummer } from './camps.mjs';
+import { addDictionary, setLang, tr } from './i18n.mjs';
 import { joinInfo } from './join.mjs';
 import { fetchCamps, fetchDropIns, parseAges, parseCourse, parseDropIn, parseRegistration } from './nvrc-youth.mjs';
 import { upgradePick } from './picks.mjs';
@@ -33,7 +35,7 @@ test('a multi-week camp is on every one of its calendar days and no others', () 
 test('the day view shows the camp as one date range, with where the day falls in it', () => {
   const [first] = on('2027-07-05');
   const [later] = on('2027-07-13');
-  assert.equal(later.range, 'Jul 5–16, 2027');
+  assert.equal(dateRange(later.dates), 'Jul 5\u2009–\u200916, 2027');
   assert.deepEqual([later.dayNumber, later.dayCount], [7, 10]);
   assert.deepEqual([later.type, later.kind, later.start, later.end], ['camp', 'Day camp', '08:45', '16:15']);
   assert.equal(later.centre, 'Delbrook');
@@ -46,6 +48,16 @@ test('the day view shows the camp as one date range, with where the day falls in
   assert.equal(info.type, 'Registration required');
   assert.equal(info.booking.url, camp.url);
   assert.equal(layoutTimeline([{ ...later, sMin: 525, eMin: 975 }])[0].cols, 1);
+});
+
+test('a saved camp pick follows the language switch', () => {
+  addDictionary('zh', JSON.parse(readFileSync(new URL('../site/i18n/zh.json', import.meta.url), 'utf8')));
+  const pick = upgradePick(on('2027-07-05')[0]);
+  setLang('zh');
+  const [info] = joinInfo(upgradePick(pick), { offers: {}, match: [], checked: '2027-07-01' });
+  assert.deepEqual([info.booking.label, info.note], [tr('camps.register'), tr('camps.status.open')]);
+  assert.notEqual(info.booking.label, 'Register with NVRC');
+  setLang('en');
 });
 
 test('a picked camp can be shared, and goes to a calendar as each day left', () => {
@@ -64,14 +76,15 @@ test('a closure notice for the centre closes the camp that day', () => {
 
 test('date ranges across months and years', () => {
   assert.equal(dateRange(['2027-03-15']), 'Mar 15, 2027');
-  assert.equal(dateRange(['2027-06-28', '2027-07-02']), 'Jun 28 – Jul 2, 2027');
-  assert.equal(dateRange(['2026-12-28', '2027-01-01']), 'Dec 28, 2026 – Jan 1, 2027');
+  const plain = (dates) => dateRange(dates).replace(/\s/g, ' ');
+  assert.equal(plain(['2027-06-28', '2027-07-02']), 'Jun 28 – Jul 2, 2027');
+  assert.equal(plain(['2026-12-28', '2027-01-01']), 'Dec 28, 2026 – Jan 1, 2027');
 });
 
 test('breaks group upcoming camps and say what is not published', () => {
   const little = { ...camp, id: 'C2', dates: ['2027-03-15'], ages: { min: 36, max: 71 } };
   const breaks = campBreaks([camp, little], '2027-01-01');
-  assert.deepEqual(breaks.map((b) => [b.name, b.teens]), [['Spring break 2027', false], ['Summer 2027', false]]);
+  assert.deepEqual(breaks.map((b) => [b.season, b.year, b.teens]), [['spring', 2027, false], ['summer', 2027, false]]);
   assert.equal(campBreaks([little], '2027-03-16').length, 0);
   assert.equal(unpublishedSummer([little], '2026-12-29'), 2027);
   assert.equal(unpublishedSummer([camp], '2026-12-29'), null);

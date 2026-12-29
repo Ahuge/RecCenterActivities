@@ -1,10 +1,10 @@
 // How to join an activity: price, drop-in or registration, booking link.
-// Data is data/join.json. Pure, and inlined into the page by the build, so
-// keep it dependency-free (see scripts/rules.mjs).
+// Data is data/join.json. Pure, and inlined into the page by the build; its
+// only dependency is scripts/i18n.mjs (see scripts/rules.mjs).
 
-const JOIN_TYPES = { 'drop-in': 'Drop-in', registration: 'Registration required', either: 'Drop-in or register ahead' };
-const NOT_PUBLISHED = 'not published';
-const NOT_CHECKED = 'not checked';
+import { fmtDate, tr } from './i18n.mjs';
+
+const JOIN_TYPES = { 'drop-in': 'join.dropIn', registration: 'join.registration', either: 'join.either' };
 
 // The offer ids for a title, or [] when join.json does not cover it.
 export function joinOfferIds(title, join) {
@@ -14,7 +14,7 @@ export function joinOfferIds(title, join) {
 }
 
 function missing(offer, field) {
-  return !offer || offer.unchecked?.includes(field) ? NOT_CHECKED : NOT_PUBLISHED;
+  return tr(!offer || offer.unchecked?.includes(field) ? 'join.notChecked' : 'join.notPublished');
 }
 
 // The class page for a weekly NVRC session, up to the last date it listed;
@@ -27,20 +27,16 @@ function classPage(activity, join) {
   return page && activity.dateStr <= page.through ? page.url : '';
 }
 
-const FIELD_NAMES = { price: 'price', type: 'how to join', booking: 'booking link' };
-function shortDate(iso) {
-  const [y, m, d] = String(iso).split('-').map(Number);
-  return `${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][m - 1]} ${d}, ${y}`;
-}
+const FIELDS = ['price', 'type', 'booking'];
 // Where the facts came from: read by the daily scrape, or entered by hand.
 function provenance(offer, join) {
   if (!offer) return '';
-  const date = shortDate(offer.checked ?? join.checked);
-  if (offer.unreadable) return `The source could not be read on the last check. Last checked ${date}.`;
+  const date = fmtDate(offer.checked ?? join.checked);
+  if (offer.unreadable) return tr('join.unreadable', { date });
   // Before the first scrape there is no list: everything was entered by hand.
-  const manual = offer.manual ?? Object.keys(FIELD_NAMES).filter((f) => !offer.unchecked?.includes(f));
-  if (!manual.length) return offer.unchecked?.length ? '' : 'Read from the source by the daily check.';
-  return `Not read automatically: ${manual.map((f) => FIELD_NAMES[f]).join(', ')} (checked ${date}).`;
+  const manual = offer.manual ?? FIELDS.filter((f) => !offer.unchecked?.includes(f));
+  if (!manual.length) return offer.unchecked?.length ? '' : tr('join.read');
+  return tr('join.manual', { fields: manual.map((f) => tr(`join.field.${f}`)).join(tr('join.listSeparator')), date });
 }
 
 function describe(offer, activity, join) {
@@ -48,16 +44,20 @@ function describe(offer, activity, join) {
   const dated = Array.isArray(price);
   if (dated) price = price.find((p) => (!p.from || activity.dateStr >= p.from) && (!p.to || activity.dateStr <= p.to))?.text;
   let booking = offer?.booking ?? null;
+  // Camps and teen drop-ins name the page's own wording by key.
+  if (booking?.labelKey) booking = { label: tr(booking.labelKey), url: booking.url, translated: true };
   const own = offer?.classPages ? classPage(activity, join) : '';
-  if (own) booking = { label: 'NVRC class page', url: own };
+  if (own) booking = { label: tr('join.classPage'), url: own, translated: true };
   return {
     name: offer?.name ?? '',
     // Dated rates that do not reach this date say nothing about it.
-    price: price || (dated ? NOT_CHECKED : missing(offer, 'price')),
-    type: JOIN_TYPES[offer?.type] ?? missing(offer, 'type'),
+    price: price || (dated ? tr('join.notChecked') : missing(offer, 'price')),
+    type: JOIN_TYPES[offer?.type] ? tr(JOIN_TYPES[offer.type]) : missing(offer, 'type'),
     booking,
     bookingMissing: booking ? '' : missing(offer, 'booking'),
-    note: offer?.note ?? '',
+    note: offer?.noteKey ? tr(offer.noteKey) : offer?.note ?? '',
+    // The page's own wording, not the provider's: not to be marked as English.
+    noteTranslated: !!offer?.noteKey,
     source: offer?.source ?? '',
     also: offer?.also ?? '',
     assistance: offer?.assistance ?? '',
@@ -78,9 +78,9 @@ export function joinInfo(activity, join) {
 export function joinText(info) {
   return info.map((i) => [
     info.length > 1 ? `${i.name}:` : '',
-    `Price: ${i.price}.`,
-    `How to join: ${i.type}.`,
-    `Booking link: ${i.booking ? i.booking.url : i.bookingMissing}`,
+    `${tr('join.price', { value: i.price })}.`,
+    `${tr('join.how', { value: i.type })}.`,
+    tr('join.booking', { value: i.booking ? i.booking.url : i.bookingMissing }),
     i.provenance,
   ].filter(Boolean).join(' '));
 }

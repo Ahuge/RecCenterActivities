@@ -1,6 +1,7 @@
 // Stale, blocked, cancelled and closed states, from the scraper's record to
 // the calendar and the built page.
 // Run: node --test scripts/freshness.test.mjs  (or: npm test)
+import vm from 'node:vm';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
@@ -101,4 +102,6 @@ test('the built page carries the source states, closures and report link', () =>
   execFileSync(process.execPath, [new URL('./build.mjs', import.meta.url).pathname]);
   const html = readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8');
   for (const text of ['id="sourceStatus"', 'function freshness(', 'StrongStart is closed for winter break.', 'id="reportPage"']) assert.ok(html.includes(text), text);
+  // Shared modules are pasted into one script, where a repeated name is fatal.
+  for (const [, source] of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) new vm.Script(source);
 });

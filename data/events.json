@@ -1,7 +1,7 @@
 {
   "version": 1,
   "generatedFrom": "Muse artifact parent-participation-gym-times, exported 2026-12-07",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "sessions": [
     {
       "day": 0,
@@ -1054,23 +1054,6 @@
     {
       "centre": "Harry Jerome",
       "full": "Harry Jerome Community Recreation Centre",
-      "label": "$2 Public Swim Whole Pool",
-      "dates": [
-        "2026-12-29"
-      ],
-      "start": "13:00",
-      "end": "17:00",
-      "ages": {
-        "min": 0,
-        "max": null
-      },
-      "adultParticipates": false,
-      "note": "Age 0+ · Aquatic Space · Dated NVRC schedule",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/2-public-swim-harry-jerome-whole-pool-tuesday-100-500pm"
-    },
-    {
-      "centre": "Harry Jerome",
-      "full": "Harry Jerome Community Recreation Centre",
       "label": "Public Swim Leisure Pool",
       "dates": [
         "2026-12-30"
@@ -1169,40 +1152,6 @@
       "adultParticipates": false,
       "note": "Age 0+ · Leisure Pool · Dated NVRC schedule",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-harry-jerome-leisure-pool-wednesday-1200-330pm"
-    },
-    {
-      "centre": "Harry Jerome",
-      "full": "Harry Jerome Community Recreation Centre",
-      "label": "Public Swim Leisure Pool",
-      "dates": [
-        "2026-12-29"
-      ],
-      "start": "05:30",
-      "end": "09:00",
-      "ages": {
-        "min": 0,
-        "max": null
-      },
-      "adultParticipates": false,
-      "note": "Age 0+ · Leisure Pool - Games · Dated NVRC schedule",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-harry-jerome-leisure-pool-tuesday-530am-100pm"
-    },
-    {
-      "centre": "Harry Jerome",
-      "full": "Harry Jerome Community Recreation Centre",
-      "label": "Public Swim Leisure Pool",
-      "dates": [
-        "2026-12-29"
-      ],
-      "start": "09:00",
-      "end": "13:00",
-      "ages": {
-        "min": 0,
-        "max": null
-      },
-      "adultParticipates": false,
-      "note": "Age 0+ · Leisure Pool · Dated NVRC schedule",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-harry-jerome-leisure-pool-900am-100pm"
     },
     {
       "centre": "Harry Jerome",
@@ -1441,6 +1390,57 @@
       "adultParticipates": true,
       "note": "Ages 0–6 · Leisure Pool - Games · Dated NVRC schedule",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/adultearly-years-0-6yrs-swim-harry-jerome-leisure-pool-saturday"
+    },
+    {
+      "centre": "Harry Jerome",
+      "full": "Harry Jerome Community Recreation Centre",
+      "label": "Public Swim Leisure Pool",
+      "dates": [
+        "2027-01-11"
+      ],
+      "start": "05:30",
+      "end": "09:00",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "note": "Age 0+ · Leisure Pool - Games · Dated NVRC schedule",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-harry-jerome-leisure-pool-monday-530am-900am"
+    },
+    {
+      "centre": "Harry Jerome",
+      "full": "Harry Jerome Community Recreation Centre",
+      "label": "Adult/Early Years (0-6years) Swim Leisure Pool",
+      "dates": [
+        "2027-01-11"
+      ],
+      "start": "09:00",
+      "end": "12:00",
+      "ages": {
+        "min": 0,
+        "max": 83
+      },
+      "adultParticipates": true,
+      "note": "Ages 0–6 · Leisure Pool - Games · Dated NVRC schedule",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/adultearly-years-0-6years-swim-harry-jerome-leisure-pool-monday"
+    },
+    {
+      "centre": "Harry Jerome",
+      "full": "Harry Jerome Community Recreation Centre",
+      "label": "Public Swim Leisure Pool",
+      "dates": [
+        "2027-01-11"
+      ],
+      "start": "13:00",
+      "end": "15:30",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "note": "Age 0+ · Leisure Pool · Dated NVRC schedule",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-harry-jerome-leisure-pool-monday-100-330pm"
     }
   ],
   "specialEvents": [
@@ -1907,6 +1907,23 @@
       "source": "capilano"
     },
     {
+      "title": "Coffee Mates (City of North Vancouver) — Capilano seniors",
+      "date": "2026-12-30",
+      "start": "13:30",
+      "end": "15:30",
+      "venue": "Various Coffee Shops (City of North Vancouver) · Free (Attendees Purchase Their Own Coffee)",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "capilano-seniors",
+      "url": "https://www.capservices.ca/event/coffee-mates-city-of-north-vancouver/2026-12-30/",
+      "auto": true
+    },
+    {
       "date": "2026-12-31",
       "title": "Extended Holiday Playtime — Ron Andrews",
       "venue": "Ron Andrews Rec Centre · $2 · Extended holiday session — replaces the usual 10:30 AM–2:30 PM",
@@ -1949,6 +1966,23 @@
       "source": "capilano"
     },
     {
+      "title": "North Shore Men’s Shed — Capilano seniors",
+      "date": "2026-12-31",
+      "start": "13:30",
+      "end": "15:30",
+      "venue": "Canyon Room (1733 Lions Gate Lane) · By Donation – Drop-ins welcome!",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "capilano-seniors",
+      "url": "https://www.capservices.ca/event/north-shore-mens-shed/2026-12-31/",
+      "auto": true
+    },
+    {
       "date": "2027-01-01",
       "title": "Extended Holiday Playtime — Ron Andrews",
       "venue": "Ron Andrews Rec Centre · $2 · Extended holiday session",
@@ -1961,6 +1995,57 @@
       "adultParticipates": true,
       "kind": "Gym playtime",
       "source": "nvrc"
+    },
+    {
+      "title": "Friday Morning Community Breakfast — Capilano seniors",
+      "date": "2027-01-01",
+      "start": "09:00",
+      "end": "10:00",
+      "venue": "Lions Gate Community Recreation Centre (1733 Lions Gate Lane) · Free. Registration required. · Listed on a holiday; confirm before going",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "capilano-seniors",
+      "url": "https://www.capservices.ca/event/friday-morning-community-breakfast-2/2027-01-01/",
+      "auto": true
+    },
+    {
+      "title": "Backgammon — Capilano seniors",
+      "date": "2027-01-01",
+      "start": "10:00",
+      "end": "12:30",
+      "venue": "Canyon Room (1733 Lions Gate Lane) · By Donation – Drop-ins welcome! · Listed on a holiday; confirm before going",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "capilano-seniors",
+      "url": "https://www.capservices.ca/event/backgammon/2027-01-01/",
+      "auto": true
+    },
+    {
+      "title": "Bridge — Capilano seniors",
+      "date": "2027-01-01",
+      "start": "13:00",
+      "end": "15:45",
+      "venue": "Canyon Room (1733 Lions Gate Lane) · By Donation – Drop-ins welcome! · Listed on a holiday; confirm before going",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "capilano-seniors",
+      "url": "https://www.capservices.ca/event/bridge/2027-01-01/",
+      "auto": true
     },
     {
       "date": "2027-01-02",
@@ -2019,6 +2104,23 @@
       "source": "nvrc"
     },
     {
+      "title": "Cardiac Coffee — Parkgate seniors",
+      "date": "2027-01-04",
+      "start": "09:00",
+      "end": "09:30",
+      "venue": "Parkgate Community Centre · Seniors Multipurpose 07/08 · $2.00",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "parkgate-seniors",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/cardiac-coffee-0",
+      "auto": true
+    },
+    {
       "date": "2027-01-04",
       "title": "Toddler & Me — Harry Jerome",
       "venue": "Harry Jerome Community Recreation Centre · Ages 1–5 · $5 · Advance registration · Listed full",
@@ -2031,6 +2133,23 @@
       "adultParticipates": true,
       "kind": "Gym playtime",
       "source": "nvrc"
+    },
+    {
+      "title": "Open Games — Parkgate seniors",
+      "date": "2027-01-04",
+      "start": "10:00",
+      "end": "12:00",
+      "venue": "Parkgate Community Centre · Seniors Lounge · $5.00 · Membership required",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "parkgate-seniors",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/open-games-0",
+      "auto": true
     },
     {
       "title": "Family Playgroup (newborn–5) — Capilano at Lions Gate",
@@ -2047,6 +2166,23 @@
       "source": "capilano"
     },
     {
+      "title": "Duplicate Bridge Drop-In — Parkgate seniors",
+      "date": "2027-01-04",
+      "start": "12:30",
+      "end": "16:00",
+      "venue": "Parkgate Community Centre · Mary Hunter Hall · $5.00 · Membership required",
+      "ages": {
+        "min": 600,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "parkgate-seniors",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/duplicate-bridge-drop-0",
+      "auto": true
+    },
+    {
       "date": "2027-01-04",
       "title": "Lions Gate — Parent Participation Playtime",
       "venue": "Lions Gate Community Recreation Centre · $2 · Extra Monday session",
@@ -2061,6 +2197,23 @@
       "source": "nvrc"
     },
     {
+      "title": "Open Lounge — Parkgate seniors",
+      "date": "2027-01-04",
+      "start": "13:00",
+      "end": "15:00",
+      "venue": "Parkgate Community Centre · Seniors Lounge · Free",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "parkgate-seniors",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/open-lounge-1",
+      "auto": true
+    },
+    {
       "date": "2027-01-05",
       "title": "Toddler & Me — Lynn Valley",
       "venue": "Lynn Valley Community Recreation Centre · Ages 1–5 · $5 · Advance registration · Listed full",
@@ -2073,6 +2226,23 @@
       "adultParticipates": true,
       "kind": "Gym playtime",
       "source": "nvrc"
+    },
+    {
+      "title": "Mah Jong — Parkgate seniors",
+      "date": "2027-01-05",
+      "start": "10:00",
+      "end": "12:00",
+      "venue": "Parkgate Community Centre · Seniors Lounge · $5.00 · Membership required",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "parkgate-seniors",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/mah-jong-1",
+      "auto": true
     },
     {
       "title": "Play & Ask (newborn–30 mo) — Capilano at Lions Gate",
@@ -2089,6 +2259,91 @@
       "source": "capilano"
     },
     {
+      "title": "Craft Circle — Parkgate seniors",
+      "date": "2027-01-05",
+      "start": "10:30",
+      "end": "12:30",
+      "venue": "Parkgate Community Centre · Seniors Multipurpose 07/08 · Free · Membership required",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Arts",
+      "source": "seniors",
+      "sourceId": "parkgate-seniors",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/craft-circle-0",
+      "auto": true
+    },
+    {
+      "title": "Men's Walking and Talking Club — Parkgate seniors",
+      "date": "2027-01-05",
+      "start": "10:30",
+      "end": "12:30",
+      "venue": "Parkgate Community Centre · Meeting Room C04 · Free · Membership required",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "parkgate-seniors",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/mens-walking-and-talking-club-0",
+      "auto": true
+    },
+    {
+      "title": "English Language Learners (ELL) Class — Capilano seniors",
+      "date": "2027-01-05",
+      "start": "11:00",
+      "end": "12:30",
+      "venue": "Marine Room (1733 Lions Gate Lane) · By Donation",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "capilano-seniors",
+      "url": "https://www.capservices.ca/event/english-language-learners-ell-class/2027-01-05/",
+      "auto": true
+    },
+    {
+      "title": "Persian Community Circle — Capilano seniors",
+      "date": "2027-01-05",
+      "start": "13:00",
+      "end": "15:30",
+      "venue": "Canyon Room (1733 Lions Gate Lane) · By Donation · The listing text says 1:00 PM to 3:00 PM; confirm the time",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "capilano-seniors",
+      "url": "https://www.capservices.ca/event/persian-community-circle-2/2027-01-05/",
+      "auto": true
+    },
+    {
+      "title": "Eye Connect — Parkgate seniors",
+      "date": "2027-01-05",
+      "start": "15:00",
+      "end": "16:00",
+      "venue": "Parkgate Community Centre · Seniors Lounge · Free",
+      "ages": {
+        "min": 600,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "parkgate-seniors",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/eye-connect-0",
+      "auto": true
+    },
+    {
       "date": "2027-01-06",
       "title": "Toddler & Me — Harry Jerome",
       "venue": "Harry Jerome Community Recreation Centre · Ages 1–5 · $5 · Advance registration · Listed full",
@@ -2101,6 +2356,23 @@
       "adultParticipates": true,
       "kind": "Gym playtime",
       "source": "nvrc"
+    },
+    {
+      "title": "Speaker Series — Parkgate seniors",
+      "date": "2027-01-06",
+      "start": "10:00",
+      "end": "11:30",
+      "venue": "Parkgate Community Centre · Seniors Multipurpose 07/08",
+      "ages": {
+        "min": 600,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "parkgate-seniors",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/speaker-series-0",
+      "auto": true
     },
     {
       "title": "Family Playgroup (newborn–5) — Capilano at Lions Gate",
@@ -2117,6 +2389,74 @@
       "source": "capilano"
     },
     {
+      "title": "Meal Service Dine In — Parkgate seniors",
+      "date": "2027-01-06",
+      "start": "10:30",
+      "end": "13:00",
+      "venue": "Parkgate Community Centre · Mary Hunter Hall · Free",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "parkgate-seniors",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/meal-service-dine-0",
+      "auto": true
+    },
+    {
+      "title": "Mah Jong — Parkgate seniors",
+      "date": "2027-01-06",
+      "start": "13:00",
+      "end": "15:00",
+      "venue": "Parkgate Community Centre · Seniors Lounge · $5.00 · Membership required",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "parkgate-seniors",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/mah-jong-2",
+      "auto": true
+    },
+    {
+      "title": "Contract Bridge Drop-In — Parkgate seniors",
+      "date": "2027-01-06",
+      "start": "13:30",
+      "end": "16:00",
+      "venue": "Parkgate Community Centre · Mary Hunter Hall · $5.00 · Membership required",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "parkgate-seniors",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/contract-bridge-drop-0",
+      "auto": true
+    },
+    {
+      "title": "Coffee Mates (City of North Vancouver) — Capilano seniors",
+      "date": "2027-01-06",
+      "start": "13:30",
+      "end": "15:30",
+      "venue": "Various Coffee Shops (City of North Vancouver) · Free (Attendees Purchase Their Own Coffee)",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "capilano-seniors",
+      "url": "https://www.capservices.ca/event/coffee-mates-city-of-north-vancouver/2027-01-06/",
+      "auto": true
+    },
+    {
       "date": "2027-01-07",
       "title": "Toddler & Me — Lynn Valley",
       "venue": "Lynn Valley Community Recreation Centre · Ages 1–5 · $5 · Advance registration · Listed full",
@@ -2129,6 +2469,23 @@
       "adultParticipates": true,
       "kind": "Gym playtime",
       "source": "nvrc"
+    },
+    {
+      "title": "iPad Club — Parkgate seniors",
+      "date": "2027-01-07",
+      "start": "10:00",
+      "end": "12:00",
+      "venue": "Parkgate Community Centre · Seniors Multipurpose 07/08 · $10.00 · Membership required",
+      "ages": {
+        "min": 600,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "parkgate-seniors",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/ipad-club-0",
+      "auto": true
     },
     {
       "title": "Family Playgroup (newborn–30 mo) — Capilano at Lions Gate",
@@ -2159,6 +2516,57 @@
       "source": "nvrc"
     },
     {
+      "title": "Lounge Lads — Parkgate seniors",
+      "date": "2027-01-07",
+      "start": "13:00",
+      "end": "14:00",
+      "venue": "Parkgate Community Centre · Seniors Lounge",
+      "ages": {
+        "min": 600,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "parkgate-seniors",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lounge-lads",
+      "auto": true
+    },
+    {
+      "title": "North Shore Men’s Shed — Capilano seniors",
+      "date": "2027-01-07",
+      "start": "13:30",
+      "end": "15:30",
+      "venue": "Canyon Room (1733 Lions Gate Lane) · By Donation – Drop-ins welcome!",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "capilano-seniors",
+      "url": "https://www.capservices.ca/event/north-shore-mens-shed/2027-01-07/",
+      "auto": true
+    },
+    {
+      "title": "Friday Morning Community Breakfast — Capilano seniors",
+      "date": "2027-01-08",
+      "start": "09:00",
+      "end": "10:00",
+      "venue": "Lions Gate Community Recreation Centre (1733 Lions Gate Lane) · Free. Registration required.",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "capilano-seniors",
+      "url": "https://www.capservices.ca/event/friday-morning-community-breakfast-2/2027-01-08/",
+      "auto": true
+    },
+    {
       "date": "2027-01-08",
       "title": "Toddler & Me — Lynn Valley",
       "venue": "Lynn Valley Community Recreation Centre · Ages 1–5 · $5 · Advance registration · Listed full",
@@ -2173,6 +2581,40 @@
       "source": "nvrc"
     },
     {
+      "title": "Open Lounge — Parkgate seniors",
+      "date": "2027-01-08",
+      "start": "10:00",
+      "end": "13:00",
+      "venue": "Parkgate Community Centre · Seniors Lounge · Free",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "parkgate-seniors",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/open-lounge-2",
+      "auto": true
+    },
+    {
+      "title": "Backgammon — Capilano seniors",
+      "date": "2027-01-08",
+      "start": "10:00",
+      "end": "12:30",
+      "venue": "Canyon Room (1733 Lions Gate Lane) · By Donation – Drop-ins welcome!",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "capilano-seniors",
+      "url": "https://www.capservices.ca/event/backgammon/2027-01-08/",
+      "auto": true
+    },
+    {
       "date": "2027-01-08",
       "title": "Family Funtime — Capilano Library",
       "venue": "Capilano Library · Ages 0–5 · Free play with toys and books",
@@ -2185,6 +2627,91 @@
       "adultParticipates": true,
       "kind": "Library",
       "source": "libraries"
+    },
+    {
+      "title": "Bridge Drop-In — Parkgate seniors",
+      "date": "2027-01-08",
+      "start": "13:00",
+      "end": "16:00",
+      "venue": "Parkgate Community Centre · Seniors Multipurpose 07/08 · $5.00 · Membership required",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "parkgate-seniors",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/bridge-drop",
+      "auto": true
+    },
+    {
+      "title": "Bridge — Capilano seniors",
+      "date": "2027-01-08",
+      "start": "13:00",
+      "end": "15:45",
+      "venue": "Canyon Room (1733 Lions Gate Lane) · By Donation – Drop-ins welcome!",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "capilano-seniors",
+      "url": "https://www.capservices.ca/event/bridge/2027-01-08/",
+      "auto": true
+    },
+    {
+      "title": "Movies — Parkgate seniors",
+      "date": "2027-01-08",
+      "start": "14:00",
+      "end": "16:30",
+      "venue": "Parkgate Community Centre · Seniors Lounge · $3.00 · Membership required",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "parkgate-seniors",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/movies-0",
+      "auto": true
+    },
+    {
+      "title": "Cardiac Coffee — Parkgate seniors",
+      "date": "2027-01-11",
+      "start": "09:00",
+      "end": "09:30",
+      "venue": "Parkgate Community Centre · Seniors Multipurpose 07/08 · $2.00",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "parkgate-seniors",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/cardiac-coffee-0",
+      "auto": true
+    },
+    {
+      "title": "Open Games — Parkgate seniors",
+      "date": "2027-01-11",
+      "start": "10:00",
+      "end": "12:00",
+      "venue": "Parkgate Community Centre · Seniors Lounge · $5.00 · Membership required",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "parkgate-seniors",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/open-games-0",
+      "auto": true
     },
     {
       "title": "Family Playgroup (newborn–5) — Capilano at Lions Gate",
@@ -2201,6 +2728,40 @@
       "source": "capilano"
     },
     {
+      "title": "Duplicate Bridge Drop-In — Parkgate seniors",
+      "date": "2027-01-11",
+      "start": "12:30",
+      "end": "16:00",
+      "venue": "Parkgate Community Centre · Mary Hunter Hall · $5.00 · Membership required",
+      "ages": {
+        "min": 600,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "parkgate-seniors",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/duplicate-bridge-drop-0",
+      "auto": true
+    },
+    {
+      "title": "Open Lounge — Parkgate seniors",
+      "date": "2027-01-11",
+      "start": "13:00",
+      "end": "15:00",
+      "venue": "Parkgate Community Centre · Seniors Lounge · Free",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "parkgate-seniors",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/open-lounge-1",
+      "auto": true
+    },
+    {
       "title": "Play & Ask (newborn–30 mo) — Capilano at Lions Gate",
       "venue": "Lions Gate Community Recreation Centre · Newborn–30 mo · By donation · First-come",
       "date": "2027-01-12",
@@ -2213,6 +2774,40 @@
       "adultParticipates": true,
       "kind": "Family playgroup",
       "source": "capilano"
+    },
+    {
+      "title": "English Language Learners (ELL) Class — Capilano seniors",
+      "date": "2027-01-12",
+      "start": "11:00",
+      "end": "12:30",
+      "venue": "Marine Room (1733 Lions Gate Lane) · By Donation",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "capilano-seniors",
+      "url": "https://www.capservices.ca/event/english-language-learners-ell-class/2027-01-12/",
+      "auto": true
+    },
+    {
+      "title": "Persian Community Circle — Capilano seniors",
+      "date": "2027-01-12",
+      "start": "13:00",
+      "end": "15:30",
+      "venue": "Canyon Room (1733 Lions Gate Lane) · By Donation · The listing text says 1:00 PM to 3:00 PM; confirm the time",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "capilano-seniors",
+      "url": "https://www.capservices.ca/event/persian-community-circle-2/2027-01-12/",
+      "auto": true
     },
     {
       "title": "Family Playgroup (newborn–5) — Capilano at Lions Gate",
@@ -2229,6 +2824,23 @@
       "source": "capilano"
     },
     {
+      "title": "Coffee Mates (City of North Vancouver) — Capilano seniors",
+      "date": "2027-01-13",
+      "start": "13:30",
+      "end": "15:30",
+      "venue": "Various Coffee Shops (City of North Vancouver) · Free (Attendees Purchase Their Own Coffee)",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "capilano-seniors",
+      "url": "https://www.capservices.ca/event/coffee-mates-city-of-north-vancouver/2027-01-13/",
+      "auto": true
+    },
+    {
       "title": "Family Playgroup (newborn–30 mo) — Capilano at Lions Gate",
       "venue": "Lions Gate Community Recreation Centre · Newborn–30 mo · By donation · First-come",
       "date": "2027-01-14",
@@ -2243,6 +2855,74 @@
       "source": "capilano"
     },
     {
+      "title": "North Shore Men’s Shed — Capilano seniors",
+      "date": "2027-01-14",
+      "start": "13:30",
+      "end": "15:30",
+      "venue": "Canyon Room (1733 Lions Gate Lane) · By Donation – Drop-ins welcome!",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "capilano-seniors",
+      "url": "https://www.capservices.ca/event/north-shore-mens-shed/2027-01-14/",
+      "auto": true
+    },
+    {
+      "title": "The Senior Social — Capilano seniors",
+      "date": "2027-01-14",
+      "start": "14:00",
+      "end": "15:30",
+      "venue": "River Room (1733 Lions Gate Lane) · $5.00",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "capilano-seniors",
+      "url": "https://www.capservices.ca/event/the-senior-social/2027-01-14/",
+      "auto": true
+    },
+    {
+      "title": "Friday Morning Community Breakfast — Capilano seniors",
+      "date": "2027-01-15",
+      "start": "09:00",
+      "end": "10:00",
+      "venue": "Lions Gate Community Recreation Centre (1733 Lions Gate Lane) · Free. Registration required.",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "capilano-seniors",
+      "url": "https://www.capservices.ca/event/friday-morning-community-breakfast-2/2027-01-15/",
+      "auto": true
+    },
+    {
+      "title": "Backgammon — Capilano seniors",
+      "date": "2027-01-15",
+      "start": "10:00",
+      "end": "12:30",
+      "venue": "Canyon Room (1733 Lions Gate Lane) · By Donation – Drop-ins welcome!",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "capilano-seniors",
+      "url": "https://www.capservices.ca/event/backgammon/2027-01-15/",
+      "auto": true
+    },
+    {
       "date": "2027-01-15",
       "title": "Family Funtime — Capilano Library",
       "venue": "Capilano Library · Ages 0–5 · Free play with toys and books",
@@ -2255,6 +2935,23 @@
       "adultParticipates": true,
       "kind": "Library",
       "source": "libraries"
+    },
+    {
+      "title": "Bridge — Capilano seniors",
+      "date": "2027-01-15",
+      "start": "13:00",
+      "end": "15:45",
+      "venue": "Canyon Room (1733 Lions Gate Lane) · By Donation – Drop-ins welcome!",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "capilano-seniors",
+      "url": "https://www.capservices.ca/event/bridge/2027-01-15/",
+      "auto": true
     },
     {
       "title": "Family Playgroup (newborn–5) — Capilano at Lions Gate",
@@ -2285,6 +2982,40 @@
       "source": "capilano"
     },
     {
+      "title": "English Language Learners (ELL) Class — Capilano seniors",
+      "date": "2027-01-19",
+      "start": "11:00",
+      "end": "12:30",
+      "venue": "Marine Room (1733 Lions Gate Lane) · By Donation",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "capilano-seniors",
+      "url": "https://www.capservices.ca/event/english-language-learners-ell-class/2027-01-19/",
+      "auto": true
+    },
+    {
+      "title": "Persian Community Circle — Capilano seniors",
+      "date": "2027-01-19",
+      "start": "13:00",
+      "end": "15:30",
+      "venue": "Canyon Room (1733 Lions Gate Lane) · By Donation · The listing text says 1:00 PM to 3:00 PM; confirm the time",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "capilano-seniors",
+      "url": "https://www.capservices.ca/event/persian-community-circle-2/2027-01-19/",
+      "auto": true
+    },
+    {
       "title": "Family Playgroup (newborn–5) — Capilano at Lions Gate",
       "venue": "Lions Gate Community Recreation Centre · Newborn–5 · By donation · First-come · Wednesday includes library storytime",
       "date": "2027-01-20",
@@ -2299,6 +3030,40 @@
       "source": "capilano"
     },
     {
+      "title": "Coffee Mates (City of North Vancouver) — Capilano seniors",
+      "date": "2027-01-20",
+      "start": "13:30",
+      "end": "15:30",
+      "venue": "Various Coffee Shops (City of North Vancouver) · Free (Attendees Purchase Their Own Coffee)",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "capilano-seniors",
+      "url": "https://www.capservices.ca/event/coffee-mates-city-of-north-vancouver/2027-01-20/",
+      "auto": true
+    },
+    {
+      "title": "Quilting Social — Capilano seniors",
+      "date": "2027-01-21",
+      "start": "09:30",
+      "end": "12:30",
+      "venue": "Canyon Room (1733 Lions Gate Lane) · $10.00",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Arts",
+      "source": "seniors",
+      "sourceId": "capilano-seniors",
+      "url": "https://www.capservices.ca/event/quilting-social/2027-01-21/",
+      "auto": true
+    },
+    {
       "title": "Family Playgroup (newborn–30 mo) — Capilano at Lions Gate",
       "venue": "Lions Gate Community Recreation Centre · Newborn–30 mo · By donation · First-come",
       "date": "2027-01-21",
@@ -2311,6 +3076,57 @@
       "adultParticipates": true,
       "kind": "Family playgroup",
       "source": "capilano"
+    },
+    {
+      "title": "North Shore Men’s Shed — Capilano seniors",
+      "date": "2027-01-21",
+      "start": "13:30",
+      "end": "15:30",
+      "venue": "Canyon Room (1733 Lions Gate Lane) · By Donation – Drop-ins welcome!",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "capilano-seniors",
+      "url": "https://www.capservices.ca/event/north-shore-mens-shed/2027-01-21/",
+      "auto": true
+    },
+    {
+      "title": "Friday Morning Community Breakfast — Capilano seniors",
+      "date": "2027-01-22",
+      "start": "09:00",
+      "end": "10:00",
+      "venue": "Lions Gate Community Recreation Centre (1733 Lions Gate Lane) · Free. Registration required.",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "capilano-seniors",
+      "url": "https://www.capservices.ca/event/friday-morning-community-breakfast-2/2027-01-22/",
+      "auto": true
+    },
+    {
+      "title": "Backgammon — Capilano seniors",
+      "date": "2027-01-22",
+      "start": "10:00",
+      "end": "12:30",
+      "venue": "Canyon Room (1733 Lions Gate Lane) · By Donation – Drop-ins welcome!",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "capilano-seniors",
+      "url": "https://www.capservices.ca/event/backgammon/2027-01-22/",
+      "auto": true
     },
     {
       "title": "Family Playgroup (newborn–5) — Capilano at Lions Gate",

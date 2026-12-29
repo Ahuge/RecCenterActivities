@@ -1,28 +1,27 @@
 // Day camps and youth centre drop-ins (data/camps.json) on the page. A camp is
 // one registered program over a range of dates, not a weekly session. Pure, and
-// inlined into the page by the build, so keep it dependency-free.
+// inlined into the page by the build; its only dependency is scripts/i18n.mjs.
 
-const CAMP_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const dayOf = (ds) => `${CAMP_MONTHS[Number(ds.slice(5, 7)) - 1]} ${Number(ds.slice(8))}`;
+import { fmtDate, fmtDateRange } from './i18n.mjs';
 
-// "Mar 22–25, 2027", or both ends in full when it crosses a month or year.
+// "Mar 22–25, 2027" in English: each language's own way of writing a range.
 export function dateRange(dates) {
   const from = dates[0], to = dates.at(-1);
-  if (from === to) return `${dayOf(from)}, ${from.slice(0, 4)}`;
-  if (from.slice(0, 7) === to.slice(0, 7)) return `${dayOf(from)}–${Number(to.slice(8))}, ${from.slice(0, 4)}`;
-  if (from.slice(0, 4) === to.slice(0, 4)) return `${dayOf(from)} – ${dayOf(to)}, ${from.slice(0, 4)}`;
-  return `${dayOf(from)}, ${from.slice(0, 4)} – ${dayOf(to)}, ${to.slice(0, 4)}`;
+  if (from === to) return fmtDate(from);
+  return fmtDateRange(from, to);
 }
 
-const CAMP_STATUS = { open: 'Spots open when last checked.', waitlist: 'Full when last checked: waitlist only.', closed: 'Registration closed when last checked.' };
+const CAMP_STATUS = { open: 'camps.status.open', waitlist: 'camps.status.waitlist', closed: 'camps.status.closed' };
 
-// The same shape as an offer in data/join.json (scripts/join.mjs).
-function campOffer(item, type, label, note) {
+// The same shape as an offer in data/join.json (scripts/join.mjs). The page's
+// own wording is carried as translation keys, so a saved pick follows the
+// language switch.
+function campOffer(item, type, labelKey, noteKey = '') {
   return {
     price: item.price,
     type,
-    booking: { label, url: item.url },
-    note,
+    booking: { labelKey, url: item.url },
+    noteKey,
     source: item.url,
     assistance: 'nvrc',
     manual: [],
@@ -44,7 +43,6 @@ export function campEventsOn(ds, camps) {
     centre: centreOf(c.venue),
     start: c.start,
     end: c.end,
-    range: dateRange(c.dates),
     dayNumber: c.dates.indexOf(ds) + 1,
     dayCount: c.dates.length,
     ages: c.ages,
@@ -55,7 +53,7 @@ export function campEventsOn(ds, camps) {
     url: c.url,
     sourceId: 'nvrc-camps',
     auto: true,
-    offer: campOffer(c, 'registration', 'Register with NVRC', CAMP_STATUS[c.status] ?? ''),
+    offer: campOffer(c, 'registration', 'camps.register', CAMP_STATUS[c.status]),
   }));
 }
 
@@ -87,18 +85,20 @@ export function teenEventsOn(ds, sessions) {
     url: s.url,
     sourceId: 'nvrc-youth-centres',
     auto: true,
-    offer: campOffer(s, 'drop-in', 'NVRC listing', ''),
+    offer: campOffer(s, 'drop-in', 'camps.listing'),
   }));
 }
 
-// Which school break a camp falls in, going by its first date.
-function breakName(ds) {
+// Which school break a camp falls in, going by its first date. `season` names
+// the heading (camps.break.<season> in site/i18n).
+function breakOf(ds) {
   const month = Number(ds.slice(5, 7)), year = Number(ds.slice(0, 4));
-  if (month === 12) return `Winter break ${year}–${String(year + 1).slice(2)}`;
-  if (month === 1 && Number(ds.slice(8)) <= 10) return `Winter break ${year - 1}–${String(year).slice(2)}`;
-  if (month === 3) return `Spring break ${year}`;
-  if (month === 7 || month === 8) return `Summer ${year}`;
-  return `Other days off, ${CAMP_MONTHS[month - 1]} ${year}`;
+  const winter = (y) => ({ season: 'winter', year: `${y}–${String(y + 1).slice(2)}` });
+  if (month === 12) return winter(year);
+  if (month === 1 && Number(ds.slice(8)) <= 10) return winter(year - 1);
+  if (month === 3) return { season: 'spring', year };
+  if (month === 7 || month === 8) return { season: 'summer', year };
+  return { season: 'other', year, month: ds.slice(0, 7) };
 }
 
 // Camps not yet over, grouped by break, soonest first.
@@ -106,16 +106,16 @@ export function campBreaks(camps, today) {
   const groups = new Map();
   const upcoming = camps.filter((c) => c.dates.at(-1) >= today).sort((a, b) => a.dates[0].localeCompare(b.dates[0]) || a.title.localeCompare(b.title));
   for (const c of upcoming) {
-    const name = breakName(c.dates[0]);
-    if (!groups.has(name)) groups.set(name, []);
-    groups.get(name).push(c);
+    const { season, year, month = '' } = breakOf(c.dates[0]);
+    const key = `${season}-${month || year}`;
+    if (!groups.has(key)) groups.set(key, { key, season, year, from: c.dates[0], camps: [] });
+    groups.get(key).camps.push(c);
   }
-  return [...groups].map(([name, list]) => ({
-    name,
-    camps: list,
-    range: dateRange([list[0].dates[0], list.map((c) => c.dates.at(-1)).sort().at(-1)]),
+  return [...groups.values()].map((g) => ({
+    ...g,
+    range: dateRange([g.from, g.camps.map((c) => c.dates.at(-1)).sort().at(-1)]),
     // Whether anything takes a 13-year-old or older.
-    teens: list.some((c) => c.ages.max === null || c.ages.max >= 13 * 12),
+    teens: g.camps.some((c) => c.ages.max === null || c.ages.max >= 13 * 12),
   }));
 }
 

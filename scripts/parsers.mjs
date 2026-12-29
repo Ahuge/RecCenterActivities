@@ -163,17 +163,22 @@ export function parseNvcl(plain, today) {
 // least partially overlap 8:00am-5:00pm (Alex's Dec 8, 2026 rule), plus
 // the calendar's coverage end so the scraper only reconciles dates the
 // calendar actually lists and keeps later hand-verified sessions.
-export function parseHarryJeromeSwims(html) {
+// The events in an NVRC drop-in calendar page (FullCalendar options inside
+// drupalSettings), or [] when the page has none.
+export function nvrcCalendarEvents(html) {
   const m = html.match(/data-drupal-selector="drupal-settings-json">([\s\S]*?)<\/script>/);
-  if (!m) return { sessions: [], coverageEnd: null };
-  let events;
+  if (!m) return [];
   try {
     const settings = JSON.parse(m[1]);
     const options = JSON.parse(settings.fullCalendarView?.[0]?.calendar_options ?? '{}');
-    events = options.events ?? [];
+    return options.events ?? [];
   } catch {
-    return { sessions: [], coverageEnd: null };
+    return [];
   }
+}
+
+export function parseHarryJeromeSwims(html) {
+  const events = nvrcCalendarEvents(html);
   const sessions = [];
   let coverageEnd = null;
   for (const e of events) {

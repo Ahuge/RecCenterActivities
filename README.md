@@ -93,12 +93,16 @@ says "Age not listed"). Take ages from the source; never guess them.
   page (network-first, so daily scrape updates still land), and installable
   icons. The build copies them into `dist/` next to `index.html`; the
   workflow already uploads `dist/` only, so no workflow change was needed.
+- `site/i18n/`, `scripts/i18n.mjs` — translations and date/time formats (see
+  "Languages").
 - `scripts/scrape.mjs` — the daily runner: fetches sources, writes data.
   Importing it runs nothing; only `main()` fetches and writes, behind an
   entrypoint guard.
 - `scripts/lib/utils.mjs` — the scraper's fetcher: per-host limits and crawl
   delays, retries, `Retry-After`, and block detection.
 - `scripts/lib/robots.mjs` — pure `robots.txt` parsing.
+- `scripts/seniors.mjs` — pure parsers for the seniors' sources (NVRC drop-in
+  calendar, program pages, iCal feed) and the reconciling of their dated sessions.
 - `scripts/parsers.mjs` — pure, I/O-free parsers and helpers (importable by
   the tests without network or filesystem side effects).
 - `scripts/calendar.mjs` — the page's calendar logic (session end dates,
@@ -229,8 +233,8 @@ are in [`docs/source-terms.md`](docs/source-terms.md). The page says it is not
 affiliated with any of them. The page covers NVRC Parent
 Participation Playtime and Karen Magnussen and Harry Jerome swims, SD44 StrongStart, Thrive,
 Parkgate Society, NVDPL / NVCL / West Vancouver library programs, North Shore
-Neighbourhood House, Capilano Community Services, and United Strangers
-(currently paused).
+Neighbourhood House, Capilano Community Services, United Strangers
+(currently paused), and seniors' programs (Silver Harbour, Parkgate, Capilano).
 
 Known fetch limits (recorded, not silently skipped):
 
@@ -253,6 +257,30 @@ Standing rules carried over from the original page:
   not follow you between devices by themselves, so Your Plan has Share my plan,
   Add to calendar, and Export / Import picks (.json) to move them.
 - Widget mode: open the page with `?widget=1` for the small glanceable view.
+
+## Languages
+
+The page is offered in English, Farsi (right-to-left) and Simplified Chinese,
+chosen with the buttons at the top or `?lang=fa` / `?lang=zh`, and saved in the
+browser (`ppgt-lang-v1`). It is not guessed from the browser's language.
+
+- Wording lives in `site/i18n/en.json`, `fa.json` and `zh.json`. `site/index.html`
+  holds only `data-i18n="key"` / `data-i18n-label="key"` (the build fills in
+  English); scripts use `tr('key')` from `scripts/i18n.mjs`. Never write
+  visible text straight into the page or a script.
+- What providers publish (activity names, venues, prices, notes, notices,
+  quoted accessibility details, `data/highlights.json`) is not translated. Wrap
+  it in `published()` or mark it `lang="en"`.
+- **Changing English:** update `fa.json` and `zh.json` to match, then run
+  `node scripts/i18n-stamp.mjs`. The tests fail on a missing key, a changed
+  English string that was not re-stamped, or a lost number, price or link.
+- **Review:** both translations are machine-made. While a file's `_meta.status`
+  is `machine-needs-review` the page says so. After a fluent reader has checked
+  one, set `status` to `reviewed` and `reviewedBy` to who did. Set it back if
+  you then change its wording.
+- Use logical CSS (`margin-inline-start`, `inset-inline-start`, `text-align:start`),
+  not left/right, so right-to-left keeps working.
+- The install name in `site/manifest.webmanifest` stays English.
 
 ## Accessibility
 
@@ -292,6 +320,16 @@ data. Dates are computed in America/Vancouver (the scraper runs on UTC
 runners), PDFs are hashed from their raw bytes, and event fields are
 HTML-escaped at render with `javascript:` URLs rejected, so a malicious pick
 file cannot inject markup.
+
+## Seniors' programs
+
+Parkgate seniors and Capilano seniors are parsed daily into dated
+`specialEvents` (`"source": "seniors"`); past dates are pruned and exercise
+classes are left out. Silver Harbour is typed in by hand as `sh-*` rules in
+`data/standing-rules.json` from its newsletter. When a new newsletter is posted
+the scrape reports that its programs page changed: update those rules and
+`handVerified` in `data/sources.json`. What was found at each centre is in
+[`docs/source-terms.md`](docs/source-terms.md).
 
 ## Adding a new NVRC session
 

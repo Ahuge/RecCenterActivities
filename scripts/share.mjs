@@ -1,6 +1,8 @@
 // Share links and the printed weekly sheet. Pure: no DOM, no network. The
-// build inlines this file into the page script (stripping the exports), so
-// keep it dependency-free.
+// build inlines this file into the page script (stripping the exports); its
+// only dependency is scripts/i18n.mjs, inlined before it.
+
+import { tr } from './i18n.mjs';
 
 // Enough for months of picks, and a bound on what a pasted link can ask for.
 const MAX_SHARED_PICKS = 100;
@@ -61,8 +63,8 @@ export function weekDates(dateStr) {
    "Price [n]" in the rows. Everything is escaped with `esc`. */
 export function weekSheetHtml({ title, filters, days, prices = [], footer }, esc) {
   const text = (v) => esc(String(v ?? '').replaceAll('&amp;', '&'));
-  const row = (r) => `<li><span class="ps-time">${text(r.time)}</span><span><strong>${r.state ? `${text(r.state.toUpperCase())}: ` : ''}${text(r.title)}</strong>${r.details.filter(Boolean).map((d) => `<span class="ps-detail">${text(d)}</span>`).join('')}</span></li>`;
-  const day = (d) => `<section class="ps-day"><h2>${text(d.label)}</h2>${d.notices.map((n) => `<p class="ps-notice">${text(n)}</p>`).join('')}${d.rows.length ? `<ul>${d.rows.map(row).join('')}</ul>` : '<p>Nothing listed for these filters.</p>'}</section>`;
-  const key = prices.length ? `<section class="ps-day"><h2>Prices</h2><ol>${prices.map((p, i) => `<li>[${i + 1}] ${text(p)}</li>`).join('')}</ol></section>` : '';
+  const row = (r) => `<li><span class="ps-time">${text(r.time)}</span><span><strong dir="auto">${r.state ? `${text(r.state.toUpperCase())}: ` : ''}${text(r.title)}</strong>${r.details.filter(Boolean).map((d) => `<span class="ps-detail" dir="auto">${text(d)}</span>`).join('')}</span></li>`;
+  const day = (d) => `<section class="ps-day"><h2>${text(d.label)}</h2>${d.notices.map((n) => `<p class="ps-notice">${text(n)}</p>`).join('')}${d.rows.length ? `<ul>${d.rows.map(row).join('')}</ul>` : `<p>${text(tr('print.nothing'))}</p>`}</section>`;
+  const key = prices.length ? `<section class="ps-day"><h2>${text(tr('print.prices'))}</h2><ol>${prices.map((p, i) => `<li>[${i + 1}] ${text(p)}</li>`).join('')}</ol></section>` : '';
   return `<h1>${text(title)}</h1><p>${text(filters)}</p><div class="ps-days">${days.map(day).join('')}</div>${key}<p class="ps-footer">${footer.map(text).join('<br>')}</p>`;
 }

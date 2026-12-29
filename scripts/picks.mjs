@@ -2,6 +2,8 @@
 // into the page script (stripping the exports), so keep it dependency-free.
 
 const text = (v) => (typeof v === 'string' ? v : '');
+// An imported file must not be able to ask for any string on the page.
+const campKey = (v) => (/^camps\.[\w.]+$/.test(v) ? v : '');
 const bound = (v) => v === null || (Number.isInteger(v) && v >= 0);
 const validAges = (a) => !!a && bound(a.min) && bound(a.max);
 
@@ -26,6 +28,10 @@ export function upgradePick(raw, current = []) {
   };
   // Needed for the class booking link; picks saved earlier have none.
   if (/^\d{2}:\d{2}$/.test(raw.start)) pick.start = raw.start;
+  // With the start, lets the page word the time in the current language after
+  // the activity has left the schedule. A source's own wording is kept as is.
+  if (/^\d{2}:\d{2}$/.test(raw.end)) pick.end = raw.end;
+  if (raw.unclearTimes === true) pick.unclearTimes = true;
   const known = current.find((e) => e.id === raw.id) ?? raw;
   if (validAges(known.ages)) {
     pick.ages = { min: known.ages.min, max: known.ages.max };
@@ -40,10 +46,10 @@ export function upgradePick(raw, current = []) {
     pick.offer = {
       price: text(offer.price) || null,
       type: text(offer.type),
-      note: text(offer.note),
+      noteKey: campKey(offer.noteKey),
       source: text(offer.source),
       assistance: text(offer.assistance),
-      booking: offer.booking ? { label: text(offer.booking.label), url: text(offer.booking.url) } : null,
+      booking: offer.booking ? { labelKey: campKey(offer.booking.labelKey), url: text(offer.booking.url) } : null,
       manual: [],
     };
   }

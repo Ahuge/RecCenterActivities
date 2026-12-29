@@ -78,7 +78,7 @@ export function getEventsForDate(date, ctx) {
     }
   }
   for (const e of ctx.specialEvents.filter((e) => e.date === ds)) {
-    out.push({ dateStr: ds, title: e.title, venue: e.venue, start: e.start, end: e.end, ages: e.ages, adultParticipates: e.adultParticipates, kind: e.kind, source: e.source || 'other', url: ctx.specialUrls[e.title] || '', sourceId: specialSource(e, ctx.specialUrls[e.title] || ''), auto: e.source === 'capilano', state: e.cancelled ? 'cancelled' : undefined });
+    out.push({ dateStr: ds, title: e.title, venue: e.venue, start: e.start, end: e.end, ages: e.ages, adultParticipates: e.adultParticipates, kind: e.kind, source: e.source || 'other', url: e.url || ctx.specialUrls[e.title] || '', sourceId: specialSource(e, ctx.specialUrls[e.title] || ''), auto: !!e.auto || e.source === 'capilano', state: e.cancelled ? 'cancelled' : undefined });
   }
   if (ctx.camps) out.push(...ctx.campEventsOn(ds, ctx.camps));
   if (ctx.teen) out.push(...ctx.teenEventsOn(ds, ctx.teen));
@@ -119,10 +119,11 @@ export function layoutTimeline(items) {
 
 /* The day a key press moves to in the calendar grid (the ARIA grid pattern),
    or null when the key isn't one of the grid's. */
-export function calendarKeyTarget(ds, key) {
+export function calendarKeyTarget(ds, key, rtl = false) {
   const [y, m, day] = ds.split('-').map(Number);
   const dow = new Date(y, m - 1, day).getDay();
-  const days = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7, Home: -dow, End: 6 - dow }[key];
+  // In a right-to-left grid the next day is to the left.
+  const days = { ArrowLeft: rtl ? 1 : -1, ArrowRight: rtl ? -1 : 1, ArrowUp: -7, ArrowDown: 7, Home: -dow, End: 6 - dow }[key];
   if (days !== undefined) return dateStrOf(new Date(y, m - 1, day + days));
   const months = { PageUp: -1, PageDown: 1 }[key];
   if (months === undefined) return null;
