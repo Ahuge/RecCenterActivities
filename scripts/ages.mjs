@@ -10,6 +10,8 @@
 //     months is stored as is ("0–18 mo" is max 18). Both null means the source
 //     publishes no age.
 //   adultParticipates: true when an adult takes part with the child.
+//   audience: 'adult' (optional) marks a program listed for grown-ups. With no
+//     published age it matches only "Adults & seniors" (and "Any age").
 
 import { tr } from './i18n.mjs';
 
@@ -39,6 +41,7 @@ export function ageMatches(activity, groupKey, withAdultOnly = false) {
   if (!group || groupKey === 'any') return true;
   // Youth centres publish school grades instead of ages: school-age only.
   if (activity.grades) return groupKey === 'youth';
+  if (activity.audience === 'adult' && activity.ages?.min == null && activity.ages?.max == null) return groupKey === 'adult';
   return agesOverlap(activity.ages, group);
 }
 

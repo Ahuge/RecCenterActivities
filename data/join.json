@@ -572,6 +572,34 @@
         "booking"
       ],
       "checked": "2026-12-29"
+    },
+    "nvclPrograms": {
+      "name": "City Library adult programs",
+      "price": null,
+      "type": null,
+      "booking": null,
+      "manual": [],
+      "checked": "2026-12-29",
+      "source": "https://www.nvcl.ca/calendar",
+      "unchecked": [
+        "price",
+        "type",
+        "booking"
+      ]
+    },
+    "nvdplBookClubs": {
+      "name": "NVDPL Books to Talk About",
+      "price": null,
+      "type": null,
+      "booking": null,
+      "manual": [],
+      "checked": "2026-12-29",
+      "source": "https://www.nvdpl.ca/book-clubs",
+      "unchecked": [
+        "price",
+        "type",
+        "booking"
+      ]
     }
   },
   "match": [
@@ -822,6 +850,14 @@
     {
       "title": "Ball Hockey",
       "offer": "nvrcSports"
+    },
+    {
+      "title": "Books to Talk About",
+      "offer": "nvdplBookClubs"
+    },
+    {
+      "title": " — City Library",
+      "offer": "nvclPrograms"
     }
   ],
   "classPages": {
