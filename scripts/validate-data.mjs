@@ -18,6 +18,19 @@ function isRealDate(s) {
   return dt.getFullYear() === y && dt.getMonth() === m - 1 && dt.getDate() === d;
 }
 
+// A venue's address and coordinates, or null with a note saying why not. The
+// bounds catch swapped or mistyped coordinates (North Shore only).
+function checkLocation(where, venue, sources, err) {
+  const at = venue.location;
+  if (at === null) {
+    if (!venue.locationNote) err(where, 'a null location needs a locationNote');
+    return;
+  }
+  if (!at?.address) err(where, 'location needs an address (or null with a locationNote)');
+  if (!(at?.lat > 49.2 && at.lat < 49.5 && at.lon > -123.4 && at.lon < -122.8)) err(where, 'location lat/lon is not on the North Shore');
+  if (!sources?.[at?.source]) err(where, `unknown location source ${JSON.stringify(at?.source)}`);
+}
+
 // Venue accessibility (data/venues.json): every published item needs a source
 // link. An event at an unlisted venue only warns, because the scraper can add
 // one and a failed build would stop the daily update.
@@ -44,6 +57,7 @@ function checkVenues(root, events, rules, err, warn) {
     if (!v.id || !v.name || !Array.isArray(v.match) || !v.match.length) err(where, 'missing id/name/match');
     if (ids.has(v.id)) err(where, `duplicate id ${v.id}`);
     ids.add(v.id);
+    checkLocation(where, v, data.sources, err);
     for (const { key } of VENUE_FIELDS) checkItems(`${where} ${key}`, v[key]);
   }
   if (hasBadShape(data)) return;

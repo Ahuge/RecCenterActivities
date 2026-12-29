@@ -125,7 +125,15 @@ says "Age not listed"). Take ages from the source; never guess them.
   programs per venue, quoted from the source with a link. Edited by hand; an
   empty list renders as "Unknown", never as absent. When a re-check changes
   it, update `checked`. The scraper only watches the NVRC and City Library
-  accessibility pages for changes.
+  accessibility pages for changes. Each venue also has a `location`
+  (`address`, `lat`, `lon`, `source`), or `null` with a `locationNote` when it
+  has no single published address. Take the address from the venue's source and
+  the coordinates from the
+  [BC Address Geocoder](https://www2.gov.bc.ca/gov/content/data/geographic-data-services/location-services/geocoder);
+  never guess either. The scraper does not watch addresses.
+- `scripts/nearby.mjs` — map and transit links and the optional sort by
+  distance, inlined like `venues.mjs`. The visitor's position is asked for only
+  on a button press, held in memory, and never saved, sent or put in a URL.
 - `scripts/venues.mjs` — matches events to venues and renders the venue
   cards, shared by the tests and inlined into the page by the build.
 - `data/highlights.json` — the seasonal holiday list and sign-up cards,
