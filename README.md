@@ -326,6 +326,16 @@ in the Thrive and Harry Jerome calendars. Closures and cancellations published
 elsewhere go in `data/notices.json`, with the source URL; a facility closure
 uses `match.centres`. Each standing rule names its source in `sourceId`.
 
+## Suggestions
+
+The footer's "Suggest an activity or source" link opens a GitHub issue form
+(`.github/ISSUE_TEMPLATE/suggestion.yml`): what, where, link and who it is for.
+It files a public issue labelled `suggestion`, so no email address is involved.
+The label must exist in the repository, or GitHub drops it silently. Visitors
+need a free GitHub account, which is also the spam protection, and the form is
+in English only. GitHub offers the form once it is on `main`. Suggestions are
+unverified: check the publisher's own page before adding anything.
+
 ## Sources
 
 See `data/sources.json` for the full registry. Each source's
