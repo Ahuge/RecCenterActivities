@@ -847,6 +847,25 @@
       ]
     },
     {
+      "id": "sh-sound-advice-feb",
+      "title": "Sound Advice (hard of hearing) — Silver Harbour",
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "silver-harbour",
+      "url": "https://silverharbourcentre.com/january-2027-newsletter/",
+      "venue": "Silver Harbour Centre, 2325 St Georges Ave · Free drop-in · A week early for Family Day; the newsletter does not restate the time, confirm",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "start": "13:00",
+      "end": "14:30",
+      "dates": [
+        "2027-02-08"
+      ]
+    },
+    {
       "id": "sh-right-sizing",
       "title": "Talk: Right Sizing your home — Silver Harbour",
       "kind": "Social",

@@ -418,13 +418,13 @@
     "silverHarbour": {
       "name": "Silver Harbour",
       "price": "Varies by program; shown with each activity. Membership is $35 a year where required",
-      "type": "either",
+      "type": "registration",
       "booking": {
         "label": "Silver Harbour programs",
         "url": "https://silverharbourcentre.com/programs-services/"
       },
       "source": "https://silverharbourcentre.com/programs-services/",
-      "note": "Courses need registration; call 604-980-2474.",
+      "note": "Register ahead; call 604-980-2474.",
       "manual": [
         "price",
         "type",
@@ -465,9 +465,53 @@
         "booking"
       ],
       "checked": "2026-12-29"
+    },
+    "silverHarbourDropIn": {
+      "name": "Silver Harbour",
+      "price": "Varies by program; shown with each activity. Membership is $35 a year where required",
+      "type": "drop-in",
+      "booking": {
+        "label": "Silver Harbour programs",
+        "url": "https://silverharbourcentre.com/programs-services/"
+      },
+      "source": "https://silverharbourcentre.com/programs-services/",
+      "manual": [
+        "price",
+        "type",
+        "booking"
+      ],
+      "checked": "2026-12-29"
     }
   },
   "match": [
+    {
+      "title": "Hot lunch — Silver Harbour",
+      "offer": "silverHarbourDropIn"
+    },
+    {
+      "title": "Daytime Dance — Silver Harbour",
+      "offer": "silverHarbourDropIn"
+    },
+    {
+      "title": "Cribbage — Silver Harbour",
+      "offer": "silverHarbourDropIn"
+    },
+    {
+      "title": "Tile Rummy — Silver Harbour",
+      "offer": "silverHarbourDropIn"
+    },
+    {
+      "title": "Bingo (open to the public) — Silver Harbour",
+      "offer": "silverHarbourDropIn"
+    },
+    {
+      "title": "Duplicate Bridge — Silver Harbour",
+      "offer": "silverHarbourDropIn"
+    },
+    {
+      "title": "Sound Advice (hard of hearing) — Silver Harbour",
+      "offer": "silverHarbourDropIn"
+    },
     {
       "title": "— Silver Harbour",
       "offer": "silverHarbour"

@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { getEventsForDate } from './calendar.mjs';
 import { isExercise, isSeniorAges, parseCapilanoSeniorAge, parseIcs, parseNvrcDropIns, parseNvrcProgram, reconcileSeniors, seniorKind, toSeniorEvent } from './seniors.mjs';
+import { joinInfo } from './join.mjs';
 import { ruleApplies } from './rules.mjs';
 
 const calendarPage = (events) => `<script type="application/json" data-drupal-selector="drupal-settings-json">${JSON.stringify({ fullCalendarView: [{ calendar_options: JSON.stringify({ events }) }] })}</script>`;
@@ -86,4 +87,11 @@ test('Silver Harbour follows its published dates and holiday closures', () => {
   assert.deepEqual(onDay('2027-01-01'), []);
   assert.deepEqual(onDay('2027-02-15'), []);
   assert.ok(!onDay('2027-02-02').includes('Cribbage — Silver Harbour'));
+});
+
+test('Silver Harbour courses say to register; its drop-ins do not', () => {
+  const type = (title) => joinInfo({ title: `${title} — Silver Harbour`, dateStr: '2027-01-12' }, data('join'))[0].type;
+  assert.equal(type('Cribbage'), 'Drop-in');
+  assert.equal(type('Tapestry'), 'Registration required');
+  assert.equal(type('Men’s Club'), 'Registration required');
 });
