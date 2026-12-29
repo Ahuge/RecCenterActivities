@@ -113,6 +113,7 @@ h1{font-family:"Fraunces",serif;font-weight:900}
 .note-card strong{font-size:15px}
 .note-card p{margin:6px 0 0;font-size:14px;line-height:1.6;color:var(--muted)}
 .note-card a{font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.not-official{margin-top:14px}
 
 /* CENTRES */
 .centres{display:grid;grid-template-columns:1fr 1fr;gap:12px}

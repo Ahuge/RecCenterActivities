@@ -89,7 +89,10 @@ morning at 8:00am Pacific and:
 
 ## Sources
 
-See `data/sources.json` for the full registry. The page covers NVRC Parent
+See `data/sources.json` for the full registry. Each source's
+terms of use and robots rules, and which of them restrict automated collection,
+are in [`docs/source-terms.md`](docs/source-terms.md). The page says it is not
+affiliated with any of them. The page covers NVRC Parent
 Participation Playtime and Karen Magnussen and Harry Jerome swims, SD44 StrongStart, Thrive,
 Parkgate Society, NVDPL / NVCL / West Vancouver library programs, North Shore
 Neighbourhood House, Capilano Community Services, and United Strangers
