@@ -4,6 +4,10 @@
   "shortName": "Gym Times",
   "widgetName": "Parent Gym",
   "homeArea": "north-vancouver",
+  "report": {
+    "endpoint": "",
+    "turnstileSiteKey": ""
+  },
   "areas": [
     {
       "id": "north-vancouver",

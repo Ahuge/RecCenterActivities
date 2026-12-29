@@ -39,6 +39,10 @@ function checkSite(root, err) {
   try { site = JSON.parse(readFileSync(join(root, 'data', 'site.json'), 'utf8')); }
   catch (e) { err('data/site.json', `unreadable: ${e.message}`); return new Set(); }
   for (const f of ['name', 'nameAccent', 'shortName', 'widgetName']) if (!site[f]) err('data/site.json', `missing ${f}`);
+  // The report form (worker/README.md): both values, or neither to leave it off.
+  const { endpoint = '', turnstileSiteKey = '' } = site.report ?? {};
+  if (!endpoint !== !turnstileSiteKey) err('data/site.json report', 'set both endpoint and turnstileSiteKey, or neither');
+  if (endpoint && !String(endpoint).startsWith('https://')) err('data/site.json report', 'endpoint must be an https:// address');
   const ids = new Set((site.areas ?? []).map((a) => a.id));
   for (const a of site.areas ?? []) if (!a.id || !a.name) err('data/site.json areas', 'each area needs an id and a name');
   if (!ids.has(site.homeArea)) err('data/site.json', `homeArea ${JSON.stringify(site.homeArea)} is not one of the areas`);
