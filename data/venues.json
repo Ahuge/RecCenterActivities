@@ -68,6 +68,10 @@
     "fsns-calendar": {
       "title": "Thrive program calendar (map link)",
       "url": "https://www.familyservices.bc.ca/find-support/thrive-family-program-calendar/"
+    },
+    "westvan-sofi": {
+      "title": "West Vancouver Memorial Library's 2022 financial information filing (Province of BC)",
+      "url": "https://www2.gov.bc.ca/assets/gov/residents/sports-and-recreation/arts-culture/public-libraries/public-library-sofi-files/sofi-2022/sofi_-_west_vancouver_-_2022_-_final.pdf"
     }
   },
   "general": {
@@ -96,6 +100,8 @@
     {
       "id": "delbrook",
       "name": "Delbrook Community Recreation Centre",
+      "area": "north-vancouver",
+      "provider": "nvrc",
       "match": [
         "Delbrook"
       ],
@@ -173,6 +179,8 @@
     {
       "id": "harry-jerome",
       "name": "Harry Jerome Community Recreation Centre",
+      "area": "north-vancouver",
+      "provider": "nvrc",
       "match": [
         "Harry Jerome"
       ],
@@ -229,6 +237,8 @@
     {
       "id": "john-braithwaite",
       "name": "John Braithwaite Community Centre",
+      "area": "north-vancouver",
+      "provider": "nvrc",
       "match": [
         "John Braithwaite"
       ],
@@ -272,6 +282,8 @@
     {
       "id": "karen-magnussen",
       "name": "Karen Magnussen Community Recreation Centre",
+      "area": "north-vancouver",
+      "provider": "nvrc",
       "match": [
         "Karen Magnussen"
       ],
@@ -341,6 +353,8 @@
     {
       "id": "lions-gate",
       "name": "Lions Gate Community Recreation Centre",
+      "area": "north-vancouver",
+      "provider": "nvrc",
       "match": [
         "Lions Gate"
       ],
@@ -376,6 +390,8 @@
     {
       "id": "lynn-creek",
       "name": "Lynn Creek Community Recreation Centre",
+      "area": "north-vancouver",
+      "provider": "nvrc",
       "match": [
         "Lynn Creek"
       ],
@@ -431,6 +447,8 @@
     {
       "id": "parkgate-centre",
       "name": "Parkgate Community Centre",
+      "area": "north-vancouver",
+      "provider": "parkgate",
       "match": [
         "Parkgate"
       ],
@@ -466,6 +484,8 @@
     {
       "id": "ron-andrews",
       "name": "Ron Andrews Community Recreation Centre",
+      "area": "north-vancouver",
+      "provider": "nvrc",
       "match": [
         "Ron Andrews"
       ],
@@ -506,6 +526,8 @@
     {
       "id": "lynn-valley-centre",
       "name": "Lynn Valley Community Recreation Centre",
+      "area": "north-vancouver",
+      "provider": "nvrc",
       "match": [
         "Lynn Valley Community",
         "Lynn Valley"
@@ -524,6 +546,8 @@
     {
       "id": "city-library",
       "name": "North Vancouver City Library",
+      "area": "north-vancouver",
+      "provider": "libraries",
       "match": [
         "City Library"
       ],
@@ -580,6 +604,8 @@
     {
       "id": "capilano-library",
       "name": "Capilano Library",
+      "area": "north-vancouver",
+      "provider": "libraries",
       "match": [
         "Capilano Library"
       ],
@@ -614,6 +640,8 @@
     {
       "id": "lynn-valley-library",
       "name": "Lynn Valley Library",
+      "area": "north-vancouver",
+      "provider": "libraries",
       "match": [
         "Lynn Valley Library"
       ],
@@ -648,6 +676,8 @@
     {
       "id": "parkgate-library",
       "name": "Parkgate Library",
+      "area": "north-vancouver",
+      "provider": "libraries",
       "match": [
         "Parkgate Library"
       ],
@@ -680,8 +710,29 @@
       }
     },
     {
+      "id": "west-vancouver-library",
+      "name": "West Vancouver Memorial Library",
+      "area": "west-vancouver",
+      "provider": "libraries",
+      "match": [
+        "West Vancouver Memorial Library"
+      ],
+      "access": [],
+      "changeRooms": [],
+      "other": [],
+      "programs": [],
+      "location": {
+        "address": "1950 Marine Drive, West Vancouver, BC",
+        "lat": 49.3289802,
+        "lon": -123.1661132,
+        "source": "westvan-sofi"
+      }
+    },
+    {
       "id": "monova",
       "name": "MONOVA: Museum of North Vancouver",
+      "area": "north-vancouver",
+      "provider": "other",
       "match": [
         "MONOVA"
       ],
@@ -709,6 +760,8 @@
     {
       "id": "thrive-maplewood",
       "name": "Thrive Maplewood, 399 Seymour River Place",
+      "area": "north-vancouver",
+      "provider": "thrive",
       "match": [
         "Thrive Maplewood",
         "399 Seymour River Place",
@@ -728,6 +781,8 @@
     {
       "id": "thrive-hub",
       "name": "Thrive Community Hub, 943 Marine Dr",
+      "area": "north-vancouver",
+      "provider": "thrive",
       "match": [
         "Thrive Community Hub"
       ],
@@ -745,6 +800,8 @@
     {
       "id": "nsnh",
       "name": "North Shore Neighbourhood House, 225 East 2nd St",
+      "area": "north-vancouver",
+      "provider": "nsnh",
       "match": [
         "North Shore Neighbourhood House"
       ],
@@ -762,6 +819,8 @@
     {
       "id": "seylynn-playgroup",
       "name": "Lynnmour / Seylynn Playgroup",
+      "area": "north-vancouver",
+      "provider": "parkgate",
       "match": [
         "Lynnmour / Seylynn"
       ],
@@ -775,6 +834,8 @@
     {
       "id": "strongstart",
       "name": "StrongStart school centres (SD44)",
+      "area": "north-vancouver",
+      "provider": "sd44",
       "match": [
         "StrongStart"
       ],
@@ -788,6 +849,8 @@
     {
       "id": "grouse-shipyards",
       "name": "Grouse Mountain and the Shipyards",
+      "area": "north-vancouver",
+      "provider": "other",
       "match": [
         "Grouse Mountain",
         "Shipyards"

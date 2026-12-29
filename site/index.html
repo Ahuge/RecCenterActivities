@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="icon-192.png" />
 <link rel="manifest" href="manifest.webmanifest" />
 <meta name="theme-color" content="#14532D" />
-<title>Parent Participation Gym Times</title>
+<title>__SITE_NAME__</title>
 <!-- Widget mode: open the page with ?widget=1 for the small glanceable view. -->
 <script>try{ if(new URLSearchParams(location.search).get("widget")==="1"){ document.documentElement.setAttribute("data-hatch-view","widget"); } }catch(e){}</script>
 <!-- Apply the saved text size before first paint. Not used by the widget. -->
@@ -49,7 +49,7 @@
         <span class="pill">$2 drop-in</span>
         <span class="pill">Parent participation</span>
       </div>
-      <h1>Parent Participation <em>Gym Times</em></h1>
+      <h1>__SITE_HEADING__</h1>
       <p class="lede">All the <strong>Parent Participation Playtime</strong> sessions in one place — so you can look ahead, pick a morning, and just show up. Toys, ride-ons, and room to burn energy, with a parent or caregiver right there. Use the <strong>age filter</strong> and the <strong>source filter</strong> below to see what's right for the ages you have in mind, and to show only one provider at a time — NVRC, StrongStart, Thrive, Parkgate, the libraries, North Shore Neighbourhood House or Capilano Community Services. The weekly line-up — gym playtime, pool swims, StrongStart, Thrive and library baby times — is the standing week, and it keeps running into January and beyond. Layered on top for the school break: a <strong>holiday plan for Dec 18 – Jan 5</strong>, a <strong>sign-ups section</strong> for anything you need to book ahead, and a short guide to each source at the bottom.</p>
       <nav class="jump" aria-label="Jump to sections">
         <a href="#calendar" class="hot">📅 Calendar — pick your days</a>
@@ -109,15 +109,13 @@
       <div class="filters-label">Show only this source</div>
       <div class="chips" id="sourceChips" role="group" aria-label="Filter by source">
         <button type="button" class="chip active" data-source-filter="all" aria-pressed="true">All sources</button>
-        <button type="button" class="chip" data-source-filter="nvrc" aria-pressed="false">NVRC — gym &amp; pool</button>
-        <button type="button" class="chip" data-source-filter="sd44" aria-pressed="false">StrongStart · SD44</button>
-        <button type="button" class="chip" data-source-filter="thrive" aria-pressed="false">Thrive</button>
-        <button type="button" class="chip" data-source-filter="parkgate" aria-pressed="false">Parkgate</button>
-        <button type="button" class="chip" data-source-filter="libraries" aria-pressed="false">Libraries</button>
-        <button type="button" class="chip" data-source-filter="nsnh" aria-pressed="false">NS Neighbourhood House</button>
-        <button type="button" class="chip" data-source-filter="capilano" aria-pressed="false">Capilano Community Services</button>
+        <!--__SOURCE_CHIPS__-->
       </div>
       <p class="filter-hint" id="sourceHint" data-shown="all" role="status"><strong>All sources</strong> — showing the calendar, holiday list and sign-ups from every provider. Pick a source to narrow everything on the page to just that provider. See <a href="#sources">About the sources</a> at the bottom for what each one is.</p>
+      <div class="hidden" id="areaFilter">
+        <div class="filters-label">Which area?</div>
+        <div class="chips" id="areaChips" role="group" aria-label="Filter by area"></div>
+      </div>
     </div>
 
     <section class="section" id="calendar">
@@ -273,7 +271,7 @@
 
       <div class="src-panel hidden" id="src-panel-nsnh" tabindex="0" data-src-panel="nsnh" role="tabpanel" aria-labelledby="src-tab-nsnh">
         <h3>North Shore Neighbourhood House (NSNH)</h3>
-        <p>Community house running free family programs in North Vancouver. On this page: <strong>Family Playgroup Drop In</strong> (free, ages up to 6) — winter 2027 at <strong>225 East 2nd St</strong>: Tuesdays and Thursdays Jan 5 – Mar 11, 10:00–11:30 AM and 12:30–2:00 PM, plus Saturdays Jan 9 – Mar 13, 10:00 AM–12:00 PM. <strong>Sunshine Song &amp; Play Time</strong> (free drop-in, birth–18 months) runs Mondays Jan 11 – Mar 8, 2027, 10:00–11:30 AM (closed Feb 15). The <strong>Easter Bunny Breakfast</strong> (Sat Mar 13, 2027, 9:30–11:30 AM, $8 child / $15 adult, pre-register, space limited) is in the calendar as a one-off.</p>
+        <p>Community house running free family programs in __AREA_NAME__. On this page: <strong>Family Playgroup Drop In</strong> (free, ages up to 6) — winter 2027 at <strong>225 East 2nd St</strong>: Tuesdays and Thursdays Jan 5 – Mar 11, 10:00–11:30 AM and 12:30–2:00 PM, plus Saturdays Jan 9 – Mar 13, 10:00 AM–12:00 PM. <strong>Sunshine Song &amp; Play Time</strong> (free drop-in, birth–18 months) runs Mondays Jan 11 – Mar 8, 2027, 10:00–11:30 AM (closed Feb 15). The <strong>Easter Bunny Breakfast</strong> (Sat Mar 13, 2027, 9:30–11:30 AM, $8 child / $15 adult, pre-register, space limited) is in the calendar as a one-off.</p>
         <p class="link-row"><a href="https://www.nsnh.bc.ca/family-programs/" target="_blank" rel="noopener">NSNH — Family Programs ↗</a> · <a href="https://www.nsnh.bc.ca/wp-content/uploads/2026/08/Family-Playgroup-Drop-In-Fall-2026-2.pdf" target="_blank" rel="noopener">Family Playgroup Drop In — Fall 2026 flyer (PDF) ↗</a> · <a href="https://www.nsnh.bc.ca/venue/nsnh-inman-room-2/" target="_blank" rel="noopener">NSNH — Inman Room ↗</a></p>
       </div>
 
@@ -307,7 +305,7 @@
 <!-- WIDGET VIEW -->
 <main id="widget-view">
   <div class="widget">
-    <div class="widget-label">Parent Gym • Up Next</div>
+    <div class="widget-label">__WIDGET_NAME__ • Up Next</div>
     <h1 id="wCentre">Lynn Creek</h1>
     <div class="w-next">
       <strong id="wTime">Sun 8:00–10:00 AM</strong>

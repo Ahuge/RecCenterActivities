@@ -7,24 +7,29 @@ const MAX_SHARED_PICKS = 100;
 
 /* A link to one day with the current filters. `base` is the page address
    without its query or fragment. */
-export function viewLink(base, { day, age = 'any', adult = false, source = 'all' }) {
+export function viewLink(base, { day, age = 'any', adult = false, source = 'all', area }) {
   const params = new URLSearchParams();
   if (day) params.set('day', day.replaceAll('-', ''));
   if (age !== 'any') params.set('age', age);
   if (adult) params.set('adult', '1');
   if (source !== 'all') params.set('source', source);
+  // Passed only while the area filter is shown; "all" too, so that it wins
+  // over the area the recipient last chose.
+  if (area) params.set('area', area);
   const query = params.toString();
   return query ? `${base}?${query}` : base;
 }
 
 /* The filters a link asks for; anything unknown falls back to showing all. */
-export function filtersFromQuery(search, ageKeys, sourceKeys) {
+export function filtersFromQuery(search, ageKeys, sourceKeys, areaKeys = []) {
   const params = new URLSearchParams(search);
-  const age = params.get('age'), source = params.get('source');
+  const age = params.get('age'), source = params.get('source'), area = params.get('area');
   return {
     age: ageKeys.includes(age) ? age : 'any',
     adult: params.get('adult') === '1',
     source: sourceKeys.includes(source) ? source : 'all',
+    // Absent unless the link asks, so a remembered choice can apply.
+    ...((area === 'all' || areaKeys.includes(area)) && { area }),
   };
 }
 

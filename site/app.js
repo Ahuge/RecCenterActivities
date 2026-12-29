@@ -79,14 +79,51 @@ function ageHint(){
   return `Showing activities for <strong>${who}</strong>${withAdultOnly ? " where an adult takes part with the child" : ""}. Activities with no published age are tagged “Age not listed” and are not ruled out by age.`;
 }
 let activeSource = "all"; // "all" | "nvrc" | "sd44" | "thrive" | "parkgate" | "libraries" | "nsnh" | "capilano"
-const SOURCE_LABELS = {nvrc:"NVRC", sd44:"StrongStart · SD44", thrive:"Thrive", parkgate:"Parkgate", libraries:"Libraries", nsnh:"NS Neighbourhood House", capilano:"Capilano Community Services"};
+/*__AREAS__*/
+/* Providers (scripts/providers/) and areas (data/site.json), injected by the build. */
+const PROVIDERS = /*__PROVIDERS__*/[];
+const AREAS = /*__SITE_AREAS__*/[];
+const AREA_KEY = "ppgt-area-v1";
+const SOURCE_LABELS = Object.fromEntries(PROVIDERS.map(p=>[p.id,p.label]));
 // A shared link carries its filters.
-({age:activeAge, adult:withAdultOnly, source:activeSource} = filtersFromQuery(location.search, Object.keys(AGE_GROUPS), Object.keys(SOURCE_LABELS)));
+let storedArea = "all";
+try { storedArea = localStorage.getItem(AREA_KEY) || "all"; } catch (_e) {}
+let activeArea = storedArea;
+({age:activeAge, adult:withAdultOnly, source:activeSource, area:activeArea=storedArea} = filtersFromQuery(location.search, Object.keys(AGE_GROUPS), Object.keys(SOURCE_LABELS), AREAS.map(a=>a.id)));
+// The areas with something still to come; the filter needs two to be worth showing.
+let shownAreas = [];
+// The choice in force: a remembered area with nothing in it shows everything.
+function currentArea(){ return shownAreas.length>1 && shownAreas.some(a=>a.id===activeArea) ? activeArea : "all"; }
+function areaFilterMatch(item){ return areaMatches(item, currentArea(), VENUES.venues); }
+function areaName(){ return shownAreas.find(a=>a.id===currentArea())?.name ?? "All areas"; }
+function visible(e){ return ageFilterMatch(e) && sourceMatch(e.source) && areaFilterMatch(e); }
+function renderAreaFilter(){
+  const box=document.getElementById("areaFilter"), chips=document.getElementById("areaChips"); if(!box||!chips) return;
+  const today=dateStrOf(new Date());
+  shownAreas=areasWithActivities(currentActivities({sessions:SESSIONS, swimSessions:SWIM_SESSIONS, specialEvents:SPECIAL_EVENTS, standingRules:STANDING_RULES, holidays:HIGHLIGHTS.holidays, signups:HIGHLIGHTS.signups}, today), VENUES.venues, AREAS);
+  box.classList.toggle("hidden", shownAreas.length<2);
+  // Rebuilt only when the areas change, so a click keeps its focus.
+  const key=shownAreas.map(a=>a.id).join(" ");
+  if(chips.dataset.shown!==key){
+    chips.dataset.shown=key;
+    chips.innerHTML=[{id:"all",name:"All areas"},...shownAreas].map(a=>`<button type="button" class="chip" data-area-filter="${escapeHtml(a.id)}">${escapeHtml(a.name)}</button>`).join("");
+    chips.querySelectorAll("button").forEach(b=>{ b.onclick=()=>{
+      activeArea=storedArea=b.getAttribute("data-area-filter");
+      try { localStorage.setItem(AREA_KEY, activeArea); } catch (_e) {}
+      syncFiltersInUrl(); render();
+    }; });
+  }
+  chips.querySelectorAll("button").forEach(b=>{
+    const on=b.getAttribute("data-area-filter")===currentArea();
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-pressed", String(on));
+  });
+}
 // Keep the address bar in step, so a reload does not bring back old filters.
 function syncFiltersInUrl(){
   try {
     const url = new URL(location.href);
-    const values = {age: activeAge==="any" ? "" : activeAge, adult: withAdultOnly ? "1" : "", source: activeSource==="all" ? "" : activeSource};
+    const values = {age: activeAge==="any" ? "" : activeAge, adult: withAdultOnly ? "1" : "", source: activeSource==="all" ? "" : activeSource, area: activeArea!=="all" ? activeArea : storedArea!=="all" ? "all" : ""};
     for (const [key, value] of Object.entries(values)) { if (value) url.searchParams.set(key, value); else url.searchParams.delete(key); }
     history.replaceState(null, '', url);
   } catch (_e) {}
@@ -100,13 +137,7 @@ function sourceMatch(source){
 }
 const SOURCE_HINTS = {
   all: '<strong>All sources</strong> — showing the calendar, holiday list and sign-ups from every provider. Pick a source to narrow everything on the page to just that provider. See <a href="#sources">About the sources</a> at the bottom for what each one is.',
-  nvrc: '<strong>NVRC only</strong> — gym playtime, Karen Magnussen and Harry Jerome pool swims, NVRC holiday events and camps. StrongStart, Thrive, Parkgate and library items are hidden.',
-  sd44: '<strong>StrongStart · SD44 only</strong> — the free school-based drop-in (in the calendar on school days) and its one-time registration in Sign-ups. Everything else is hidden.',
-  thrive: '<strong>Thrive only</strong> — Pancakes &amp; Play, Learning Together Through Play, Baby Basics and the other Family Services programs, plus Thrive-run Mother Goose sign-ups.',
-  parkgate: '<strong>Parkgate only</strong> — Parkgate Society programs: Mother Goose and Baby &amp; Me in the calendar and Sign-ups.',
-  libraries: '<strong>Libraries only</strong> — NVDPL, City Library and West Van library times: Babytime, Baby Social, Baby Storytime, storytimes and library Mother Goose sign-ups.',
-  nsnh: '<strong>North Shore Neighbourhood House only</strong> — Family Playgroup Drop In (winter term from Jan 5, 225 East 2nd St), Sunshine Song &amp; Play Time (Mondays from Jan 11), and the Easter Bunny Breakfast (Mar 13, 2027).',
-  capilano: '<strong>Capilano Community Services only</strong> — by-donation drop-ins at Lions Gate (Dec 7, 2026 – Jan 28, 2027, including the holiday week): Family Playgroup and Play &amp; Ask, plus Mother Goose as a watched item in Sign-ups (fall series ended Nov 13).'
+  ...Object.fromEntries(PROVIDERS.map(p=>[p.id,p.hint])),
 };
 // The hints are live regions, so they are only rewritten when the choice
 // changes; an hourly re-render must not make a screen reader repeat them.
@@ -147,7 +178,7 @@ function getUpcoming(limitDays=7, useFilter=true){
     const date=new Date(now); date.setDate(now.getDate()+offset); date.setHours(0,0,0,0);
     const dow=date.getDay();
     const ds=dateStrOf(date);
-    const todays=SESSIONS.filter(s=>s.day===dow && (!useFilter || ageFilterMatch(s))).sort((a,b)=>a.start.localeCompare(b.start));
+    const todays=SESSIONS.filter(s=>s.day===dow && (!useFilter || (ageFilterMatch(s) && areaFilterMatch({venue:s.full, title:s.centre})))).sort((a,b)=>a.start.localeCompare(b.start));
     for(const s of todays){
       const effEnd=sessionEndOn(s,ds);
       if(!effEnd) continue;
@@ -319,7 +350,7 @@ function keepFocus(update){
 /* ===== TAKE IT WITH YOU: calendar files, share links, the printed week ===== */
 const pageBase = () => `${location.origin}${location.pathname}`;
 function currentViewLink(){
-  return viewLink(pageBase(), {day:selectedDateStr, age:activeAge, adult:withAdultOnly, source:activeSource});
+  return viewLink(pageBase(), {day:selectedDateStr, age:activeAge, adult:withAdultOnly, source:activeSource, area:shownAreas.length>1 ? currentArea() : undefined});
 }
 function downloadFile(name, content, type){
   const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([content],{type})); a.download=name;
@@ -374,7 +405,7 @@ function renderPrintSheet(){
   const days=week.map(ds=>({
     label: longDay(ds),
     notices: noticesOn(NOTICES, ds).map(n=>`${STATE_LABELS[n.type]}: ${n.message}`),
-    rows: getEventsForDate(parseDateStr(ds), PAGE_EVENTS_CTX).filter(e=>ageFilterMatch(e) && sourceMatch(e.source)).map(e=>{
+    rows: getEventsForDate(parseDateStr(ds), PAGE_EVENTS_CTX).filter(visible).map(e=>{
       const info=joinInfo(e, JOIN);
       const fresh=freshness(e, SOURCE_STATUS, today);
       return {
@@ -389,7 +420,7 @@ function renderPrintSheet(){
   }));
   el.innerHTML=weekSheetHtml({
     title: `Week of ${longDay(week[0])} to ${longDay(week[6])}, ${week[6].slice(0,4)}`,
-    filters: `Age: ${AGE_GROUPS[activeAge].label}${withAdultOnly?" · with an adult only":""} · Source: ${activeSource==="all"?"All sources":SOURCE_LABELS[activeSource]}`,
+    filters: `Age: ${AGE_GROUPS[activeAge].label}${withAdultOnly?" · with an adult only":""} · Source: ${activeSource==="all"?"All sources":SOURCE_LABELS[activeSource]}${currentArea()==="all"?"":` · Area: ${areaName()}`}`,
     days,
     prices,
     footer: [
@@ -497,7 +528,7 @@ function renderCalendar(){
   for(let i=0;i<42;i++){
     const d=new Date(startDate); d.setDate(startDate.getDate()+i);
     const ds=dateStrOf(d), outside=d.getMonth()!==calCursor.m;
-    const evs=getEventsForDate(d, PAGE_EVENTS_CTX).filter(e=>ageFilterMatch(e) && sourceMatch(e.source));
+    const evs=getEventsForDate(d, PAGE_EVENTS_CTX).filter(visible);
     const pickedCount=evs.filter(e=>isPicked(e.id)).length;
     const running=evs.filter(e=>!e.state), off=evs.length-running.length;
     const label=[`${d.getDate()} ${MONTHS_FULL[d.getMonth()]}`, DAY_NAMES[d.getDay()],
@@ -545,14 +576,14 @@ function renderDayDetail(){
   const el=document.getElementById("dayDetail"); if(!el) return;
   renderPrintSheet();
   const d=parseDateStr(selectedDateStr);
-  const evs=getEventsForDate(d, PAGE_EVENTS_CTX).filter(e=>ageFilterMatch(e) && sourceMatch(e.source));
+  const evs=getEventsForDate(d, PAGE_EVENTS_CTX).filter(visible);
   const label=`${DAY_NAMES[d.getDay()]}, ${MONTHS_FULL[d.getMonth()]} ${d.getDate()}`;
   const noticeRows=noticesOn(NOTICES, selectedDateStr).map(n=>`<div class="day-notice"><strong>${escapeHtml(STATE_LABELS[n.type])}:</strong> ${escapeHtml(n.message)} <a href="${escapeHtml(safeUrl(n.url))}" target="_blank" rel="noopener">Source ↗</a></div>`).join("");
   const onCount=evs.filter(e=>!e.state).length;
   const copyBtn=`<button type="button" class="day-link-btn" id="copyDayLink" aria-label="Copy link to ${label}"><span aria-hidden="true">🔗</span></button>`;
   if(!evs.length){
     tlWindow=null;
-    el.innerHTML=`<div class="day-detail-head"><div class="day-title"><h3>${label}</h3>${copyBtn}</div><span class="badge">Nothing scheduled</span></div>${noticeRows}<div class="up-item"><div class="up-info"><strong>Nothing on this day for these filters</strong><span>No gym playtime, StrongStart, Thrive, baby session or special event matches the current filters. Try the next day, set the age filter to Any age, or set the source filter to All sources.</span></div></div>`;
+    el.innerHTML=`<div class="day-detail-head"><div class="day-title"><h3>${label}</h3>${copyBtn}</div><span class="badge">Nothing scheduled</span></div>${noticeRows}<div class="up-item"><div class="up-info"><strong>Nothing on this day for these filters</strong><span>No gym playtime, StrongStart, Thrive, baby session or special event matches the current filters. Try the next day, set the age filter to Any age, or set the source filter to All sources.${currentArea()==="all"?"":" You can also set the area filter to All areas."}</span></div></div>`;
     return;
   }
   // Build timed items (every calendar event carries a start/end)
@@ -839,6 +870,7 @@ function renderPlan(){
    events on screen instead of growing forever. */
 function render(){
   for (const k of Object.keys(EVENT_REGISTRY)) delete EVENT_REGISTRY[k];
+  renderAreaFilter();
   applyFiltersToPage();
   renderUpNext();
   renderCalendar();
@@ -862,7 +894,7 @@ function renderHolidays(){
   const today = dateStrOf(new Date());
   const items = (HIGHLIGHTS.holidays || []).filter((h) =>
     (!h.expiresAfter || today <= h.expiresAfter) &&
-    (h.always || (ageFilterMatch(h) && sourceMatch(h.source))));
+    (h.always || visible(h)));
   if (!items.length) { section.classList.add('hidden'); list.innerHTML = ''; return; }
   section.classList.remove('hidden');
   list.innerHTML = items.map((h) => {
@@ -888,7 +920,7 @@ function renderSignups(){
   }
   const items = (HIGHLIGHTS.signups || []).filter((s) =>
     (!s.expiresAfter || today <= s.expiresAfter) &&
-    ageFilterMatch(s) && sourceMatch(s.source));
+    visible(s));
   grid.innerHTML = items.map((s) => {
     const label = s.sourceLabel || s.source.map((x) => SOURCE_LABELS[x]).filter(Boolean).join(' · ');
     return `<div class="prog"><h3>${escapeHtml(s.title)} ${ageTagHTML(s)}${label ? `<span class="source-tag">${escapeHtml(label)}</span>` : ''}</h3><div class="when">${escapeHtml(s.when)}</div><p>${s.body}</p>${joinHTML({title:s.title, dateStr:today})}</div>`;

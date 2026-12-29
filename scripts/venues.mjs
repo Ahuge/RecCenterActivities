@@ -16,6 +16,7 @@ export function isAdaptiveTitle(title) {
    the title (a title can name the organiser rather than the place), and the
    longest match wins, so "Parkgate Library" is not read as "Parkgate". */
 export function venueFor(event, venues) {
+  if (event.venueIds?.length) return venues.find((v) => v.id === event.venueIds[0]) ?? null;
   for (const text of [event.venue, event.title]) {
     let best = null, length = 0;
     for (const venue of venues) {

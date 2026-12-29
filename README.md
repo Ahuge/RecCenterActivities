@@ -7,6 +7,40 @@ Live site: https://alex-hughes.com/parent-participation-gym-times/
 (also reachable at https://ahuge.github.io/parent-participation-gym-times/,
 which redirects to the custom domain)
 
+## Areas, providers and names
+
+The page covers the areas in `data/site.json`, which is also the one place for
+the site's name and the home area's name; the build fills them into the page and
+the PWA manifest (organisation names such as "North Vancouver City Library" stay
+as written). Every venue in `data/venues.json` has an `area` and a `provider`,
+and every activity has a venue: matched from its venue text, or named in
+`venueIds` (sign-up and holiday items). `npm run validate` fails otherwise.
+
+The **area filter** shows only while more than one area has something still to
+come. It is remembered in the browser (`ppgt-area-v1`) and travels in links as
+`?area=`. Today West Vancouver's only listing is a library Mother Goose sign-up.
+Schedule sources for West Vancouver and Burnaby rec centres are in
+[`docs/area-sources.md`](docs/area-sources.md).
+
+### Adding a provider or area
+
+1. Write `scripts/providers/<id>.mjs` and list it in
+   `scripts/providers/index.mjs`. It exports `id`, `check(ctx)` and, for a
+   filter chip, `label`, `chip` and `hint`. The interface is described at the top
+   of `scripts/providers/runtime.mjs`; `scripts/providers.test.mjs` has a
+   complete made-up example.
+2. Add its venues to `data/venues.json` (and a new area to `data/site.json`).
+   The venue validator only accepts North Shore coordinates; widen that check in
+   `scripts/validate-data.mjs` for Burnaby.
+3. Add the pages it reads to `pages` in `data/sources.json` with
+   `"provider": "<id>"`, and each new host to `docs/source-terms.md`.
+4. It publishes dated activities with `ctx.upsertActivity`, and weekly ones as
+   standing rules with `"source": "<id>"`. For price and booking details, add
+   offers to `data/join.json` (and a parser to `scripts/join-parsers.mjs`).
+
+The page and the other providers need no change. An "About the sources" tab and
+the official-site link in `site/index.html` are hand-written copy to add too.
+
 ## How it updates
 
 A GitHub Actions workflow (`.github/workflows/daily-scrape.yml`) runs every
@@ -17,7 +51,7 @@ morning at 8:00am Pacific and:
    (`node scripts/validate-data.mjs`): sessions and sources must match, dates
    and times must be valid, and every data file must be 2-space pretty-printed.
 2. Runs `node scripts/scrape.mjs`, which
-   - fetches the 20 wired NVRC sessions and reconciles
+   - runs every provider in `scripts/providers/`. NVRC's fetches the 20 wired NVRC sessions and reconciles
      the weekly session dates they list against `data/events.json`
      (adding/removing `skip` dates and updating `only` dates). A class gets
      a new PerfectMind ID each term, so `data/sources.json` can list several
@@ -31,7 +65,7 @@ morning at 8:00am Pacific and:
      `Retry-After` on 429/503 is waited out, and the User-Agent links to this repo. `Disallow` is
      logged, not obeyed. A host asking for a wait over 60 s (either way) gets
      no more requests that run: see [`docs/source-terms.md`](docs/source-terms.md).
-   - parses Thrive, Capilano, NSNH and NVCL structurally: dated events are
+   - the other providers parse Thrive, Capilano, NSNH and NVCL structurally: dated events are
      merged into `data/events.json`, and dates a standing weekly rule would
      show but the live calendar does not list become rule exceptions in
      `data/rule-exceptions.json`, which the page applies at render.
@@ -96,6 +130,11 @@ says "Age not listed"). Take ages from the source; never guess them.
 - `scripts/scrape.mjs` — the daily runner: fetches sources, writes data.
   Importing it runs nothing; only `main()` fetches and writes, behind an
   entrypoint guard.
+- `scripts/providers/` — one module per provider (its fetching and parsing) and
+  the interface between them and the runner.
+- `scripts/areas.mjs` — which area each activity is in, and whether to show the
+  area filter. Inlined into the page.
+- `data/site.json` — site name and areas.
 - `scripts/lib/utils.mjs` — the scraper's fetcher: per-host limits and crawl
   delays, retries, `Retry-After`, and block detection.
 - `scripts/lib/robots.mjs` — pure `robots.txt` parsing.
@@ -171,7 +210,7 @@ sentences.
   (`timeLabel` rules) become all-day entries with the published wording.
   Cancelled, closed, unlisted and past picks are left out. A file is a
   snapshot: it does not update.
-- **Share links**: `?day=&age=&adult=1&source=` opens the same view.
+- **Share links**: `?day=&age=&adult=1&source=&area=` opens the same view.
   `#plan=<pick ids>` offers someone's upcoming picks; they are looked up in the
   recipient's schedule and added only when the recipient asks.
 - **Print**: printing the page (button or browser menu) gives the Sunday–Saturday

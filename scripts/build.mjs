@@ -7,6 +7,7 @@
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { PROVIDERS, providerFilters, sourceChipsHtml } from './providers/index.mjs';
 import { readJsonOrDefault } from './read-json.mjs';
 import { validateData } from './validate-data.mjs';
 
@@ -70,19 +71,35 @@ inject('/*__NOTICES__*/[]', safeJsonForScript(notices.notices));
 const venues = readJsonOrDefault(join(root, 'data', 'venues.json'), null);
 if (!venues) throw new Error('data/venues.json is missing');
 inject('/*__VENUES__*/{ checked: "", sources: {}, general: { support: [], programs: [] }, venues: [] }', safeJsonForScript(venues));
+const site = readJsonOrDefault(join(root, 'data', 'site.json'), null);
+if (!site) throw new Error('data/site.json is missing');
+inject('/*__SITE_AREAS__*/[]', safeJsonForScript(site.areas));
+inject('/*__PROVIDERS__*/[]', safeJsonForScript(providerFilters(PROVIDERS)));
 const venuesSrc = ['nearby.mjs', 'venues.mjs']
   .map((f) => readFileSync(join(root, 'scripts', f), 'utf8').replace(/^import .*\n/gm, '').replace(/^export /gm, ''))
   .join('\n');
 inject('/*__VENUES_LIB__*/', venuesSrc);
 // Age filtering, saved-pick loading, calendar files and share links, shared with the tests the same way.
-for (const [token, file] of [['/*__AGES__*/', 'ages.mjs'], ['/*__PICKS__*/', 'picks.mjs'], ['/*__ICS__*/', 'ics.mjs'], ['/*__SHARE__*/', 'share.mjs']]) {
-  inject(token, readFileSync(join(root, 'scripts', file), 'utf8').replace(/^export /gm, ''));
+for (const [token, file] of [['/*__AGES__*/', 'ages.mjs'], ['/*__PICKS__*/', 'picks.mjs'], ['/*__ICS__*/', 'ics.mjs'], ['/*__SHARE__*/', 'share.mjs'], ['/*__AREAS__*/', 'areas.mjs']]) {
+  inject(token, readFileSync(join(root, 'scripts', file), 'utf8').replace(/^import .*\n/gm, '').replace(/^export /gm, ''));
 }
 const ruleExceptions = readJsonOrDefault(join(root, 'data', 'rule-exceptions.json'), {});
 inject('/*__RULE_EXCEPTIONS__*/{}', safeJsonForScript(ruleExceptions));
 const highlights = readJsonOrDefault(join(root, 'data', 'highlights.json'), null);
 if (!highlights) throw new Error('data/highlights.json is missing');
 inject('/*__HIGHLIGHTS__*/{ holidays: [], signups: [], notice: null }', safeJsonForScript(highlights));
+
+// The site and area names live in data/site.json alone.
+const escapeText = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const names = {
+  __SITE_NAME__: site.name,
+  __SHORT_NAME__: site.shortName,
+  __WIDGET_NAME__: site.widgetName,
+  __AREA_NAME__: site.areas.find((a) => a.id === site.homeArea).name,
+};
+const fillNames = (text, esc) => Object.entries(names).reduce((out, [token, value]) => out.replaceAll(token, () => esc(value)), text);
+const heading = escapeText(site.name).replace(escapeText(site.nameAccent), (accent) => `<em>${accent}</em>`);
+html = fillNames(html.replace('__SITE_HEADING__', () => heading).replace('<!--__SOURCE_CHIPS__-->', () => sourceChipsHtml(PROVIDERS, escapeText)), escapeText);
 
 // Inline the assets so the output is one file.
 if (!html.includes('<link rel="stylesheet" href="styles.css">')) throw new Error('site/index.html is missing the styles.css link');
@@ -104,7 +121,9 @@ writeFileSync(join(root, 'index.html'), html);
 // PWA files are separate from the single self-contained page, so copy them
 // into dist/ (the Pages artifact) alongside it. The service worker must sit
 // next to index.html to control the whole sub-path.
-for (const f of ['manifest.webmanifest', 'sw.js', 'icon-192.png', 'icon-512.png']) {
+const manifest = readFileSync(join(root, 'site', 'manifest.webmanifest'), 'utf8');
+writeFileSync(join(root, 'dist', 'manifest.webmanifest'), fillNames(manifest, (v) => JSON.stringify(v).slice(1, -1)));
+for (const f of ['sw.js', 'icon-192.png', 'icon-512.png']) {
   copyFileSync(join(root, 'site', f), join(root, 'dist', f));
 }
 console.log(`Built dist/index.html (${events.sessions.length} weekly sessions, ${events.specialEvents.length} special events, ${events.swimSessions.length} swim sessions; data updated ${events.updated})`);
