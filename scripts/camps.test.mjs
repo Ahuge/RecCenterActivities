@@ -2,10 +2,11 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { ageMatches } from './ages.mjs';
 import { getEventsForDate, layoutTimeline } from './calendar.mjs';
-import { campBreaks, campEventsOn, dateRange, teenEventsOn, unpublishedSummer } from './camps.mjs';
+import { calendarEntries, campBreaks, campEventsOn, dateRange, teenEventsOn, unpublishedSummer } from './camps.mjs';
 import { joinInfo } from './join.mjs';
 import { fetchCamps, fetchDropIns, parseAges, parseCourse, parseDropIn, parseRegistration } from './nvrc-youth.mjs';
 import { upgradePick } from './picks.mjs';
+import { planFromHash, planLink } from './share.mjs';
 
 // A made-up camp running two weeks, weekdays only.
 const camp = {
@@ -45,6 +46,15 @@ test('the day view shows the camp as one date range, with where the day falls in
   assert.equal(info.type, 'Registration required');
   assert.equal(info.booking.url, camp.url);
   assert.equal(layoutTimeline([{ ...later, sMin: 525, eMin: 975 }])[0].cols, 1);
+});
+
+test('a picked camp can be shared, and goes to a calendar as each day left', () => {
+  const [ev] = on('2027-07-13');
+  assert.deepEqual(planFromHash(planLink('https://x/', [ev]).slice('https://x/'.length)), [{ id: ev.id, dateStr: '2027-07-05' }]);
+  assert.equal(upgradePick(ev).endDate, '2027-07-16');
+  const entries = calendarEntries(ev, '2027-07-13', (ds) => on(ds)[0]);
+  assert.deepEqual(entries.map((e) => e.dateStr), ['2027-07-13', '2027-07-14', '2027-07-15', '2027-07-16']);
+  assert.equal(new Set(entries.map((e) => e.id)).size, 4);
 });
 
 test('a closure notice for the centre closes the camp that day', () => {

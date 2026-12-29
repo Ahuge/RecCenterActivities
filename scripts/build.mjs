@@ -81,8 +81,8 @@ const camps = readJsonOrDefault(join(root, 'data', 'camps.json'), null);
 if (!camps) throw new Error('data/camps.json is missing');
 inject('/*__CAMPS__*/{ registration: null, camps: [], teen: [] }', safeJsonForScript(camps));
 inject('/*__CAMPS_LIB__*/', readFileSync(join(root, 'scripts', 'camps.mjs'), 'utf8').replace(/^export /gm, ''));
-// Age filtering and saved-pick loading, shared with the tests the same way.
-for (const [token, file] of [['/*__AGES__*/', 'ages.mjs'], ['/*__PICKS__*/', 'picks.mjs']]) {
+// Age filtering, saved-pick loading, calendar files and share links, shared with the tests the same way.
+for (const [token, file] of [['/*__AGES__*/', 'ages.mjs'], ['/*__PICKS__*/', 'picks.mjs'], ['/*__ICS__*/', 'ics.mjs'], ['/*__SHARE__*/', 'share.mjs']]) {
   inject(token, readFileSync(join(root, 'scripts', file), 'utf8').replace(/^export /gm, ''));
 }
 const ruleExceptions = readJsonOrDefault(join(root, 'data', 'rule-exceptions.json'), {});

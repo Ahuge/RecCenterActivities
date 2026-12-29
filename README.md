@@ -107,6 +107,8 @@ says "Age not listed"). Take ages from the source; never guess them.
 - `scripts/ages.mjs` — age ranges, the age filter and age labels.
 - `scripts/picks.mjs` — loads saved and imported picks, including ones saved
   before age ranges. Both are inlined into the page like `rules.mjs`.
+- `scripts/ics.mjs`, `scripts/share.mjs` — calendar files, share links and the
+  printed weekly sheet (see "Take it with you"). Inlined into the page too.
 - `scripts/rules.mjs` — the standing-rule evaluator, shared by the scraper
   and inlined into the page by the build.
 - `scripts/join.mjs` — turns an activity into its price, drop-in or
@@ -173,6 +175,8 @@ calendars read are listed under `nvrcBooking` in `data/sources.json`.
 - A camp is one registered program with the dates NVRC lists for it. It is
   shown with its date range, picked as a whole, and listed below the timeline
   in the day view rather than drawn on it. Calendar cells show a camp count.
+- Add to calendar writes one entry per camp day still to come. The printed
+  week counts camps per day instead of listing them.
 - Youth centres publish school grades, not ages. The grades are stored as
   written and match only the "6–18 yrs" age filter.
 - A list that cannot be read in full keeps its last version and is flagged.
@@ -182,6 +186,20 @@ calendars read are listed under `nvrcBooking` in `data/sources.json`.
   give none. A break with nothing listed says it is not published.
 - Partner youth centres (Parkgate Society, North Shore Neighbourhood House,
   Capilano, Lynn Valley Services) are not read.
+
+## Take it with you
+
+- **Add to calendar (.ics)**: per activity, or all upcoming picks. Times are
+  written in UTC using BC's rules (UTC-7 all year since March 8, 2026), not the
+  device's time zone data. Activities without one published start and end
+  (`timeLabel` rules) become all-day entries with the published wording.
+  Cancelled, closed, unlisted and past picks are left out. A file is a
+  snapshot: it does not update.
+- **Share links**: `?day=&age=&adult=1&source=` opens the same view.
+  `#plan=<pick ids>` offers someone's upcoming picks; they are looked up in the
+  recipient's schedule and added only when the recipient asks.
+- **Print**: printing the page (button or browser menu) gives the Sunday–Saturday
+  sheet for the selected day's week with the current filters.
 
 ## Freshness, cancellations and closures
 
@@ -232,8 +250,8 @@ Standing rules carried over from the original page:
 - Never add NSNH ballet or yoga, Capilano Move With Me, or United Strangers
   while its meetup is paused.
 - Picks are stored per browser (localStorage key `ppgt-picks-v1`). They do
-  not follow you between links or devices, so the page has Export picks
-  (.json) and Import picks buttons in Your Plan to move them.
+  not follow you between devices by themselves, so Your Plan has Share my plan,
+  Add to calendar, and Export / Import picks (.json) to move them.
 - Widget mode: open the page with `?widget=1` for the small glanceable view.
 
 ## Accessibility

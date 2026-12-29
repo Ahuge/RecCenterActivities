@@ -33,9 +33,11 @@ const centreOf = (venue) => venue.replace(/ (Community )?(Recreation )?(Centre|C
 
 export function campEventsOn(ds, camps) {
   return camps.filter((c) => c.dates.includes(ds)).map((c) => ({
-    id: `camp-${c.id}`,
-    // A camp is picked whole, under its first day.
+    // A camp is picked whole, under its first day. Share links read the date
+    // out of the id (scripts/share.mjs).
+    id: `camp-${c.dates[0]}-${c.id}`,
     pickDate: c.dates[0],
+    dates: c.dates,
     dateStr: ds,
     title: c.title,
     venue: c.venue,
@@ -55,6 +57,17 @@ export function campEventsOn(ds, camps) {
     auto: true,
     offer: campOffer(c, 'registration', 'Register with NVRC', CAMP_STATUS[c.status] ?? ''),
   }));
+}
+
+// A camp as one calendar entry per day it still has to run, from `today`.
+// `eventOn(ds)` is that day as the page has it now: cancelled or closed days
+// are left out. Anything else is its own single entry.
+export function calendarEntries(event, today, eventOn) {
+  if (!event.dates) return [event];
+  return event.dates.filter((ds) => ds >= today)
+    .map((ds) => eventOn(ds))
+    .filter((e) => e && !e.state)
+    .map((e) => ({ ...e, id: `${e.id}-${e.dateStr}` }));
 }
 
 export function teenEventsOn(ds, sessions) {

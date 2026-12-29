@@ -31,6 +31,8 @@ export function upgradePick(raw, current = []) {
     pick.ages = { min: known.ages.min, max: known.ages.max };
     pick.adultParticipates = known.adultParticipates === true;
   }
+  const last = known.dates?.at?.(-1) ?? raw.endDate;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(last)) pick.endDate = last;
   if (text(known.grades)) pick.grades = known.grades;
   // Camps and teen drop-ins carry their own price and booking link.
   const offer = known.offer;
