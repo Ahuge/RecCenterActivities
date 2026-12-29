@@ -80,7 +80,7 @@ times are reused; the others are extra requests, spaced by each host's
   reads the day camp and youth centre calendars daily: each calendar page, then
   POSTs to the unauthenticated JSON endpoints that page itself calls
   (`BookMe4BookingPages/Services`, `BookMe4BookingPagesV2/CoursesV2` and
-  `ClassesV2`), about 70 requests in all.
+  `ClassesV2`), about 55 requests in all.
 
 ### swimscout.ca
 
