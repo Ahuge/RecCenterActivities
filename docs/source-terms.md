@@ -73,7 +73,11 @@ times are reused; the others are extra requests, spaced by each host's
 - NVRC's booking system. No terms link found on the class page or the landing
   page. Whether NVRC's terms or the software vendor's apply is not confirmed.
 - robots.txt: none (HTTP 404).
-- Scraper: fetches the wired class pages daily, at most 4 at a time.
+- Scraper: fetches the wired class pages daily, at most 4 at a time. It also
+  reads the day camp and youth centre calendars daily: each calendar page, then
+  POSTs to the unauthenticated JSON endpoints that page itself calls
+  (`BookMe4BookingPages/Services`, `BookMe4BookingPagesV2/CoursesV2` and
+  `ClassesV2`), about 70 requests in all.
 
 ### swimscout.ca
 

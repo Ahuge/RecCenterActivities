@@ -148,6 +148,18 @@
       "hash": "4f5fddcb2c8f656ad758571fb5e35fb51bebc5380663b4ce9f40fed064f4c1c0",
       "status": "ok",
       "lastRead": "2026-12-29"
+    },
+    "nvrc-camps": {
+      "status": "ok",
+      "lastRead": "2026-12-29",
+      "lastVerified": "2026-12-29",
+      "through": "2027-03-26"
+    },
+    "nvrc-youth-centres": {
+      "status": "ok",
+      "lastRead": "2026-12-29",
+      "lastVerified": "2026-12-29",
+      "through": "2027-04-16"
     }
   }
 }

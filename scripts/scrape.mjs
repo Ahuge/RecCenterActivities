@@ -31,6 +31,7 @@ import { ruleApplies } from './rules.mjs';
 import { nextSourceRecord } from './freshness.mjs';
 import { refreshJoin, updateClassPages } from './join-refresh.mjs';
 import { readJsonOrDefault } from './read-json.mjs';
+import { fetchCamps, fetchDropIns, parseRegistration } from './nvrc-youth.mjs';
 
 const fetchText = createFetcher();
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -398,6 +399,52 @@ async function checkPage(page) {
   return check;
 }
 
+// ---- NVRC day camps and youth centre drop-ins (data/camps.json) ------------
+// A list is replaced only when it was read in full; otherwise the last one is
+// kept and the source is flagged.
+async function checkYouth() {
+  const path = join(root, 'data', 'camps.json');
+  const data = readJsonOrDefault(path, { registration: null, camps: [], teen: [] });
+  const before = JSON.stringify(data);
+  const checks = [];
+  for (const source of sources.nvrcBooking ?? []) {
+    const check = { id: source.id, name: source.name, url: source.url, kind: 'perfectmind' };
+    checks.push(check);
+    try {
+      const options = { widgetId: WIDGET_ID, calendars: source.calendars };
+      const key = source.list;
+      const items = await (key === 'camps' ? fetchCamps : fetchDropIns)(fetchText, options);
+      const lastDay = (i) => i.date ?? i.dates.at(-1);
+      // Nothing at all while the last read still has days to come looks like a broken read.
+      if (!items.length && data[key].some((i) => lastDay(i) >= todayStr)) throw new Error('nothing parsed; kept the last list');
+      data[key] = items;
+      check.status = 'ok';
+      check.observedSessions = items.length;
+      if (items.length) {
+        check.reconciled = true;
+        check.through = items.map(lastDay).sort().at(-1);
+      }
+    } catch (err) {
+      check.status = 'error';
+      check.error = String(err.message ?? err);
+    }
+  }
+  try {
+    const url = sources.nvrcRegistrationUrl;
+    const { text } = await fetchOnce(url);
+    const note = parseRegistration(text);
+    // A section that can no longer be found is dropped, not shown as current.
+    data.registration = note ? { url, note } : null;
+  } catch (err) {
+    changes.push(`Registration dates could not be read: ${err.message ?? err}`);
+  }
+  if (JSON.stringify(data) !== before) {
+    changes.push(`NVRC camps and youth drop-ins: ${data.camps.length} camps, ${data.teen.length} drop-ins listed`);
+    writeJson(path, data);
+  } else if (DRY_RUN) console.log('[dry-run] camps.json unchanged');
+  return checks;
+}
+
 // ---- How to join: price, drop-in or registration, booking link -------------
 // Refreshes data/join.json from the pages it was taken from. Sources are read
 // one at a time; the fetcher spaces requests to a host that asks for a delay.
@@ -423,7 +470,11 @@ async function checkJoin() {
 async function main() {
   const startedAt = Date.now();
   // All at once: a host that asks for a delay must not hold up the others.
-  sourceChecks.push(...(await Promise.all([...sources.nvrc.map(checkNvrc), ...sources.pages.map(checkPage)])));
+  const [pageChecks, youthChecks] = await Promise.all([
+    Promise.all([...sources.nvrc.map(checkNvrc), ...sources.pages.map(checkPage)]),
+    checkYouth(),
+  ]);
+  sourceChecks.push(...pageChecks, ...youthChecks);
   // A problem here must not cost the day's schedule update.
   let joinUnreadable = [];
   try { joinUnreadable = await checkJoin(); }

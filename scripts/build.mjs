@@ -64,6 +64,9 @@ for (const p of sources.pages ?? []) {
   if (checks[p.id]) sourceStatus[p.id] = { ...checks[p.id], name: p.name, url: p.url, handVerified: p.handVerified };
   if (sourceStatus[p.id]) delete sourceStatus[p.id].hash;
 }
+for (const b of sources.nvrcBooking ?? []) {
+  if (checks[b.id]) sourceStatus[b.id] = { ...checks[b.id], name: b.name, url: b.url };
+}
 inject('/*__SOURCE_STATUS__*/{}', safeJsonForScript(sourceStatus));
 const notices = readJsonOrDefault(join(root, 'data', 'notices.json'), { notices: [] });
 inject('/*__NOTICES__*/[]', safeJsonForScript(notices.notices));
@@ -74,6 +77,10 @@ const venuesSrc = ['nearby.mjs', 'venues.mjs']
   .map((f) => readFileSync(join(root, 'scripts', f), 'utf8').replace(/^import .*\n/gm, '').replace(/^export /gm, ''))
   .join('\n');
 inject('/*__VENUES_LIB__*/', venuesSrc);
+const camps = readJsonOrDefault(join(root, 'data', 'camps.json'), null);
+if (!camps) throw new Error('data/camps.json is missing');
+inject('/*__CAMPS__*/{ registration: null, camps: [], teen: [] }', safeJsonForScript(camps));
+inject('/*__CAMPS_LIB__*/', readFileSync(join(root, 'scripts', 'camps.mjs'), 'utf8').replace(/^export /gm, ''));
 // Age filtering and saved-pick loading, shared with the tests the same way.
 for (const [token, file] of [['/*__AGES__*/', 'ages.mjs'], ['/*__PICKS__*/', 'picks.mjs']]) {
   inject(token, readFileSync(join(root, 'scripts', file), 'utf8').replace(/^export /gm, ''));

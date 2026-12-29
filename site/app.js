@@ -59,6 +59,9 @@ function safeUrl(u){
   catch{ return ""; }
 }
 
+/* NVRC day camps and youth centre drop-ins (data/camps.json). */
+const CAMPS = /*__CAMPS__*/{ registration: null, camps: [], teen: [] };
+/*__CAMPS_LIB__*/
 /*__AGES__*/
 /*__PICKS__*/
 // "Near me" state (see NEAR ME below); declared here for the first render.
@@ -68,7 +71,7 @@ let activeAge = "any"; // a key of AGE_GROUPS
 let withAdultOnly = false;
 function ageFilterMatch(item){ return ageMatches(item, activeAge, withAdultOnly); }
 function ageTagHTML(item){
-  const label = formatAges(item.ages);
+  const label = item.grades || formatAges(item.ages);
   if(!label) return "";
   return `<span class="age-tag">${escapeHtml(label)}${item.adultParticipates ? " · with an adult" : ""}</span>`;
 }
@@ -87,7 +90,7 @@ function sourceMatch(source){
 }
 const SOURCE_HINTS = {
   all: '<strong>All sources</strong> — showing the calendar, holiday list and sign-ups from every provider. Pick a source to narrow everything on the page to just that provider. See <a href="#sources">About the sources</a> at the bottom for what each one is.',
-  nvrc: '<strong>NVRC only</strong> — gym playtime, Karen Magnussen and Harry Jerome pool swims, NVRC holiday events and camps. StrongStart, Thrive, Parkgate and library items are hidden.',
+  nvrc: '<strong>NVRC only</strong> — gym playtime, Karen Magnussen and Harry Jerome pool swims, day camps, youth centre drop-ins and NVRC holiday events. StrongStart, Thrive, Parkgate and library items are hidden.',
   sd44: '<strong>StrongStart · SD44 only</strong> — the free school-based drop-in (in the calendar on school days) and its one-time registration in Sign-ups. Everything else is hidden.',
   thrive: '<strong>Thrive only</strong> — Pancakes &amp; Play, Learning Together Through Play, Baby Basics and the other Family Services programs, plus Thrive-run Mother Goose sign-ups.',
   parkgate: '<strong>Parkgate only</strong> — Parkgate Society programs: Mother Goose and Baby &amp; Me in the calendar and Sign-ups.',
@@ -231,7 +234,8 @@ const HIGHLIGHTS = /*__HIGHLIGHTS__*/{ holidays: [], signups: [], notice: null }
 const EVENT_REGISTRY={};
 function registerEvent(ev){
   const id=ev.id || (`${slugify(ev.kind||"event")}-${ev.dateStr}-${slugify(ev.title)}-${ev.start||""}`);
-  const full={...ev, id, timeLabel: ev.timeLabel || (ev.start? fmtRange(ev):"")};
+  const time = ev.timeLabel || (ev.start? fmtRange(ev):"");
+  const full={...ev, id, timeLabel: ev.range && !ev.timeLabel ? `${ev.range} · ${time}` : time};
   EVENT_REGISTRY[id]=full;
   return full;
 }
@@ -286,7 +290,7 @@ function announce(msg){ const el=document.getElementById("announce"); if(el) el.
    focus to the top of the page. Note what had focus, then put it back. */
 function keepFocus(update){
   const a=document.activeElement;
-  const box=a?.closest("#calRows,#dayDetail,#planList,#holidayList,#signupGrid");
+  const box=a?.closest("#calRows,#dayDetail,#planList,#campList,#holidayList,#signupGrid");
   if(!box){ update(); return; }
   const attr=["data-cal-date","data-pick-id","data-remove-id","id","aria-label","href"].find(n=>a.getAttribute(n));
   const selector=attr ? `[${attr}="${CSS.escape(a.getAttribute(attr))}"]` : "a[href],button";
@@ -346,6 +350,7 @@ const PAGE_EVENTS_CTX = {
   specialUrls: SPECIAL_URLS, standingRules: STANDING_RULES, ruleExceptions: RULE_EXCEPTIONS,
   gymUrls: GYM_URLS, gymFallbackUrl: GYM_FALLBACK_URL, swimUrl: SWIM_URL,
   register: registerEvent, ruleApplies, notices: NOTICES, noticeApplies,
+  camps: CAMPS.camps, teen: CAMPS.teen, campEventsOn, teenEventsOn,
 };
 // Bring a saved or imported pick up to date; null when it is not a pick.
 function loadPick(raw){
@@ -371,15 +376,20 @@ function renderCalendar(){
     const evs=getEventsForDate(d, PAGE_EVENTS_CTX).filter(e=>ageFilterMatch(e) && sourceMatch(e.source));
     const pickedCount=evs.filter(e=>isPicked(e.id)).length;
     const running=evs.filter(e=>!e.state), off=evs.length-running.length;
+    const camps=running.filter(e=>e.type==='camp').length;
+    const others=running.filter(e=>e.type!=='camp');
+    const more=others.length-2;
     const label=[`${d.getDate()} ${MONTHS_FULL[d.getMonth()]}`, DAY_NAMES[d.getDay()],
       running.length ? `${running.length} activit${running.length===1?"y":"ies"}` : "nothing on",
+      camps ? `including ${camps} day camp${camps===1?"":"s"}` : "",
       off ? `${off} cancelled, closed or not listed` : "",
       pickedCount ? `${pickedCount} picked` : "", ds===todayStr ? "today" : ""].filter(Boolean).join(", ");
     if(i%7===0) html+='<div class="cal-row" role="row">';
     html+=`<div class="cal-slot" role="gridcell" aria-selected="${ds===selectedDateStr}"><button type="button" class="cal-cell ${outside?'outside':''} ${ds===todayStr?'today':''} ${ds===selectedDateStr?'selected':''}" data-cal-date="${ds}" tabindex="${ds===tabStop?0:-1}"${ds===todayStr?' aria-current="date"':''} aria-label="${label}">
       <span class="cal-num">${d.getDate()}</span>${pickedCount?`<span class="cal-picked">✓ ${pickedCount}<span class="cal-picked-word"> picked</span></span>`:""}
-      ${running.slice(0,2).map((e,idx)=>`<span class="cal-ev ${idx===0?'first':''}"><b>${e.start?fmtTime(e.start):''}</b> ${escapeHtml(e.title.split(" — ")[0])}</span>`).join("")}
-      ${running.length>2?`<span class="cal-more">+${running.length-2} more</span>`:""}
+      ${camps?`<span class="cal-camps">${camps} camp${camps===1?"":"s"}</span>`:""}
+      ${others.slice(0,2).map((e,idx)=>`<span class="cal-ev ${idx===0?'first':''}"><b>${e.start?fmtTime(e.start):''}</b> ${escapeHtml(e.title.split(" — ")[0])}</span>`).join("")}
+      ${more>0?`<span class="cal-more">+${more} more</span>`:""}
       ${running.length===0?`<span class="cal-ev first">Nothing on</span>`:""}
       <span class="cal-count">${running.length||"–"}</span>
       ${off?`<span class="cal-off">⚠ ${off}<span class="cal-off-word"> off</span></span>`:""}
@@ -431,7 +441,11 @@ function renderDayDetail(){
   // list (same activities, same Pick buttons) stands in for the graph.
   const showTimeline=rootPx<24;
   const baseHourPx=(window.innerWidth < 560 ? 60 : 68)*rootPx/16;
-  const items=evs.map(e=>{
+  // Camps run all day and there can be a dozen at once, so they are listed
+  // under their date range instead of being drawn on the timeline.
+  const campEvs=evs.filter(e=>e.type==='camp');
+  const timed=evs.filter(e=>e.type!=='camp');
+  const items=timed.map(e=>{
     const sMin=timeToMin(e.start), eRaw=timeToMin(e.end);
     const eMin=(eRaw!=null && eRaw>sMin) ? eRaw : sMin+60;
     return {...e, sMin, eMin};
@@ -441,9 +455,9 @@ function renderDayDetail(){
   const startHour=Math.max(0, Math.min(8, Math.floor(minStart/60)));
   const endHour=Math.min(24, Math.max(17, Math.ceil(maxEnd/60)));
   const startMin=startHour*60, totalMin=(endHour-startHour)*60;
-  tlWindow=showTimeline ? {startMin, totalMin, hourPx:baseHourPx} : null;
+  tlWindow=showTimeline && items.length ? {startMin, totalMin, hourPx:baseHourPx} : null;
   const laid=layoutTimeline(items);
-  const maxCols=Math.max(...laid.map(e=>e.cols));
+  const maxCols=Math.max(1, ...laid.map(e=>e.cols));
 
   // Hour grid lines + labels (plus a closing label at the end hour).
   // data-min is minutes from the top; fitTimeline turns it into pixels.
@@ -484,7 +498,7 @@ function renderDayDetail(){
       ${e.state&&!isPicked(e.id)?'':pickButton(e,'✓')}
     </div>`;
   }).join("");
-  const timeline=showTimeline
+  const timeline=showTimeline && items.length
     ? `<a class="tl-skip" href="#dayList">Skip the timeline, go to the list</a>
     <div class="tl-scroll" id="tlScroll" role="region" aria-label="Timeline for ${label}" tabindex="0"><div class="tl-body" style="min-width:${maxCols*8}rem">${grid}${nowLine}<div role="list">${blocks}</div></div></div>`
     : "";
@@ -494,10 +508,13 @@ function renderDayDetail(){
 
   // Same items again as a plain list under the timeline: by time, or nearest
   // venue first (then by time) once the visitor has shared their location.
-  const listRows=sortByDistance(evs, here, e=>venueFor(e, VENUES.venues)?.location).map(e=>{
+  const rowsFor=list=>sortByDistance(list, here, e=>venueFor(e, VENUES.venues)?.location).map(e=>{
     const safe = safeUrl(e.url);
-    return `<li class="ev-item ${e.state?'ev-off':''} ${isPicked(e.id)?'picked':''}"><div class="up-info"><strong>${safe?`<a href="${escapeHtml(safe)}" target="_blank" rel="noopener">${escapeHtml(e.title)}</a>`:escapeHtml(e.title)} ${ageTagHTML(e)} ${adaptiveTagHTML(e.title)} ${stateHTML(e)}</strong><span>${escapeHtml(e.kind)}${e.source&&SOURCE_LABELS[e.source]?` • ${SOURCE_LABELS[e.source]}`:""} • ${escapeHtml(e.timeLabel||fmtRange(e))} • ${escapeHtml(e.venue)}</span>${freshnessHTML(e)}${goLinksHTML(e)}${venueLinkHTML(e)}${joinHTML(e)}${reportHTML(e)}</div>${e.state&&!isPicked(e.id)?'':pickButton(e,'✓ Picked')}</li>`;
+    return `<li class="ev-item ${e.state?'ev-off':''} ${isPicked(e.id)?'picked':''}"><div class="up-info"><strong>${safe?`<a href="${escapeHtml(safe)}" target="_blank" rel="noopener">${escapeHtml(e.title)}</a>`:escapeHtml(e.title)} ${ageTagHTML(e)} ${adaptiveTagHTML(e.title)} ${stateHTML(e)}</strong><span>${escapeHtml(e.kind)}${e.source&&SOURCE_LABELS[e.source]?` • ${SOURCE_LABELS[e.source]}`:""} • ${escapeHtml(e.timeLabel||fmtRange(e))}${e.dayCount>1?` • day ${e.dayNumber} of ${e.dayCount}`:""} • ${escapeHtml(e.venue)}</span>${freshnessHTML(e)}${goLinksHTML(e)}${venueLinkHTML(e)}${joinHTML(e)}${reportHTML(e)}</div>${e.state&&!isPicked(e.id)?'':pickButton(e,'✓ Picked')}</li>`;
   }).join("");
+  const campList=campEvs.length?`<h4 class="tl-section-title">Day camps running this day</h4>
+    <p class="day-detail-note">Registered camps: you sign up for the whole date range.</p>
+    <ul class="ev-list">${rowsFor(campEvs)}</ul>`:"";
 
   // Picking re-renders the day; keep a wide timeline scrolled where it was.
   const scrolled=el.dataset.date===selectedDateStr ? el.querySelector(".tl-scroll")?.scrollLeft : 0;
@@ -507,7 +524,8 @@ function renderDayDetail(){
     ${timeline}
     <h4 class="tl-section-title" id="dayList" tabindex="-1">${label}, as a list${here?", nearest first":""}</h4>
     ${nearMeHTML()}
-    <ul class="ev-list">${listRows}</ul>`;
+    <ul class="ev-list">${rowsFor(timed)}</ul>
+    ${campList}`;
   fitTimeline();
   // There is no timeline to restore if the text size just went to 150% or more.
   const scroller=el.querySelector(".tl-scroll");
@@ -689,6 +707,7 @@ function render(){
   renderDayDetail();
   renderPlan();
   renderSourceStatus();
+  renderCamps();
   renderHolidays();
   renderSignups();
   renderFeeHelp();
@@ -738,6 +757,36 @@ function renderSignups(){
     return `<div class="prog"><h3>${escapeHtml(s.title)} ${ageTagHTML(s)}${label ? `<span class="source-tag">${escapeHtml(label)}</span>` : ''}</h3><div class="when">${escapeHtml(s.when)}</div><p>${s.body}</p>${joinHTML({title:s.title, dateStr:today})}</div>`;
   }).join('');
   section.classList.toggle('hidden', !items.length && !noticeLive);
+}
+
+/* ===== SCHOOL-BREAK CAMPS =====
+   Each camp once, with its whole date range, grouped by break. */
+function renderCamps(){
+  const el=document.getElementById("campList"); if(!el) return;
+  const today=dateStrOf(new Date());
+  const open=new Set([...el.querySelectorAll("details[open]")].map(d=>d.dataset.break));
+  const fresh=freshness({sourceId:"nvrc-camps", auto:true, dateStr:today}, SOURCE_STATUS, today);
+  const summer=unpublishedSummer(CAMPS.camps, today);
+  const breaks=campBreaks(CAMPS.camps, today);
+  const notes=[
+    `<p class="src"><span class="fresh ${fresh.warn?'fresh-warn':''}">${fresh.warn?'⚠ ':''}${escapeHtml(fresh.text)}</span></p>`,
+    CAMPS.registration ? `<p><strong>Registration dates, as NVRC puts them:</strong> “${escapeHtml(CAMPS.registration.note)}” ${extLink(CAMPS.registration.url,"NVRC registration dates")}</p>` : `<p>Registration opening dates: not read. Check with NVRC.</p>`,
+    summer ? `<p><strong>Summer ${summer}:</strong> no day camps are published in NVRC’s booking system yet.</p>` : "",
+    breaks.length ? "" : `<p>No camps for the next school break are published yet, or this page could not read them.</p>`,
+  ].join("");
+  const groups=breaks.map((b,i)=>{
+    const shown=ageFilterMatchList(b.camps);
+    const rows=shown.map(c=>{
+      const e=campEventsOn(c.dates[0], [c])[0];
+      return `<li class="ev-item"><div class="up-info"><strong>${escapeHtml(c.title)} ${ageTagHTML(c)}</strong><span>${escapeHtml(dateRange(c.dates))} • ${c.dates.length} day${c.dates.length===1?"":"s"} • ${escapeHtml(fmtRange(c))} • ${escapeHtml(c.venue)}</span>${joinHTML(e)}<a href="?day=${c.dates[0].replaceAll('-','')}">See ${escapeHtml(dateRange([c.dates[0]]))} in the calendar</a></div></li>`;
+    }).join("");
+    return `<details class="camp-break" data-break="${escapeHtml(b.name)}"${open.has(b.name)||(!el.dataset.shown&&i===0)?" open":""}><summary>${escapeHtml(b.name)}: ${escapeHtml(b.range)} (${shown.length} camp${shown.length===1?"":"s"})</summary>${b.teens?"":`<p class="src">No camps for ages 13 and up are published for this break.</p>`}<ul class="ev-list">${rows||`<li class="src">No camps match the current filters.</li>`}</ul></details>`;
+  }).join("");
+  el.innerHTML=notes+groups;
+  el.dataset.shown="1";
+}
+function ageFilterMatchList(camps){
+  return sourceMatch('nvrc') ? camps.filter(c=>ageFilterMatch({...c, adultParticipates:false})) : [];
 }
 
 /* ===== NEAR ME =====

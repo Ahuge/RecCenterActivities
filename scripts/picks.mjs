@@ -12,9 +12,11 @@ const validAges = (a) => !!a && bound(a.min) && bound(a.max);
 export function upgradePick(raw, current = []) {
   if (!raw || typeof raw.id !== 'string' || typeof raw.title !== 'string') return null;
   if (typeof raw.dateStr !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(raw.dateStr)) return null;
+  // A camp is picked whole, under its first day.
+  const first = /^\d{4}-\d{2}-\d{2}$/.test(raw.pickDate) ? raw.pickDate : raw.dateStr;
   const pick = {
     id: raw.id,
-    dateStr: raw.dateStr,
+    dateStr: first,
     title: raw.title,
     venue: text(raw.venue),
     timeLabel: text(raw.timeLabel),
@@ -28,6 +30,20 @@ export function upgradePick(raw, current = []) {
   if (validAges(known.ages)) {
     pick.ages = { min: known.ages.min, max: known.ages.max };
     pick.adultParticipates = known.adultParticipates === true;
+  }
+  if (text(known.grades)) pick.grades = known.grades;
+  // Camps and teen drop-ins carry their own price and booking link.
+  const offer = known.offer;
+  if (offer) {
+    pick.offer = {
+      price: text(offer.price) || null,
+      type: text(offer.type),
+      note: text(offer.note),
+      source: text(offer.source),
+      assistance: text(offer.assistance),
+      booking: offer.booking ? { label: text(offer.booking.label), url: text(offer.booking.url) } : null,
+      manual: [],
+    };
   }
   return pick;
 }

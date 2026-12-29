@@ -1698,20 +1698,6 @@
     },
     {
       "date": "2026-12-21",
-      "title": "Camp Delbrook: Littlest Campers (2–3 yrs)",
-      "venue": "Delbrook · Registered camp Mon–Wed Dec 28–30 · $68.94 total · Full / sold out",
-      "start": "09:15",
-      "end": "11:15",
-      "ages": {
-        "min": 24,
-        "max": 47
-      },
-      "adultParticipates": false,
-      "kind": "Registered camp",
-      "source": "nvrc"
-    },
-    {
-      "date": "2026-12-21",
       "title": "Thrive: Learning Together Through Play — Maplewood",
       "venue": "Thrive Maplewood, 399 Seymour River Place · Free · First-come",
       "start": "09:30",
@@ -1810,20 +1796,6 @@
     },
     {
       "date": "2026-12-28",
-      "title": "Camp Delbrook: Littlest Campers (2–3 yrs)",
-      "venue": "Delbrook · Registered camp Mon–Wed Dec 28–30 · $68.94 total · Full / sold out",
-      "start": "09:15",
-      "end": "11:15",
-      "ages": {
-        "min": 24,
-        "max": 47
-      },
-      "adultParticipates": false,
-      "kind": "Registered camp",
-      "source": "nvrc"
-    },
-    {
-      "date": "2026-12-28",
       "title": "Toddler & Me — Harry Jerome",
       "venue": "Harry Jerome Community Recreation Centre · Ages 1–5 · $5 · Advance registration · Listed full",
       "start": "09:30",
@@ -1866,20 +1838,6 @@
     },
     {
       "date": "2026-12-29",
-      "title": "Camp Delbrook: Littlest Campers (2–3 yrs)",
-      "venue": "Delbrook · Registered camp Mon–Wed Dec 28–30 · $68.94 total · Full / sold out",
-      "start": "09:15",
-      "end": "11:15",
-      "ages": {
-        "min": 24,
-        "max": 47
-      },
-      "adultParticipates": false,
-      "kind": "Registered camp",
-      "source": "nvrc"
-    },
-    {
-      "date": "2026-12-29",
       "title": "Play & Ask (newborn–30 mo) — Capilano at Lions Gate",
       "venue": "Lions Gate Community Recreation Centre · Newborn–30 mo · By donation · First-come",
       "start": "10:30",
@@ -1918,20 +1876,6 @@
       },
       "adultParticipates": true,
       "kind": "Gym playtime",
-      "source": "nvrc"
-    },
-    {
-      "date": "2026-12-30",
-      "title": "Camp Delbrook: Littlest Campers (2–3 yrs)",
-      "venue": "Delbrook · Registered camp Mon–Wed Dec 28–30 · $68.94 total · Full / sold out",
-      "start": "09:15",
-      "end": "11:15",
-      "ages": {
-        "min": 24,
-        "max": 47
-      },
-      "adultParticipates": false,
-      "kind": "Registered camp",
       "source": "nvrc"
     },
     {
@@ -2443,7 +2387,6 @@
     "Family Funtime — Capilano Library": "https://www.nvdpl.ca/post/december-at-the-library",
     "Enchanted Delbrook Family Holiday Event": "https://www.nvrc.ca/notices-events-blog/whats-new/nvrc-holiday-events-activities-2026",
     "Winter Storytime & Craft — Capilano Library": "https://www.nvdpl.ca/post/december-at-the-library",
-    "Camp Delbrook: Littlest Campers (2–3 yrs)": "https://campmatch.ca/camp/north-vancouver-recreation/camp-delbrook-littlest-campers-winter-break-2-3yrs-north-vancouver",
     "Thrive: Learning Together Through Play — Maplewood": "https://www.familyservices.bc.ca/find-support/thrive-family-program-calendar/",
     "Last day: Peak of Christmas & Shipyards Market": "https://www.vancouversnorthshore.com/2026-holiday-and-christmas-guide-planning-the-most-magical-time-of-the-year-with-vancouvers-north-shore/",
     "Extended Holiday Playtime — Ron Andrews": "https://www.nvrc.ca/programs-memberships/find-program/2-parent-participation-playtime-0-5yrs-ron-andrews-saturday-0",

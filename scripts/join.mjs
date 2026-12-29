@@ -66,8 +66,10 @@ function describe(offer, activity, join) {
 }
 
 // One entry per offer the activity covers (always at least one, so every
-// activity says something). activity: { title, dateStr, start }.
+// activity says something). activity: { title, dateStr, start, offer? }.
 export function joinInfo(activity, join) {
+  // Camps and teen drop-ins carry their own offer (scripts/camps.mjs).
+  if (activity.offer) return [describe(activity.offer, activity, join)];
   const ids = joinOfferIds(activity.title, join);
   return (ids.length ? ids : ['']).map((id) => describe(join.offers[id], activity, join));
 }
