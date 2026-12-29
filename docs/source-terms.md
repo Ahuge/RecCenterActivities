@@ -43,10 +43,11 @@ It does not act on terms of use or on `Content-Signal`.
 | sd44.ca | **robots.txt disallows all paths** for crawlers it does not name | StrongStart page fetched daily |
 | nvrc.ca (and, unconfirmed, nvrc.perfectmind.com) | Terms limit use of material to personal, non-commercial use (reuse limit; automation is not mentioned) | Main source of times, fetched daily and republished |
 | westvanlibrary.ca | Answers automated requests with HTTP 403 (bot challenge); robots.txt allows the home page | Fetched daily, always blocked |
-| parkgatesociety.ca | `Crawl-delay: 10`, which the scraper honours | Two pages fetched daily, 10 seconds apart |
+| parkgatesociety.ca | `Crawl-delay: 10`, which the scraper honours | Four pages fetched daily, 10 seconds apart |
+| silverharbourcentre.com | `Crawl-delay: 10`, which the scraper honours | One page fetched daily |
 
 The daily run also reads price and booking details (`data/join.json`) from
-pages on nvrc.ca, sd44.ca, familyservices.bc.ca, parkgatesociety.ca,
+pages on nvrc.ca, nvrc.perfectmind.com, sd44.ca, familyservices.bc.ca, parkgatesociety.ca,
 nsnh.bc.ca, capservices.ca, nvcl.ca and nvdpl.ca. Pages it already fetched for
 times are reused; the others are extra requests, spaced by each host's
 `Crawl-delay` like the rest.
@@ -65,15 +66,17 @@ times are reused; the others are extra requests, spaced by each host's
   information is accurate or current).
 - robots.txt: `User-agent: *` disallows admin, search, user and Drupal system
   paths. The program and drop-in schedule pages used here are not disallowed.
-- Scraper: fetches the program, drop-in schedule and accessibility pages daily;
-  no crawl delay is asked.
+- Scraper: fetches the program, drop-in schedule, accessibility, fees and
+  holiday event pages daily, and the page of each program on the Parkgate
+  seniors schedule; no crawl delay is asked.
 
 ### nvrc.perfectmind.com
 
 - NVRC's booking system. No terms link found on the class page or the landing
   page. Whether NVRC's terms or the software vendor's apply is not confirmed.
 - robots.txt: none (HTTP 404).
-- Scraper: fetches the wired class pages daily, at most 4 at a time.
+- Scraper: fetches the wired class pages and one course page daily, at most 4
+  at a time.
 
 ### swimscout.ca
 
@@ -108,7 +111,7 @@ times are reused; the others are extra requests, spaced by each host's
 - No website terms found; only a
   [privacy policy](https://www.familyservices.bc.ca/privacy-policy/).
 - robots.txt: disallows one plugin file; the calendar is allowed.
-- Scraper: fetches the calendar daily.
+- Scraper: fetches the calendar and family programs pages daily.
 
 ### parkgatesociety.ca
 
@@ -116,8 +119,8 @@ times are reused; the others are extra requests, spaced by each host's
   [privacy policy](https://parkgatesociety.ca/privacy-policy/).
 - robots.txt: `User-agent: *`, `Crawl-delay: 10`, disallows `/_mm/`, `/_notes/`,
   `/_baks/`, `/MMWIP/`. The pages used here are allowed.
-- Scraper: fetches the program page and guide PDF daily, one at a time and 10
-  seconds apart.
+- Scraper: fetches the Mother Goose, family drop-in and seniors social pages and
+  the guide PDF daily, one at a time and 10 seconds apart.
 
 ### nvdpl.ca
 
@@ -126,7 +129,8 @@ times are reused; the others are extra requests, spaced by each host's
   documents themselves were not read).
 - robots.txt: `Content-Signal: search=yes, ai-input=yes`, `Allow: /`,
   disallows `*?lightbox=`.
-- Scraper: fetches the December post and the RSS feed daily.
+- Scraper: fetches the December post, the RSS feed and the kids services page
+  daily.
 
 ### nvcl.ca
 
@@ -135,7 +139,8 @@ times are reused; the others are extra requests, spaced by each host's
   out.
 - robots.txt: Drupal defaults (admin, search, user and system paths). `/events/`
   is allowed.
-- Scraper: fetches the storytime and accessibility pages daily.
+- Scraper: fetches two storytime pages and the accessibility page daily. One
+  storytime address (`/events/baby-storytime-305`) redirects to `/calendar`.
 
 ### westvanlibrary.ca
 
@@ -150,7 +155,8 @@ times are reused; the others are extra requests, spaced by each host's
 - No website terms found.
 - robots.txt: disallows WordPress admin, shop logs and add-to-cart links. The
   pages and PDF used here are allowed.
-- Scraper: fetches the family-programs page and flyer PDF daily.
+- Scraper: fetches the family-programs page, seniors page, flyer PDF and Easter
+  breakfast page daily.
 
 ### capservices.ca
 
@@ -160,8 +166,8 @@ times are reused; the others are extra requests, spaced by each host's
 - robots.txt: `User-agent: *`, nothing disallowed.
 - The daily run has been redirected to google.com (see the README), which the
   scraper records as blocked. This check was not redirected.
-- Scraper: fetches the family page daily; a redirect to google.com is recorded
-  as blocked and not followed.
+- Scraper: fetches the family page, seniors page and seniors iCal feed daily; a
+  redirect to google.com is recorded as blocked and not followed.
 
 ### unitedstrangerscoffee.com
 
@@ -170,6 +176,32 @@ times are reused; the others are extra requests, spaced by each host's
   other crawlers; it disallows `/config`, `/search`, `/account`, `/api/` and
   some query strings. The events page is allowed.
 - Scraper: fetches the events page daily.
+
+### silverharbourcentre.com
+
+- No website terms found; `/privacy-policy` and `/terms` returned HTTP 404.
+  The footer shows "© 2020 Silver Harbour Centre".
+- robots.txt: `User-agent: *`, nothing disallowed, `Crawl-delay: 10`, which the
+  scraper honours.
+- Scraper: fetches the programs page daily to notice a new newsletter. Program
+  times are typed in by hand from the newsletter PDF.
+
+## Seniors' programs: what was found
+
+Checked December 29, 2026, for programs for older adults in North Vancouver
+(West Vancouver is noted, but its rec centres are not covered yet).
+
+| Centre or program | What it publishes | On the page |
+| --- | --- | --- |
+| Silver Harbour Seniors' Activity Centre | Monthly newsletter PDF with a timetable, dates and fees; two-column layout | Yes, entered by hand (no PDF reader here). Programs page watched |
+| Parkgate Society seniors | Dated drop-ins on NVRC's drop-in calendar; ages and fees on each program page | Yes, parsed daily. Its social web page is also watched |
+| Capilano Community Services seniors | Events calendar with an iCal feed; "55 and up" on its page | Yes, parsed daily |
+| North Shore Neighbourhood House seniors (NSNH and John Braithwaite) | Seasonal brochure PDF | No: PDF, not entered yet. Page watched |
+| NVRC's own programs | Table Games and Tea Dance at Delbrook publish 19+, not 55+ | No: not seniors' programs. No 55+ schedule of NVRC's own was found |
+| West Vancouver Seniors' Activity Centre | Timetable and magazine PDFs on westvancouver.ca | No: area not covered yet, and the site's pages return HTTP 403 (Cloudflare block). Terms not read. Not fetched |
+
+No Mount Seymour, Lynn Valley or Deep Cove seniors' centre schedule turned up in
+a web search, which does not show that none exists.
 
 ## Linked to but not fetched
 

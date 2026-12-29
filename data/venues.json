@@ -72,6 +72,10 @@
     "westvan-sofi": {
       "title": "West Vancouver Memorial Library's 2022 financial information filing (Province of BC)",
       "url": "https://www2.gov.bc.ca/assets/gov/residents/sports-and-recreation/arts-culture/public-libraries/public-library-sofi-files/sofi-2022/sofi_-_west_vancouver_-_2022_-_final.pdf"
+    },
+    "silver-harbour-newsletter": {
+      "title": "Silver Harbour January 2027 newsletter",
+      "url": "https://silverharbourcentre.com/january-2027-newsletter/"
     }
   },
   "general": {
@@ -861,6 +865,40 @@
       "programs": [],
       "location": null,
       "locationNote": "This covers two separate places, so there is no single address."
+    },
+    {
+      "id": "silver-harbour",
+      "name": "Silver Harbour Centre",
+      "area": "north-vancouver",
+      "provider": "seniors",
+      "match": [
+        "Silver Harbour"
+      ],
+      "access": [],
+      "changeRooms": [],
+      "other": [],
+      "programs": [],
+      "location": {
+        "address": "2325 St Georges Ave, North Vancouver, BC",
+        "lat": 49.3309419,
+        "lon": -123.0704593,
+        "source": "silver-harbour-newsletter"
+      }
+    },
+    {
+      "id": "seniors-offsite",
+      "name": "Seniors’ outings and other places",
+      "area": "north-vancouver",
+      "provider": "seniors",
+      "match": [
+        "Various Coffee Shops"
+      ],
+      "access": [],
+      "changeRooms": [],
+      "other": [],
+      "programs": [],
+      "location": null,
+      "locationNote": "These are outings or places that change. See the activity’s own listing."
     }
   ],
   "coordinates": {

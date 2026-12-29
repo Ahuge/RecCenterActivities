@@ -7,9 +7,10 @@ import nvrc from './nvrc.mjs';
 import other from './other.mjs';
 import parkgate from './parkgate.mjs';
 import sd44 from './sd44.mjs';
+import seniors from './seniors.mjs';
 import thrive from './thrive.mjs';
 
-export const PROVIDERS = [nvrc, sd44, thrive, parkgate, libraries, nsnh, capilano, other];
+export const PROVIDERS = [nvrc, sd44, thrive, parkgate, libraries, nsnh, capilano, seniors, other];
 
 // What the page needs to know about each provider (those with a filter chip).
 export function providerFilters(providers) {

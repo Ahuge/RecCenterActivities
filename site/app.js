@@ -78,7 +78,7 @@ function ageHint(){
   const who = activeAge==="any" ? "every age" : activeAge==="adult" ? "adults and seniors going on their own" : `ages ${AGE_GROUPS[activeAge].label}`;
   return `Showing activities for <strong>${who}</strong>${withAdultOnly ? " where an adult takes part with the child" : ""}. Activities with no published age are tagged “Age not listed” and are not ruled out by age.`;
 }
-let activeSource = "all"; // "all" | "nvrc" | "sd44" | "thrive" | "parkgate" | "libraries" | "nsnh" | "capilano"
+let activeSource = "all"; // "all" or a key of SOURCE_LABELS
 /*__AREAS__*/
 /* Providers (scripts/providers/) and areas (data/site.json), injected by the build. */
 const PROVIDERS = /*__PROVIDERS__*/[];

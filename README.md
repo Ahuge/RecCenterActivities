@@ -138,6 +138,8 @@ says "Age not listed"). Take ages from the source; never guess them.
 - `scripts/lib/utils.mjs` — the scraper's fetcher: per-host limits and crawl
   delays, retries, `Retry-After`, and block detection.
 - `scripts/lib/robots.mjs` — pure `robots.txt` parsing.
+- `scripts/seniors.mjs` — pure parsers for the seniors' sources (NVRC drop-in
+  calendar, program pages, iCal feed) and the reconciling of their dated sessions.
 - `scripts/parsers.mjs` — pure, I/O-free parsers and helpers (importable by
   the tests without network or filesystem side effects).
 - `scripts/calendar.mjs` — the page's calendar logic (session end dates,
@@ -244,8 +246,8 @@ are in [`docs/source-terms.md`](docs/source-terms.md). The page says it is not
 affiliated with any of them. The page covers NVRC Parent
 Participation Playtime and Karen Magnussen and Harry Jerome swims, SD44 StrongStart, Thrive,
 Parkgate Society, NVDPL / NVCL / West Vancouver library programs, North Shore
-Neighbourhood House, Capilano Community Services, and United Strangers
-(currently paused).
+Neighbourhood House, Capilano Community Services, United Strangers
+(currently paused), and seniors' programs (Silver Harbour, Parkgate, Capilano).
 
 Known fetch limits (recorded, not silently skipped):
 
@@ -307,6 +309,16 @@ data. Dates are computed in America/Vancouver (the scraper runs on UTC
 runners), PDFs are hashed from their raw bytes, and event fields are
 HTML-escaped at render with `javascript:` URLs rejected, so a malicious pick
 file cannot inject markup.
+
+## Seniors' programs
+
+Parkgate seniors and Capilano seniors are parsed daily into dated
+`specialEvents` (`"source": "seniors"`); past dates are pruned and exercise
+classes are left out. Silver Harbour is typed in by hand as `sh-*` rules in
+`data/standing-rules.json` from its newsletter. When a new newsletter is posted
+the scrape reports that its programs page changed: update those rules and
+`handVerified` in `data/sources.json`. What was found at each centre is in
+[`docs/source-terms.md`](docs/source-terms.md).
 
 ## Adding a new NVRC session
 

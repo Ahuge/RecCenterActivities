@@ -121,3 +121,17 @@ test('the area filter travels in links like the other filters', () => {
   // No or unknown area: left to the visitor's remembered choice.
   assert.ok(!('area' in filtersFromQuery('?area=mars', [], [], keys)));
 });
+
+test('a seniors feed naming an unlisted place still publishes, filed under other places', async () => {
+  const ics = 'BEGIN:VCALENDAR\nBEGIN:VEVENT\nDTSTART:20270105T100000\nDTEND:20270105T110000\nSUMMARY:Walking group\nLOCATION:Somewhere new\nURL:https://example.org/w\nEND:VEVENT\nEND:VCALENDAR';
+  const page = read('sources').pages.find((p) => p.id === 'capilano-seniors');
+  const e = env({
+    sources: { nvrc: [], pages: [page] },
+    fetch: async (url) => ({ text: url === page.url ? '<p>programs for seniors aged 55 and up</p>' : ics, buffer: Buffer.from(''), contentType: 'text/html' }),
+  });
+  const { checks } = await runProviders(PROVIDERS, e);
+  assert.equal(checks[0].parserError, undefined);
+  const added = e.events.specialEvents.find((ev) => ev.title === 'Walking group — Capilano seniors');
+  assert.deepEqual(added.venueIds, ['seniors-offsite']);
+  assert.deepEqual(areasFor(added, venues), ['north-vancouver']);
+});

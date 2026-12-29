@@ -1,5 +1,5 @@
 {
-  "notes": "Source registry for the daily scraper. NVRC entries are checked structurally (session dates on the PerfectMind class page, or the ScoutMySpot listing for Harry Jerome Toddler & Me, whose course changes every week). perfectMindClassIds is a list because a class gets a new ID each term (Lynn Creek Sunday 12:15 has a fall ID and a winter ID); the scraper merges the dates from all of them. Thrive, NSNH, Capilano, NVCL and Harry Jerome public swims are parsed structurally too (dated events merged into events.json, rule exceptions into rule-exceptions.json). Every other source is fetched, hashed, and keyword-scanned so a change is flagged even when its layout cannot be parsed yet. Exclusions that must never be added: NSNH ballet/yoga, Capilano Move With Me, and United Strangers while paused. Known fetch blocks: Capilano redirects non-browser requests to google.com (the scraper records it as blocked and keeps the last verified dates); NVDPL's December post is a JS-rendered Wix page whose text shifts on every fetch, so its hash is skipped (skipHash) and only its RSS feed is watched for a new post; West Vancouver library returns 403.",
+  "notes": "Source registry for the daily scraper. NVRC entries are checked structurally (session dates on the PerfectMind class page, or the ScoutMySpot listing for Harry Jerome Toddler & Me, whose course changes every week). perfectMindClassIds is a list because a class gets a new ID each term (Lynn Creek Sunday 12:15 has a fall ID and a winter ID); the scraper merges the dates from all of them. Thrive, NSNH, Capilano, NVCL and Harry Jerome public swims are parsed structurally too (dated events merged into events.json, rule exceptions into rule-exceptions.json). Every other source is fetched, hashed, and keyword-scanned so a change is flagged even when its layout cannot be parsed yet. Exclusions that must never be added: NSNH ballet/yoga, Capilano Move With Me, and United Strangers while paused. Known fetch blocks: Capilano redirects non-browser requests to google.com (the scraper records it as blocked and keeps the last verified dates); NVDPL's December post is a JS-rendered Wix page whose text shifts on every fetch, so its hash is skipped (skipHash) and only its RSS feed is watched for a new post; West Vancouver library returns 403. Seniors' (55+) sources: Parkgate seniors drop-ins (NVRC drop-in calendar, ages and fees from each program page) and Capilano seniors (iCal feed) are parsed by scripts/seniors.mjs; Silver Harbour is entered by hand from its monthly newsletter PDF into standing-rules.json and its programs page is watched; NSNH seniors and Parkgate's social page are watched only.",
   "nvrc": [
     {
       "centre": "Lynn Creek",
@@ -314,6 +314,55 @@
       "name": "United Strangers events (paused)",
       "url": "https://www.unitedstrangerscoffee.com/events-happenings",
       "provider": "other"
+    },
+    {
+      "id": "parkgate-seniors",
+      "keywords": [],
+      "name": "Parkgate seniors drop-ins (NVRC drop-in calendar)",
+      "parser": "parkgate-seniors",
+      "skipHash": true,
+      "url": "https://www.nvrc.ca/drop-in-schedules?activity=1704&location=All&service=All",
+      "provider": "seniors"
+    },
+    {
+      "id": "capilano-seniors",
+      "keywords": [
+        "seniors aged",
+        "Senior Social"
+      ],
+      "name": "Capilano Community Services seniors programs",
+      "parser": "capilano-seniors",
+      "url": "https://www.capservices.ca/programs-services/seniors/",
+      "provider": "seniors"
+    },
+    {
+      "handVerified": "2026-12-29",
+      "id": "silver-harbour",
+      "keywords": [
+        "Newsletter",
+        "Program Schedule"
+      ],
+      "name": "Silver Harbour Seniors’ Activity Centre",
+      "url": "https://silverharbourcentre.com/programs-services/",
+      "provider": "seniors"
+    },
+    {
+      "id": "nsnh-seniors",
+      "keywords": [
+        "Brochure"
+      ],
+      "name": "North Shore Neighbourhood House seniors programs",
+      "url": "https://www.nsnh.bc.ca/seniors/",
+      "provider": "seniors"
+    },
+    {
+      "id": "parkgate-seniors-page",
+      "keywords": [
+        "Drop-In"
+      ],
+      "name": "Parkgate Society seniors social page",
+      "url": "https://parkgatesociety.ca/seniors/social/",
+      "provider": "seniors"
     },
     {
       "id": "nvrc-accessibility",

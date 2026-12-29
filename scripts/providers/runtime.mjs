@@ -9,8 +9,10 @@
 //   ctx.upsertActivity(ev) add or update a dated activity (events.json
 //                          specialEvents); it must be at a known venue
 //   ctx.removeActivities(predicate)    only this provider's activities
+//   ctx.activities(), ctx.replaceActivities(list)   the same, as a whole
 //   ctx.rule(id), ctx.exception(id), ctx.setException(id, value)
 //                          this provider's standing rules
+//   ctx.hasVenue(ev)       whether an activity's venue is known
 //   ctx.change(message)    a line for the run log
 // ctx.events and ctx.classPage serve NVRC's weekly sessions and pool swims.
 import { createHash } from 'node:crypto';
@@ -65,7 +67,12 @@ function contextFor(provider, env, shared) {
     if (rule?.source !== provider.id) throw new Error(`rule ${id} does not belong to ${provider.id}`);
     return rule;
   };
+  const hasVenue = (ev) => !!venueFor(ev, env.venues);
+  const requireVenue = (ev) => {
+    if (!hasVenue(ev)) throw new Error(`no venue in data/venues.json for "${ev.title}" at ${JSON.stringify(ev.venue)}`);
+  };
   const ctx = {
+    hasVenue,
     sources: env.sources,
     events,
     today: env.today,
@@ -80,7 +87,7 @@ function contextFor(provider, env, shared) {
     // Dedup by title and date. Returns true when it added or changed something.
     upsertActivity(activity) {
       const ev = { ...activity, source: provider.id };
-      if (!venueFor(ev, env.venues)) throw new Error(`no venue in data/venues.json for "${ev.title}" at ${JSON.stringify(ev.venue)}`);
+      requireVenue(ev);
       const i = events.specialEvents.findIndex((e) => e.source === provider.id && e.title === ev.title && e.date === ev.date);
       if (i < 0) { events.specialEvents.push(ev); return true; }
       const next = { ...events.specialEvents[i], ...ev };
@@ -90,6 +97,14 @@ function contextFor(provider, env, shared) {
     },
     removeActivities(predicate) {
       events.specialEvents = events.specialEvents.filter((e) => e.source !== provider.id || !predicate(e));
+    },
+    activities: () => events.specialEvents.filter((e) => e.source === provider.id),
+    // Swap in a whole new list of this provider's activities. Nothing changes
+    // if any of them has no known venue.
+    replaceActivities(list) {
+      const next = list.map((activity) => ({ ...activity, source: provider.id }));
+      for (const ev of next) requireVenue(ev);
+      events.specialEvents = [...events.specialEvents.filter((e) => e.source !== provider.id), ...next];
     },
     checkPages: (parsers = {}) => Promise.all(
       (env.sources.pages ?? []).filter((p) => p.provider === provider.id).map((p) => checkPage(p, parsers, ctx)),
