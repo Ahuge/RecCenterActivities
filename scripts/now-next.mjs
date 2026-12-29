@@ -22,14 +22,15 @@ function toMinutes(hhmm) {
    visitor's choice) at `minutes` past midnight:
      now        started and not yet ended (an event is over at its end time)
      next       starts later today, earliest first
-     checkTimes has a timeLabel or lacks a start or end, so start/end cannot
+     checkTimes is marked unclearTimes (its rule publishes its own time text)
+                or lacks a start or end, so start/end cannot
                 say whether it is running (several sittings, or hours that
                 differ by centre); the page should show these as published
    Finished events are dropped. Empty now and next means nothing timed is left. */
 export function nowAndNext(events, minutes) {
   const now = [], next = [], checkTimes = [];
   for (const e of events) {
-    if (e.timeLabel || !e.start || !e.end) checkTimes.push(e);
+    if (e.unclearTimes || !e.start || !e.end) checkTimes.push(e);
     else if (toMinutes(e.start) > minutes) next.push(e);
     else if (toMinutes(e.end) > minutes) now.push(e);
   }

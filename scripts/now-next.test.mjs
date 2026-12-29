@@ -1,7 +1,9 @@
 // Run: node --test scripts/now-next.test.mjs  (or: npm test)
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { getEventsForDate } from './calendar.mjs';
 import { nowAndNext, vancouverClock } from './now-next.mjs';
+import { ruleApplies } from './rules.mjs';
 
 const events = [
   { title: 'late', start: '15:00', end: '17:00' },
@@ -39,11 +41,29 @@ test('nothing left today, and a day with no events', () => {
 
 test('events whose start and end do not tell the whole story are never "on now"', () => {
   const unclear = [
-    { title: 'two sittings', start: '10:15', end: '11:45', timeLabel: '10:15–10:45 AM & 11:15–11:45 AM' },
+    { title: 'two sittings', start: '10:15', end: '11:45', unclearTimes: true },
     { title: 'no end', start: '10:00' },
     { title: 'no times' },
   ];
   assert.deepEqual(nowAndNext(unclear, 11 * 60), { now: [], next: [], checkTimes: unclear });
+});
+
+// The page's registerEvent fills in a timeLabel on every timed event, so that
+// field alone must not decide where an event goes.
+test('events from getEventsForDate, registered as the page does, are split by time', () => {
+  const rule = { daysOfWeek: [1], start: '09:00', end: '11:30' };
+  const ctx = {
+    sessions: [{ day: 1, centre: 'A', label: 'Playtime', start: '09:00', end: '11:00' }],
+    swimSessions: [], specialEvents: [], specialUrls: {}, gymUrls: {}, ruleExceptions: {}, ruleApplies,
+    standingRules: [
+      { ...rule, id: 'plain', title: 'plain rule' },
+      { ...rule, id: 'labelled', title: 'labelled rule', timeLabel: 'Morning · see centres' },
+    ],
+    register: (e) => ({ ...e, timeLabel: e.timeLabel || `${e.start} – ${e.end}` }),
+  };
+  const r = nowAndNext(getEventsForDate(new Date(2026, 11, 7), ctx), 10 * 60);
+  assert.deepEqual(r.now.map((e) => e.title), ['A — Playtime', 'plain rule']);
+  assert.deepEqual(r.checkTimes.map((e) => e.title), ['labelled rule']);
 });
 
 // Dates where old and new time zone data agree: British Columbia's move to
