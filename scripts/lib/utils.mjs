@@ -1,56 +1,140 @@
 // Generic helpers shared by the scraper and its tests. No project data
 // lives here, and nothing in this module touches the filesystem —
-// fetchText is the only function that does I/O, over the network.
+// createFetcher is the only thing that does I/O, over the network.
+import { isDisallowed, parseRobots } from './robots.mjs';
+
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-// Run fn over items with at most `limit` in flight; results come back in
-// input order. A failed job rejects the whole run.
-export async function mapWithConcurrency(items, limit, fn) {
-  const results = new Array(items.length);
-  let next = 0;
-  async function worker() {
-    while (next < items.length) {
-      const i = next++;
-      results[i] = await fn(items[i], i);
-    }
-  }
-  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, () => worker()));
-  return results;
+// Names the site and links to its repo, so a host can find out who is asking.
+export const AGENT_TOKEN = 'ParentParticipationGymTimes';
+export const USER_AGENT = `${AGENT_TOKEN}/1.0 (+https://github.com/Ahuge/RecCenterActivities)`;
+
+const MAX_PER_HOST = 4;
+const MAX_REDIRECTS = 10;
+// A host asking us to wait longer than this gets no more requests this run.
+const MAX_RETRY_AFTER_MS = 60_000;
+
+// An error that another attempt would only repeat.
+const final = (message) => Object.assign(new Error(message), { final: true });
+
+// Retry-After is either whole seconds or an HTTP date.
+function retryAfterMs(value, now) {
+  if (!value) return 0;
+  const ms = /^\d+$/.test(value.trim()) ? Number(value) * 1000 : Date.parse(value) - now;
+  // An unreadable date gives NaN, which `||` turns into no wait.
+  return Math.max(ms || 0, 0);
 }
 
-// Fetch a URL as text (or raw bytes for PDFs), retrying network/timeout
-// errors and HTTP 429/5xx with 1s/2s backoff. 403/404 and other client
-// errors are final, and a redirect onto google.com is a bot block, not a
-// success — Capilano does this, so it is reported as blocked and the last
-// verified dates are kept.
-export async function fetchText(url, timeoutMs = 20000, retries = 2) {
-  let lastErr;
-  for (let attempt = 0; attempt <= retries; attempt++) {
+// One fetcher per run: it remembers each host's robots.txt, crawl delay and
+// Retry-After, so every caller of the same host is spaced together while
+// other hosts carry on in parallel.
+//
+// fetchText(url) returns text and raw bytes (for PDFs), retrying network and
+// timeout errors and HTTP 429/5xx with 1s/2s backoff, or after Retry-After
+// when a 429/503 asks for longer. 403/404 and other client errors are final,
+// and a redirect onto google.com is a bot block, not a success — Capilano
+// does this, so it is reported as blocked and the last verified dates are
+// kept. A robots.txt Disallow is logged, not obeyed (docs/source-terms.md).
+export function createFetcher({ fetch: request = globalThis.fetch, sleep: wait = sleep, now = Date.now, log = console.log } = {}) {
+  const hosts = new Map();
+  const robotsByOrigin = new Map();
+  const reported = new Set();
+
+  function hostState(name) {
+    if (!hosts.has(name)) hosts.set(name, { active: 0, queue: [], delayMs: 0, lastEnd: -Infinity, notBefore: 0 });
+    return hosts.get(name);
+  }
+
+  // One request, once the host is ready for it. A host with a crawl delay
+  // gets one request at a time, the delay counted from the end of the last.
+  async function send(url, timeoutMs) {
+    const host = hostState(url.host);
+    while (host.active >= (host.delayMs ? 1 : MAX_PER_HOST)) await new Promise((r) => host.queue.push(r));
+    host.active++;
     try {
-      const res = await fetch(url, {
-        signal: AbortSignal.timeout(timeoutMs),
-        headers: { 'user-agent': 'parent-participation-gym-times daily scraper (personal family calendar; +https://github.com/Ahuge/parent-participation-gym-times)', accept: 'text/html,application/pdf,*/*' },
-      });
-      // 429 and 5xx are worth one more try; 403/404 and other client errors
-      // are final (a retry would only repeat the block).
-      if (res.status === 429 || res.status >= 500) {
-        lastErr = new Error(`HTTP ${res.status}`);
-        if (attempt < retries) { await sleep(1000 * (attempt + 1)); continue; }
-        throw lastErr;
+      for (;;) {
+        const asked = host.notBefore - now();
+        if (asked > MAX_RETRY_AFTER_MS) throw final(`not fetched: ${url.host} sent Retry-After ${Math.ceil(asked / 1000)}s`);
+        const ms = Math.max(asked, host.lastEnd + host.delayMs - now());
+        if (ms <= 0) break;
+        await wait(ms);
       }
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const finalUrl = res.url;
-      if (/google\.com/.test(new URL(finalUrl).hostname)) throw new Error(`blocked: redirected to ${finalUrl}`);
-      const contentType = res.headers.get('content-type') ?? '';
-      const buffer = Buffer.from(await res.arrayBuffer());
-      // PDFs are binary: keep the raw bytes for hashing instead of a lossy
-      // UTF-8 decode. HTML/XML/text decode as UTF-8.
-      return { status: res.status, text: contentType.includes('pdf') ? '' : buffer.toString('utf8'), buffer, contentType };
-    } catch (err) {
-      if (err.message.startsWith('blocked:') || /^HTTP [34]/.test(err.message)) throw err;
-      lastErr = err;
-      if (attempt < retries) { await sleep(1000 * (attempt + 1)); continue; }
-      throw lastErr;
+      try {
+        const res = await request(url.href, {
+          redirect: 'manual',
+          signal: AbortSignal.timeout(timeoutMs),
+          headers: { 'user-agent': USER_AGENT, accept: 'text/html,application/pdf,*/*' },
+        });
+        if (res.status === 429 || res.status === 503) {
+          host.notBefore = Math.max(host.notBefore, now() + retryAfterMs(res.headers.get('retry-after'), now()));
+        }
+        return { res, buffer: Buffer.from(await res.arrayBuffer()) };
+      } finally {
+        host.lastEnd = now();
+      }
+    } finally {
+      host.active--;
+      host.queue.shift()?.();
     }
   }
+
+  // One attempt: follows redirects by hand, so each hop is spaced too.
+  async function follow(start, timeoutMs, readRobots) {
+    let url = new URL(start);
+    for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
+      if (readRobots) await checkRobots(url);
+      const { res, buffer } = await send(url, timeoutMs);
+      const location = res.headers.get('location');
+      if (res.status >= 300 && res.status < 400 && location) {
+        url = new URL(location, url);
+        if (/google\.com/.test(url.hostname)) throw final(`blocked: redirected to ${url.href}`);
+        continue;
+      }
+      if (res.status === 429 || res.status >= 500) throw new Error(`HTTP ${res.status}`);
+      if (!res.ok) throw final(`HTTP ${res.status}`);
+      return { status: res.status, buffer, contentType: res.headers.get('content-type') ?? '' };
+    }
+    throw final('too many redirects');
+  }
+
+  async function withRetries(url, timeoutMs, retries, readRobots) {
+    for (let attempt = 0; ; attempt++) {
+      try {
+        return await follow(url, timeoutMs, readRobots);
+      } catch (err) {
+        if (err.final || attempt >= retries) throw err;
+        await wait(1000 * (attempt + 1));
+      }
+    }
+  }
+
+  async function loadRobots({ origin, host }) {
+    try {
+      const { buffer } = await withRetries(`${origin}/robots.txt`, 20000, 2, false);
+      const robots = parseRobots(buffer.toString('utf8'), AGENT_TOKEN);
+      hostState(host).delayMs = robots.crawlDelay * 1000;
+      if (robots.crawlDelay) log(`robots.txt: ${host} asks for Crawl-delay ${robots.crawlDelay}s; spacing requests`);
+      return robots;
+    } catch (err) {
+      // 404 means the host has no rules.
+      if (err.message !== 'HTTP 404') log(`robots.txt: ${host} unreadable (${err.message}); no crawl delay known`);
+      return { crawlDelay: 0, rules: [] };
+    }
+  }
+
+  async function checkRobots(url) {
+    if (!robotsByOrigin.has(url.origin)) robotsByOrigin.set(url.origin, loadRobots(url));
+    const robots = await robotsByOrigin.get(url.origin);
+    if (!reported.has(url.host) && isDisallowed(robots, url.pathname + url.search)) {
+      reported.add(url.host);
+      log(`robots.txt: ${url.host} disallows ${url.pathname}; known, accepted restriction, fetching anyway (docs/source-terms.md)`);
+    }
+  }
+
+  return async function fetchText(url, timeoutMs = 20000, retries = 2) {
+    const { status, buffer, contentType } = await withRetries(url, timeoutMs, retries, true);
+    // PDFs are binary: keep the raw bytes for hashing instead of a lossy
+    // UTF-8 decode. HTML/XML/text decode as UTF-8.
+    return { status, text: contentType.includes('pdf') ? '' : buffer.toString('utf8'), buffer, contentType };
+  };
 }

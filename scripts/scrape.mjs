@@ -26,10 +26,11 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { iso, stripHtml, parsePerfectMindRows, parseThrive, parseCapilano, parseNsnh, parseNvcl, parseHarryJeromeSwims, to24, nextMonthName, vancouverDateString } from './parsers.mjs';
-import { fetchText, mapWithConcurrency } from './lib/utils.mjs';
+import { createFetcher } from './lib/utils.mjs';
 import { ruleApplies } from './rules.mjs';
 import { readJsonOrDefault } from './read-json.mjs';
 
+const fetchText = createFetcher();
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const eventsPath = join(root, 'data', 'events.json');
 const exceptionsPath = join(root, 'data', 'rule-exceptions.json');
@@ -87,7 +88,7 @@ function removeSpecial(predicate, why) {
 
 // ---- NVRC: reconcile weekly session dates ---------------------------------
 // Each wired session is independent (its own session object), so they run
-// concurrently with a limit of 4; results merge back in registry order.
+// concurrently; the fetcher limits and spaces the requests per host.
 async function checkNvrc(wired) {
   const label = `NVRC ${wired.centre} (day ${wired.day}, ${wired.start})`;
   const check = { id: `nvrc-${wired.centre}-${wired.day}-${wired.start}`, name: label, kind: wired.scoutUrl ? 'scout' : 'perfectmind' };
@@ -327,7 +328,7 @@ const parsers = {
 };
 
 // ---- Every other source: fetch, hash, keyword-scan, then parse -------------
-// Same concurrency as NVRC. Parsers only mutate their own rule ids or the
+// Runs alongside the NVRC sessions. Parsers only mutate their own rule ids or the
 // Capilano special events, and each mutation runs synchronously between
 // awaits, so concurrent pages cannot interleave mid-write.
 async function checkPage(page) {
@@ -372,10 +373,9 @@ async function checkPage(page) {
 // checkers but runs nothing — only main() fetches sources and writes files,
 // so a test can import it without triggering a scrape.
 async function main() {
-  const nvrcResults = await mapWithConcurrency(sources.nvrc, 4, checkNvrc);
-  sourceChecks.push(...nvrcResults);
-  const pageResults = await mapWithConcurrency(sources.pages, 4, checkPage);
-  sourceChecks.push(...pageResults);
+  const startedAt = Date.now();
+  // All at once: a host that asks for a delay must not hold up the others.
+  sourceChecks.push(...(await Promise.all([...sources.nvrc.map(checkNvrc), ...sources.pages.map(checkPage)])));
   // Only rewrite data files whose content actually changed, and only then
   // move the `updated` stamp forward — a quiet day produces no git diff.
   events.specialEvents.sort((a, b) => a.date.localeCompare(b.date) || a.start.localeCompare(b.start));
@@ -404,7 +404,7 @@ async function main() {
   // page can show today's check without a commit on a quiet day.
   writeJson(join(root, 'data', 'last-checked.json'), { date: todayStr });
 
-  console.log(`Scrape ${todayStr}: ${changes.length} change(s), ${sourceChecks.filter((c) => c.status === 'ok').length}/${sourceChecks.length} sources ok`);
+  console.log(`Scrape ${todayStr}: ${changes.length} change(s), ${sourceChecks.filter((c) => c.status === 'ok').length}/${sourceChecks.length} sources ok in ${((Date.now() - startedAt) / 1000).toFixed(1)}s`);
   for (const c of changes) console.log(' -', c);
   for (const c of sourceChecks.filter((c) => c.status !== 'ok')) console.log(' !', c.id, c.error);
 }
