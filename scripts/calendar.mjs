@@ -36,7 +36,7 @@ export function getEventsForDate(date, ctx) {
     ctx.sessions.filter((s) => s.day === dow).forEach((s) => {
       const effEnd = sessionEndOn(s, ds);
       if (!effEnd) return;
-      out.push({ dateStr: ds, title: `${s.centre} — ${s.label}`, venue: s.full, start: s.start, end: effEnd, kids: s.kids, kind: 'Gym playtime', source: 'nvrc', url: gymUrl(ctx, s) });
+      out.push({ dateStr: ds, title: `${s.centre} — ${s.label}`, venue: s.full, start: s.start, end: effEnd, ages: s.ages, adultParticipates: s.adultParticipates, kind: 'Gym playtime', source: 'nvrc', url: gymUrl(ctx, s) });
     });
   }
   // Pool swims. A swim session is either weekly (day) or dated (dates).
@@ -50,7 +50,7 @@ export function getEventsForDate(date, ctx) {
     }).forEach((s) => {
       const centre = s.centre || 'Karen Magnussen';
       const full = s.full || 'Karen Magnussen Community Recreation Centre';
-      out.push({ dateStr: ds, title: `${centre} Pool — ${s.label}`, venue: `${full} · Pool${s.note ? ` · ${s.note}` : ''}`, start: s.start, end: s.end, kids: s.kids, kind: 'Pool swim', source: 'nvrc', url: s.url || ctx.swimUrl });
+      out.push({ dateStr: ds, title: `${centre} Pool — ${s.label}`, venue: `${full} · Pool${s.note ? ` · ${s.note}` : ''}`, start: s.start, end: s.end, ages: s.ages, adultParticipates: s.adultParticipates, kind: 'Pool swim', source: 'nvrc', url: s.url || ctx.swimUrl });
     });
   }
   // Standing weekly rules from data/standing-rules.json (shared with the
@@ -58,11 +58,11 @@ export function getEventsForDate(date, ctx) {
   // the live calendar does not list.
   for (const rule of ctx.standingRules) {
     if (ctx.ruleApplies(rule, ds) && !ruleOff(ctx.ruleExceptions, rule.id, ds)) {
-      out.push({ dateStr: ds, title: rule.title, venue: rule.venue, start: rule.start, end: rule.end, timeLabel: rule.timeLabel, unclearTimes: !!rule.timeLabel, kids: rule.kids, kind: rule.kind, source: rule.source, url: rule.url });
+      out.push({ dateStr: ds, title: rule.title, venue: rule.venue, start: rule.start, end: rule.end, timeLabel: rule.timeLabel, unclearTimes: !!rule.timeLabel, ages: rule.ages, adultParticipates: rule.adultParticipates, kind: rule.kind, source: rule.source, url: rule.url });
     }
   }
   for (const e of ctx.specialEvents.filter((e) => e.date === ds)) {
-    out.push({ dateStr: ds, title: e.title, venue: e.venue, start: e.start, end: e.end, kids: e.kids, kind: e.kind, source: e.source || 'other', url: ctx.specialUrls[e.title] || '' });
+    out.push({ dateStr: ds, title: e.title, venue: e.venue, start: e.start, end: e.end, ages: e.ages, adultParticipates: e.adultParticipates, kind: e.kind, source: e.source || 'other', url: ctx.specialUrls[e.title] || '' });
   }
   return out.map(ctx.register).sort((a, b) => (a.start || '99').localeCompare(b.start || '99'));
 }

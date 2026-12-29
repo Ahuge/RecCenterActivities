@@ -10,10 +10,11 @@
       "start": "08:00",
       "end": "10:00",
       "label": "Parent Participation Playtime",
-      "kids": [
-        "jasper",
-        "gemma"
-      ]
+      "ages": {
+        "min": 0,
+        "max": 71
+      },
+      "adultParticipates": true
     },
     {
       "day": 0,
@@ -22,9 +23,11 @@
       "start": "08:00",
       "end": "10:00",
       "label": "Toddler & Me • Ages 1–5 · $5 · Advance registration",
-      "kids": [
-        "jasper"
-      ],
+      "ages": {
+        "min": 12,
+        "max": 71
+      },
+      "adultParticipates": true,
       "endOverrides": {
         "2026-12-27": "10:30",
         "2027-01-03": "10:30"
@@ -37,10 +40,11 @@
       "start": "08:30",
       "end": "10:30",
       "label": "Parent Participation Playtime",
-      "kids": [
-        "jasper",
-        "gemma"
-      ]
+      "ages": {
+        "min": 0,
+        "max": 71
+      },
+      "adultParticipates": true
     },
     {
       "day": 0,
@@ -49,10 +53,11 @@
       "start": "09:00",
       "end": "11:00",
       "label": "Parent Participation Playtime",
-      "kids": [
-        "jasper",
-        "gemma"
-      ]
+      "ages": {
+        "min": 0,
+        "max": 71
+      },
+      "adultParticipates": true
     },
     {
       "day": 0,
@@ -61,10 +66,11 @@
       "start": "12:15",
       "end": "14:15",
       "label": "Parent Participation Playtime",
-      "kids": [
-        "jasper",
-        "gemma"
-      ]
+      "ages": {
+        "min": 0,
+        "max": 71
+      },
+      "adultParticipates": true
     },
     {
       "day": 0,
@@ -73,10 +79,11 @@
       "start": "15:00",
       "end": "17:00",
       "label": "Parent Participation Playtime",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 71
+      },
+      "adultParticipates": true,
       "skip": [
         "2027-01-03"
       ]
@@ -88,10 +95,11 @@
       "start": "09:30",
       "end": "11:30",
       "label": "Parent Participation Playtime",
-      "kids": [
-        "jasper",
-        "gemma"
-      ]
+      "ages": {
+        "min": 0,
+        "max": 71
+      },
+      "adultParticipates": true
     },
     {
       "day": 2,
@@ -100,10 +108,11 @@
       "start": "11:00",
       "end": "14:30",
       "label": "Parent Participation Playtime",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 71
+      },
+      "adultParticipates": true,
       "skip": [
         "2026-12-22",
         "2026-12-29"
@@ -116,10 +125,11 @@
       "start": "09:00",
       "end": "11:00",
       "label": "Parent Participation Playtime",
-      "kids": [
-        "jasper",
-        "gemma"
-      ]
+      "ages": {
+        "min": 0,
+        "max": 71
+      },
+      "adultParticipates": true
     },
     {
       "day": 3,
@@ -128,10 +138,11 @@
       "start": "09:30",
       "end": "11:30",
       "label": "Parent Participation Playtime",
-      "kids": [
-        "jasper",
-        "gemma"
-      ]
+      "ages": {
+        "min": 0,
+        "max": 71
+      },
+      "adultParticipates": true
     },
     {
       "day": 4,
@@ -140,10 +151,11 @@
       "start": "08:30",
       "end": "10:30",
       "label": "Parent Participation Playtime",
-      "kids": [
-        "jasper",
-        "gemma"
-      ]
+      "ages": {
+        "min": 0,
+        "max": 71
+      },
+      "adultParticipates": true
     },
     {
       "day": 4,
@@ -152,10 +164,11 @@
       "start": "10:30",
       "end": "14:30",
       "label": "Parent Participation Playtime",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 71
+      },
+      "adultParticipates": true,
       "skip": [
         "2026-12-24",
         "2026-12-31"
@@ -168,10 +181,11 @@
       "start": "09:30",
       "end": "11:30",
       "label": "Parent Participation Playtime",
-      "kids": [
-        "jasper",
-        "gemma"
-      ]
+      "ages": {
+        "min": 0,
+        "max": 71
+      },
+      "adultParticipates": true
     },
     {
       "day": 5,
@@ -180,10 +194,11 @@
       "start": "09:30",
       "end": "11:30",
       "label": "Parent Participation Playtime",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 71
+      },
+      "adultParticipates": true,
       "skip": [
         "2027-01-01"
       ]
@@ -195,10 +210,11 @@
       "start": "14:00",
       "end": "15:15",
       "label": "Parent Participation Playtime",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 71
+      },
+      "adultParticipates": true,
       "skip": [
         "2027-01-01"
       ]
@@ -210,10 +226,11 @@
       "start": "15:15",
       "end": "17:00",
       "label": "Parent Participation Playtime",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 71
+      },
+      "adultParticipates": true,
       "only": [
         "2026-12-18"
       ]
@@ -225,10 +242,11 @@
       "start": "08:30",
       "end": "10:30",
       "label": "Parent Participation Playtime",
-      "kids": [
-        "jasper",
-        "gemma"
-      ]
+      "ages": {
+        "min": 0,
+        "max": 71
+      },
+      "adultParticipates": true
     },
     {
       "day": 6,
@@ -237,10 +255,11 @@
       "start": "08:30",
       "end": "10:30",
       "label": "Parent Participation Playtime",
-      "kids": [
-        "jasper",
-        "gemma"
-      ]
+      "ages": {
+        "min": 0,
+        "max": 71
+      },
+      "adultParticipates": true
     },
     {
       "day": 6,
@@ -249,10 +268,11 @@
       "start": "08:30",
       "end": "10:30",
       "label": "Parent Participation Playtime",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 71
+      },
+      "adultParticipates": true,
       "skip": [
         "2026-12-19",
         "2026-12-26",
@@ -266,10 +286,11 @@
       "start": "15:30",
       "end": "17:00",
       "label": "Parent Participation Playtime",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 71
+      },
+      "adultParticipates": true,
       "skip": [
         "2026-12-26",
         "2027-01-02"
@@ -284,9 +305,11 @@
       "day": 0,
       "start": "13:00",
       "end": "20:00",
-      "kids": [
-        "jasper"
-      ],
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
       "skipRanges": [
         {
           "from": "2026-12-19",
@@ -303,10 +326,11 @@
       "day": 1,
       "start": "09:00",
       "end": "12:15",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 83
+      },
+      "adultParticipates": true,
       "skipRanges": [
         {
           "from": "2026-12-19",
@@ -323,9 +347,11 @@
       "day": 1,
       "start": "12:15",
       "end": "18:00",
-      "kids": [
-        "jasper"
-      ],
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
       "skipRanges": [
         {
           "from": "2026-12-19",
@@ -342,10 +368,11 @@
       "day": 2,
       "start": "09:00",
       "end": "13:15",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 83
+      },
+      "adultParticipates": true,
       "skipRanges": [
         {
           "from": "2026-12-19",
@@ -362,9 +389,11 @@
       "day": 2,
       "start": "13:15",
       "end": "15:30",
-      "kids": [
-        "jasper"
-      ],
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
       "skipRanges": [
         {
           "from": "2026-12-19",
@@ -381,10 +410,11 @@
       "day": 3,
       "start": "09:00",
       "end": "13:15",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 83
+      },
+      "adultParticipates": true,
       "skipRanges": [
         {
           "from": "2026-12-19",
@@ -401,9 +431,11 @@
       "day": 3,
       "start": "13:15",
       "end": "15:30",
-      "kids": [
-        "jasper"
-      ],
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
       "skipRanges": [
         {
           "from": "2026-12-19",
@@ -420,10 +452,11 @@
       "day": 4,
       "start": "09:00",
       "end": "13:15",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 83
+      },
+      "adultParticipates": true,
       "skipRanges": [
         {
           "from": "2026-12-19",
@@ -440,9 +473,11 @@
       "day": 4,
       "start": "13:15",
       "end": "15:30",
-      "kids": [
-        "jasper"
-      ],
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
       "skipRanges": [
         {
           "from": "2026-12-19",
@@ -459,9 +494,11 @@
       "day": 4,
       "start": "15:30",
       "end": "19:30",
-      "kids": [
-        "jasper"
-      ],
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
       "skipRanges": [
         {
           "from": "2026-12-19",
@@ -478,10 +515,11 @@
       "day": 5,
       "start": "09:00",
       "end": "13:15",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 83
+      },
+      "adultParticipates": true,
       "skipRanges": [
         {
           "from": "2026-12-19",
@@ -498,9 +536,11 @@
       "day": 5,
       "start": "13:15",
       "end": "15:30",
-      "kids": [
-        "jasper"
-      ],
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
       "skipRanges": [
         {
           "from": "2026-12-19",
@@ -517,9 +557,11 @@
       "day": 5,
       "start": "15:30",
       "end": "21:00",
-      "kids": [
-        "jasper"
-      ],
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
       "skipRanges": [
         {
           "from": "2026-12-19",
@@ -536,9 +578,11 @@
       "day": 6,
       "start": "13:00",
       "end": "18:00",
-      "kids": [
-        "jasper"
-      ],
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
       "skipRanges": [
         {
           "from": "2026-12-19",
@@ -557,9 +601,11 @@
       ],
       "start": "09:00",
       "end": "18:00",
-      "kids": [
-        "jasper"
-      ],
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
       "note": "Holiday schedule — no Adult / Early Years swim Dec 21 – Jan 3",
       "url": "https://swimscout.ca/bc/north-vancouver/pools/karen-magnussen-community-recreation-centre/"
     },
@@ -572,9 +618,11 @@
       ],
       "start": "09:00",
       "end": "20:00",
-      "kids": [
-        "jasper"
-      ],
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
       "note": "Holiday schedule — no Adult / Early Years swim Dec 21 – Jan 3",
       "url": "https://swimscout.ca/bc/north-vancouver/pools/karen-magnussen-community-recreation-centre/"
     },
@@ -587,9 +635,11 @@
       ],
       "start": "09:00",
       "end": "18:00",
-      "kids": [
-        "jasper"
-      ],
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
       "note": "Holiday schedule — no Adult / Early Years swim Dec 21 – Jan 3",
       "url": "https://swimscout.ca/bc/north-vancouver/pools/karen-magnussen-community-recreation-centre/"
     },
@@ -602,9 +652,11 @@
       ],
       "start": "10:00",
       "end": "18:45",
-      "kids": [
-        "jasper"
-      ],
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
       "note": "Holiday schedule — no Adult / Early Years swim Dec 21 – Jan 3",
       "url": "https://swimscout.ca/bc/north-vancouver/pools/karen-magnussen-community-recreation-centre/"
     },
@@ -617,9 +669,11 @@
       ],
       "start": "09:00",
       "end": "18:30",
-      "kids": [
-        "jasper"
-      ],
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
       "note": "Holiday schedule — no Adult / Early Years swim Dec 21 – Jan 3",
       "url": "https://swimscout.ca/bc/north-vancouver/pools/karen-magnussen-community-recreation-centre/"
     },
@@ -632,9 +686,11 @@
       ],
       "start": "09:00",
       "end": "16:00",
-      "kids": [
-        "jasper"
-      ],
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
       "note": "Holiday schedule — no Adult / Early Years swim Dec 21 – Jan 3",
       "url": "https://swimscout.ca/bc/north-vancouver/pools/karen-magnussen-community-recreation-centre/"
     },
@@ -647,9 +703,11 @@
       ],
       "start": "09:00",
       "end": "18:00",
-      "kids": [
-        "jasper"
-      ],
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
       "note": "Holiday schedule — no Adult / Early Years swim Dec 21 – Jan 3",
       "url": "https://swimscout.ca/bc/north-vancouver/pools/karen-magnussen-community-recreation-centre/"
     },
@@ -662,9 +720,11 @@
       ],
       "start": "09:00",
       "end": "20:00",
-      "kids": [
-        "jasper"
-      ],
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
       "note": "Holiday schedule — no Adult / Early Years swim Dec 21 – Jan 3",
       "url": "https://swimscout.ca/bc/north-vancouver/pools/karen-magnussen-community-recreation-centre/"
     },
@@ -677,9 +737,11 @@
       ],
       "start": "09:00",
       "end": "18:00",
-      "kids": [
-        "jasper"
-      ],
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
       "note": "Holiday schedule — no Adult / Early Years swim Dec 21 – Jan 3",
       "url": "https://swimscout.ca/bc/north-vancouver/pools/karen-magnussen-community-recreation-centre/"
     },
@@ -692,9 +754,11 @@
       ],
       "start": "10:00",
       "end": "18:45",
-      "kids": [
-        "jasper"
-      ],
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
       "note": "Holiday schedule — no Adult / Early Years swim Dec 21 – Jan 3",
       "url": "https://swimscout.ca/bc/north-vancouver/pools/karen-magnussen-community-recreation-centre/"
     },
@@ -707,9 +771,11 @@
       ],
       "start": "09:00",
       "end": "18:30",
-      "kids": [
-        "jasper"
-      ],
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
       "note": "Holiday schedule — no Adult / Early Years swim Dec 21 – Jan 3",
       "url": "https://swimscout.ca/bc/north-vancouver/pools/karen-magnussen-community-recreation-centre/"
     },
@@ -722,9 +788,11 @@
       ],
       "start": "09:00",
       "end": "16:00",
-      "kids": [
-        "jasper"
-      ],
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
       "note": "Holiday schedule — no Adult / Early Years swim Dec 21 – Jan 3",
       "url": "https://swimscout.ca/bc/north-vancouver/pools/karen-magnussen-community-recreation-centre/"
     },
@@ -737,9 +805,11 @@
       ],
       "start": "09:00",
       "end": "17:00",
-      "kids": [
-        "jasper"
-      ],
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
       "note": "Holiday schedule — no Adult / Early Years swim Dec 21 – Jan 3",
       "url": "https://swimscout.ca/bc/north-vancouver/pools/karen-magnussen-community-recreation-centre/"
     },
@@ -752,9 +822,11 @@
       ],
       "start": "09:00",
       "end": "18:00",
-      "kids": [
-        "jasper"
-      ],
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
       "note": "Holiday schedule — no Adult / Early Years swim Dec 21 – Jan 3",
       "url": "https://swimscout.ca/bc/north-vancouver/pools/karen-magnussen-community-recreation-centre/"
     },
@@ -767,9 +839,11 @@
       ],
       "start": "09:00",
       "end": "20:00",
-      "kids": [
-        "jasper"
-      ],
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
       "note": "Holiday schedule — no Adult / Early Years swim Dec 21 – Jan 3",
       "url": "https://swimscout.ca/bc/north-vancouver/pools/karen-magnussen-community-recreation-centre/"
     },
@@ -782,10 +856,11 @@
       ],
       "start": "07:00",
       "end": "12:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
       "note": "Age 0+ · Leisure Pool · Dated NVRC schedule",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-harry-jerome-leisure-pool-friday-700am-1200pm"
     },
@@ -798,10 +873,11 @@
       ],
       "start": "12:00",
       "end": "16:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
       "note": "Age 0+ · Aquatic Space · Dated NVRC schedule",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-harry-jerome-whole-pool-friday-600-745pm"
     },
@@ -814,10 +890,11 @@
       ],
       "start": "16:00",
       "end": "18:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
       "note": "Age 0+ · Leisure Pool - Current Loop · Dated NVRC schedule",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-harry-jerome-leisure-pool-friday-400-600pm"
     },
@@ -830,10 +907,11 @@
       ],
       "start": "09:00",
       "end": "12:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
       "note": "Age 0+ · Aquatic Space · Dated NVRC schedule",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-harry-jerome-whole-pool-saturday-900am-1200pm"
     },
@@ -846,10 +924,11 @@
       ],
       "start": "13:45",
       "end": "16:30",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
       "note": "Age 0+ · Aquatic Space · Dated NVRC schedule",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-harry-jerome-whole-pool-sunday-145-430pm"
     },
@@ -862,10 +941,11 @@
       ],
       "start": "16:30",
       "end": "19:45",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
       "note": "Age 0+ · Leisure Pool - Games · Dated NVRC schedule",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-harry-jerome-leisure-pool-sunday-430-745pm"
     },
@@ -878,10 +958,11 @@
       ],
       "start": "05:30",
       "end": "09:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
       "note": "Age 0+ · Leisure Pool - Games · Dated NVRC schedule",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-harry-jerome-leisure-pool-monday-530am-900am"
     },
@@ -894,10 +975,11 @@
       ],
       "start": "13:00",
       "end": "15:30",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
       "note": "Age 0+ · Leisure Pool · Dated NVRC schedule",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-harry-jerome-leisure-pool-monday-100-330pm"
     },
@@ -910,10 +992,11 @@
       ],
       "start": "05:30",
       "end": "08:45",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
       "note": "Age 0+ · Leisure Pool - Games · Dated NVRC schedule",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-harry-jerome-leisure-pool-tuesday-530-845am"
     },
@@ -926,10 +1009,11 @@
       ],
       "start": "11:00",
       "end": "12:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
       "note": "Age 0+ · Leisure Pool · Dated NVRC schedule",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-harry-jerome-leisure-pool-tuesday-1100am-1200pm"
     },
@@ -942,10 +1026,11 @@
       ],
       "start": "16:00",
       "end": "17:30",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
       "note": "Age 0+ · Aquatic Space · Dated NVRC schedule",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/2-public-swim-harry-jerome-whole-pool-tuesday-400-530pm"
     },
@@ -958,10 +1043,11 @@
       ],
       "start": "05:30",
       "end": "09:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
       "note": "Age 0+ · Leisure Pool - Games · Dated NVRC schedule",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-harry-jerome-leisure-pool-wednesday-530-900am"
     },
@@ -974,10 +1060,11 @@
       ],
       "start": "13:00",
       "end": "17:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
       "note": "Age 0+ · Aquatic Space · Dated NVRC schedule",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/2-public-swim-harry-jerome-whole-pool-tuesday-100-500pm"
     },
@@ -990,10 +1077,11 @@
       ],
       "start": "05:30",
       "end": "09:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
       "note": "Age 0+ · Leisure Pool - Games · Dated NVRC schedule",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-harry-jerome-leisure-pool-wednesday-530am-500pm"
     },
@@ -1006,10 +1094,11 @@
       ],
       "start": "05:30",
       "end": "09:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
       "note": "Age 0+ · Leisure Pool - Games · Dated NVRC schedule",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-harry-jerome-leisure-pool-thursday-530am-100pm"
     },
@@ -1022,10 +1111,11 @@
       ],
       "start": "09:00",
       "end": "15:30",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
       "note": "Age 0+ · Leisure Pool · Dated NVRC schedule",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-harry-jerome-leisure-pool-845am-330pm"
     },
@@ -1038,10 +1128,11 @@
       ],
       "start": "15:30",
       "end": "17:45",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
       "note": "Age 0+ · Aquatic Space · Dated NVRC schedule",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-harry-jerome-whole-pool-thursday-330-600pm"
     },
@@ -1054,10 +1145,11 @@
       ],
       "start": "12:00",
       "end": "16:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
       "note": "Age 0+ · Leisure Pool · Dated NVRC schedule",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/2-accessible-public-swim-harry-jerome-leisure-pool-tuesday-1200"
     },
@@ -1070,10 +1162,11 @@
       ],
       "start": "12:00",
       "end": "15:30",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
       "note": "Age 0+ · Leisure Pool · Dated NVRC schedule",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-harry-jerome-leisure-pool-wednesday-1200-330pm"
     },
@@ -1086,10 +1179,11 @@
       ],
       "start": "05:30",
       "end": "09:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
       "note": "Age 0+ · Leisure Pool - Games · Dated NVRC schedule",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-harry-jerome-leisure-pool-tuesday-530am-100pm"
     },
@@ -1102,10 +1196,11 @@
       ],
       "start": "09:00",
       "end": "13:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
       "note": "Age 0+ · Leisure Pool · Dated NVRC schedule",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-harry-jerome-leisure-pool-900am-100pm"
     },
@@ -1118,10 +1213,11 @@
       ],
       "start": "05:30",
       "end": "08:45",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
       "note": "Age 0+ · Leisure Pool - Games · Dated NVRC schedule",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-harry-jerome-leisure-pool-thursday-530-845am"
     },
@@ -1134,10 +1230,11 @@
       ],
       "start": "11:00",
       "end": "13:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
       "note": "Age 0+ · Leisure Pool · Dated NVRC schedule",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-harry-jerome-leisure-pool-thursday-1100am-100pm"
     },
@@ -1150,10 +1247,11 @@
       ],
       "start": "14:00",
       "end": "16:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
       "note": "Age 0+ · Leisure Pool · Dated NVRC schedule",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-harry-jerome-leisure-pool-thursday-200-400pm"
     },
@@ -1166,10 +1264,11 @@
       ],
       "start": "16:00",
       "end": "17:30",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
       "note": "Age 0+ · Aquatic Space · Dated NVRC schedule",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-harry-jerome-whole-pool-thursday-400-530pm"
     },
@@ -1182,10 +1281,11 @@
       ],
       "start": "05:30",
       "end": "13:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
       "note": "Age 0+ · Leisure Pool - Games · Dated NVRC schedule",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-harry-jerome-leisure-pool-friday-530am-100pm"
     },
@@ -1198,10 +1298,11 @@
       ],
       "start": "09:00",
       "end": "12:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
       "note": "Age 0+ · Aquatic Space · Dated NVRC schedule",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-harry-jerome-whole-pool-saturday-900am-1200pm"
     },
@@ -1214,10 +1315,11 @@
       ],
       "start": "13:45",
       "end": "16:30",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
       "note": "Age 0+ · Aquatic Space · Dated NVRC schedule",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-harry-jerome-whole-pool-sunday-145-430pm"
     },
@@ -1230,10 +1332,11 @@
       ],
       "start": "16:30",
       "end": "19:45",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
       "note": "Age 0+ · Leisure Pool - Games · Dated NVRC schedule",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-harry-jerome-leisure-pool-sunday-430-745pm"
     },
@@ -1246,10 +1349,11 @@
       ],
       "start": "07:00",
       "end": "09:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 83
+      },
+      "adultParticipates": true,
       "note": "Ages 0–6 · Leisure Pool - Games · Dated NVRC schedule",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/adultearly-years-0-6yrs-swim-harry-jerome-leisure-pool-saturday"
     },
@@ -1262,10 +1366,11 @@
       ],
       "start": "09:00",
       "end": "12:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 83
+      },
+      "adultParticipates": true,
       "note": "Ages 0–6 · Leisure Pool - Games · Dated NVRC schedule",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/adultearly-years-0-6years-swim-harry-jerome-leisure-pool-monday"
     },
@@ -1278,10 +1383,11 @@
       ],
       "start": "09:00",
       "end": "12:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 83
+      },
+      "adultParticipates": true,
       "note": "Ages 0–6 · Leisure Pool - Games · Dated NVRC schedule",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/adultearly-years-0-6yrs-swim-harry-jerome-leisure-pool-wednesday"
     },
@@ -1294,10 +1400,11 @@
       ],
       "start": "14:15",
       "end": "15:45",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
       "note": "Age 0+ · Leisure Pool · Dated NVRC schedule",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-harry-jerome-leisure-pool-friday-215-345pm"
     },
@@ -1310,10 +1417,11 @@
       ],
       "start": "15:45",
       "end": "17:15",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
       "note": "Age 0+ · Aquatic Space · Dated NVRC schedule",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-harry-jerome-whole-pool-friday-345-515pm"
     },
@@ -1326,10 +1434,11 @@
       ],
       "start": "07:00",
       "end": "09:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 83
+      },
+      "adultParticipates": true,
       "note": "Ages 0–6 · Leisure Pool - Games · Dated NVRC schedule",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/adultearly-years-0-6yrs-swim-harry-jerome-leisure-pool-saturday"
     }
@@ -1341,10 +1450,11 @@
       "venue": "Lions Gate Community Recreation Centre · Newborn–5 · By donation · First-come, first-served",
       "start": "10:30",
       "end": "12:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 71
+      },
+      "adultParticipates": true,
       "kind": "Family playgroup",
       "source": "capilano"
     },
@@ -1354,23 +1464,25 @@
       "venue": "Family Resource Centre, John Braithwaite Community Centre · Ages up to 6 · Free · NSNH",
       "start": "10:00",
       "end": "11:30",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 83
+      },
+      "adultParticipates": true,
       "kind": "Family playgroup",
       "source": "nsnh"
     },
     {
       "date": "2026-12-08",
       "title": "Play & Ask (newborn–30 mo) — Capilano at Lions Gate",
-      "venue": "Lions Gate Community Recreation Centre · Newborn–30 mo · Jasper at upper age edge · By donation · First-come",
+      "venue": "Lions Gate Community Recreation Centre · Newborn–30 mo · By donation · First-come",
       "start": "10:30",
       "end": "12:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 30
+      },
+      "adultParticipates": true,
       "kind": "Family playgroup",
       "source": "capilano"
     },
@@ -1380,10 +1492,11 @@
       "venue": "Family Resource Centre, John Braithwaite Community Centre · Ages up to 6 · Free · NSNH",
       "start": "12:30",
       "end": "14:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 83
+      },
+      "adultParticipates": true,
       "kind": "Family playgroup",
       "source": "nsnh"
     },
@@ -1393,10 +1506,11 @@
       "venue": "Lions Gate Community Recreation Centre · Newborn–5 · By donation · First-come · Wednesday includes library storytime",
       "start": "10:30",
       "end": "12:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 71
+      },
+      "adultParticipates": true,
       "kind": "Family playgroup",
       "source": "capilano"
     },
@@ -1406,23 +1520,25 @@
       "venue": "Family Resource Centre, John Braithwaite Community Centre · Ages up to 6 · Free · NSNH",
       "start": "10:00",
       "end": "11:30",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 83
+      },
+      "adultParticipates": true,
       "kind": "Family playgroup",
       "source": "nsnh"
     },
     {
       "date": "2026-12-10",
       "title": "Family Playgroup (newborn–30 mo) — Capilano at Lions Gate",
-      "venue": "Lions Gate Community Recreation Centre · Newborn–30 mo · Jasper at upper age edge · By donation · First-come",
+      "venue": "Lions Gate Community Recreation Centre · Newborn–30 mo · By donation · First-come",
       "start": "10:30",
       "end": "12:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 30
+      },
+      "adultParticipates": true,
       "kind": "Family playgroup",
       "source": "capilano"
     },
@@ -1432,10 +1548,11 @@
       "venue": "Family Resource Centre, John Braithwaite Community Centre · Ages up to 6 · Free · NSNH",
       "start": "12:30",
       "end": "14:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 83
+      },
+      "adultParticipates": true,
       "kind": "Family playgroup",
       "source": "nsnh"
     },
@@ -1445,10 +1562,11 @@
       "venue": "Capilano Library · Ages 0–5 · Free play with toys and books",
       "start": "10:30",
       "end": "12:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 71
+      },
+      "adultParticipates": true,
       "kind": "Holiday",
       "source": "libraries"
     },
@@ -1458,9 +1576,11 @@
       "venue": "Capilano Library · Pre-walkers · Free",
       "start": "10:30",
       "end": "11:00",
-      "kids": [
-        "gemma"
-      ],
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": true,
       "kind": "Baby",
       "source": "libraries"
     },
@@ -1470,10 +1590,11 @@
       "venue": "Lynn Creek Community Recreation Centre · $3/person · Santa photos, holiday crafts · Registration full, limited drop-in spaces",
       "start": "11:00",
       "end": "14:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": true,
       "kind": "Holiday event",
       "source": "nvrc"
     },
@@ -1483,23 +1604,25 @@
       "venue": "Lions Gate Community Recreation Centre · Newborn–5 · By donation · First-come, first-served",
       "start": "10:30",
       "end": "12:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 71
+      },
+      "adultParticipates": true,
       "kind": "Family playgroup",
       "source": "capilano"
     },
     {
       "date": "2026-12-15",
       "title": "Play & Ask (newborn–30 mo) — Capilano at Lions Gate",
-      "venue": "Lions Gate Community Recreation Centre · Newborn–30 mo · Jasper at upper age edge · By donation · First-come",
+      "venue": "Lions Gate Community Recreation Centre · Newborn–30 mo · By donation · First-come",
       "start": "10:30",
       "end": "12:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 30
+      },
+      "adultParticipates": true,
       "kind": "Family playgroup",
       "source": "capilano"
     },
@@ -1509,23 +1632,25 @@
       "venue": "Lions Gate Community Recreation Centre · Newborn–5 · By donation · First-come · Wednesday includes library storytime",
       "start": "10:30",
       "end": "12:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 71
+      },
+      "adultParticipates": true,
       "kind": "Family playgroup",
       "source": "capilano"
     },
     {
       "date": "2026-12-17",
       "title": "Family Playgroup (newborn–30 mo) — Capilano at Lions Gate",
-      "venue": "Lions Gate Community Recreation Centre · Newborn–30 mo · Jasper at upper age edge · By donation · First-come",
+      "venue": "Lions Gate Community Recreation Centre · Newborn–30 mo · By donation · First-come",
       "start": "10:30",
       "end": "12:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 30
+      },
+      "adultParticipates": true,
       "kind": "Family playgroup",
       "source": "capilano"
     },
@@ -1535,10 +1660,11 @@
       "venue": "Capilano Library · Ages 0–5 · Free play with toys and books",
       "start": "10:30",
       "end": "12:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 71
+      },
+      "adultParticipates": true,
       "kind": "Holiday",
       "source": "libraries"
     },
@@ -1548,9 +1674,11 @@
       "venue": "Delbrook Rec Centre · Ages 1+ · $5 · Cookie decorating, snowball fight, ornaments",
       "start": "10:00",
       "end": "14:00",
-      "kids": [
-        "jasper"
-      ],
+      "ages": {
+        "min": 12,
+        "max": null
+      },
+      "adultParticipates": true,
       "kind": "Holiday event",
       "source": "nvrc"
     },
@@ -1560,9 +1688,11 @@
       "venue": "Capilano Library · Ages 2–6 · Free",
       "start": "11:00",
       "end": "12:00",
-      "kids": [
-        "jasper"
-      ],
+      "ages": {
+        "min": 24,
+        "max": 83
+      },
+      "adultParticipates": false,
       "kind": "Library",
       "source": "libraries"
     },
@@ -1572,9 +1702,11 @@
       "venue": "Delbrook · Registered camp Mon–Wed Dec 28–30 · $68.94 total · Full / sold out",
       "start": "09:15",
       "end": "11:15",
-      "kids": [
-        "jasper"
-      ],
+      "ages": {
+        "min": 24,
+        "max": 47
+      },
+      "adultParticipates": false,
       "kind": "Registered camp",
       "source": "nvrc"
     },
@@ -1584,10 +1716,11 @@
       "venue": "Thrive Maplewood, 399 Seymour River Place · Free · First-come",
       "start": "09:30",
       "end": "11:30",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 83
+      },
+      "adultParticipates": true,
       "kind": "Thrive",
       "source": "thrive"
     },
@@ -1597,23 +1730,25 @@
       "venue": "Lions Gate Community Recreation Centre · Newborn–5 · By donation · First-come, first-served",
       "start": "10:30",
       "end": "12:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 71
+      },
+      "adultParticipates": true,
       "kind": "Family playgroup",
       "source": "capilano"
     },
     {
       "date": "2026-12-22",
       "title": "Play & Ask (newborn–30 mo) — Capilano at Lions Gate",
-      "venue": "Lions Gate Community Recreation Centre · Newborn–30 mo · Jasper at upper age edge · By donation · First-come",
+      "venue": "Lions Gate Community Recreation Centre · Newborn–30 mo · By donation · First-come",
       "start": "10:30",
       "end": "12:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 30
+      },
+      "adultParticipates": true,
       "kind": "Family playgroup",
       "source": "capilano"
     },
@@ -1623,10 +1758,11 @@
       "venue": "Lions Gate Community Recreation Centre · Newborn–5 · By donation · First-come · Wednesday includes library storytime",
       "start": "10:30",
       "end": "12:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 71
+      },
+      "adultParticipates": true,
       "kind": "Family playgroup",
       "source": "capilano"
     },
@@ -1636,23 +1772,25 @@
       "venue": "Grouse Mountain / Lower Lonsdale · Paid outing · Go early",
       "start": "10:00",
       "end": "15:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": true,
       "kind": "Outing",
       "source": "other"
     },
     {
       "date": "2026-12-24",
       "title": "Family Playgroup (newborn–30 mo) — Capilano at Lions Gate",
-      "venue": "Lions Gate Community Recreation Centre · Newborn–30 mo · Jasper at upper age edge · By donation · First-come",
+      "venue": "Lions Gate Community Recreation Centre · Newborn–30 mo · By donation · First-come",
       "start": "10:30",
       "end": "12:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 30
+      },
+      "adultParticipates": true,
       "kind": "Family playgroup",
       "source": "capilano"
     },
@@ -1662,10 +1800,11 @@
       "venue": "Lions Gate Community Recreation Centre · $2 · Holiday Sunday session",
       "start": "10:30",
       "end": "12:30",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 71
+      },
+      "adultParticipates": true,
       "kind": "Gym playtime",
       "source": "nvrc"
     },
@@ -1675,9 +1814,11 @@
       "venue": "Delbrook · Registered camp Mon–Wed Dec 28–30 · $68.94 total · Full / sold out",
       "start": "09:15",
       "end": "11:15",
-      "kids": [
-        "jasper"
-      ],
+      "ages": {
+        "min": 24,
+        "max": 47
+      },
+      "adultParticipates": false,
       "kind": "Registered camp",
       "source": "nvrc"
     },
@@ -1687,9 +1828,11 @@
       "venue": "Harry Jerome Community Recreation Centre · Ages 1–5 · $5 · Advance registration · Listed full",
       "start": "09:30",
       "end": "12:00",
-      "kids": [
-        "jasper"
-      ],
+      "ages": {
+        "min": 12,
+        "max": 71
+      },
+      "adultParticipates": true,
       "kind": "Gym playtime",
       "source": "nvrc"
     },
@@ -1699,10 +1842,11 @@
       "venue": "Lions Gate Community Recreation Centre · Newborn–5 · By donation · First-come, first-served",
       "start": "10:30",
       "end": "12:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 71
+      },
+      "adultParticipates": true,
       "kind": "Family playgroup",
       "source": "capilano"
     },
@@ -1712,10 +1856,11 @@
       "venue": "Ron Andrews Rec Centre · $2 · Extended holiday session",
       "start": "11:00",
       "end": "17:30",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 71
+      },
+      "adultParticipates": true,
       "kind": "Gym playtime",
       "source": "nvrc"
     },
@@ -1725,22 +1870,25 @@
       "venue": "Delbrook · Registered camp Mon–Wed Dec 28–30 · $68.94 total · Full / sold out",
       "start": "09:15",
       "end": "11:15",
-      "kids": [
-        "jasper"
-      ],
+      "ages": {
+        "min": 24,
+        "max": 47
+      },
+      "adultParticipates": false,
       "kind": "Registered camp",
       "source": "nvrc"
     },
     {
       "date": "2026-12-29",
       "title": "Play & Ask (newborn–30 mo) — Capilano at Lions Gate",
-      "venue": "Lions Gate Community Recreation Centre · Newborn–30 mo · Jasper at upper age edge · By donation · First-come",
+      "venue": "Lions Gate Community Recreation Centre · Newborn–30 mo · By donation · First-come",
       "start": "10:30",
       "end": "12:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 30
+      },
+      "adultParticipates": true,
       "kind": "Family playgroup",
       "source": "capilano"
     },
@@ -1750,10 +1898,11 @@
       "venue": "Ron Andrews Rec Centre · $2 · Extended holiday session — replaces the usual 11 AM–2:30 PM",
       "start": "11:00",
       "end": "17:30",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 71
+      },
+      "adultParticipates": true,
       "kind": "Gym playtime",
       "source": "nvrc"
     },
@@ -1763,10 +1912,11 @@
       "venue": "Ron Andrews Rec Centre · $2 · Extended holiday session",
       "start": "08:30",
       "end": "17:30",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 71
+      },
+      "adultParticipates": true,
       "kind": "Gym playtime",
       "source": "nvrc"
     },
@@ -1776,9 +1926,11 @@
       "venue": "Delbrook · Registered camp Mon–Wed Dec 28–30 · $68.94 total · Full / sold out",
       "start": "09:15",
       "end": "11:15",
-      "kids": [
-        "jasper"
-      ],
+      "ages": {
+        "min": 24,
+        "max": 47
+      },
+      "adultParticipates": false,
       "kind": "Registered camp",
       "source": "nvrc"
     },
@@ -1788,9 +1940,11 @@
       "venue": "Harry Jerome Community Recreation Centre · Ages 1–5 · $5 · Advance registration · Listed full",
       "start": "09:30",
       "end": "12:00",
-      "kids": [
-        "jasper"
-      ],
+      "ages": {
+        "min": 12,
+        "max": 71
+      },
+      "adultParticipates": true,
       "kind": "Gym playtime",
       "source": "nvrc"
     },
@@ -1800,10 +1954,11 @@
       "venue": "Lions Gate Community Recreation Centre · Newborn–5 · By donation · First-come · Wednesday includes library storytime",
       "start": "10:30",
       "end": "12:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 71
+      },
+      "adultParticipates": true,
       "kind": "Family playgroup",
       "source": "capilano"
     },
@@ -1813,10 +1968,11 @@
       "venue": "Ron Andrews Rec Centre · $2 · Extended holiday session — replaces the usual 10:30 AM–2:30 PM",
       "start": "08:30",
       "end": "17:30",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 71
+      },
+      "adultParticipates": true,
       "kind": "Gym playtime",
       "source": "nvrc"
     },
@@ -1826,23 +1982,25 @@
       "venue": "MONOVA: Museum of North Vancouver · Pay-what-you-can · Register on Eventbrite, drop-ins welcome",
       "start": "10:00",
       "end": "13:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": true,
       "kind": "Family event",
       "source": "other"
     },
     {
       "date": "2026-12-31",
       "title": "Family Playgroup (newborn–30 mo) — Capilano at Lions Gate",
-      "venue": "Lions Gate Community Recreation Centre · Newborn–30 mo · Jasper at upper age edge · By donation · First-come",
+      "venue": "Lions Gate Community Recreation Centre · Newborn–30 mo · By donation · First-come",
       "start": "10:30",
       "end": "12:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 30
+      },
+      "adultParticipates": true,
       "kind": "Family playgroup",
       "source": "capilano"
     },
@@ -1852,10 +2010,11 @@
       "venue": "Ron Andrews Rec Centre · $2 · Extended holiday session",
       "start": "08:30",
       "end": "17:30",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 71
+      },
+      "adultParticipates": true,
       "kind": "Gym playtime",
       "source": "nvrc"
     },
@@ -1865,10 +2024,11 @@
       "venue": "Ron Andrews Rec Centre · $2 · Marathon holiday session",
       "start": "08:30",
       "end": "17:30",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 71
+      },
+      "adultParticipates": true,
       "kind": "Gym playtime",
       "source": "nvrc"
     },
@@ -1878,10 +2038,11 @@
       "venue": "Lions Gate Community Recreation Centre · $2 · Holiday Saturday session, morning instead of the usual 3:30–5 PM",
       "start": "10:00",
       "end": "12:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 71
+      },
+      "adultParticipates": true,
       "kind": "Gym playtime",
       "source": "nvrc"
     },
@@ -1891,10 +2052,11 @@
       "venue": "Ron Andrews Rec Centre · $2 · Extended Sunday session — replaces the usual 3–5 PM",
       "start": "10:30",
       "end": "17:30",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 71
+      },
+      "adultParticipates": true,
       "kind": "Gym playtime",
       "source": "nvrc"
     },
@@ -1904,10 +2066,11 @@
       "venue": "Lions Gate Community Recreation Centre · $2 · Holiday Sunday session",
       "start": "10:30",
       "end": "12:30",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 71
+      },
+      "adultParticipates": true,
       "kind": "Gym playtime",
       "source": "nvrc"
     },
@@ -1917,9 +2080,11 @@
       "venue": "Harry Jerome Community Recreation Centre · Ages 1–5 · $5 · Advance registration · Listed full",
       "start": "09:30",
       "end": "12:00",
-      "kids": [
-        "jasper"
-      ],
+      "ages": {
+        "min": 12,
+        "max": 71
+      },
+      "adultParticipates": true,
       "kind": "Gym playtime",
       "source": "nvrc"
     },
@@ -1929,10 +2094,11 @@
       "date": "2027-01-04",
       "start": "10:30",
       "end": "12:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 71
+      },
+      "adultParticipates": true,
       "kind": "Family playgroup",
       "source": "capilano"
     },
@@ -1942,10 +2108,11 @@
       "venue": "Lions Gate Community Recreation Centre · $2 · Extra Monday session",
       "start": "13:00",
       "end": "15:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 71
+      },
+      "adultParticipates": true,
       "kind": "Gym playtime",
       "source": "nvrc"
     },
@@ -1955,22 +2122,25 @@
       "venue": "Lynn Valley Community Recreation Centre · Ages 1–5 · $5 · Advance registration · Listed full",
       "start": "09:30",
       "end": "12:00",
-      "kids": [
-        "jasper"
-      ],
+      "ages": {
+        "min": 12,
+        "max": 71
+      },
+      "adultParticipates": true,
       "kind": "Gym playtime",
       "source": "nvrc"
     },
     {
       "title": "Play & Ask (newborn–30 mo) — Capilano at Lions Gate",
-      "venue": "Lions Gate Community Recreation Centre · Newborn–30 mo · Jasper at upper age edge · By donation · First-come",
+      "venue": "Lions Gate Community Recreation Centre · Newborn–30 mo · By donation · First-come",
       "date": "2027-01-05",
       "start": "10:30",
       "end": "12:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 30
+      },
+      "adultParticipates": true,
       "kind": "Family playgroup",
       "source": "capilano"
     },
@@ -1980,9 +2150,11 @@
       "venue": "Harry Jerome Community Recreation Centre · Ages 1–5 · $5 · Advance registration · Listed full",
       "start": "09:30",
       "end": "12:00",
-      "kids": [
-        "jasper"
-      ],
+      "ages": {
+        "min": 12,
+        "max": 71
+      },
+      "adultParticipates": true,
       "kind": "Gym playtime",
       "source": "nvrc"
     },
@@ -1992,10 +2164,11 @@
       "date": "2027-01-06",
       "start": "10:30",
       "end": "12:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 71
+      },
+      "adultParticipates": true,
       "kind": "Family playgroup",
       "source": "capilano"
     },
@@ -2005,22 +2178,25 @@
       "venue": "Lynn Valley Community Recreation Centre · Ages 1–5 · $5 · Advance registration · Listed full",
       "start": "09:30",
       "end": "12:00",
-      "kids": [
-        "jasper"
-      ],
+      "ages": {
+        "min": 12,
+        "max": 71
+      },
+      "adultParticipates": true,
       "kind": "Gym playtime",
       "source": "nvrc"
     },
     {
       "title": "Family Playgroup (newborn–30 mo) — Capilano at Lions Gate",
-      "venue": "Lions Gate Community Recreation Centre · Newborn–30 mo · Jasper at upper age edge · By donation · First-come",
+      "venue": "Lions Gate Community Recreation Centre · Newborn–30 mo · By donation · First-come",
       "date": "2027-01-07",
       "start": "10:30",
       "end": "12:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 30
+      },
+      "adultParticipates": true,
       "kind": "Family playgroup",
       "source": "capilano"
     },
@@ -2030,9 +2206,11 @@
       "venue": "Lynn Valley Community Recreation Centre · Ages 1–5 · $5 · Advance registration · Listed full",
       "start": "12:30",
       "end": "14:30",
-      "kids": [
-        "jasper"
-      ],
+      "ages": {
+        "min": 12,
+        "max": 71
+      },
+      "adultParticipates": true,
       "kind": "Gym playtime",
       "source": "nvrc"
     },
@@ -2042,9 +2220,11 @@
       "venue": "Lynn Valley Community Recreation Centre · Ages 1–5 · $5 · Advance registration · Listed full",
       "start": "09:30",
       "end": "12:00",
-      "kids": [
-        "jasper"
-      ],
+      "ages": {
+        "min": 12,
+        "max": 71
+      },
+      "adultParticipates": true,
       "kind": "Gym playtime",
       "source": "nvrc"
     },
@@ -2054,10 +2234,11 @@
       "venue": "Capilano Library · Ages 0–5 · Free play with toys and books",
       "start": "10:30",
       "end": "12:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 71
+      },
+      "adultParticipates": true,
       "kind": "Library",
       "source": "libraries"
     },
@@ -2067,23 +2248,25 @@
       "date": "2027-01-11",
       "start": "10:30",
       "end": "12:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 71
+      },
+      "adultParticipates": true,
       "kind": "Family playgroup",
       "source": "capilano"
     },
     {
       "title": "Play & Ask (newborn–30 mo) — Capilano at Lions Gate",
-      "venue": "Lions Gate Community Recreation Centre · Newborn–30 mo · Jasper at upper age edge · By donation · First-come",
+      "venue": "Lions Gate Community Recreation Centre · Newborn–30 mo · By donation · First-come",
       "date": "2027-01-12",
       "start": "10:30",
       "end": "12:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 30
+      },
+      "adultParticipates": true,
       "kind": "Family playgroup",
       "source": "capilano"
     },
@@ -2093,23 +2276,25 @@
       "date": "2027-01-13",
       "start": "10:30",
       "end": "12:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 71
+      },
+      "adultParticipates": true,
       "kind": "Family playgroup",
       "source": "capilano"
     },
     {
       "title": "Family Playgroup (newborn–30 mo) — Capilano at Lions Gate",
-      "venue": "Lions Gate Community Recreation Centre · Newborn–30 mo · Jasper at upper age edge · By donation · First-come",
+      "venue": "Lions Gate Community Recreation Centre · Newborn–30 mo · By donation · First-come",
       "date": "2027-01-14",
       "start": "10:30",
       "end": "12:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 30
+      },
+      "adultParticipates": true,
       "kind": "Family playgroup",
       "source": "capilano"
     },
@@ -2119,10 +2304,11 @@
       "venue": "Capilano Library · Ages 0–5 · Free play with toys and books",
       "start": "10:30",
       "end": "12:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 71
+      },
+      "adultParticipates": true,
       "kind": "Library",
       "source": "libraries"
     },
@@ -2132,23 +2318,25 @@
       "date": "2027-01-18",
       "start": "10:30",
       "end": "12:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 71
+      },
+      "adultParticipates": true,
       "kind": "Family playgroup",
       "source": "capilano"
     },
     {
       "title": "Play & Ask (newborn–30 mo) — Capilano at Lions Gate",
-      "venue": "Lions Gate Community Recreation Centre · Newborn–30 mo · Jasper at upper age edge · By donation · First-come",
+      "venue": "Lions Gate Community Recreation Centre · Newborn–30 mo · By donation · First-come",
       "date": "2027-01-19",
       "start": "10:30",
       "end": "12:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 30
+      },
+      "adultParticipates": true,
       "kind": "Family playgroup",
       "source": "capilano"
     },
@@ -2158,23 +2346,25 @@
       "date": "2027-01-20",
       "start": "10:30",
       "end": "12:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 71
+      },
+      "adultParticipates": true,
       "kind": "Family playgroup",
       "source": "capilano"
     },
     {
       "title": "Family Playgroup (newborn–30 mo) — Capilano at Lions Gate",
-      "venue": "Lions Gate Community Recreation Centre · Newborn–30 mo · Jasper at upper age edge · By donation · First-come",
+      "venue": "Lions Gate Community Recreation Centre · Newborn–30 mo · By donation · First-come",
       "date": "2027-01-21",
       "start": "10:30",
       "end": "12:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 30
+      },
+      "adultParticipates": true,
       "kind": "Family playgroup",
       "source": "capilano"
     },
@@ -2184,23 +2374,25 @@
       "date": "2027-01-25",
       "start": "10:30",
       "end": "12:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 71
+      },
+      "adultParticipates": true,
       "kind": "Family playgroup",
       "source": "capilano"
     },
     {
       "title": "Play & Ask (newborn–30 mo) — Capilano at Lions Gate",
-      "venue": "Lions Gate Community Recreation Centre · Newborn–30 mo · Jasper at upper age edge · By donation · First-come",
+      "venue": "Lions Gate Community Recreation Centre · Newborn–30 mo · By donation · First-come",
       "date": "2027-01-26",
       "start": "10:30",
       "end": "12:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 30
+      },
+      "adultParticipates": true,
       "kind": "Family playgroup",
       "source": "capilano"
     },
@@ -2210,23 +2402,25 @@
       "date": "2027-01-27",
       "start": "10:30",
       "end": "12:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 71
+      },
+      "adultParticipates": true,
       "kind": "Family playgroup",
       "source": "capilano"
     },
     {
       "title": "Family Playgroup (newborn–30 mo) — Capilano at Lions Gate",
-      "venue": "Lions Gate Community Recreation Centre · Newborn–30 mo · Jasper at upper age edge · By donation · First-come",
+      "venue": "Lions Gate Community Recreation Centre · Newborn–30 mo · By donation · First-come",
       "date": "2027-01-28",
       "start": "10:30",
       "end": "12:00",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 30
+      },
+      "adultParticipates": true,
       "kind": "Family playgroup",
       "source": "capilano"
     },
@@ -2236,10 +2430,11 @@
       "venue": "North Shore Neighbourhood House · $8 child / $15 adult · Pre-register, space limited",
       "start": "09:30",
       "end": "11:30",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": true,
       "kind": "Family event",
       "source": "nsnh"
     }

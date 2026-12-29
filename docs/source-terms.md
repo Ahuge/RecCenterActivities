@@ -1,0 +1,157 @@
+# Source terms of use and robots rules
+
+Checked **December 29, 2026** from an agent pod, by reading each host's
+`robots.txt` and the terms and policy pages linked from its home page (plus
+guesses such as `/terms` and `/disclaimer`). This records what was published.
+It is not legal advice, and **no decision has been made**: a person decides what
+to do about the restrictions below and whether to ask permission.
+
+"No terms found" means none turned up in those places. It is not permission.
+
+## Restrictions on automated collection or reuse
+
+| Source | Restriction | How the site uses it |
+| --- | --- | --- |
+| scoutmyspot.com | **Terms forbid scraping** | Fetched daily for Harry Jerome Toddler & Me |
+| sd44.ca | **robots.txt disallows all paths** for crawlers it does not name | StrongStart page fetched daily |
+| nvrc.ca (and, unconfirmed, nvrc.perfectmind.com) | Terms limit use of material to personal, non-commercial use (reuse limit; automation is not mentioned) | Main source of times, fetched daily and republished |
+| westvanlibrary.ca | Answers automated requests with HTTP 403 (bot challenge); robots.txt allows the home page | Fetched daily, always blocked |
+| parkgatesociety.ca | `Crawl-delay: 10`, which the scraper does not apply | Two pages fetched daily, possibly at the same time |
+
+The scraper (`scripts/scrape.mjs`) does not read `robots.txt`.
+
+## Per source
+
+### nvrc.ca
+
+- Terms: <https://www.nvrc.ca/terms-of-use>. "Users are permitted to view, print
+  and download the material for personal, non-commercial use only." and "You may
+  not modify, copy, distribute, pre-publish or download any of the material from
+  the website for commercial use without the prior written consent of NVRC."
+  It also says that anyone who does not agree has no licence to access the site.
+  No clause about automated access.
+- Disclaimer: <https://www.nvrc.ca/disclaimer> (no guarantee that posted
+  information is accurate or current).
+- robots.txt: `User-agent: *` disallows admin, search, user and Drupal system
+  paths. The program and drop-in schedule pages used here are not disallowed.
+
+### nvrc.perfectmind.com
+
+- NVRC's booking system. No terms link found on the class page or the landing
+  page. Whether NVRC's terms or the software vendor's apply is not confirmed.
+- robots.txt: none (HTTP 404).
+
+### swimscout.ca
+
+- Third-party listing, not run by any city or pool. No terms found; only a
+  [privacy page](https://swimscout.ca/privacy/).
+- robots.txt: `User-agent: *`, `Allow: /`.
+
+### scoutmyspot.com
+
+- Third-party service. Terms: <https://scoutmyspot.com/terms> (last updated
+  December 2025). Under "Acceptable Use": you agree not to "Use automated systems
+  or software to extract data (scraping)" or "Resell or redistribute the Service
+  without permission".
+- robots.txt: allows the listing page used here (account and checkout paths are
+  disallowed). The terms still forbid scraping.
+
+### sd44.ca
+
+- No website terms found. The home page shows "Copyright 2026 North Vancouver
+  School District".
+- robots.txt: names googlebot, bingbot, msnbot, duckduckbot and its own site
+  search spider; everyone else gets `User-agent: *`, `Disallow: /`.
+
+### familyservices.bc.ca
+
+- No website terms found; only a
+  [privacy policy](https://www.familyservices.bc.ca/privacy-policy/).
+- robots.txt: disallows one plugin file; the calendar is allowed.
+
+### parkgatesociety.ca
+
+- No website terms found; only a
+  [privacy policy](https://parkgatesociety.ca/privacy-policy/).
+- robots.txt: `User-agent: *`, `Crawl-delay: 10`, disallows `/_mm/`, `/_notes/`,
+  `/_baks/`, `/MMWIP/`. The pages used here are allowed.
+
+### nvdpl.ca
+
+- No website terms found. [Library policies](https://www.nvdpl.ca/policies)
+  are listed by title; none of the titles is a website terms of use (the policy
+  documents themselves were not read).
+- robots.txt: `Content-Signal: search=yes, ai-input=yes`, `Allow: /`,
+  disallows `*?lightbox=`.
+
+### nvcl.ca
+
+- No website terms found. [Library policies](https://www.nvcl.ca/library-policies)
+  cover library use, not reuse of the website. Some guessed terms addresses timed
+  out.
+- robots.txt: Drupal defaults (admin, search, user and system paths). `/events/`
+  is allowed.
+
+### westvanlibrary.ca
+
+- **Terms not read**: the home page and every guessed terms address returned
+  HTTP 403 (bot challenge).
+- robots.txt: disallows `/wp-admin/` only.
+
+### nsnh.bc.ca
+
+- No website terms found.
+- robots.txt: disallows WordPress admin, shop logs and add-to-cart links. The
+  pages and PDF used here are allowed.
+
+### capservices.ca
+
+- No website terms found; only a
+  [privacy policy](https://www.capservices.ca/privacy-policy/). The home page
+  shows "Copyright © 2026 Capilano Community Services".
+- robots.txt: `User-agent: *`, nothing disallowed.
+- The daily run has been redirected to google.com (see the README), which the
+  scraper records as blocked. This check was not redirected.
+
+### unitedstrangerscoffee.com
+
+- No website terms found (only shipping policies).
+- robots.txt: Squarespace defaults. One group covers `*` and a list of AI and
+  other crawlers; it disallows `/config`, `/search`, `/account`, `/api/` and
+  some query strings. The events page is allowed.
+
+## Linked to but not fetched
+
+### momiga.com
+
+- Fallback link for gym sessions without an NVRC page; the scraper does not
+  fetch it. No terms found. robots.txt disallows `/data/` only.
+
+### campmatch.ca
+
+- Third-party camp listing, linked for the Delbrook winter camp.
+- **Terms not read**: the home page and guessed terms addresses returned
+  HTTP 403.
+- robots.txt: `User-agent: *` allows the camp page. It blocks named AI training
+  crawlers, and some SEO crawlers, from the whole site; other SEO crawlers from
+  the camp and provider pages.
+
+### vancouversnorthshore.com
+
+- Third-party tourism site, linked for one holiday event.
+- No terms of use page found. The
+  [privacy policy](https://www.vancouversnorthshore.com/about-us/privacy-policy/),
+  under "Copying Information", says text "may be copied provided that it is copied accurately or in its entirely
+  and credit is given to the source"; photos are restricted.
+- robots.txt: disallows WordPress admin and one plugin file.
+
+### nvdpl.events.mylibrary.digital
+
+- NVDPL's event pages on a third-party platform, linked from library sessions.
+- **Terms and robots.txt not read**: every request, including `/robots.txt`,
+  returned HTTP 403 (bot challenge).
+
+## Adding or re-checking a source
+
+Add a `### host` section here for any new host in `data/sources.json` (a test
+fails without it), and update the date above when you re-check.
