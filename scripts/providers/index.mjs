@@ -1,6 +1,7 @@
 // Every provider, in the order of the page's source filter. To add one, write
 // a module here and list it; see "Adding a provider or area" in README.md.
 import capilano from './capilano.mjs';
+import community from './community.mjs';
 import libraries from './libraries.mjs';
 import nsnh from './nsnh.mjs';
 import nvrc from './nvrc.mjs';
@@ -10,7 +11,7 @@ import sd44 from './sd44.mjs';
 import seniors from './seniors.mjs';
 import thrive from './thrive.mjs';
 
-export const PROVIDERS = [nvrc, sd44, thrive, parkgate, libraries, nsnh, capilano, seniors, other];
+export const PROVIDERS = [nvrc, sd44, thrive, parkgate, libraries, nsnh, capilano, seniors, community, other];
 
 // A provider gets a source filter chip with `filter: true` or a `label`. Its
 // wording is source.<id> and hint.<id> in site/i18n (source.<id>Chip when the

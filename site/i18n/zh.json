@@ -425,5 +425,14 @@
   "filters.areaLabel": "按地区筛选",
   "area.all": "所有地区",
   "day.emptyArea": "您也可以将地区筛选设为“所有地区”。",
-  "print.area": " · 地区：{area}"
+  "print.area": " · 地区：{area}",
+  "source.community": "社区活动",
+  "source.communityChip": "社区活动",
+  "hint.community": "<strong>仅社区活动</strong> — 来自 City of North Vancouver 的日历。并非全部免费；开启“免费”筛选可只看注明免费的活动。",
+  "kind.community-event": "社区活动",
+  "community.more": "主办方页面",
+  "panel.community.title": "社区活动",
+  "panel.community.0": "主办方登记在 City of North Vancouver 社区日历上的活动。只有当活动介绍注明免费时，才标为免费。许多条目没有提供价格或年龄。持续超过一周的项目（如展览）未收录。",
+  "panel.community.1": "<a href=\"https://www.cnv.org/Calendar-of-Events\" target=\"_blank\" rel=\"noopener\">City of North Vancouver 日历 ↗</a>",
+  "panel.community.2": "<strong>此处未收录：</strong> District of North Vancouver 没有发布日历订阅源。<a href=\"https://www.dnv.org/events\" target=\"_blank\" rel=\"noopener\">District 活动 ↗</a>"
 }

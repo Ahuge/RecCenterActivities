@@ -328,7 +328,8 @@ affiliated with any of them. The page covers NVRC Parent
 Participation Playtime, Karen Magnussen and Harry Jerome swims, arena skates, SD44 StrongStart, Thrive,
 Parkgate Society, NVDPL / NVCL / West Vancouver library programs, North Shore
 Neighbourhood House, Capilano Community Services, United Strangers
-(currently paused), NVRC drop-in sports, and seniors' programs (Silver Harbour, Parkgate, Capilano).
+(currently paused), NVRC drop-in sports, seniors' programs (Silver Harbour, Parkgate, Capilano)
+and City of North Vancouver community events.
 
 Known fetch limits (recorded, not silently skipped):
 
@@ -442,6 +443,18 @@ already recorded keeps all of this, so only new ones cost a request. Every liste
 is shown, because the page does not say who pays which. Sessions open to adults
 are kept at any hour; child-only ones keep the daytime window. The Open Gym
 schedule is not included.
+
+## Community events
+
+The City of North Vancouver's Community Events calendar (a Trumba JSON feed) is
+read daily into `specialEvents` with `"source": "community"`
+(`scripts/community.mjs`). Each carries its own `offer`. It is free only when
+the description says so and nothing in it limits that; a price is otherwise
+recorded only as "Pay what you can", "By donation" or "Included with admission",
+and ages only from an "Audience:" or "Recommended for ages" line. All-day events
+show as "All day"; runs longer than 7 days and online events are left out. The
+District of North Vancouver has no feed, so its event pages are only watched.
+Feeds and terms are in [`docs/source-terms.md`](docs/source-terms.md).
 
 ## Seniors' programs
 

@@ -434,5 +434,14 @@
   "filters.areaLabel": "فیلتر بر اساس منطقه",
   "area.all": "همه مناطق",
   "day.emptyArea": "همچنین می‌توانید فیلتر منطقه را روی «همه مناطق» بگذارید.",
-  "print.area": " · منطقه: {area}"
+  "print.area": " · منطقه: {area}",
+  "source.community": "رویدادهای محله",
+  "source.communityChip": "رویدادهای محله",
+  "hint.community": "<strong>فقط رویدادهای محله</strong> — از تقویم City of North Vancouver. همه رایگان نیستند؛ برای دیدن مواردی که رایگان اعلام شده‌اند، فیلتر «رایگان» را روشن کنید.",
+  "kind.community-event": "رویداد محله",
+  "community.more": "صفحهٔ برگزارکننده",
+  "panel.community.title": "رویدادهای محله",
+  "panel.community.0": "رویدادهایی که برگزارکنندگان در تقویم اجتماعی City of North Vancouver ثبت کرده‌اند. رویداد فقط وقتی رایگان علامت می‌خورد که در آگهی آن گفته شده باشد. بسیاری از آگهی‌ها قیمت یا سن را ذکر نمی‌کنند. برنامه‌های طولانی‌تر از یک هفته، مانند نمایشگاه‌ها، آورده نشده‌اند.",
+  "panel.community.1": "<a href=\"https://www.cnv.org/Calendar-of-Events\" target=\"_blank\" rel=\"noopener\">تقویم City of North Vancouver ↗</a>",
+  "panel.community.2": "<strong>در این فهرست نیست:</strong> District of North Vancouver خوراک تقویم منتشر نمی‌کند. <a href=\"https://www.dnv.org/events\" target=\"_blank\" rel=\"noopener\">رویدادهای District ↗</a>"
 }

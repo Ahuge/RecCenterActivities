@@ -218,3 +218,8 @@ export function parseHarryJeromeSwims(html) {
   sessions.sort((a, b) => a.date.localeCompare(b.date) || a.start.localeCompare(b.start));
   return { sessions, coverageEnd };
 }
+
+// Order of data/events.json specialEvents. An all-day event has no start.
+export function byDateAndStart(a, b) {
+  return a.date.localeCompare(b.date) || (a.start ?? '').localeCompare(b.start ?? '');
+}
