@@ -17,7 +17,7 @@ morning at 8:00am Pacific and:
    (`node scripts/validate-data.mjs`): sessions and sources must match, dates
    and times must be valid, and every data file must be 2-space pretty-printed.
 2. Runs `node scripts/scrape.mjs`, which
-   - fetches the 20 wired NVRC sessions (up to 4 at a time) and reconciles
+   - fetches the 20 wired NVRC sessions and reconciles
      the weekly session dates they list against `data/events.json`
      (adding/removing `skip` dates and updating `only` dates). A class gets
      a new PerfectMind ID each term, so `data/sources.json` can list several
@@ -25,6 +25,12 @@ morning at 8:00am Pacific and:
      is a course with a new ID every week, so it is read from ScoutMySpot's
      JSON-LD instead. Fetches retry twice on network errors and HTTP
      429/5xx; 403/404 and blocks are final.
+   - is polite about *how* it fetches: each host's `robots.txt` is read once
+     per run and its `Crawl-delay` honoured (Parkgate asks for 10 s), with at
+     most 4 requests in flight per host and other hosts in parallel. A
+     `Retry-After` on 429/503 is waited out, and the User-Agent links to this repo. `Disallow` is
+     logged, not obeyed. A host asking for a wait over 60 s (either way) gets
+     no more requests that run: see [`docs/source-terms.md`](docs/source-terms.md).
    - parses Thrive, Capilano, NSNH and NVCL structurally: dated events are
      merged into `data/events.json`, and dates a standing weekly rule would
      show but the live calendar does not list become rule exceptions in
@@ -32,11 +38,15 @@ morning at 8:00am Pacific and:
      (First catch, Dec 7, 2026: the Thrive calendar has no Learning
      Together at Maplewood on Thu Dec 10 or Thu Dec 17, and no Baby Basics
      on Dec 17, even though the standing rules said otherwise.)
+   - refreshes price, drop-in or registration and booking links in
+     `data/join.json` (see "How to join" below).
    - fetches every other source page, hashes its visible text, and records
      changes in the run log. It never invents event dates from a page it
      cannot parse.
    - Only rewrites a data file when its content actually changed, so a
-     quiet day produces no git diff. The per-run log
+     quiet day produces no git diff to the schedule data. The exception is
+     `data/source-checks.json`, which records when each source was last read
+     and verified, so it changes (and is committed) daily. The per-run log
      (`data/scraped.json`) and the last-checked stamp
      (`data/last-checked.json`) are never committed.
 3. Runs `node scripts/build.mjs`, which injects `data/events.json`,
@@ -86,8 +96,9 @@ says "Age not listed"). Take ages from the source; never guess them.
 - `scripts/scrape.mjs` — the daily runner: fetches sources, writes data.
   Importing it runs nothing; only `main()` fetches and writes, behind an
   entrypoint guard.
-- `scripts/lib/utils.mjs` — generic helpers: bounded-concurrency fetching,
-  retries, and the fetch-with-block-detection used by the scraper.
+- `scripts/lib/utils.mjs` — the scraper's fetcher: per-host limits and crawl
+  delays, retries, `Retry-After`, and block detection.
+- `scripts/lib/robots.mjs` — pure `robots.txt` parsing.
 - `scripts/parsers.mjs` — pure, I/O-free parsers and helpers (importable by
   the tests without network or filesystem side effects).
 - `scripts/calendar.mjs` — the page's calendar logic (session end dates,
@@ -98,7 +109,14 @@ says "Age not listed"). Take ages from the source; never guess them.
   before age ranges. Both are inlined into the page like `rules.mjs`.
 - `scripts/rules.mjs` — the standing-rule evaluator, shared by the scraper
   and inlined into the page by the build.
+- `scripts/join.mjs` — turns an activity into its price, drop-in or
+  registration and booking link, shared by the page and the tests.
+- `scripts/join-parsers.mjs`, `scripts/join-refresh.mjs` — the daily refresh of
+  `data/join.json`.
 - `scripts/validate-data.mjs` — data integrity checks; also run by the build.
+- `scripts/freshness.mjs` — verified / stale / blocked states, closure and
+  cancellation matching, and the "Report a mistake" link (a prefilled public
+  GitHub issue, so no email address is published).
 - `scripts/read-json.mjs` — JSON reads that fail loudly on corrupt files
   (only a missing file falls back to a default).
 - `data/standing-rules.json` — the standing weekly rules (StrongStart,
@@ -120,6 +138,48 @@ says "Age not listed"). Take ages from the source; never guess them.
   cards, shared by the tests and inlined into the page by the build.
 - `data/highlights.json` — the seasonal holiday list and sign-up cards,
   with `expiresAfter` dates so stale items hide themselves.
+
+## How to join (price, registration, booking)
+
+`data/join.json` holds what each provider publishes: `offers` (price, type,
+booking link, source page) and `match` (which offer an activity title gets;
+first match wins). `npm run validate` warns about titles with no offer. Fee
+assistance programs are under `assistance` (hand-entered).
+
+The daily scrape refreshes it. `scripts/join-parsers.mjs` has one parser per
+offer id, reading `read` (or else `source`); `scripts/join-refresh.mjs` applies
+the result. Parsers return only what they found, and put amounts into fixed
+sentences.
+
+- `manual`: fields the last scrape did not read (no parser, unfamiliar wording,
+  or a PDF). The recorded value is kept and the page says it was not read
+  automatically, with the date in `checked` (the offer's, else the file's).
+  When you re-verify one by hand, update the value and that date.
+- `unreadable`: why the last fetch failed. Values are kept.
+- `null` shows as "not published". Fields in `unchecked` show as "not checked":
+  the source could not give them at all.
+- `classPages`: the NVRC class page per weekly session, with the last date it
+  listed. Later dates link NVRC's general booking page.
+
+## Freshness, cancellations and closures
+
+Each activity in a day's list and in Your plan shows how current it is:
+
+- **Verified** — the scraper matched its dates against the source
+  (`lastVerified` in `data/source-checks.json`).
+- **Entered by hand** — the source page is only read and watched for changes.
+  A hand-check date comes from `handVerified` in `data/sources.json`; only set
+  it when someone really checked the page that day.
+- **Flagged** — the source blocked us or could not be read, lists no dates, or
+  has not been checked for more than 3 days.
+
+A usual session that the source stops listing is shown as "Not listed by
+source" instead of disappearing. This covers the weekly gym times and standing
+rules; dated Harry Jerome swims and Capilano drop-ins that a calendar drops are
+still removed from the data. "Cancelled" comes from cancellation wording
+in the Thrive and Harry Jerome calendars. Closures and cancellations published
+elsewhere go in `data/notices.json`, with the source URL; a facility closure
+uses `match.centres`. Each standing rule names its source in `sourceId`.
 
 ## Sources
 

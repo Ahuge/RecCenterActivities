@@ -11,6 +11,31 @@ const RULE_EXCEPTIONS = /*__RULE_EXCEPTIONS__*/{};
 /* Date the data was last checked, injected by the build (data/events.json). */
 const DATA_UPDATED = "__UPDATED__";
 /*__CALENDAR__*/
+/*__FRESHNESS__*/
+/* Per-source check dates (data/source-checks.json) and published closures
+   and cancellations (data/notices.json). */
+const SOURCE_STATUS = /*__SOURCE_STATUS__*/{};
+const NOTICES = /*__NOTICES__*/[];
+function freshnessHTML(ev){
+  const f=freshness(ev, SOURCE_STATUS, dateStrOf(new Date()));
+  return `<span class="fresh ${f.warn?'fresh-warn':''}">${f.warn?'⚠ ':''}${escapeHtml(f.text)}</span>`;
+}
+function stateHTML(ev){ return ev.state ? `<span class="state-tag">${escapeHtml(STATE_LABELS[ev.state])}</span>` : ""; }
+function reportHTML(ev){
+  return `<a class="report-link" href="${escapeHtml(reportUrl(ev, dayUrl(ev.dateStr)))}" target="_blank" rel="noopener" aria-label="Report a mistake in ${escapeHtml(ev.title)}, ${escapeHtml(ev.timeLabel||fmtRange(ev))}">Report a mistake</a>`;
+}
+/* Sources that could not be read, or have not been for several days. */
+function renderSourceStatus(){
+  const el=document.getElementById("sourceStatus"); if(!el) return;
+  const today=dateStrOf(new Date());
+  const bad=Object.keys(SOURCE_STATUS).map(id=>{
+    const rec=SOURCE_STATUS[id];
+    const f=freshness({sourceId:id, auto:!!(rec.lastVerified || rec.noDates), dateStr:today}, SOURCE_STATUS, today);
+    return f.warn ? `<li><strong>${escapeHtml(rec.name)}</strong>: ${escapeHtml(f.text)}</li>` : "";
+  }).join("");
+  el.classList.toggle("hidden", !bad);
+  el.innerHTML = bad ? `<strong>⚠ Some sources need checking — confirm with the provider before you go</strong><ul>${bad}</ul>` : "";
+}
 /* Published accessibility details per venue (data/venues.json). */
 const VENUES = /*__VENUES__*/{ checked: "", sources: {}, general: { support: [], programs: [] }, venues: [] };
 /*__VENUES_LIB__*/
@@ -113,6 +138,8 @@ function getUpcoming(limitDays=7, useFilter=true){
     for(const s of todays){
       const effEnd=sessionEndOn(s,ds);
       if(!effEnd) continue;
+      const ev={centre:s.centre, label:s.label};
+      if(noticesOn(NOTICES, ds).some(n=>noticeApplies(n, ev))) continue;
       const startDt=parseDateWithTime(date,s.start);
       const endDt=parseDateWithTime(date,effEnd);
       if(offset===0 && endDt<=now) continue;
@@ -152,7 +179,10 @@ function renderUpNext(){
   if(next){
     document.getElementById("nextCentre").textContent = next.centre;
     document.getElementById("nextTime").textContent = `${relativeLabel(next, now)} • ${DAY_NAMES[next.date.getDay()]} ${MONTHS[next.date.getMonth()]} ${next.date.getDate()} • ${fmtRange(next)}`;
+    const nf = freshness({sourceId:`nvrc-${next.centre}-${next.day}-${next.start}`, auto:true, dateStr:dateStrOf(next.date)}, SOURCE_STATUS, dateStrOf(now));
+    document.getElementById("nextFresh").textContent = `${nf.warn?'⚠ ':''}${nf.text}`;
     document.getElementById("nextWhen").textContent = next.isToday ? (next.startDt<=now ? "● NOW" : "TODAY") : next.isTomorrow ? "TOMORROW" : DAY_SHORT[next.date.getDay()].toUpperCase();
+    document.getElementById("nextJoin").innerHTML = joinHTML({title:`${next.centre} — ${next.label}`, dateStr:dateStrOf(next.date), start:next.start});
     // widget
     document.getElementById("wCentre").textContent = next.centre;
     document.getElementById("wTime").textContent = `${DAY_SHORT[next.date.getDay()]} ${fmtRange(next)}`;
@@ -206,6 +236,30 @@ function registerEvent(ev){
   return full;
 }
 /*__RULES_EVAL__*/
+/* How to join: price, drop-in or registration, booking (data/join.json). */
+const JOIN = /*__JOIN__*/{ offers: {}, match: [], assistance: {} };
+/*__JOIN_EVAL__*/
+function extLink(url, label){
+  const safe=safeUrl(url);
+  return safe?`<a href="${escapeHtml(safe)}" target="_blank" rel="noopener">${escapeHtml(label)}</a>`:"";
+}
+function joinHTML(activity){
+  const info=joinInfo(activity, JOIN);
+  return info.map(i=>{
+    const help=JOIN.assistance[i.assistance];
+    return `<div class="join">${info.length>1?`<b>${escapeHtml(i.name)}</b>`:""}
+      <div>Price: ${escapeHtml(i.price)}</div>
+      <div>How to join: ${escapeHtml(i.type)}${i.note?`. ${escapeHtml(i.note)}`:""}</div>
+      <div>Booking link: ${i.booking?extLink(i.booking.url, i.booking.label):escapeHtml(i.bookingMissing)}</div>
+      ${i.provenance?`<div>${escapeHtml(i.provenance)}</div>`:""}
+      <div class="join-links">${[extLink(i.source,"Source"), extLink(i.also,"Second source"), help?extLink(help.url,"Help with fees"):""].filter(Boolean).join(" · ")}</div></div>`;
+  }).join("");
+}
+function renderFeeHelp(){
+  const el=document.getElementById("feeHelp"); if(!el) return;
+  el.innerHTML=Object.values(JOIN.assistance).map(a=>`<p>${extLink(a.url,a.name)} — ${escapeHtml(a.about)}</p>`).join("")+
+    `<p class="src">This is the only fee assistance program we found among the providers listed here. A daily check reads prices and booking details where it can; each activity says what was not read automatically. Confirm with the provider before you go.</p>`;
+}
 /* Picks — saved in this browser only (localStorage, this device) */
 const PICKS_KEY="ppgt-picks-v1";
 let picks=[];
@@ -234,7 +288,7 @@ function keepFocus(update){
   const a=document.activeElement;
   const box=a?.closest("#calRows,#dayDetail,#planList,#holidayList,#signupGrid");
   if(!box){ update(); return; }
-  const attr=["data-cal-date","data-pick-id","data-remove-id","id"].find(n=>a.getAttribute(n));
+  const attr=["data-cal-date","data-pick-id","data-remove-id","id","aria-label","href"].find(n=>a.getAttribute(n));
   const selector=attr ? `[${attr}="${CSS.escape(a.getAttribute(attr))}"]` : "a[href],button";
   const index=[...box.querySelectorAll(selector)].indexOf(a);
   const removeIndex=[...box.querySelectorAll("[data-remove-id]")].indexOf(a);
@@ -244,6 +298,8 @@ function keepFocus(update){
     const left=box.querySelectorAll("[data-remove-id]");
     target=left[Math.min(removeIndex, left.length-1)] || document.getElementById("planHeading");
   }
+  // Unpicking a cancelled or closed activity removes its button.
+  if(!target && a.hasAttribute("data-pick-id")) target=document.getElementById("dayList");
   target?.focus({preventScroll:true});
 }
 
@@ -289,7 +345,7 @@ const PAGE_EVENTS_CTX = {
   sessions: SESSIONS, swimSessions: SWIM_SESSIONS, specialEvents: SPECIAL_EVENTS,
   specialUrls: SPECIAL_URLS, standingRules: STANDING_RULES, ruleExceptions: RULE_EXCEPTIONS,
   gymUrls: GYM_URLS, gymFallbackUrl: GYM_FALLBACK_URL, swimUrl: SWIM_URL,
-  register: registerEvent, ruleApplies,
+  register: registerEvent, ruleApplies, notices: NOTICES, noticeApplies,
 };
 // Bring a saved or imported pick up to date; null when it is not a pick.
 function loadPick(raw){
@@ -314,16 +370,19 @@ function renderCalendar(){
     const ds=dateStrOf(d), outside=d.getMonth()!==calCursor.m;
     const evs=getEventsForDate(d, PAGE_EVENTS_CTX).filter(e=>ageFilterMatch(e) && sourceMatch(e.source));
     const pickedCount=evs.filter(e=>isPicked(e.id)).length;
+    const running=evs.filter(e=>!e.state), off=evs.length-running.length;
     const label=[`${d.getDate()} ${MONTHS_FULL[d.getMonth()]}`, DAY_NAMES[d.getDay()],
-      evs.length ? `${evs.length} activit${evs.length===1?"y":"ies"}` : "nothing on",
+      running.length ? `${running.length} activit${running.length===1?"y":"ies"}` : "nothing on",
+      off ? `${off} cancelled, closed or not listed` : "",
       pickedCount ? `${pickedCount} picked` : "", ds===todayStr ? "today" : ""].filter(Boolean).join(", ");
     if(i%7===0) html+='<div class="cal-row" role="row">';
     html+=`<div class="cal-slot" role="gridcell" aria-selected="${ds===selectedDateStr}"><button type="button" class="cal-cell ${outside?'outside':''} ${ds===todayStr?'today':''} ${ds===selectedDateStr?'selected':''}" data-cal-date="${ds}" tabindex="${ds===tabStop?0:-1}"${ds===todayStr?' aria-current="date"':''} aria-label="${label}">
       <span class="cal-num">${d.getDate()}</span>${pickedCount?`<span class="cal-picked">✓ ${pickedCount}<span class="cal-picked-word"> picked</span></span>`:""}
-      ${evs.slice(0,2).map((e,idx)=>`<span class="cal-ev ${idx===0?'first':''}"><b>${e.start?fmtTime(e.start):''}</b> ${escapeHtml(e.title.split(" — ")[0])}</span>`).join("")}
-      ${evs.length>2?`<span class="cal-more">+${evs.length-2} more</span>`:""}
-      ${evs.length===0?`<span class="cal-ev first">Nothing on</span>`:""}
-      <span class="cal-count">${evs.length||"–"}</span>
+      ${running.slice(0,2).map((e,idx)=>`<span class="cal-ev ${idx===0?'first':''}"><b>${e.start?fmtTime(e.start):''}</b> ${escapeHtml(e.title.split(" — ")[0])}</span>`).join("")}
+      ${running.length>2?`<span class="cal-more">+${running.length-2} more</span>`:""}
+      ${running.length===0?`<span class="cal-ev first">Nothing on</span>`:""}
+      <span class="cal-count">${running.length||"–"}</span>
+      ${off?`<span class="cal-off">⚠ ${off}<span class="cal-off-word"> off</span></span>`:""}
     </button></div>`;
     if(i%7===6) html+='</div>';
   }
@@ -358,10 +417,12 @@ function renderDayDetail(){
   const d=parseDateStr(selectedDateStr);
   const evs=getEventsForDate(d, PAGE_EVENTS_CTX).filter(e=>ageFilterMatch(e) && sourceMatch(e.source));
   const label=`${DAY_NAMES[d.getDay()]}, ${MONTHS_FULL[d.getMonth()]} ${d.getDate()}`;
+  const noticeRows=noticesOn(NOTICES, selectedDateStr).map(n=>`<div class="day-notice"><strong>${escapeHtml(STATE_LABELS[n.type])}:</strong> ${escapeHtml(n.message)} <a href="${escapeHtml(safeUrl(n.url))}" target="_blank" rel="noopener">Source ↗</a></div>`).join("");
+  const onCount=evs.filter(e=>!e.state).length;
   const copyBtn=`<button type="button" class="day-link-btn" id="copyDayLink" aria-label="Copy link to ${label}"><span aria-hidden="true">🔗</span></button>`;
   if(!evs.length){
     tlWindow=null;
-    el.innerHTML=`<div class="day-detail-head"><div class="day-title"><h3>${label}</h3>${copyBtn}</div><span class="badge">Nothing scheduled</span></div><div class="up-item"><div class="up-info"><strong>Nothing on this day for these filters</strong><span>No gym playtime, StrongStart, Thrive, baby session or special event matches the current filters. Try the next day, set the age filter to Any age, or set the source filter to All sources.</span></div></div>`;
+    el.innerHTML=`<div class="day-detail-head"><div class="day-title"><h3>${label}</h3>${copyBtn}</div><span class="badge">Nothing scheduled</span></div>${noticeRows}<div class="up-item"><div class="up-info"><strong>Nothing on this day for these filters</strong><span>No gym playtime, StrongStart, Thrive, baby session or special event matches the current filters. Try the next day, set the age filter to Any age, or set the source filter to All sources.</span></div></div>`;
     return;
   }
   // Build timed items (every calendar event carries a start/end)
@@ -412,14 +473,15 @@ function renderDayDetail(){
     const widthPct=100/e.cols, leftPct=e.col*widthPct;
     const showVenue = dur>=75 && e.cols<=2;
     const safe = safeUrl(e.url);
-    return `<div role="listitem" class="tl-ev ${tlKindClass(e.kind)} ${isPicked(e.id)?'picked':''} ${dur<45?'short':''} ${e.cols===1?'wide':''}" data-min="${e.sMin-startMin}" data-dur="${dur}" style="left:calc(${leftPct}% + 3px);width:calc(${widthPct}% - 6px)">
+    const warn=freshness(e, SOURCE_STATUS, dateStrOf(now)).warn;
+    return `<div role="listitem" class="tl-ev ${tlKindClass(e.kind)} ${e.state?'tl-off':''} ${isPicked(e.id)?'picked':''} ${dur<45?'short':''} ${e.cols===1?'wide':''}" data-min="${e.sMin-startMin}" data-dur="${dur}" style="left:calc(${leftPct}% + 3px);width:calc(${widthPct}% - 6px)">
       <div class="tl-ev-main">
-        <span class="tl-ev-time">${escapeHtml(e.timeLabel || fmtRange(e))}</span>
+        <span class="tl-ev-time">${stateHTML(e)}${warn?'⚠ ':''}${escapeHtml(e.timeLabel || fmtRange(e))}</span>
         ${safe?`<a class="tl-ev-title" href="${escapeHtml(safe)}" target="_blank" rel="noopener" title="Open the page about this activity">${escapeHtml(e.title)} ↗</a>`:`<span class="tl-ev-title">${escapeHtml(e.title)}</span>`}
         ${adaptiveTagHTML(e.title)}
         ${showVenue?`<span class="tl-ev-venue">${escapeHtml(e.kind)} • ${escapeHtml(e.venue)}</span>`:`<span class="tl-ev-venue">${escapeHtml(e.kind)}</span>`}
       </div>
-      ${pickButton(e,'✓')}
+      ${e.state&&!isPicked(e.id)?'':pickButton(e,'✓')}
     </div>`;
   }).join("");
   const timeline=showTimeline
@@ -434,13 +496,13 @@ function renderDayDetail(){
   // venue first (then by time) once the visitor has shared their location.
   const listRows=sortByDistance(evs, here, e=>venueFor(e, VENUES.venues)?.location).map(e=>{
     const safe = safeUrl(e.url);
-    return `<li class="ev-item ${isPicked(e.id)?'picked':''}"><div class="up-info"><strong>${safe?`<a href="${escapeHtml(safe)}" target="_blank" rel="noopener">${escapeHtml(e.title)}</a>`:escapeHtml(e.title)} ${ageTagHTML(e)} ${adaptiveTagHTML(e.title)}</strong><span>${escapeHtml(e.kind)}${e.source&&SOURCE_LABELS[e.source]?` • ${SOURCE_LABELS[e.source]}`:""} • ${escapeHtml(e.timeLabel||fmtRange(e))} • ${escapeHtml(e.venue)}</span>${goLinksHTML(e)}${venueLinkHTML(e)}</div>${pickButton(e,'✓ Picked')}</li>`;
+    return `<li class="ev-item ${e.state?'ev-off':''} ${isPicked(e.id)?'picked':''}"><div class="up-info"><strong>${safe?`<a href="${escapeHtml(safe)}" target="_blank" rel="noopener">${escapeHtml(e.title)}</a>`:escapeHtml(e.title)} ${ageTagHTML(e)} ${adaptiveTagHTML(e.title)} ${stateHTML(e)}</strong><span>${escapeHtml(e.kind)}${e.source&&SOURCE_LABELS[e.source]?` • ${SOURCE_LABELS[e.source]}`:""} • ${escapeHtml(e.timeLabel||fmtRange(e))} • ${escapeHtml(e.venue)}</span>${freshnessHTML(e)}${goLinksHTML(e)}${venueLinkHTML(e)}${joinHTML(e)}${reportHTML(e)}</div>${e.state&&!isPicked(e.id)?'':pickButton(e,'✓ Picked')}</li>`;
   }).join("");
 
   // Picking re-renders the day; keep a wide timeline scrolled where it was.
   const scrolled=el.dataset.date===selectedDateStr ? el.querySelector(".tl-scroll")?.scrollLeft : 0;
   el.dataset.date=selectedDateStr;
-  el.innerHTML=`<div class="day-detail-head"><div class="day-title"><h3>${label}</h3>${copyBtn}</div><span class="badge">${evs.length} thing${evs.length>1?"s":""} on</span></div>
+  el.innerHTML=`<div class="day-detail-head"><div class="day-title"><h3>${label}</h3>${copyBtn}</div><span class="badge">${onCount} thing${onCount===1?"":"s"} on</span></div>${noticeRows}
     <p class="day-detail-note">${note}</p>
     ${timeline}
     <h4 class="tl-section-title" id="dayList" tabindex="-1">${label}, as a list${here?", nearest first":""}</h4>
@@ -476,10 +538,14 @@ function renderPlan(){
     if (!groups[p.dateStr]) groups[p.dateStr] = [];
     groups[p.dateStr].push(p);
   }
+  const today=dateStrOf(new Date());
   list.innerHTML=Object.keys(groups).sort().map(ds=>{
     const d=parseDateStr(ds);
+    // Re-read the day so a pick that has since been cancelled says so. Past
+    // picks are left alone: the daily run prunes past dated sessions.
+    const live=Object.fromEntries(getEventsForDate(d, PAGE_EVENTS_CTX).map(e=>[e.id,e]));
     return `<div class="plan-group"><h3>${DAY_NAMES[d.getDay()]} · ${MONTHS_FULL[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}</h3>`+
-      groups[ds].map(p=>{ const safe=safeUrl(p.url); return `<div class="plan-item"><div class="up-info"><strong>${safe?`<a href="${escapeHtml(safe)}" target="_blank" rel="noopener">${escapeHtml(p.title)}</a>`:escapeHtml(p.title)} ${ageTagHTML(p)}</strong><span>${p.kind?`${escapeHtml(p.kind)} • `:""}${escapeHtml(p.timeLabel||"")} • ${escapeHtml(p.venue)}</span></div><button type="button" class="remove-btn" data-remove-id="${escapeHtml(p.id)}" aria-label="Remove ${escapeHtml(p.title)}, ${escapeHtml(p.timeLabel||"")}">✕</button></div>`; }).join("")+`</div>`;
+      groups[ds].map(p=>{ const safe=safeUrl(p.url); return `<div class="plan-item"><div class="up-info"><strong>${safe?`<a href="${escapeHtml(safe)}" target="_blank" rel="noopener">${escapeHtml(p.title)}</a>`:escapeHtml(p.title)} ${ageTagHTML(p)} ${live[p.id]?stateHTML(live[p.id]):(p.dateStr>=today?'<span class="state-tag">No longer listed</span>':'')}</strong><span>${p.kind?`${escapeHtml(p.kind)} • `:""}${escapeHtml(p.timeLabel||"")} • ${escapeHtml(p.venue)}</span>${live[p.id]?freshnessHTML(live[p.id]):''}${joinHTML(p)}</div><button type="button" class="remove-btn" data-remove-id="${escapeHtml(p.id)}" aria-label="Remove ${escapeHtml(p.title)}, ${escapeHtml(p.timeLabel||"")}">✕</button></div>`; }).join("")+`</div>`;
   }).join("");
 }
 /* Calendar nav + plan actions + delegated pick/remove clicks (wired once) */
@@ -495,7 +561,7 @@ function renderPlan(){
     if(!picks.length){ showPlanStatus("Nothing picked yet, so there is nothing to download."); return; }
     const lines=["Our plan — Parent Participation & family activities",""];
     let last="";
-    picks.forEach(p=>{ const d=parseDateStr(p.dateStr); const h=`${DAY_NAMES[d.getDay()]}, ${MONTHS_FULL[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`; if(h!==last){ lines.push(h); last=h; } lines.push(`  • ${p.timeLabel||""} — ${p.title}`); lines.push(`    ${p.venue}`); if(p.url) lines.push(`    ${p.url}`); });
+    picks.forEach(p=>{ const d=parseDateStr(p.dateStr); const h=`${DAY_NAMES[d.getDay()]}, ${MONTHS_FULL[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`; if(h!==last){ lines.push(h); last=h; } lines.push(`  • ${p.timeLabel||""} — ${p.title}`); lines.push(`    ${p.venue}`); if(p.url) lines.push(`    ${p.url}`); for(const t of joinText(joinInfo(p, JOIN))) lines.push(`    ${t}`); });
     const blob=new Blob([lines.join("\n")],{type:"text/plain"});
     const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="our-plan.txt"; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(()=>URL.revokeObjectURL(a.href),2000);
@@ -543,7 +609,7 @@ function renderPlan(){
     if(!el || typeof DATA_UPDATED!=="string") return;
     const parts=DATA_UPDATED.split("-");
     if(parts.length!==3) return;
-    el.textContent=`Schedules last checked ${MONTHS[Number(parts[1])-1]} ${Number(parts[2])}, ${parts[0]}.`;
+    el.textContent=`Daily check last ran ${MONTHS[Number(parts[1])-1]} ${Number(parts[2])}, ${parts[0]}.`;
   })();
   document.addEventListener("click",async e=>{
     const copyBtn=e.target.closest("#copyDayLink");
@@ -622,8 +688,10 @@ function render(){
   renderCalendar();
   renderDayDetail();
   renderPlan();
+  renderSourceStatus();
   renderHolidays();
   renderSignups();
+  renderFeeHelp();
   if (planStatusPending) { showPlanStatus(planStatusPending); planStatusPending = null; }
 }
 
@@ -646,7 +714,7 @@ function renderHolidays(){
     const box = h.dateBox || `<span>${DAY_NAMES[d.getDay()].slice(0, 3)}</span><b>${d.getDate()}</b><span>${MONTHS[d.getMonth()]}</span>`;
     const tag = h.tag ? `<span class="tag ${escapeHtml(h.tagClass || 'tag-free')}">${escapeHtml(h.tag)}</span>` : '';
     const ages = h.always ? '' : ageTagHTML(h);
-    return `<article class="hol-item ${h.always ? 'closed' : ''}"><div class="date-box">${box}</div><div class="up-info"><strong>${escapeHtml(h.title)} ${tag}${ages}</strong><span>${h.blurb}</span></div></article>`;
+    return `<article class="hol-item ${h.always ? 'closed' : ''}"><div class="date-box">${box}</div><div class="up-info"><strong>${escapeHtml(h.title)} ${tag}${ages}</strong><span>${h.blurb}</span>${h.always?'':joinHTML({title:h.title, dateStr:h.date})}</div></article>`;
   }).join('');
 }
 
@@ -667,7 +735,7 @@ function renderSignups(){
     ageFilterMatch(s) && sourceMatch(s.source));
   grid.innerHTML = items.map((s) => {
     const label = s.sourceLabel || s.source.map((x) => SOURCE_LABELS[x]).filter(Boolean).join(' · ');
-    return `<div class="prog"><h3>${escapeHtml(s.title)} ${ageTagHTML(s)}${label ? `<span class="source-tag">${escapeHtml(label)}</span>` : ''}</h3><div class="when">${escapeHtml(s.when)}</div><p>${s.body}</p></div>`;
+    return `<div class="prog"><h3>${escapeHtml(s.title)} ${ageTagHTML(s)}${label ? `<span class="source-tag">${escapeHtml(label)}</span>` : ''}</h3><div class="when">${escapeHtml(s.when)}</div><p>${s.body}</p>${joinHTML({title:s.title, dateStr:today})}</div>`;
   }).join('');
   section.classList.toggle('hidden', !items.length && !noticeLive);
 }
@@ -684,16 +752,19 @@ const NEAR_ME_TEXT = {
 };
 function nearMeHTML(){
   const label = here ? 'Use the usual order' : '📍 Sort by distance';
-  return `<div class="near-me"><button type="button" class="chip" data-near-me aria-pressed="${!!here}">${label}</button><span role="status">${NEAR_ME_TEXT[nearMeState]}</span></div>`;
+  return `<div class="near-me"><button type="button" class="chip" data-near-me >${label}</button><span>${NEAR_ME_TEXT[nearMeState]}</span></div>`;
 }
 function updateNearMe(state, position){
   nearMeState = state;
   here = position;
   // Re-rendering replaces the button, so put focus back on its successor.
+  // The answer can arrive after the visitor has moved on, so keep any other
+  // focus in the day or the venue cards too.
   const id = document.activeElement?.closest('[data-near-me]')?.closest('#venues, #dayDetail')?.id;
-  renderDayDetail();
+  keepFocus(renderDayDetail);
   renderVenueList();
   if (id) document.querySelector(`#${id} [data-near-me]`)?.focus({ preventScroll: true });
+  if (state !== 'asking') announce(state === 'off' ? 'Showing the usual order.' : NEAR_ME_TEXT[state]);
 }
 function toggleNearMe(){
   const request = ++nearMeRequest;
@@ -727,8 +798,13 @@ function renderVenueList(){
   const list = document.getElementById('venueList');
   if (!list) return;
   const open = [...list.querySelectorAll('details[open]')].map((d) => d.id);
+  // Cards move when sorted, so note the focused one by id.
+  const focused = list.contains(document.activeElement) ? document.activeElement : null;
+  const card = focused?.closest('.venue');
+  const index = card ? [...card.querySelectorAll('summary,a[href]')].indexOf(focused) : -1;
   list.innerHTML = venuesHtml(VENUES, escapeHtml, here);
   for (const id of open) document.getElementById(id).open = true;
+  if (card) document.getElementById(card.id).querySelectorAll('summary,a[href]')[index]?.focus({ preventScroll: true });
   document.getElementById('venuesNearMe').innerHTML = nearMeHTML();
 }
 function renderVenues(){

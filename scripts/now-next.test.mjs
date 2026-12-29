@@ -74,3 +74,10 @@ test('vancouverClock uses North Vancouver time, winter and summer', () => {
   assert.deepEqual(vancouverClock(new Date('2026-07-01T07:00:00Z')), { dateStr: '2026-07-01', minutes: 0 });
   assert.deepEqual(vancouverClock(new Date('2026-07-01T17:05:00Z')), { dateStr: '2026-07-01', minutes: 10 * 60 + 5 });
 });
+
+test('cancelled, closed and unlisted events are never on now or next', () => {
+  const events = ['cancelled', 'closed', 'unlisted'].map((state) => ({ start: '10:00', end: '11:00', state }));
+  for (const minutes of [9 * 60, 10 * 60 + 30]) {
+    assert.deepEqual(nowAndNext(events, minutes), { now: [], next: [], checkTimes: [] });
+  }
+});

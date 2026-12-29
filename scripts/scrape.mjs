@@ -26,10 +26,13 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { iso, stripHtml, parsePerfectMindRows, parseThrive, parseCapilano, parseNsnh, parseNvcl, parseHarryJeromeSwims, to24, nextMonthName, vancouverDateString } from './parsers.mjs';
-import { fetchText, mapWithConcurrency } from './lib/utils.mjs';
+import { createFetcher } from './lib/utils.mjs';
 import { ruleApplies } from './rules.mjs';
+import { nextSourceRecord } from './freshness.mjs';
+import { refreshJoin, updateClassPages } from './join-refresh.mjs';
 import { readJsonOrDefault } from './read-json.mjs';
 
+const fetchText = createFetcher();
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const eventsPath = join(root, 'data', 'events.json');
 const exceptionsPath = join(root, 'data', 'rule-exceptions.json');
@@ -60,6 +63,17 @@ const todayStr = vancouverDateString();
 const today = new Date(`${todayStr}T12:00:00`);
 const WIDGET_ID = 'a28b2c65-61af-407f-80d1-eaa58f30a94a';
 
+// Each URL is fetched once per run, so the join refresh reuses the pages the
+// schedule checks already read.
+const fetched = new Map();
+function fetchOnce(url) {
+  if (!fetched.has(url)) fetched.set(url, fetchText(url));
+  return fetched.get(url);
+}
+// What the NVRC class pages said, for the join refresh.
+const classPageText = [];
+const classPagesSeen = [];
+
 const changes = [];
 const sourceChecks = [];
 const previousChecks = readJsonOrDefault(join(root, 'data', 'source-checks.json'), {}).byId ?? {};
@@ -87,7 +101,7 @@ function removeSpecial(predicate, why) {
 
 // ---- NVRC: reconcile weekly session dates ---------------------------------
 // Each wired session is independent (its own session object), so they run
-// concurrently with a limit of 4; results merge back in registry order.
+// concurrently; the fetcher limits and spaces the requests per host.
 async function checkNvrc(wired) {
   const label = `NVRC ${wired.centre} (day ${wired.day}, ${wired.start})`;
   const check = { id: `nvrc-${wired.centre}-${wired.day}-${wired.start}`, name: label, kind: wired.scoutUrl ? 'scout' : 'perfectmind' };
@@ -95,7 +109,7 @@ async function checkNvrc(wired) {
     const observed = [];
     if (wired.scoutUrl) {
       check.url = wired.scoutUrl;
-      const { text } = await fetchText(wired.scoutUrl);
+      const { text } = await fetchOnce(wired.scoutUrl);
       // ScoutMySpot embeds a JSON-LD script block with Event entries.
       for (const m of text.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
         let data;
@@ -114,9 +128,12 @@ async function checkNvrc(wired) {
       check.url = `https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=${WIDGET_ID}&classId=${ids[0]}`;
       for (const classId of ids) {
         const url = `https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=${WIDGET_ID}&classId=${classId}`;
-        const { text } = await fetchText(url);
+        const { text } = await fetchOnce(url);
         const plain = stripHtml(text);
-        observed.push(...parsePerfectMindRows(plain));
+        const rows = parsePerfectMindRows(plain);
+        observed.push(...rows);
+        classPageText.push(plain);
+        classPagesSeen.push({ key: `${wired.centre}|${wired.day}|${wired.start}`, url, through: rows.map((r) => r.date).sort().at(-1) });
       }
     }
     check.status = 'ok';
@@ -132,6 +149,8 @@ async function checkNvrc(wired) {
       check.note = 'No matching weekly session in events.json; left unchanged.';
       return check;
     }
+    check.reconciled = true;
+    check.through = maxObserved;
     // Expected weekly dates from tomorrow through the latest date the page
     // lists. PerfectMind lists upcoming sessions, so today's session is
     // already gone from the list once its day is under way; starting
@@ -192,10 +211,12 @@ async function checkNvrc(wired) {
 
 const parsers = {
   async thrive(check, plain) {
-    const { blocks, programs } = parseThrive(plain, today);
+    const { blocks, programs, cancelled } = parseThrive(plain, today);
     check.parsed = { blocks: blocks.length, coverage: blocks.length ? `${blocks[0].date}..${blocks.at(-1).date}` : null, programs };
     if (!blocks.length) { check.note = 'No date blocks parsed; left unchanged.'; return; }
     const lo = blocks[0].date, hi = blocks.at(-1).date;
+    check.reconciled = true;
+    check.through = hi;
     // Standing rules as they appear in the template (data/standing-rules.json).
     // Exceptions are dates inside coverage where the rule would show a
     // session but the live calendar has none (Dec 21 Learning Together is
@@ -214,19 +235,23 @@ const parsers = {
       if (todayStr > startFrom) startFrom = todayStr;
       for (let d = new Date(`${startFrom}T12:00:00`); iso(d) <= hi; d.setDate(d.getDate() + 1)) {
         const ds = iso(d);
-        if (rule.expected(d) && !have.has(ds)) off.push(ds);
+        if (rule.expected(d) && !have.has(ds) && !cancelled[rule.id].includes(ds)) off.push(ds);
       }
       const before = (ruleExceptions[rule.id]?.off ?? []).slice().sort();
       if (JSON.stringify(off.sort()) !== JSON.stringify(before)) {
         changes.push(`Thrive ${rule.id}: rule exceptions ${JSON.stringify(before)} -> ${JSON.stringify(off.sort())}`);
       }
-      ruleExceptions[rule.id] = { off: off.sort(), coverage: `${lo}..${hi}` };
+      const called = cancelled[rule.id].filter((ds) => ds >= todayStr);
+      if (called.length) changes.push(`Thrive ${rule.id}: published cancellations ${JSON.stringify(called)}`);
+      ruleExceptions[rule.id] = { off: off.sort(), coverage: `${lo}..${hi}`, ...(called.length && { cancelled: called }) };
     }
   },
   async capilano(check, plain) {
     const found = parseCapilano(plain, today);
     check.parsed = { datedDropIns: found.length, dates: found.map((f) => f.date) };
     if (!found.length) { check.note = 'No dated drop-ins parsed; kept last verified dates.'; return; }
+    check.reconciled = true;
+    check.through = found.map((f) => f.date).sort().at(-1);
     let added = 0, removed = 0;
     for (const ev of found) if (upsertSpecial(ev)) added++;
     // Drop Capilano sessions the live calendar no longer lists (future only,
@@ -258,6 +283,8 @@ const parsers = {
     // becomes a rule exception.
     const off = [];
     const lo = dates[0], hi = dates.at(-1);
+    check.reconciled = true;
+    check.through = hi;
     let startFrom = lo;
     if (todayStr > startFrom) startFrom = todayStr;
     for (let d = new Date(`${startFrom}T12:00:00`); iso(d) <= hi; d.setDate(d.getDate() + 1)) {
@@ -273,6 +300,8 @@ const parsers = {
     const { sessions, coverageEnd } = parseHarryJeromeSwims(text);
     check.parsed = { publicSwims: sessions.length, coverage: sessions.length ? `${sessions[0].date}..${coverageEnd}` : null };
     if (!sessions.length || !coverageEnd) { check.note = 'No Harry Jerome public swims parsed; kept last verified dates.'; return; }
+    check.reconciled = true;
+    check.through = coverageEnd;
     // Reconcile only the window the NVRC calendar lists (today through its
     // coverage end). Dated sessions past that window were verified from
     // program pages and stay until the calendar reaches them; past dated
@@ -303,6 +332,7 @@ const parsers = {
         adultParticipates: earlyYears,
         note: `${earlyYears ? 'Ages 0–6' : 'Age 0+'}${s.facility ? ` · ${s.facility}` : ''} · Dated NVRC schedule`,
         url: s.url ?? 'https://www.nvrc.ca/drop-in-schedules?activity=512&location=1922&service=All',
+        ...(s.cancelled && { cancelled: true }),
       };
       const i = events.swimSessions.findIndex((x) => x.centre === 'Harry Jerome' && x.dates?.[0] === s.date && x.start === s.start && x.end === s.end && x.label === s.label);
       if (i >= 0) {
@@ -327,13 +357,13 @@ const parsers = {
 };
 
 // ---- Every other source: fetch, hash, keyword-scan, then parse -------------
-// Same concurrency as NVRC. Parsers only mutate their own rule ids or the
+// Runs alongside the NVRC sessions. Parsers only mutate their own rule ids or the
 // Capilano special events, and each mutation runs synchronously between
 // awaits, so concurrent pages cannot interleave mid-write.
 async function checkPage(page) {
   const check = { id: page.id, name: page.name, url: page.url, kind: page.parser ? `page+${page.parser}` : 'page' };
   try {
-    const { text, buffer, contentType } = await fetchText(page.url);
+    const { text, buffer, contentType } = await fetchOnce(page.url);
     const plain = contentType.includes('pdf') ? '' : stripHtml(text);
     // Hash the visible text, not the raw HTML: some pages (Cloudflare
     // challenge scripts, rotating tokens) change on every fetch even when
@@ -359,7 +389,7 @@ async function checkPage(page) {
     if (check.changed) changes.push(`Source changed: ${page.name} (${page.url})`);
     if (page.parser && parsers[page.parser]) {
       try { await parsers[page.parser](check, plain, text); }
-      catch (perr) { check.parserError = String(perr.message ?? perr); }
+      catch (perr) { check.parserError = String(perr.message ?? perr); check.reconciled = false; }
     }
   } catch (err) {
     check.status = 'error';
@@ -368,14 +398,36 @@ async function checkPage(page) {
   return check;
 }
 
+// ---- How to join: price, drop-in or registration, booking link -------------
+// Refreshes data/join.json from the pages it was taken from. Sources are read
+// one at a time; the fetcher spaces requests to a host that asks for a delay.
+async function checkJoin() {
+  const path = join(root, 'data', 'join.json');
+  const joinData = JSON.parse(readFileSync(path, 'utf8'));
+  const before = JSON.stringify(joinData);
+  const fetchPage = async (url) => {
+    const { text } = await fetchOnce(url);
+    return { html: text, plain: stripHtml(text) };
+  };
+  updateClassPages(joinData, classPagesSeen);
+  const result = await refreshJoin(joinData, { fetchPage, classPages: classPageText, today: todayStr });
+  changes.push(...result.changes);
+  if (JSON.stringify(joinData) !== before) writeJson(path, joinData);
+  else if (DRY_RUN) console.log('[dry-run] join.json unchanged');
+  return result.unreadable;
+}
+
 // The entrypoint. Importing this module loads the data and defines the
 // checkers but runs nothing — only main() fetches sources and writes files,
 // so a test can import it without triggering a scrape.
 async function main() {
-  const nvrcResults = await mapWithConcurrency(sources.nvrc, 4, checkNvrc);
-  sourceChecks.push(...nvrcResults);
-  const pageResults = await mapWithConcurrency(sources.pages, 4, checkPage);
-  sourceChecks.push(...pageResults);
+  const startedAt = Date.now();
+  // All at once: a host that asks for a delay must not hold up the others.
+  sourceChecks.push(...(await Promise.all([...sources.nvrc.map(checkNvrc), ...sources.pages.map(checkPage)])));
+  // A problem here must not cost the day's schedule update.
+  let joinUnreadable = [];
+  try { joinUnreadable = await checkJoin(); }
+  catch (err) { joinUnreadable = [`join refresh failed: ${err.message ?? err}`]; }
   // Only rewrite data files whose content actually changed, and only then
   // move the `updated` stamp forward — a quiet day produces no git diff.
   events.specialEvents.sort((a, b) => a.date.localeCompare(b.date) || a.start.localeCompare(b.start));
@@ -395,17 +447,19 @@ async function main() {
     runDate: todayStr,
     changes,
     sources: sourceChecks,
+    joinUnreadable,
   };
   writeJson(join(root, 'data', 'scraped.json'), scraped);
   const byId = {};
-  for (const c of sourceChecks) byId[c.id] = { hash: c.hash, status: c.status };
+  for (const c of sourceChecks) byId[c.id] = nextSourceRecord(previousChecks[c.id], c, todayStr);
   writeJson(join(root, 'data', 'source-checks.json'), { byId });
   // The visible "last checked" stamp lives here, not in events.json, so the
   // page can show today's check without a commit on a quiet day.
   writeJson(join(root, 'data', 'last-checked.json'), { date: todayStr });
 
-  console.log(`Scrape ${todayStr}: ${changes.length} change(s), ${sourceChecks.filter((c) => c.status === 'ok').length}/${sourceChecks.length} sources ok`);
+  console.log(`Scrape ${todayStr}: ${changes.length} change(s), ${sourceChecks.filter((c) => c.status === 'ok').length}/${sourceChecks.length} sources ok in ${((Date.now() - startedAt) / 1000).toFixed(1)}s`);
   for (const c of changes) console.log(' -', c);
+  for (const u of joinUnreadable) console.log(' ! join', u);
   for (const c of sourceChecks.filter((c) => c.status !== 'ok')) console.log(' !', c.id, c.error);
 }
 

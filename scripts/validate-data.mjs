@@ -4,6 +4,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { joinOfferIds } from './join.mjs';
 import { VENUE_FIELDS, venueFor } from './venues.mjs';
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -151,6 +152,7 @@ export function validateData(root) {
   }
   for (const [id, ex] of Object.entries(exceptions)) {
     checkDates(`data/rule-exceptions.json ${id}`, ex.off);
+    checkDates(`data/rule-exceptions.json ${id}`, ex.cancelled);
     if (typeof ex.coverage !== 'string') err(`data/rule-exceptions.json ${id}`, 'missing coverage string');
   }
 
@@ -181,6 +183,28 @@ export function validateData(root) {
   for (const id of Object.keys(exceptions)) {
     if (!ruleIds.has(id)) err(`data/rule-exceptions.json ${id}`, 'no matching standing rule');
   }
+
+  // Verification dates and published closures (scripts/freshness.mjs).
+  const pageIds = new Set((sources.pages ?? []).map((p) => p.id));
+  for (const r of rules) {
+    if (!pageIds.has(r.sourceId)) err(`data/standing-rules.json ${r.id}`, `unknown sourceId ${JSON.stringify(r.sourceId)}`);
+  }
+  for (const p of sources.pages ?? []) checkDates(`data/sources.json ${p.id}`, p.handVerified ? [p.handVerified] : []);
+  try {
+    const { byId } = JSON.parse(readFileSync(join(root, 'data', 'source-checks.json'), 'utf8'));
+    for (const [id, c] of Object.entries(byId ?? {})) checkDates(`data/source-checks.json ${id}`, [c.lastRead, c.lastVerified, c.through].filter(Boolean));
+  } catch (e) { if (e.code !== 'ENOENT') err('data/source-checks.json', `unreadable: ${e.message}`); }
+  try {
+    const { notices } = JSON.parse(readFileSync(join(root, 'data', 'notices.json'), 'utf8'));
+    for (const [i, n] of notices.entries()) {
+      const where = `data/notices.json notices[${i}]`;
+      if (!['closed', 'cancelled'].includes(n.type)) err(where, 'type must be closed or cancelled');
+      if (!isRealDate(n.from) || !isRealDate(n.to) || n.from > n.to) err(where, 'bad from/to');
+      if (!n.message || !/^https:\/\//.test(n.url ?? '')) err(where, 'needs a message and the https source url');
+      if (!Object.keys(n.match ?? {}).length) err(where, 'needs a match');
+      for (const id of n.match?.ruleIds ?? []) if (!ruleIds.has(id)) err(where, `unknown rule ${id}`);
+    }
+  } catch (e) { if (e.code !== 'ENOENT') err('data/notices.json', `unreadable: ${e.message}`); }
 
   // Highlights: holiday items and sign-up cards.
   let highlights = null;
@@ -216,6 +240,35 @@ export function validateData(root) {
   }
   for (const e of events.specialEvents ?? []) {
     if (!events.specialUrls?.[e.title]) warn(`data/events.json specialEvents (${e.title} ${e.date})`, 'no entry in specialUrls; event renders without a source link');
+  }
+
+  // A title join.json does not cover renders as "not checked". A warning,
+  // not an error: the daily scrape must not stop on a new event title.
+  let joinData = null;
+  try { joinData = JSON.parse(readFileSync(join(root, 'data', 'join.json'), 'utf8')); }
+  catch (e) { err('data/join.json', `unreadable: ${e.message}`); }
+  if (joinData) {
+    const fields = ['price', 'type', 'booking'];
+    for (const [id, o] of Object.entries(joinData.offers ?? {})) {
+      const where = `data/join.json offers.${id}`;
+      for (const f of fields) if (!(f in o)) err(where, `missing ${f}`);
+      for (const f of [...(o.manual ?? []), ...(o.unchecked ?? [])]) if (!fields.includes(f)) err(where, `unknown field ${f}`);
+      if (o.booking && !/^https:\/\//.test(o.booking.url)) err(where, 'booking url must be https');
+      if (o.checked && !isRealDate(o.checked)) err(where, `bad checked date ${o.checked}`);
+    }
+    if (!isRealDate(joinData.checked)) err('data/join.json', `bad checked date ${joinData.checked}`);
+    for (const [key, p] of Object.entries(joinData.classPages ?? {})) {
+      if (!isRealDate(p.through)) err(`data/join.json classPages ${key}`, `bad through date ${p.through}`);
+    }
+    const titles = new Set([
+      ...(events.sessions ?? []).map((s) => `${s.centre} — ${s.label}`),
+      ...(events.swimSessions ?? []).map((s) => `${s.centre} Pool — ${s.label}`),
+      ...[...(events.specialEvents ?? []), ...rules, ...(highlights?.signups ?? [])].map((e) => e.title),
+      ...(highlights?.holidays ?? []).filter((h) => !h.always).map((h) => h.title),
+    ]);
+    for (const title of titles) {
+      if (!joinOfferIds(title, joinData).length) warn('data/join.json', `no offer for "${title}"; page says price and booking are not checked`);
+    }
   }
 
   // Every data/*.json file must be 2-space pretty-printed (keeps diffs readable).

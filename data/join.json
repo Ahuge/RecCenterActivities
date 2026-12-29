@@ -1,0 +1,615 @@
+{
+  "notes": "How to join each activity, as published by the provider. The daily scrape refreshes it (scripts/join-refresh.mjs) from `read`, or else `source`. price/type/booking null means the source does not publish it; `unchecked` lists fields the source could not give at all. `manual` lists fields the last scrape did not read: their values were entered by hand, as of `checked` (the offer's, else the file's). `unreadable` says why the last fetch failed.",
+  "checked": "2026-12-29",
+  "assistance": {
+    "nvrc": {
+      "name": "NVRC Financial Assistance",
+      "url": "https://www.nvrc.ca/about-us/access-inclusion",
+      "about": "For North Vancouver residents experiencing financial hardship. Email financialassistance@nvrc.ca; NVRC says to allow up to 3 weeks."
+    }
+  },
+  "offers": {
+    "playtime": {
+      "name": "NVRC gym playtime",
+      "price": "$2 admission; each family pays for at least 1 child. Young siblings are free (under 6 or 12 months, depending on the centre)",
+      "type": "drop-in",
+      "booking": {
+        "label": "NVRC online booking",
+        "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a"
+      },
+      "source": "https://www.nvrc.ca/programs-memberships/find-program/2-parent-participation-playtime-0-5yrs-jbcc-sunday-900am-1100am-0",
+      "assistance": "nvrc",
+      "classPages": true,
+      "manual": [],
+      "checked": "2026-12-29"
+    },
+    "toddlerAndMe": {
+      "name": "NVRC Toddler & Me",
+      "price": "$5 per course date, no tax",
+      "type": "registration",
+      "booking": {
+        "label": "NVRC online booking",
+        "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a"
+      },
+      "source": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&embed=False&courseId=4ea1fde6-b8b9-482c-832b-ab1e11f0065e",
+      "assistance": "nvrc",
+      "note": "Register every child attending. NVRC says to phone 987-PLAY to reserve a $0 space for a child under 12 months.",
+      "manual": [
+        "booking"
+      ],
+      "checked": "2026-12-29"
+    },
+    "swim": {
+      "name": "NVRC public swim",
+      "price": [
+        {
+          "from": "2026-01-05",
+          "to": "2027-01-03",
+          "text": "Day visit: adult $7.80, senior or student $5.86, youth $4.84, child (3–12) $3.82, plus tax. No under-3 price listed"
+        },
+        {
+          "from": "2027-01-04",
+          "text": "Day visit: adult $7.96, senior or student $5.98, youth $4.94, child (3–12) $3.98, plus tax. No under-3 price listed"
+        }
+      ],
+      "type": "drop-in",
+      "booking": {
+        "label": "NVRC public swim calendar",
+        "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4BookingPages/Classes?calendarId=fabf60eb-7cf3-40c3-8004-79e50fdc6db0&widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&embed=False"
+      },
+      "source": "https://www.nvrc.ca/programs-memberships/fitness-memberships-fees",
+      "assistance": "nvrc",
+      "manual": [],
+      "checked": "2026-12-29"
+    },
+    "toonieSwim": {
+      "name": "NVRC $2 swim",
+      "price": "$2",
+      "type": "drop-in",
+      "booking": {
+        "label": "NVRC public swim calendar",
+        "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4BookingPages/Classes?calendarId=fabf60eb-7cf3-40c3-8004-79e50fdc6db0&widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&embed=False"
+      },
+      "source": "https://www.nvrc.ca/drop-in-schedules?activity=512&location=1922&service=All",
+      "assistance": "nvrc",
+      "manual": [
+        "price",
+        "type",
+        "booking"
+      ]
+    },
+    "northPole": {
+      "name": "North Pole Family Fest",
+      "price": "$3 per person",
+      "type": "registration",
+      "booking": {
+        "label": "NVRC registration (listed full)",
+        "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&redirectedFromEmbededMode=False&courseId=ad51e37e-cb39-4b1f-b10e-4a81b3f7dda7"
+      },
+      "source": "https://www.nvrc.ca/notices-events-blog/whats-new/nvrc-holiday-events-activities-2026",
+      "assistance": "nvrc",
+      "note": "Everyone attending registers, adults too. Limited drop-in spaces.",
+      "manual": [],
+      "checked": "2026-12-29"
+    },
+    "enchantedDelbrook": {
+      "name": "Enchanted Delbrook holiday event",
+      "price": "$5",
+      "type": "registration",
+      "booking": {
+        "label": "NVRC registration (listed full)",
+        "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&redirectedFromEmbededMode=False&courseId=72aa7ded-e67a-4e38-a1b3-d9203b3ad424"
+      },
+      "source": "https://www.nvrc.ca/notices-events-blog/whats-new/nvrc-holiday-events-activities-2026",
+      "assistance": "nvrc",
+      "manual": [],
+      "checked": "2026-12-29"
+    },
+    "campDelbrook": {
+      "name": "Camp Delbrook: Littlest Campers",
+      "price": "$68.94 for Dec 28–30",
+      "type": "registration",
+      "booking": {
+        "label": "NVRC camp registration",
+        "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&embed=False&courseId=2ac612f6-c500-4add-854b-967b48a83a10"
+      },
+      "source": "https://www.nvrc.ca/programs-memberships/find-program/camp-delbrook-littlest-campers-winter-break-2-3yrs",
+      "assistance": "nvrc",
+      "manual": [
+        "price",
+        "type",
+        "booking"
+      ]
+    },
+    "strongStart": {
+      "name": "StrongStart",
+      "price": "Free",
+      "type": "drop-in",
+      "booking": {
+        "label": "StrongStart registration form",
+        "url": "https://www.sd44.ca/programs--services/early-learning/strongstart/strongstart-registration/"
+      },
+      "source": "https://www.sd44.ca/programs--services/early-learning/strongstart/",
+      "note": "Register once at the centre you use most.",
+      "manual": [],
+      "checked": "2026-12-29"
+    },
+    "pancakes": {
+      "name": "Thrive Pancakes & Play",
+      "price": "Free",
+      "type": "drop-in",
+      "booking": null,
+      "source": "https://www.familyservices.bc.ca/find-support/thrive-family-programs/",
+      "note": "First come, first served. Fill out a registration form on your first visit.",
+      "manual": [
+        "booking"
+      ],
+      "checked": "2026-12-29"
+    },
+    "learningTogether": {
+      "name": "Thrive Learning Together Through Play",
+      "price": "Free",
+      "type": "drop-in",
+      "booking": null,
+      "source": "https://www.familyservices.bc.ca/find-support/thrive-family-programs/",
+      "note": "First come, first served. Fill out a registration form on your first visit.",
+      "manual": [
+        "booking"
+      ],
+      "checked": "2026-12-29"
+    },
+    "babyBasics": {
+      "name": "Thrive Baby Basics",
+      "price": "Free",
+      "type": "drop-in",
+      "booking": null,
+      "source": "https://www.familyservices.bc.ca/find-support/thrive-family-programs/",
+      "note": "First come, first served. Fill out a registration form on your first visit.",
+      "manual": [
+        "booking"
+      ],
+      "checked": "2026-12-29"
+    },
+    "gooseCity": {
+      "name": "Mother Goose, City Library",
+      "price": "Free",
+      "type": "registration",
+      "booking": {
+        "label": "Thrive programs and registration",
+        "url": "https://www.familyservices.bc.ca/find-support/thrive-family-programs/"
+      },
+      "source": "https://www.familyservices.bc.ca/find-support/thrive-family-programs/",
+      "manual": [],
+      "checked": "2026-12-29"
+    },
+    "gooseWestVan": {
+      "name": "Mother Goose, West Vancouver Memorial Library",
+      "price": "Free",
+      "type": "registration",
+      "booking": {
+        "label": "Thrive programs and registration",
+        "url": "https://www.familyservices.bc.ca/find-support/thrive-family-programs/"
+      },
+      "source": "https://www.familyservices.bc.ca/find-support/thrive-family-programs/",
+      "manual": [],
+      "checked": "2026-12-29"
+    },
+    "gooseParkgate": {
+      "name": "Mother Goose, Parkgate",
+      "price": "Free",
+      "type": "registration",
+      "booking": {
+        "label": "Parkgate: email to register",
+        "url": "https://parkgatesociety.ca/family/mother-goose/"
+      },
+      "source": "https://parkgatesociety.ca/family/mother-goose/",
+      "manual": [],
+      "checked": "2026-12-29"
+    },
+    "gooseCapilano": {
+      "name": "Mother Goose, Capilano Community Services",
+      "price": null,
+      "type": "registration",
+      "booking": null,
+      "source": "https://www.capservices.ca/programs-services/family-and-children/",
+      "manual": [
+        "price",
+        "type",
+        "booking"
+      ]
+    },
+    "parkgatePlaygroup": {
+      "name": "Parkgate Family Playgroup",
+      "price": "Sources disagree: the program guide says free; the Parkgate web page (term ending December 17) says $3 per family",
+      "type": "drop-in",
+      "booking": null,
+      "source": "https://parkgatesociety.ca/wp-content/uploads/2026/09/Fall-Winter-Program-Guide-2026-2027.pdf",
+      "also": "https://parkgatesociety.ca/family/family-drop-in/",
+      "note": "Space is limited.",
+      "read": "https://parkgatesociety.ca/family/family-drop-in/",
+      "manual": [
+        "price",
+        "booking"
+      ],
+      "checked": "2026-12-29"
+    },
+    "lynnmourPlaygroup": {
+      "name": "Lynnmour / Seylynn Playgroup",
+      "price": "Sources disagree: the program guide says $2 per family; the Parkgate web page (term ending December 17) says $3",
+      "type": "drop-in",
+      "booking": null,
+      "source": "https://parkgatesociety.ca/wp-content/uploads/2026/09/Fall-Winter-Program-Guide-2026-2027.pdf",
+      "also": "https://parkgatesociety.ca/family/family-drop-in/",
+      "read": "https://parkgatesociety.ca/family/family-drop-in/",
+      "manual": [
+        "price",
+        "booking"
+      ],
+      "checked": "2026-12-29"
+    },
+    "babyAndMe": {
+      "name": "Parkgate Baby & Me",
+      "price": "Free",
+      "type": "drop-in",
+      "booking": null,
+      "source": "https://parkgatesociety.ca/wp-content/uploads/2026/09/Fall-Winter-Program-Guide-2026-2027.pdf",
+      "manual": [
+        "price",
+        "type",
+        "booking"
+      ]
+    },
+    "nsnhPlaygroup": {
+      "name": "NSNH Family Playgroup",
+      "price": "Free",
+      "type": "drop-in",
+      "booking": null,
+      "source": "https://www.nsnh.bc.ca/family-programs/",
+      "note": "First come, first served.",
+      "manual": [
+        "booking"
+      ],
+      "checked": "2026-12-29"
+    },
+    "sunshineSong": {
+      "name": "NSNH Sunshine Song & Play Time",
+      "price": "Free",
+      "type": "drop-in",
+      "booking": null,
+      "source": "https://www.nsnh.bc.ca/family-programs/",
+      "manual": [
+        "booking"
+      ],
+      "checked": "2026-12-29"
+    },
+    "easterBreakfast": {
+      "name": "NSNH Easter Bunny Breakfast",
+      "price": "$8 to $15",
+      "type": "registration",
+      "booking": {
+        "label": "NSNH sign-up",
+        "url": "https://www.nsnh.bc.ca/activity/easter-bunny-breakfast-families-sat-mar-13-930-1130am/"
+      },
+      "source": "https://www.nsnh.bc.ca/activity/easter-bunny-breakfast-families-sat-mar-13-930-1130am/",
+      "note": "Pre-register; space is limited.",
+      "manual": [],
+      "checked": "2026-12-29"
+    },
+    "capilanoDropIn": {
+      "name": "Capilano Community Services drop-ins",
+      "price": "By donation",
+      "type": "drop-in",
+      "booking": null,
+      "source": "https://www.capservices.ca/programs-services/family-and-children/",
+      "note": "First come, first served.",
+      "manual": [
+        "booking"
+      ],
+      "checked": "2026-12-29"
+    },
+    "storytimeCity": {
+      "name": "City Library Baby Storytime",
+      "price": null,
+      "type": "drop-in",
+      "booking": null,
+      "source": "https://www.nvcl.ca/events/baby-storytime-104",
+      "manual": [
+        "booking"
+      ],
+      "checked": "2026-12-29"
+    },
+    "babySocial": {
+      "name": "Baby Social",
+      "price": "Free (the library describes its children’s events as free)",
+      "type": null,
+      "booking": null,
+      "source": "https://www.nvdpl.ca/services-for/kids",
+      "unchecked": [
+        "type",
+        "booking"
+      ],
+      "note": "The library’s event pages block our checker.",
+      "manual": [],
+      "checked": "2026-12-29"
+    },
+    "babytime": {
+      "name": "Babytime",
+      "price": "Free (the library describes its children’s events as free)",
+      "type": null,
+      "booking": null,
+      "source": "https://www.nvdpl.ca/services-for/kids",
+      "unchecked": [
+        "type",
+        "booking"
+      ],
+      "note": "The library’s event pages block our checker.",
+      "manual": [],
+      "checked": "2026-12-29"
+    },
+    "familyFuntime": {
+      "name": "Family Funtime",
+      "price": "Free (the library describes its children’s events as free)",
+      "type": null,
+      "booking": null,
+      "source": "https://www.nvdpl.ca/services-for/kids",
+      "unchecked": [
+        "type",
+        "booking"
+      ],
+      "note": "The library’s event pages block our checker.",
+      "manual": [],
+      "checked": "2026-12-29"
+    },
+    "winterStorytime": {
+      "name": "Winter Storytime & Craft",
+      "price": "Free (the library describes its children’s events as free)",
+      "type": null,
+      "booking": null,
+      "source": "https://www.nvdpl.ca/services-for/kids",
+      "unchecked": [
+        "type",
+        "booking"
+      ],
+      "note": "The library’s event pages block our checker.",
+      "manual": [],
+      "checked": "2026-12-29"
+    },
+    "monova": {
+      "name": "New Years at Noon, MONOVA",
+      "price": "Pay what you can",
+      "type": "either",
+      "booking": {
+        "label": "Eventbrite registration",
+        "url": "https://www.eventbrite.ca/e/new-years-at-noon-tickets-2003674813304"
+      },
+      "source": "https://www.nvrc.ca/notices-events-blog/events-calendar/new-years-noon-0",
+      "manual": [],
+      "checked": "2026-12-29"
+    },
+    "market": {
+      "name": "Peak of Christmas & Shipyards Market",
+      "price": null,
+      "type": null,
+      "booking": null,
+      "source": "https://www.vancouversnorthshore.com/2026-holiday-and-christmas-guide-planning-the-most-magical-time-of-the-year-with-vancouvers-north-shore/",
+      "unchecked": [
+        "price",
+        "type",
+        "booking"
+      ],
+      "manual": []
+    },
+    "toonieSwimKaren": {
+      "name": "NVRC $2 swim",
+      "price": "$2",
+      "type": "drop-in",
+      "booking": {
+        "label": "NVRC public swim calendar",
+        "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4BookingPages/Classes?calendarId=fabf60eb-7cf3-40c3-8004-79e50fdc6db0&widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&embed=False"
+      },
+      "source": "https://swimscout.ca/bc/north-vancouver/pools/karen-magnussen-community-recreation-centre/",
+      "assistance": "nvrc",
+      "manual": [
+        "price",
+        "type",
+        "booking"
+      ]
+    }
+  },
+  "match": [
+    {
+      "title": "Toddler & Me",
+      "offer": "toddlerAndMe"
+    },
+    {
+      "title": "Parent Participation Playtime",
+      "offer": "playtime"
+    },
+    {
+      "title": "Extended Holiday Playtime",
+      "offer": "playtime"
+    },
+    {
+      "title": "Karen Magnussen Pool — $2",
+      "offer": "toonieSwimKaren"
+    },
+    {
+      "title": "Pool — $2",
+      "offer": "toonieSwim"
+    },
+    {
+      "title": " Pool — ",
+      "offer": "swim"
+    },
+    {
+      "title": "North Pole Family Fest",
+      "offer": "northPole"
+    },
+    {
+      "title": "Enchanted Delbrook",
+      "offer": "enchantedDelbrook"
+    },
+    {
+      "title": "Camp Delbrook",
+      "offer": "campDelbrook"
+    },
+    {
+      "title": "StrongStart — pick a centre",
+      "offer": "strongStart"
+    },
+    {
+      "title": "StrongStart — one-time registration",
+      "offer": "strongStart"
+    },
+    {
+      "title": "Pancakes & Play",
+      "offer": "pancakes"
+    },
+    {
+      "title": "Learning Together Through Play",
+      "offer": "learningTogether"
+    },
+    {
+      "title": "Baby Basics",
+      "offer": "babyBasics"
+    },
+    {
+      "title": "Mother Goose — Parkgate",
+      "offer": "gooseParkgate"
+    },
+    {
+      "title": "Mother Goose — City Library",
+      "offer": "gooseCity"
+    },
+    {
+      "title": "Mother Goose — West Vancouver",
+      "offer": "gooseWestVan"
+    },
+    {
+      "title": "Mother Goose — Capilano",
+      "offer": "gooseCapilano"
+    },
+    {
+      "title": "Family Playgroup — Parkgate",
+      "offer": "parkgatePlaygroup"
+    },
+    {
+      "title": "Lynnmour / Seylynn Playgroup",
+      "offer": "lynnmourPlaygroup"
+    },
+    {
+      "title": "Baby & Me — Parkgate",
+      "offer": "babyAndMe"
+    },
+    {
+      "title": "Family Playgroup Drop In — NSNH",
+      "offer": "nsnhPlaygroup"
+    },
+    {
+      "title": "Sunshine Song & Play Time",
+      "offer": "sunshineSong"
+    },
+    {
+      "title": "Easter Bunny Breakfast",
+      "offer": "easterBreakfast"
+    },
+    {
+      "title": "— Capilano at Lions Gate",
+      "offer": "capilanoDropIn"
+    },
+    {
+      "title": "Baby Storytime — City Library",
+      "offer": "storytimeCity"
+    },
+    {
+      "title": "Baby Social",
+      "offer": "babySocial"
+    },
+    {
+      "title": "Babytime",
+      "offer": "babytime"
+    },
+    {
+      "title": "Family Funtime",
+      "offer": "familyFuntime"
+    },
+    {
+      "title": "Winter Storytime & Craft",
+      "offer": "winterStorytime"
+    },
+    {
+      "title": "New Years at Noon",
+      "offer": "monova"
+    },
+    {
+      "title": "Shipyards Market",
+      "offer": "market"
+    },
+    {
+      "title": "New Year's Day playtime",
+      "offer": "playtime"
+    },
+    {
+      "title": "Extended holiday playtime",
+      "offer": "playtime"
+    },
+    {
+      "title": "Sunday playtime carries on",
+      "offer": [
+        "playtime",
+        "toddlerAndMe"
+      ]
+    },
+    {
+      "title": "StrongStart is back",
+      "offer": [
+        "strongStart",
+        "parkgatePlaygroup",
+        "gooseParkgate",
+        "babyAndMe"
+      ]
+    }
+  ],
+  "classPages": {
+    "Delbrook|0|08:30": {
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=2c6eb6c3-20d2-4646-8dcb-fa1e7e729390",
+      "through": "2027-01-03"
+    },
+    "Delbrook|4|08:30": {
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=76f8f444-ad8f-4ec9-b26b-94fe3a5a7beb",
+      "through": "2027-01-07"
+    },
+    "Delbrook|6|08:30": {
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=fb14c842-165b-4559-adf7-655b84d9e33e",
+      "through": "2027-01-02"
+    },
+    "John Braithwaite|0|09:00": {
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=81d3277a-b1f2-4052-bdb7-6bf783f8ead6",
+      "through": "2027-01-03"
+    },
+    "John Braithwaite|5|09:30": {
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=10d0f052-c428-4df6-b377-ee4d1358dec0",
+      "through": "2027-01-01"
+    },
+    "Lions Gate|3|09:30": {
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=1171394b-99b7-4dd9-a47e-22f1ce18804c",
+      "through": "2026-12-30"
+    },
+    "Lynn Creek|0|08:00": {
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=dd649241-a733-4cac-9764-0475ec52d875",
+      "through": "2027-01-03"
+    },
+    "Lynn Creek|0|12:15": {
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=67eace8c-6907-4ee8-b770-b7618f18d4e9",
+      "through": "2027-03-21"
+    },
+    "Lynn Creek|3|09:00": {
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=b196a68c-0ebf-4692-8979-7841a9c81c20",
+      "through": "2026-12-30"
+    },
+    "Lynn Creek|6|08:30": {
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=a5ea65c4-06e2-44c6-b349-f11ab6daab0b",
+      "through": "2027-01-02"
+    }
+  }
+}

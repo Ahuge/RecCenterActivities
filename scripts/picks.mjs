@@ -22,6 +22,8 @@ export function upgradePick(raw, current = []) {
     source: text(raw.source),
     url: text(raw.url),
   };
+  // Needed for the class booking link; picks saved earlier have none.
+  if (/^\d{2}:\d{2}$/.test(raw.start)) pick.start = raw.start;
   const known = current.find((e) => e.id === raw.id) ?? raw;
   if (validAges(known.ages)) {
     pick.ages = { min: known.ages.min, max: known.ages.max };
