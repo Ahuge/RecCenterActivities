@@ -8788,7 +8788,10 @@
       "sourceId": "nvcl-programs",
       "url": "https://www.nvcl.ca/events/conversation-circles-community-connection-intermediate-20",
       "auto": true,
-      "source": "libraries"
+      "source": "libraries",
+      "venueIds": [
+        "library-offsite"
+      ]
     },
     {
       "title": "Workplace culture and language training – Intermediate — City Library",
@@ -8848,7 +8851,10 @@
       "sourceId": "nvcl-programs",
       "url": "https://www.nvcl.ca/events/conversation-circles-workplace-basic-46",
       "auto": true,
-      "source": "libraries"
+      "source": "libraries",
+      "venueIds": [
+        "library-offsite"
+      ]
     },
     {
       "title": "Seniors Learning Circle (Beginner/Basic Level — City Library",
@@ -8960,7 +8966,10 @@
       "sourceId": "nvcl-programs",
       "url": "https://www.nvcl.ca/events/conversation-circles-community-connection-intermediate-23",
       "auto": true,
-      "source": "libraries"
+      "source": "libraries",
+      "venueIds": [
+        "library-offsite"
+      ]
     },
     {
       "title": "Conversation circles for the workplace – Basic — City Library",
@@ -8979,7 +8988,10 @@
       "sourceId": "nvcl-programs",
       "url": "https://www.nvcl.ca/events/conversation-circles-workplace-basic-50",
       "auto": true,
-      "source": "libraries"
+      "source": "libraries",
+      "venueIds": [
+        "library-offsite"
+      ]
     },
     {
       "title": "$2 Family Skate — Karen Magnussen",
@@ -9146,7 +9158,10 @@
       "sourceId": "nvcl-programs",
       "url": "https://www.nvcl.ca/events/conversation-circles-workplace-basic-54",
       "auto": true,
-      "source": "libraries"
+      "source": "libraries",
+      "venueIds": [
+        "library-offsite"
+      ]
     },
     {
       "title": "Family Lap Skate — Canlan Sports",
@@ -9402,7 +9417,10 @@
       "sourceId": "nvcl-programs",
       "url": "https://www.nvcl.ca/events/conversation-circles-community-connection-intermediate-21",
       "auto": true,
-      "source": "libraries"
+      "source": "libraries",
+      "venueIds": [
+        "library-offsite"
+      ]
     },
     {
       "title": "Workplace culture and language training – Intermediate — City Library",
@@ -9520,7 +9538,10 @@
       "sourceId": "nvcl-programs",
       "url": "https://www.nvcl.ca/events/conversation-circles-workplace-basic-47",
       "auto": true,
-      "source": "libraries"
+      "source": "libraries",
+      "venueIds": [
+        "library-offsite"
+      ]
     },
     {
       "title": "Seniors Learning Circle (Beginner/Basic Level — City Library",
@@ -9613,7 +9634,10 @@
       "sourceId": "nvcl-programs",
       "url": "https://www.nvcl.ca/events/conversation-circles-community-connection-intermediate-24",
       "auto": true,
-      "source": "libraries"
+      "source": "libraries",
+      "venueIds": [
+        "library-offsite"
+      ]
     },
     {
       "title": "Conversation circles for the workplace – Basic — City Library",
@@ -9632,7 +9656,10 @@
       "sourceId": "nvcl-programs",
       "url": "https://www.nvcl.ca/events/conversation-circles-workplace-basic-51",
       "auto": true,
-      "source": "libraries"
+      "source": "libraries",
+      "venueIds": [
+        "library-offsite"
+      ]
     },
     {
       "title": "$2 Family Skate — Karen Magnussen",
@@ -9837,7 +9864,10 @@
       "sourceId": "nvcl-programs",
       "url": "https://www.nvcl.ca/events/conversation-circles-workplace-basic-55",
       "auto": true,
-      "source": "libraries"
+      "source": "libraries",
+      "venueIds": [
+        "library-offsite"
+      ]
     },
     {
       "title": "Family Lap Skate — Canlan Sports",
@@ -10146,7 +10176,10 @@
       "sourceId": "nvcl-programs",
       "url": "https://www.nvcl.ca/events/conversation-circles-workplace-basic-48",
       "auto": true,
-      "source": "libraries"
+      "source": "libraries",
+      "venueIds": [
+        "library-offsite"
+      ]
     },
     {
       "title": "Seniors Learning Circle (Beginner/Basic Level — City Library",
@@ -10239,7 +10272,10 @@
       "sourceId": "nvcl-programs",
       "url": "https://www.nvcl.ca/events/conversation-circles-community-connection-intermediate-25",
       "auto": true,
-      "source": "libraries"
+      "source": "libraries",
+      "venueIds": [
+        "library-offsite"
+      ]
     },
     {
       "title": "Conversation circles for the workplace – Basic — City Library",
@@ -10258,7 +10294,10 @@
       "sourceId": "nvcl-programs",
       "url": "https://www.nvcl.ca/events/conversation-circles-workplace-basic-52",
       "auto": true,
-      "source": "libraries"
+      "source": "libraries",
+      "venueIds": [
+        "library-offsite"
+      ]
     },
     {
       "title": "$2 Family Skate — Karen Magnussen",
@@ -10425,7 +10464,10 @@
       "sourceId": "nvcl-programs",
       "url": "https://www.nvcl.ca/events/conversation-circles-workplace-basic-56",
       "auto": true,
-      "source": "libraries"
+      "source": "libraries",
+      "venueIds": [
+        "library-offsite"
+      ]
     },
     {
       "title": "Books to Talk About: The Buffalo Hunter Hunter — NVDPL",
@@ -10700,7 +10742,10 @@
       "sourceId": "nvcl-programs",
       "url": "https://www.nvcl.ca/events/conversation-circles-community-connection-intermediate-22",
       "auto": true,
-      "source": "libraries"
+      "source": "libraries",
+      "venueIds": [
+        "library-offsite"
+      ]
     },
     {
       "title": "Workplace culture and language training – Intermediate — City Library",
@@ -10796,7 +10841,10 @@
       "sourceId": "nvcl-programs",
       "url": "https://www.nvcl.ca/events/conversation-circles-workplace-basic-49",
       "auto": true,
-      "source": "libraries"
+      "source": "libraries",
+      "venueIds": [
+        "library-offsite"
+      ]
     },
     {
       "title": "Seniors Learning Circle (Beginner/Basic Level — City Library",
@@ -10889,7 +10937,10 @@
       "sourceId": "nvcl-programs",
       "url": "https://www.nvcl.ca/events/conversation-circles-community-connection-intermediate-26",
       "auto": true,
-      "source": "libraries"
+      "source": "libraries",
+      "venueIds": [
+        "library-offsite"
+      ]
     },
     {
       "title": "Conversation circles for the workplace – Basic — City Library",
@@ -10908,7 +10959,10 @@
       "sourceId": "nvcl-programs",
       "url": "https://www.nvcl.ca/events/conversation-circles-workplace-basic-53",
       "auto": true,
-      "source": "libraries"
+      "source": "libraries",
+      "venueIds": [
+        "library-offsite"
+      ]
     },
     {
       "title": "$2 Family Skate — Karen Magnussen",
@@ -11094,7 +11148,10 @@
       "sourceId": "nvcl-programs",
       "url": "https://www.nvcl.ca/events/conversation-circles-workplace-basic-57",
       "auto": true,
-      "source": "libraries"
+      "source": "libraries",
+      "venueIds": [
+        "library-offsite"
+      ]
     },
     {
       "title": "Family Lap Skate — Canlan Sports",

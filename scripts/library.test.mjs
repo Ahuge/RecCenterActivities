@@ -7,6 +7,7 @@ import { isAdultProgram, isChildCard, libraryKind, parseNvclCalendar, parseNvclE
 import { PROVIDERS } from './providers/index.mjs';
 import { runProviders } from './providers/runtime.mjs';
 import { ruleApplies } from './rules.mjs';
+import { venueFor } from './venues.mjs';
 
 const fixture = (name) => readFileSync(new URL(`./fixtures/nvcl-${name}.html`, import.meta.url), 'utf8');
 const data = (name) => JSON.parse(readFileSync(new URL(`../data/${name}.json`, import.meta.url), 'utf8'));
@@ -65,12 +66,12 @@ test('a program with no published age is listed for adults, not for children', (
 });
 
 // The provider against saved pages: every calendar card's page is one of them.
-async function scrape(events) {
+async function scrape(events, calendarHtml = fixture('calendar')) {
   const pages = { 'English Corner': 'english-corner', 'Silent writing': 'adult-book-club', 'Open door': 'english-corner' };
   const byUrl = new Map(calendar.events.map((e) => [e.url, pages[Object.keys(pages).find((k) => e.title.startsWith(k))]]));
   const sources = { pages: data('sources').pages.filter((p) => p.id === 'nvcl-programs') };
   const fetch = async (url) => {
-    const body = url === sources.pages[0].url ? fixture('calendar') : url.endsWith('?page=1') ? '<main></main>' : byUrl.get(url) && fixture(byUrl.get(url));
+    const body = url === sources.pages[0].url ? calendarHtml : url.endsWith('?page=1') ? '<main></main>' : byUrl.get(url) && fixture(byUrl.get(url));
     if (!body) throw new Error(`unexpected ${url}`);
     return { text: body, contentType: 'text/html' };
   };
@@ -88,6 +89,15 @@ test('the scrape publishes adult programs and leaves other library entries alone
   assert.deepEqual(events.specialEvents.map((e) => e.title).filter((t) => t.startsWith('Tween')), []);
   assert.equal(events.specialEvents.length, 4);
   assert.deepEqual(events.specialEvents.find((e) => e.sourceId === 'nvdpl-book-clubs'), bookClub);
+});
+
+test('a program held elsewhere is not placed at the library by its title', async () => {
+  const events = { specialEvents: [] };
+  const html = fixture('calendar').replaceAll('Third floor program room', 'In person at Impact North Shore');
+  await scrape(events, html);
+  const offsite = events.specialEvents.filter((e) => e.venue.startsWith('In person at Impact North Shore'));
+  assert.ok(offsite.length);
+  for (const e of offsite) assert.equal(venueFor(e, data('venues').venues).id, 'library-offsite', e.title);
 });
 
 test('adult programs from two library systems appear under the adult filter', async () => {

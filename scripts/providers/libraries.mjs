@@ -32,8 +32,9 @@ const parsers = {
     const before = mine();
     ctx.replaceActivities([
       ...ctx.activities().filter((e) => e.sourceId !== check.id),
-      // A room that names no venue is filed under "other places".
-      ...found.map((e) => (ctx.hasVenue(e) ? e : { ...e, venueIds: ['library-offsite'] })),
+      // A room that names no venue is filed under "other places". Only the venue
+      // line counts: every title ends in "City Library", wherever it is held.
+      ...found.map((e) => (e.venueIds || ctx.hasVenue({ venue: e.venue }) ? e : { ...e, venueIds: ['library-offsite'] })),
     ]);
     check.reconciled = true;
     check.through = found.map((e) => e.date).sort().at(-1);
