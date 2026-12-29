@@ -70,6 +70,8 @@ function safeUrl(u){
 
 /*__AGES__*/
 /*__PICKS__*/
+/*__ICS__*/
+/*__SHARE__*/
 // "Near me" state (see NEAR ME below); declared here for the first render.
 let here = null;
 let nearMeState = 'off'; // off | asking | on | failed
@@ -85,9 +87,20 @@ function ageHint(){
   const who = activeAge==="any" ? tr('age.who.any') : activeAge==="adult" ? tr('age.who.adult') : tr('age.who.group',{label:tr(`age.${activeAge}`)});
   return tr('age.showing',{who, adult:withAdultOnly ? tr('age.adultOnly') : ""});
 }
-let activeSource = "all"; // "all" | "nvrc" | "sd44" | "thrive" | "parkgate" | "libraries" | "nsnh" | "capilano"
-const SOURCE_IDS = ["nvrc","sd44","thrive","parkgate","libraries","nsnh","capilano"];
+let activeSource = "all"; // "all" | "nvrc" | "sd44" | "thrive" | "parkgate" | "libraries" | "nsnh" | "capilano" | "seniors"
+const SOURCE_IDS = ["nvrc","sd44","thrive","parkgate","libraries","nsnh","capilano","seniors"];
 function sourceLabel(id){ return SOURCE_IDS.includes(id) ? tr(`source.${id}`) : ""; }
+// A shared link carries its filters.
+({age:activeAge, adult:withAdultOnly, source:activeSource} = filtersFromQuery(location.search, Object.keys(AGE_GROUPS), SOURCE_IDS));
+// Keep the address bar in step, so a reload does not bring back old filters.
+function syncFiltersInUrl(){
+  try {
+    const url = new URL(location.href);
+    const values = {age: activeAge==="any" ? "" : activeAge, adult: withAdultOnly ? "1" : "", source: activeSource==="all" ? "" : activeSource};
+    for (const [key, value] of Object.entries(values)) { if (value) url.searchParams.set(key, value); else url.searchParams.delete(key); }
+    history.replaceState(null, '', url);
+  } catch (_e) {}
+}
 function sourceMatch(source){
   if(!source) return true;
   if(activeSource==="all") return true;
@@ -189,17 +202,17 @@ function renderUpNext(){
 
   // Chips (static in HTML) — wire clicks once
   document.querySelectorAll("[data-age-filter]").forEach(b=>{
-    if(!b.dataset.wired){ b.dataset.wired="1"; b.onclick=()=>{activeAge=b.getAttribute("data-age-filter"); render();}; }
+    if(!b.dataset.wired){ b.dataset.wired="1"; b.onclick=()=>{activeAge=b.getAttribute("data-age-filter"); syncFiltersInUrl(); render();}; }
     b.classList.toggle("active", b.getAttribute("data-age-filter")===activeAge);
     b.setAttribute("aria-pressed", b.getAttribute("data-age-filter")===activeAge ? "true" : "false");
   });
   document.querySelectorAll("[data-adult-filter]").forEach(b=>{
-    if(!b.dataset.wired){ b.dataset.wired="1"; b.onclick=()=>{withAdultOnly=!withAdultOnly; render();}; }
+    if(!b.dataset.wired){ b.dataset.wired="1"; b.onclick=()=>{withAdultOnly=!withAdultOnly; syncFiltersInUrl(); render();}; }
     b.classList.toggle("active", withAdultOnly);
     b.setAttribute("aria-pressed", withAdultOnly ? "true" : "false");
   });
   document.querySelectorAll("[data-source-filter]").forEach(b=>{
-    if(!b.dataset.wired){ b.dataset.wired="1"; b.onclick=()=>{activeSource=b.getAttribute("data-source-filter"); render();}; }
+    if(!b.dataset.wired){ b.dataset.wired="1"; b.onclick=()=>{activeSource=b.getAttribute("data-source-filter"); syncFiltersInUrl(); render();}; }
     b.classList.toggle("active", b.getAttribute("data-source-filter")===activeSource);
     b.setAttribute("aria-pressed", b.getAttribute("data-source-filter")===activeSource ? "true" : "false");
   });
@@ -296,6 +309,119 @@ function keepFocus(update){
   // Unpicking a cancelled or closed activity removes its button.
   if(!target && a.hasAttribute("data-pick-id")) target=document.getElementById("dayList");
   target?.focus({preventScroll:true});
+}
+
+/* ===== TAKE IT WITH YOU: calendar files, share links, the printed week ===== */
+const pageBase = () => `${location.origin}${location.pathname}`;
+function currentViewLink(){
+  return viewLink(pageBase(), {day:selectedDateStr, age:activeAge, adult:withAdultOnly, source:activeSource});
+}
+function downloadFile(name, content, type){
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([content],{type})); a.download=name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+// A calendar file is a snapshot, so each entry says where its facts came from.
+function icsEvent(e){
+  const description=[
+    e.unclearTimes && e.timeLabel ? tr('ics.times',{time:e.timeLabel}) : "",
+    ...joinText(joinInfo(e, JOIN)),
+    freshness(e, SOURCE_STATUS, dateStrOf(new Date())).text,
+    tr('ics.note'),
+  ].filter(Boolean).join("\n");
+  return {...e, url: safeUrl(e.url), description};
+}
+function downloadIcs(name, events){
+  downloadFile(name, buildIcs(events.map(icsEvent)), "text/calendar;charset=utf-8");
+}
+async function copyText(text){
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch (_e) {
+    try { const ta=document.createElement("textarea"); ta.value=text; document.body.appendChild(ta); ta.select(); const ok=document.execCommand("copy"); ta.remove(); return ok; } catch (_e2) { return false; }
+  }
+}
+/* The device's share sheet where there is one, otherwise the clipboard. */
+async function shareLink(url, title, say){
+  if(navigator.share){
+    try { await navigator.share({title, url}); return; }
+    catch (e) { if(e.name==="AbortError") return; }
+  }
+  if(await copyText(url)) say(tr('share.copied'));
+  else { say(tr('share.copyBox')); window.prompt(tr('share.prompt'), url); }
+}
+function longDay(ds){ return fmtDate(ds,'day'); }
+/* The week of the selected day, with the current filters. Only print shows it;
+   it is kept up to date so the browser's own Print works too. */
+function renderPrintSheet(){
+  const el=document.getElementById("printSheet"); if(!el) return;
+  const week=weekDates(selectedDateStr), today=dateStrOf(new Date());
+  // A long price is printed once, in a numbered list after the week.
+  const prices=[];
+  const priceMark=(i)=>{
+    if(i.price.length<=40) return tr('join.price',{value:i.price});
+    const full=i.name?`${i.name}: ${i.price}`:i.price;
+    if(!prices.includes(full)) prices.push(full);
+    return tr('print.priceRef',{n:prices.indexOf(full)+1});
+  };
+  const days=week.map(ds=>({
+    label: longDay(ds),
+    notices: noticesOn(NOTICES, ds).map(n=>`${stateLabel(n.type)}: ${n.message}`),
+    rows: getEventsForDate(parseDateStr(ds), PAGE_EVENTS_CTX).filter(e=>ageFilterMatch(e) && sourceMatch(e.source)).map(e=>{
+      const info=joinInfo(e, JOIN);
+      const fresh=freshness(e, SOURCE_STATUS, today);
+      return {
+        time: timeText(e), title: e.title, state: e.state ? stateLabel(e.state) : "",
+        details: [
+          [e.venue, e.ages ? `${formatAges(e.ages)}${e.adultParticipates?` ${tr('age.withAdultTag')}`:""}` : ""].filter(Boolean).join(" · "),
+          info.map(i=>`${i.type} · ${priceMark(i)}`).join("; "),
+          fresh.warn ? fresh.text : "",
+        ],
+      };
+    }),
+  }));
+  el.innerHTML=weekSheetHtml({
+    title: tr('print.title',{from:longDay(week[0]), to:longDay(week[6]), year:week[6].slice(0,4)}),
+    filters: tr('print.filters',{age:tr(`age.${activeAge}`), adult:withAdultOnly?tr('print.adultOnly'):"", source:activeSource==="all"?tr('source.all'):sourceLabel(activeSource)}),
+    days,
+    prices,
+    footer: [
+      tr('print.checked',{date:/^\d{4}-\d{2}-\d{2}$/.test(DATA_UPDATED) ? fmtDate(DATA_UPDATED) : DATA_UPDATED}),
+      tr('print.unofficial'),
+      currentViewLink(),
+    ],
+  }, escapeHtml);
+  const button=document.getElementById("printWeek");
+  if(button) button.textContent=tr('take.printWeek',{date:fmtDate(week[0],'monthDayShort')});
+}
+/* Activities from someone's #plan= link: shown first, added only when asked. */
+function renderSharedPlan(){
+  const el=document.getElementById("sharedPlan"); if(!el) return false;
+  const wanted=planFromHash(location.hash);
+  el.classList.toggle("hidden", !wanted.length);
+  if(!wanted.length){ el.innerHTML=""; return false; }
+  // A link can be opened days after it was sent: offer only what is still to come.
+  const today=dateStrOf(new Date());
+  const found=wanted.filter(w=>w.dateStr>=today).map(w=>getEventsForDate(parseDateStr(w.dateStr), PAGE_EVENTS_CTX).find(e=>e.id===w.id)).filter(Boolean);
+  const missing=wanted.length-found.length;
+  el.innerHTML=`<h3 id="sharedHeading" tabindex="-1">${tr('shared.heading')}</h3>`+
+    (found.length?`<ul>${found.map(e=>`<li>${escapeHtml(longDay(e.dateStr))}: ${published(e.title)}, ${timeHTML(e)} ${stateHTML(e)}</li>`).join("")}</ul>`:"")+
+    (missing?`<p>${tr('shared.missing',{n:missing})}</p>`:"")+
+    `<div class="plan-actions">${found.length?`<button type="button" class="btn-solid" id="sharedAdd">${tr('shared.add')}</button>`:""}<button type="button" class="btn-outline" id="sharedDismiss">${tr('shared.dismiss')}</button></div>`;
+  const close=(message)=>{
+    history.replaceState(null, '', `${location.pathname}${location.search}`);
+    renderSharedPlan(); showPlanStatus(message);
+    document.getElementById("planHeading")?.focus();
+  };
+  document.getElementById("sharedDismiss").onclick=()=>close(tr('shared.dismissed'));
+  const add=document.getElementById("sharedAdd");
+  if(add) add.onclick=()=>{
+    const fresh=found.filter(e=>!isPicked(e.id));
+    picks.push(...fresh.map(e=>upgradePick(e)));
+    picks.sort((a,b)=> a.dateStr.localeCompare(b.dateStr) || (a.timeLabel||"").localeCompare(b.timeLabel||""));
+    savePicks(); render();
+    close(fresh.length ? tr('shared.added',{n:fresh.length}) : tr('shared.already'));
+  };
+  return true;
 }
 
 /* Calendar state */
@@ -409,6 +535,7 @@ function goLinksHTML(e){
 }
 function renderDayDetail(){
   const el=document.getElementById("dayDetail"); if(!el) return;
+  renderPrintSheet();
   const d=parseDateStr(selectedDateStr);
   const evs=getEventsForDate(d, PAGE_EVENTS_CTX).filter(e=>ageFilterMatch(e) && sourceMatch(e.source));
   const label=fmtDate(d,'day');
@@ -488,7 +615,7 @@ function renderDayDetail(){
   // venue first (then by time) once the visitor has shared their location.
   const listRows=sortByDistance(evs, here, e=>venueFor(e, VENUES.venues)?.location).map(e=>{
     const safe = safeUrl(e.url);
-    return `<li class="ev-item ${e.state?'ev-off':''} ${isPicked(e.id)?'picked':''}"><div class="up-info"><strong>${safe?`<a href="${escapeHtml(safe)}" target="_blank" rel="noopener">${published(e.title)}</a>`:published(e.title)} ${ageTagHTML(e)} ${adaptiveTagHTML(e.title)} ${stateHTML(e)}</strong><span>${kindLabel(e.kind)}${sourceLabel(e.source)?` • ${sourceLabel(e.source)}`:""} • ${timeHTML(e)} • ${published(e.venue)}</span>${freshnessHTML(e)}${goLinksHTML(e)}${venueLinkHTML(e)}${joinHTML(e)}${reportHTML(e)}</div>${e.state&&!isPicked(e.id)?'':pickButton(e,tr('pick.picked'))}</li>`;
+    return `<li class="ev-item ${e.state?'ev-off':''} ${isPicked(e.id)?'picked':''}"><div class="up-info"><strong>${safe?`<a href="${escapeHtml(safe)}" target="_blank" rel="noopener">${published(e.title)}</a>`:published(e.title)} ${ageTagHTML(e)} ${adaptiveTagHTML(e.title)} ${stateHTML(e)}</strong><span>${kindLabel(e.kind)}${sourceLabel(e.source)?` • ${sourceLabel(e.source)}`:""} • ${timeHTML(e)} • ${published(e.venue)}</span>${freshnessHTML(e)}${goLinksHTML(e)}${venueLinkHTML(e)}${joinHTML(e)}${e.state?'':`<button type="button" class="ics-btn" data-ics-id="${escapeHtml(e.id)}" aria-label="${escapeHtml(tr('ics.label',{title:e.title, time:timeText(e)}))}">${tr('ics.add')}</button>`}${reportHTML(e)}</div>${e.state&&!isPicked(e.id)?'':pickButton(e,tr('pick.picked'))}</li>`;
   }).join("");
 
   // Picking re-renders the day; keep a wide timeline scrolled where it was.
@@ -554,16 +681,41 @@ function renderPlan(){
     const lines=[tr('plan.fileTitle'),""];
     let last="";
     picks.forEach(p=>{ const d=parseDateStr(p.dateStr); const h=fmtDate(d,'dayYear'); if(h!==last){ lines.push(h); last=h; } const live=getEventsForDate(d, PAGE_EVENTS_CTX).find(e=>e.id===p.id); lines.push(`  • ${live?timeText(live):(p.timeLabel||"")} — ${p.title}`); lines.push(`    ${p.venue}`); if(p.url) lines.push(`    ${p.url}`); for(const t of joinText(joinInfo(p, JOIN))) lines.push(`    ${t}`); });
-    const blob=new Blob([lines.join("\n")],{type:"text/plain"});
-    const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="our-plan.txt"; document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+    downloadFile("our-plan.txt", lines.join("\n"), "text/plain");
   };
+  const ics=document.getElementById("planIcs");
+  if(ics) ics.onclick=()=>{
+    if(!picks.length){ showPlanStatus(tr('plan.nothingIcs')); return; }
+    // Only what is still coming up and still running, as the schedule has it now.
+    const today=dateStrOf(new Date());
+    const live=picks.filter(p=>p.dateStr>=today)
+      .map(p=>getEventsForDate(parseDateStr(p.dateStr), PAGE_EVENTS_CTX).find(e=>e.id===p.id))
+      .filter(e=>e && !e.state);
+    const left=picks.length-live.length;
+    const note=left?tr('plan.leftOut',{n:left}):"";
+    if(!live.length){ showPlanStatus(tr('plan.nothingToAdd',{note})); return; }
+    downloadIcs("my-plan.ics", live);
+    showPlanStatus(tr('plan.icsDone',{n:live.length, note}));
+  };
+  const share=document.getElementById("planShare");
+  if(share) share.onclick=()=>{
+    const today=dateStrOf(new Date());
+    const upcoming=picks.filter(p=>p.dateStr>=today);
+    if(!upcoming.length){ showPlanStatus(tr('plan.nothingShare')); return; }
+    shareLink(planLink(pageBase(), upcoming), tr('share.planTitle'), showPlanStatus);
+  };
+  const shareView=document.getElementById("shareView");
+  if(shareView) shareView.onclick=()=>shareLink(currentViewLink(), document.title, (message)=>{ document.getElementById("shareStatus").textContent=message; });
+  const print=document.getElementById("printWeek");
+  if(print) print.onclick=()=>{ renderPrintSheet(); window.print(); };
+  window.addEventListener("beforeprint", renderPrintSheet);
+  // Only a new plan link redraws the offer: an in-page link (#fees, a venue)
+  // must not throw away one that has not been answered.
+  window.addEventListener("hashchange", ()=>{ if(location.hash.startsWith("#plan=") && renderSharedPlan()) document.getElementById("sharedHeading").focus(); });
   const ex=document.getElementById("planExport");
   if(ex) ex.onclick=()=>{
     if(!picks.length){ showPlanStatus(tr('plan.nothingExport')); return; }
-    const blob=new Blob([JSON.stringify(picks,null,2)],{type:"application/json"});
-    const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="gym-times-picks.json"; document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+    downloadFile("gym-times-picks.json", JSON.stringify(picks,null,2), "application/json");
   };
   const im=document.getElementById("planImport"), imFile=document.getElementById("planImportFile");
   if(im && imFile){
@@ -598,16 +750,17 @@ function renderPlan(){
   document.addEventListener("click",async e=>{
     const copyBtn=e.target.closest("#copyDayLink");
     if(copyBtn){
-      const url=dayUrl(selectedDateStr);
-      let ok=false;
-      try { await navigator.clipboard.writeText(url); ok=true; }
-      catch (_e) {
-        try { const ta=document.createElement("textarea"); ta.value=url; document.body.appendChild(ta); ta.select(); ok=document.execCommand("copy"); ta.remove(); } catch (_e2) {}
-      }
+      const ok=await copyText(currentViewLink());
       const icon=copyBtn.firstElementChild;
       icon.textContent=ok?"✓":"🔗";
       announce(tr(ok ? 'day.copied' : 'day.copyFailed'));
       setTimeout(()=>{ icon.textContent="🔗"; }, 2000);
+      return;
+    }
+    const icsBtn=e.target.closest("[data-ics-id]");
+    if(icsBtn){
+      const ev=EVENT_REGISTRY[icsBtn.getAttribute("data-ics-id")];
+      if(ev){ downloadIcs(`${slugify(ev.title)}-${ev.dateStr}.ics`, [ev]); announce(tr('ics.downloaded',{title:ev.title})); }
       return;
     }
     const cell=e.target.closest("[data-cal-date]");
@@ -828,14 +981,17 @@ function applyLanguage(){
     // The hints and month title are only rewritten on change: force it.
     document.querySelectorAll('[data-shown]').forEach(el=>{ delete el.dataset.shown; });
     document.getElementById('planStatus').textContent='';
+    document.getElementById('shareStatus').textContent='';
     announce('');
     render();
     renderVenueList();
+    renderSharedPlan();
   }; });
 })();
 
 render();
 renderVenues();
+const _sharedPlan = renderSharedPlan();
 
 /* Text size control, saved in this browser. */
 (function wireTextSize(){
@@ -860,6 +1016,9 @@ window.addEventListener("resize",()=>{
   clearTimeout(resizeTimer); resizeTimer=setTimeout(()=>keepFocus(renderDayDetail), 200);
 });
 document.fonts?.ready.then(fitTimeline);
+
+// A shared plan is what that visitor came for.
+if (_sharedPlan) document.getElementById('my-plan')?.scrollIntoView({ block: 'start' });
 
 // A ?day= deep link opens on that day's calendar and day detail, so jump
 // straight to it instead of landing at the top of the page.

@@ -99,6 +99,7 @@
           <a href="https://westvanlibrary.ca" target="_blank" rel="noopener">West Vancouver Memorial Library</a> ·
           <a href="https://www.nsnh.bc.ca/family-programs/" target="_blank" rel="noopener">North Shore Neighbourhood House</a> ·
           <a href="https://www.capservices.ca/programs-services/family-and-children/" target="_blank" rel="noopener">Capilano Community Services</a> ·
+          <a href="https://silverharbourcentre.com/" target="_blank" rel="noopener">Silver Harbour Centre</a> ·
           <a href="https://www.unitedstrangerscoffee.com/events-happenings" target="_blank" rel="noopener">United Strangers</a></p>
     </aside>
 
@@ -125,6 +126,7 @@
         <button type="button" class="chip" data-source-filter="libraries" aria-pressed="false" data-i18n="source.libraries"></button>
         <button type="button" class="chip" data-source-filter="nsnh" aria-pressed="false" data-i18n="source.nsnh"></button>
         <button type="button" class="chip" data-source-filter="capilano" aria-pressed="false" data-i18n="source.capilano"></button>
+        <button type="button" class="chip" data-source-filter="seniors" aria-pressed="false" data-i18n="source.seniors"></button>
       </div>
       <p class="filter-hint" id="sourceHint" role="status"></p>
     </div>
@@ -154,6 +156,12 @@
         </div>
         <p class="cal-legend" data-i18n="cal.legend"></p>
       </div>
+      <div class="take-along">
+        <button type="button" class="chip" id="printWeek" data-i18n="take.print"></button>
+        <button type="button" class="chip" id="shareView" data-i18n="take.share"></button>
+        <span id="shareStatus" role="status"></span>
+        <p data-i18n="take.note"></p>
+      </div>
       <div class="day-detail" id="dayDetail"></div>
       <p class="cal-note" data-i18n="cal.note"></p>
       <p class="cal-note"><span id="lastChecked"></span> <span data-i18n="cal.verifiedNote"></span></p>
@@ -167,6 +175,8 @@
             <p class="plan-blurb" data-i18n="plan.blurb"></p>
           </div>
           <div class="plan-actions">
+            <button type="button" class="btn-solid" id="planIcs" data-i18n="ics.add"></button>
+            <button type="button" class="btn-solid" id="planShare" data-i18n="plan.share"></button>
             <button type="button" class="btn-solid" id="planDownload" data-i18n="plan.download"></button>
             <button type="button" class="btn-outline" id="planExport" data-i18n="plan.export"></button>
             <button type="button" class="btn-outline" id="planImport" data-i18n="plan.import"></button>
@@ -175,6 +185,7 @@
           </div>
         </div>
         <div id="planStatus" class="plan-status" role="status"></div>
+        <div id="sharedPlan" class="shared-plan hidden"></div>
         <div id="planList"></div>
       </div>
     </section>
@@ -237,6 +248,7 @@
         <button type="button" class="src-tab" id="src-tab-libraries" data-src-tab="libraries" role="tab" aria-selected="false" tabindex="-1" aria-controls="src-panel-libraries" data-i18n="source.libraries"></button>
         <button type="button" class="src-tab" id="src-tab-nsnh" data-src-tab="nsnh" role="tab" aria-selected="false" tabindex="-1" aria-controls="src-panel-nsnh" data-i18n="source.nsnh"></button>
         <button type="button" class="src-tab" id="src-tab-capilano" data-src-tab="capilano" role="tab" aria-selected="false" tabindex="-1" aria-controls="src-panel-capilano" data-i18n="source.capilano"></button>
+        <button type="button" class="src-tab" id="src-tab-seniors" data-src-tab="seniors" role="tab" aria-selected="false" tabindex="-1" aria-controls="src-panel-seniors" data-i18n="source.seniors"></button>
         <button type="button" class="src-tab" id="src-tab-united" data-src-tab="united" role="tab" aria-selected="false" tabindex="-1" aria-controls="src-panel-united" lang="en">United Strangers</button>
       </div>
 
@@ -285,6 +297,15 @@
         <p class="link-row" lang="en" dir="ltr"><a href="https://www.capservices.ca/programs-services/family-and-children/" target="_blank" rel="noopener">Capilano Community Services — Family &amp; Children ↗</a></p>
       </div>
 
+      <div class="src-panel hidden" id="src-panel-seniors" tabindex="0" data-src-panel="seniors" role="tabpanel" aria-labelledby="src-tab-seniors">
+        <h3 data-i18n="panel.seniors.title"></h3>
+        <p data-i18n="panel.seniors.0"></p>
+        <p data-i18n="panel.seniors.1"></p>
+        <p data-i18n="panel.seniors.2"></p>
+        <p data-i18n="panel.seniors.3"></p>
+        <p data-i18n="panel.seniors.4"></p>
+      </div>
+
       <div class="src-panel hidden" id="src-panel-united" tabindex="0" data-src-panel="united" role="tabpanel" aria-labelledby="src-tab-united">
         <h3 data-i18n="panel.united.title"></h3>
         <p data-i18n="panel.united.0"></p>
@@ -302,6 +323,9 @@
   </div>
   <div class="sr-only" id="announce" role="status"></div>
 </div>
+
+<!-- PRINTED WEEKLY SHEET (only shown on paper) -->
+<div id="printSheet"></div>
 
 <!-- WIDGET VIEW -->
 <main id="widget-view">

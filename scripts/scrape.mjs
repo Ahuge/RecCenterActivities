@@ -26,6 +26,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { iso, stripHtml, parsePerfectMindRows, parseThrive, parseCapilano, parseNsnh, parseNvcl, parseHarryJeromeSwims, to24, nextMonthName, vancouverDateString } from './parsers.mjs';
+import { parseNvrcDropIns, parseNvrcProgram, isSeniorAges, isExercise, parseCapilanoSeniorAge, parseIcs, toSeniorEvent, reconcileSeniors } from './seniors.mjs';
 import { createFetcher } from './lib/utils.mjs';
 import { ruleApplies } from './rules.mjs';
 import { nextSourceRecord } from './freshness.mjs';
@@ -204,6 +205,20 @@ async function checkNvrc(wired) {
   return check;
 }
 
+const CAPILANO_SENIORS_ICS = 'https://www.capservices.ca/?post_type=tribe_events&ical=1&eventDisplay=list&tribe_events_cat=seniors-drop-in-programs%2Cseniors-events%2Cseniors-off-site-programs%2Cseniors-outreach-programs';
+
+function applySeniors(check, found, options) {
+  const mine = () => events.specialEvents.filter((e) => e.sourceId === check.id);
+  const sorted = (list) => JSON.stringify(list.map((e) => JSON.stringify(e)).sort());
+  const before = sorted(mine());
+  const next = reconcileSeniors(events.specialEvents, found, { sourceId: check.id, today: todayStr, ...options });
+  if (!next.through) { check.note = 'No upcoming sessions listed; kept last verified dates.'; return; }
+  events.specialEvents = next.events;
+  check.reconciled = true;
+  check.through = next.through;
+  if (sorted(mine()) !== before) changes.push(`${check.name}: ${mine().length} dated session(s) through ${next.through}`);
+}
+
 // ---- Structured parsers for the other providers ----------------------------
 
 // Thrive: compare the dated calendar events against the template's standing
@@ -344,6 +359,38 @@ const parsers = {
     }
     if (added || updated || removed) changes.push(`Harry Jerome swims: ${added} added, ${updated} updated, ${removed} removed/pruned (NVRC calendar through ${coverageEnd})`);
   },
+  // Parkgate Society's seniors' schedule, published dated on NVRC's drop-in
+  // calendar. Ages and fees come from each program's own page.
+  async 'parkgate-seniors'(check, _plain, text) {
+    const listed = parseNvrcDropIns(text);
+    check.observedSessions = listed.length;
+    if (!listed.length) { check.note = 'No Parkgate drop-ins parsed; kept last verified dates.'; return; }
+    // A program page that fails to load throws, which keeps the last dates.
+    const programs = new Map(await Promise.all([...new Set(listed.map((s) => s.url))].map(async (url) => [url, parseNvrcProgram(stripHtml((await fetchText(url)).text))])));
+    const found = listed
+      .filter((s) => isSeniorAges(programs.get(s.url).ages) && !isExercise(s.title))
+      .map((s) => {
+        const { ages, fee, membership } = programs.get(s.url);
+        return toSeniorEvent(s, { host: 'Parkgate seniors', sourceId: check.id, ages, venue: [s.location, s.room, fee && (fee === '$0.00' ? 'Free' : fee), membership && 'Membership required'] });
+      });
+    check.parsed = { listed: listed.length, seniors: found.length, noAge: [...new Set(listed.filter((s) => !programs.get(s.url).ages).map((s) => s.title))] };
+    if (!found.length) { check.note = 'No 55+ programs among the listed drop-ins; kept last verified dates.'; return; }
+    applySeniors(check, found);
+  },
+  // Capilano Community Services' seniors calendar, as its iCal feed.
+  async 'capilano-seniors'(check, plain) {
+    const ages = parseCapilanoSeniorAge(plain);
+    if (!ages) { check.note = 'The seniors page no longer states an age; kept last verified dates.'; check.observedSessions = 0; return; }
+    const { text } = await fetchText(CAPILANO_SENIORS_ICS);
+    const listed = parseIcs(text);
+    check.observedSessions = listed.length;
+    if (!listed.length) { check.note = 'No events parsed from the calendar feed; kept last verified dates.'; return; }
+    const found = listed.filter((s) => !isExercise(s.title))
+      .map((s) => toSeniorEvent(s, { host: 'Capilano seniors', sourceId: check.id, ages, venue: [s.location, s.cost, s.timeNote] }));
+    check.parsed = { listed: listed.length, seniors: found.length };
+    // The feed stops at 30 events, which can cut its last day short.
+    applySeniors(check, found, { partialLastDay: listed.length >= 30 });
+  },
   async 'nvdpl-rss'(check) {
     // The December post is a JS-rendered Wix page, so watch the RSS feed
     // for a new post about next month instead.
@@ -399,8 +446,8 @@ async function checkPage(page) {
 }
 
 // ---- How to join: price, drop-in or registration, booking link -------------
-// Refreshes data/join.json from the pages it was taken from. Sources are read
-// one at a time; the fetcher spaces requests to a host that asks for a delay.
+// Refreshes data/join.json from the pages it was taken from. Hosts are read in
+// parallel; the fetcher spaces requests to a host that asks for a delay.
 async function checkJoin() {
   const path = join(root, 'data', 'join.json');
   const joinData = JSON.parse(readFileSync(path, 'utf8'));
