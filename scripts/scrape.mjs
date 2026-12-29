@@ -146,6 +146,7 @@ async function main() {
   for (const c of changes) console.log(' -', c);
   for (const u of joinUnreadable) console.log(' ! join', u);
   for (const c of sourceChecks.filter((c) => c.status !== 'ok')) console.log(' !', c.id, c.error);
+  for (const c of sourceChecks.filter((c) => c.noDates)) console.log(' ! no dates read:', c.id, c.parserError ?? c.note ?? '');
 }
 
 if (import.meta.url === pathToFileURL(resolve(process.argv[1] ?? '')).href) await main();

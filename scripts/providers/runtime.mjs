@@ -22,6 +22,17 @@ import { createHash } from 'node:crypto';
 import { stripHtml } from '../parsers.mjs';
 import { venueFor } from '../venues.mjs';
 
+// Parsers that read session dates. The others only watch for a new schedule.
+const DATE_PARSERS = new Set(['thrive', 'capilano', 'nvcl', 'harry-jerome-swims', 'parkgate-seniors', 'capilano-seniors']);
+
+// A date parser that could not reconcile anything (no dates read, or it threw)
+// marks the source, so the page says its dates are not confirmed.
+export async function runParser(name, parser, check, plain, text, ctx) {
+  try { await parser(check, plain, text, ctx); }
+  catch (perr) { check.parserError = String(perr.message ?? perr); check.reconciled = false; }
+  if (DATE_PARSERS.has(name) && !check.reconciled) check.noDates = true;
+}
+
 // Every other source: fetch, hash, keyword-scan, then parse. Parsers mutate
 // only their own provider's data, synchronously between awaits, so concurrent
 // pages cannot interleave mid-write.
@@ -52,10 +63,7 @@ async function checkPage(page, parsers, ctx) {
       if (idx >= 0) check.matches.push(plain.slice(Math.max(0, idx - 60), idx + kw.length + 120).trim());
     }
     if (check.changed) ctx.change(`Source changed: ${page.name} (${page.url})`);
-    if (page.parser && parsers[page.parser]) {
-      try { await parsers[page.parser](check, plain, text, ctx); }
-      catch (perr) { check.parserError = String(perr.message ?? perr); check.reconciled = false; }
-    }
+    if (page.parser && parsers[page.parser]) await runParser(page.parser, parsers[page.parser], check, plain, text, ctx);
   } catch (err) {
     check.status = 'error';
     check.error = String(err.message ?? err);
