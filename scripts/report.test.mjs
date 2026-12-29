@@ -62,6 +62,16 @@ test('contact details typed into the other fields stay out of the public issue',
   assert.match([...kv.values()][0].value.what, /555-0199/);
 });
 
+test('spaced and typographic dashes in phone numbers are caught', () => {
+  for (const n of ['604 - 555 - 0199', '604–555–0199', '604\u2011555\u20110199', '+1 604–555–0199']) assert.equal(redact(n), '[removed]', n);
+});
+
+test('the page address cannot carry markdown into the issue', async () => {
+  const { issues, send } = setup();
+  await send({ ...report, page: `${ORIGIN}/![x](https://evil.example/p.png)/(@someone)` });
+  assert.doesNotMatch(issues[0].body, /Page:|evil|@someone/);
+});
+
 test('dates, times, ages and prices are not mistaken for phone numbers', () => {
   const text = 'On 2026-12-29 from 10:00-11:30, ages 0-5, $2.00 (was $1.50), 2026/12/29, room 204, Public Swim, 2026-12-29, 10:00–18:45';
   assert.equal(redact(text), text);

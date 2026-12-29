@@ -999,6 +999,7 @@ function renderPlan(){
     what.removeAttribute("aria-invalid");
     if(!what.value.trim()){ what.setAttribute("aria-invalid","true"); fail('form.needWhat'); what.focus(); return; }
     if(!token){ fail('form.needCheck'); loadCheck(); return; }
+    const about=activity.dataset.about;
     sending=true; send.setAttribute("aria-disabled","true"); status.textContent=tr('form.sending');
     const abort=new AbortController(), timer=setTimeout(()=>abort.abort(), 20000);
     try{
@@ -1007,9 +1008,11 @@ function renderPlan(){
         body: JSON.stringify({...Object.fromEntries(new FormData(form)), page:opener.dataset.reportPage || location.href, token}),
       });
       if(!res.ok) throw new Error(`HTTP ${res.status}`);
+      // Closed and reopened for another activity meanwhile: leave that draft alone.
+      if(activity.dataset.about!==about) return;
       form.reset(); form.hidden=true; done.hidden=false; status.textContent="";
       document.getElementById("reportThanks").focus();
-    }catch(_e){ status.textContent=""; fail('form.failed'); }
+    }catch(_e){ if(activity.dataset.about===about){ status.textContent=""; fail('form.failed'); } }
     finally{
       clearTimeout(timer); sending=false; send.removeAttribute("aria-disabled");
       // A token works once.

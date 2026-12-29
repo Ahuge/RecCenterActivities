@@ -12,7 +12,7 @@ const SITEVERIFY = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 // \p{Nd} also catches Persian and full-width digits.
 const EMAIL_RE = /[\p{L}\p{N}._%+-]+\s?[@＠]\s?[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)+/gu;
 // Numbers written with a country code, or in the North American forms.
-const PHONE_RE = /\+\p{Nd}[\p{Nd}\s().-]{6,}\p{Nd}|(?<!\p{Nd})(?:(?:1[\s.-]?)?(?:\(\p{Nd}{3}\)|\p{Nd}{3})[\s.-]?)?\p{Nd}{3}[\s.-]?\p{Nd}{4}(?!\p{Nd})/gu;
+const PHONE_RE = /\+\p{Nd}[\p{Nd}\s().\p{Pd}]{6,}\p{Nd}|(?<!\p{Nd})(?:(?:1[\s.\p{Pd}]?)?(?:\(\p{Nd}{3}\)|\p{Nd}{3})(?:\s?[.\p{Pd}]\s?|\s)?)?\p{Nd}{3}(?:\s?[.\p{Pd}]\s?|\s)?\p{Nd}{4}(?!\p{Nd})/gu;
 
 // Removes email addresses, phone numbers and the contact the reporter gave.
 export function redact(text, contact = '') {
@@ -34,7 +34,9 @@ export function issueFor({ what, activity, contact, page }, reference, origins) 
   const safeActivity = redact(activity, contact).replace(/\s+/g, ' ');
   const lines = ['**What is wrong**', '', fenced(safeWhat), '', '**Which activity**', '', fenced(safeActivity || 'Not given')];
   const url = URL.canParse(page) ? new URL(page) : null;
-  if (url && origins.includes(url.origin)) {
+  // The URL parser leaves [ ] ( ) ! @ in a path, so only a plain one is printed:
+  // this line is outside the code blocks.
+  if (url && origins.includes(url.origin) && /^\/[\w./-]{0,100}$/.test(url.pathname)) {
     const day = url.searchParams.get('day');
     const query = /^\d{8}$/.test(day ?? '') ? `?day=${day}` : '';
     lines.push('', `Page: ${url.origin}${url.pathname}${query}`);
