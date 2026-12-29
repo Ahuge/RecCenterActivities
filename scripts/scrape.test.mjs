@@ -161,6 +161,11 @@ test('ruleApplies follows the real standing rules', () => {
   assert.equal(ruleApplies(byId.strongStart, '2026-12-18'), true);
   assert.equal(ruleApplies(byId.strongStart, '2026-12-21'), false);
   assert.equal(ruleApplies(byId.strongStart, '2026-12-19'), false);
+  // And over spring break, Mar 15-29 (SD44 2026/27 school calendar).
+  assert.equal(ruleApplies(byId.strongStart, '2027-03-12'), true);
+  assert.equal(ruleApplies(byId.strongStart, '2027-03-15'), false);
+  assert.equal(ruleApplies(byId.strongStart, '2027-03-29'), false);
+  assert.equal(ruleApplies(byId.strongStart, '2027-03-30'), true);
 });
 
 test('parseHarryJeromeSwims reads NVRC calendar events and applies the time rule', () => {
