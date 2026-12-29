@@ -1,0 +1,68 @@
+// Share links and the printed weekly sheet. Pure: no DOM, no network. The
+// build inlines this file into the page script (stripping the exports), so
+// keep it dependency-free.
+
+// Enough for months of picks, and a bound on what a pasted link can ask for.
+const MAX_SHARED_PICKS = 100;
+
+/* A link to one day with the current filters. `base` is the page address
+   without its query or fragment. */
+export function viewLink(base, { day, age = 'any', adult = false, source = 'all' }) {
+  const params = new URLSearchParams();
+  if (day) params.set('day', day.replaceAll('-', ''));
+  if (age !== 'any') params.set('age', age);
+  if (adult) params.set('adult', '1');
+  if (source !== 'all') params.set('source', source);
+  const query = params.toString();
+  return query ? `${base}?${query}` : base;
+}
+
+/* The filters a link asks for; anything unknown falls back to showing all. */
+export function filtersFromQuery(search, ageKeys, sourceKeys) {
+  const params = new URLSearchParams(search);
+  const age = params.get('age'), source = params.get('source');
+  return {
+    age: ageKeys.includes(age) ? age : 'any',
+    adult: params.get('adult') === '1',
+    source: sourceKeys.includes(source) ? source : 'all',
+  };
+}
+
+/* Saved picks travel as their ids in the fragment, which browsers do not send
+   to the server. The other person's page looks each one up in its own
+   schedule, so a link cannot put made-up activities in a plan. */
+export function planLink(base, picks) {
+  return `${base}#plan=${picks.slice(0, MAX_SHARED_PICKS).map((p) => encodeURIComponent(p.id)).join(',')}`;
+}
+
+/* [{ id, dateStr }] from a #plan= fragment, or [] when it is not one. */
+export function planFromHash(hash) {
+  if (!String(hash).startsWith('#plan=')) return [];
+  const out = new Map();
+  for (const part of hash.slice(6).split(',')) {
+    let id = '';
+    try { id = decodeURIComponent(part); } catch (_e) { continue; }
+    const dateStr = /-(\d{4}-\d{2}-\d{2})-/.exec(id)?.[1];
+    if (dateStr) out.set(id, { id, dateStr });
+    if (out.size === MAX_SHARED_PICKS) break;
+  }
+  return [...out.values()];
+}
+
+/* The Sunday-to-Saturday week holding a date, like the calendar's rows. */
+export function weekDates(dateStr) {
+  const [y, m, d] = dateStr.split('-').map(Number);
+  const dow = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+  return Array.from({ length: 7 }, (_, i) => new Date(Date.UTC(y, m - 1, d - dow + i)).toISOString().slice(0, 10));
+}
+
+/* The printed sheet. days: [{ label, notices: [text], rows: [{ time, title,
+   state, details: [text] }] }]; prices: the full text behind each
+   "Price [n]" in the rows. Everything is escaped with `esc`. */
+export function weekSheetHtml({ title, filters, days, prices = [], footer }, esc) {
+  const text = (v) => esc(String(v ?? '').replaceAll('&amp;', '&'));
+  const row = (r) => `<li><span class="ps-time">${text(r.time)}</span><span><strong>${r.state ? `${text(r.state.toUpperCase())}: ` : ''}${text(r.title)}</strong>${r.details.filter(Boolean).map((d) => `<span class="ps-detail">${text(d)}</span>`).join('')}</span></li>`;
+  const day = (d) => `<section class="ps-day"><h2>${text(d.label)}</h2>${d.notices.map((n) => `<p class="ps-notice">${text(n)}</p>`).join('')}${d.rows.length ? `<ul>${d.rows.map(row).join('')}</ul>` : '<p>Nothing listed for these filters.</p>'}</section>`;
+  const key = prices.length ? `<section class="ps-day"><h2>Prices</h2><ol>${prices.map((p, i) => `<li>[${i + 1}] ${text(p)}</li>`).join('')}</ol></section>` : '';
+  return `<h1>${text(title)}</h1><p>${text(filters)}</p><div class="ps-days">${days.map(day).join('')}</div>${key}<p class="ps-footer">${footer.map(text).join('<br>')}</p>`;
+}

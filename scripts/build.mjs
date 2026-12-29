@@ -74,8 +74,8 @@ const venuesSrc = ['nearby.mjs', 'venues.mjs']
   .map((f) => readFileSync(join(root, 'scripts', f), 'utf8').replace(/^import .*\n/gm, '').replace(/^export /gm, ''))
   .join('\n');
 inject('/*__VENUES_LIB__*/', venuesSrc);
-// Age filtering and saved-pick loading, shared with the tests the same way.
-for (const [token, file] of [['/*__AGES__*/', 'ages.mjs'], ['/*__PICKS__*/', 'picks.mjs']]) {
+// Age filtering, saved-pick loading, calendar files and share links, shared with the tests the same way.
+for (const [token, file] of [['/*__AGES__*/', 'ages.mjs'], ['/*__PICKS__*/', 'picks.mjs'], ['/*__ICS__*/', 'ics.mjs'], ['/*__SHARE__*/', 'share.mjs']]) {
   inject(token, readFileSync(join(root, 'scripts', file), 'utf8').replace(/^export /gm, ''));
 }
 const ruleExceptions = readJsonOrDefault(join(root, 'data', 'rule-exceptions.json'), {});
