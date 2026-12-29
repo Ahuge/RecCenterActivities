@@ -88,7 +88,7 @@ test('getEventsForDate lists gym, swim and rule sessions on a normal weekday, so
 
 test('getEventsForDate honours skip and only dates on a session', () => {
   const skipCtx = ctxFixture({ sessions: [{ centre: 'Lynn Valley', label: 'Parent Participation Playtime', full: 'Lynn Valley Community Centre', day: 1, start: '09:30', end: '11:30', kids: ['jasper', 'gemma'], skip: ['2026-12-07'] }] });
-  assert.equal(getEventsForDate(d('2026-12-07'), skipCtx).filter((e) => e.kind === 'Gym playtime').length, 0);
+  assert.deepEqual(getEventsForDate(d('2026-12-07'), skipCtx).filter((e) => e.kind === 'Gym playtime').map((e) => e.state), ['unlisted']);
   const onlyCtx = ctxFixture({ sessions: [{ centre: 'Lynn Valley', label: 'Parent Participation Playtime', full: 'Lynn Valley Community Centre', day: 1, start: '09:30', end: '11:30', kids: ['jasper', 'gemma'], only: ['2026-12-14'] }] });
   assert.equal(getEventsForDate(d('2026-12-07'), onlyCtx).filter((e) => e.kind === 'Gym playtime').length, 0);
   assert.equal(getEventsForDate(d('2026-12-14'), onlyCtx).filter((e) => e.kind === 'Gym playtime').length, 1);
@@ -128,8 +128,9 @@ test('getEventsForDate lists dated Harry Jerome swims with their own centre and 
   assert.deepEqual(swim.kids, ['jasper', 'gemma']);
 });
 
-test('getEventsForDate hides a rule on an exception date', () => {
+test('getEventsForDate flags a rule on an exception date', () => {
   const ctx = ctxFixture({ ruleExceptions: { strongStart: { off: ['2026-12-07'], coverage: '2026-12-01..2026-12-31' } } });
-  assert.equal(getEventsForDate(d('2026-12-07'), ctx).filter((e) => e.title.startsWith('StrongStart')).length, 0);
-  assert.equal(getEventsForDate(d('2026-12-08'), ctx).filter((e) => e.title.startsWith('StrongStart')).length, 1);
+  const state = (ds) => getEventsForDate(d(ds), ctx).find((e) => e.title.startsWith('StrongStart')).state;
+  assert.equal(state('2026-12-07'), 'unlisted');
+  assert.equal(state('2026-12-08'), undefined);
 });

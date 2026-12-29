@@ -87,6 +87,7 @@ export function validateData(root) {
   }
   for (const [id, ex] of Object.entries(exceptions)) {
     checkDates(`data/rule-exceptions.json ${id}`, ex.off);
+    checkDates(`data/rule-exceptions.json ${id}`, ex.cancelled);
     if (typeof ex.coverage !== 'string') err(`data/rule-exceptions.json ${id}`, 'missing coverage string');
   }
 
@@ -117,6 +118,28 @@ export function validateData(root) {
   for (const id of Object.keys(exceptions)) {
     if (!ruleIds.has(id)) err(`data/rule-exceptions.json ${id}`, 'no matching standing rule');
   }
+
+  // Verification dates and published closures (scripts/freshness.mjs).
+  const pageIds = new Set((sources.pages ?? []).map((p) => p.id));
+  for (const r of rules) {
+    if (!pageIds.has(r.sourceId)) err(`data/standing-rules.json ${r.id}`, `unknown sourceId ${JSON.stringify(r.sourceId)}`);
+  }
+  for (const p of sources.pages ?? []) checkDates(`data/sources.json ${p.id}`, p.handVerified ? [p.handVerified] : []);
+  try {
+    const { byId } = JSON.parse(readFileSync(join(root, 'data', 'source-checks.json'), 'utf8'));
+    for (const [id, c] of Object.entries(byId ?? {})) checkDates(`data/source-checks.json ${id}`, [c.lastRead, c.lastVerified, c.through].filter(Boolean));
+  } catch (e) { if (e.code !== 'ENOENT') err('data/source-checks.json', `unreadable: ${e.message}`); }
+  try {
+    const { notices } = JSON.parse(readFileSync(join(root, 'data', 'notices.json'), 'utf8'));
+    for (const [i, n] of notices.entries()) {
+      const where = `data/notices.json notices[${i}]`;
+      if (!['closed', 'cancelled'].includes(n.type)) err(where, 'type must be closed or cancelled');
+      if (!isRealDate(n.from) || !isRealDate(n.to) || n.from > n.to) err(where, 'bad from/to');
+      if (!n.message || !/^https:\/\//.test(n.url ?? '')) err(where, 'needs a message and the https source url');
+      if (!Object.keys(n.match ?? {}).length) err(where, 'needs a match');
+      for (const id of n.match?.ruleIds ?? []) if (!ruleIds.has(id)) err(where, `unknown rule ${id}`);
+    }
+  } catch (e) { if (e.code !== 'ENOENT') err('data/notices.json', `unreadable: ${e.message}`); }
 
   // Highlights: holiday items and sign-up cards.
   let highlights = null;

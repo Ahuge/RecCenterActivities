@@ -1,0 +1,56 @@
+{
+  "notes": "Closures and cancellations a provider has published, entered by hand with the page that says so. from/to are inclusive. match keys (ruleIds, centres, labels) must all match an activity; a facility closure uses centres. Never add one without a published source.",
+  "notices": [
+    {
+      "type": "closed",
+      "from": "2026-12-21",
+      "to": "2027-01-01",
+      "message": "StrongStart is closed for winter break.",
+      "url": "https://www.sd44.ca/district/calendar/",
+      "match": {
+        "ruleIds": [
+          "strongStart"
+        ]
+      }
+    },
+    {
+      "type": "cancelled",
+      "from": "2026-12-21",
+      "to": "2027-01-03",
+      "message": "No Adult / Early Years swims at Karen Magnussen on the holiday schedule.",
+      "url": "https://swimscout.ca/bc/north-vancouver/pools/karen-magnussen-community-recreation-centre/",
+      "match": {
+        "centres": [
+          "Karen Magnussen"
+        ],
+        "labels": [
+          "Adult / Early Years (0–6 yrs) Swim"
+        ]
+      }
+    },
+    {
+      "type": "closed",
+      "from": "2027-02-15",
+      "to": "2027-02-15",
+      "message": "Sunshine Song & Play Time is closed on Feb 15.",
+      "url": "https://www.nsnh.bc.ca/family-programs/",
+      "match": {
+        "ruleIds": [
+          "sunshineSongPlay"
+        ]
+      }
+    },
+    {
+      "type": "closed",
+      "from": "2027-02-15",
+      "to": "2027-02-15",
+      "message": "Parkgate runs no family programs on the stat holiday.",
+      "url": "https://parkgatesociety.ca/wp-content/uploads/2026/09/Fall-Winter-Program-Guide-2026-2027.pdf",
+      "match": {
+        "ruleIds": [
+          "parkgatePlaygroup"
+        ]
+      }
+    }
+  ]
+}

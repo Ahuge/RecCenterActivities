@@ -46,6 +46,23 @@ inject('/*__RULES_EVAL__*/', rulesEvalSrc);
 // page assembles in PAGE_EVENTS_CTX, so the tests can feed it fixtures.
 const calendarSrc = readFileSync(join(root, 'scripts', 'calendar.mjs'), 'utf8').replace(/^export /gm, '');
 inject('/*__CALENDAR__*/', calendarSrc);
+const freshnessSrc = readFileSync(join(root, 'scripts', 'freshness.mjs'), 'utf8').replace(/^export /gm, '');
+inject('/*__FRESHNESS__*/', freshnessSrc);
+// Per-source verification dates, plus the names and hand-check dates from the registry.
+const sources = readJsonOrDefault(join(root, 'data', 'sources.json'), {});
+const checks = readJsonOrDefault(join(root, 'data', 'source-checks.json'), {}).byId ?? {};
+const sourceStatus = {};
+for (const w of sources.nvrc ?? []) {
+  const id = `nvrc-${w.centre}-${w.day}-${w.start}`;
+  if (checks[id]) sourceStatus[id] = { ...checks[id], name: `NVRC ${w.centre} playtime (${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][w.day]} ${w.start})` };
+}
+for (const p of sources.pages ?? []) {
+  if (checks[p.id]) sourceStatus[p.id] = { ...checks[p.id], name: p.name, url: p.url, handVerified: p.handVerified };
+  if (sourceStatus[p.id]) delete sourceStatus[p.id].hash;
+}
+inject('/*__SOURCE_STATUS__*/{}', safeJsonForScript(sourceStatus));
+const notices = readJsonOrDefault(join(root, 'data', 'notices.json'), { notices: [] });
+inject('/*__NOTICES__*/[]', safeJsonForScript(notices.notices));
 const ruleExceptions = readJsonOrDefault(join(root, 'data', 'rule-exceptions.json'), {});
 inject('/*__RULE_EXCEPTIONS__*/{}', safeJsonForScript(ruleExceptions));
 const highlights = readJsonOrDefault(join(root, 'data', 'highlights.json'), null);

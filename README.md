@@ -37,7 +37,9 @@ morning at 8:00am Pacific and:
      changes in the run log. It never invents event dates from a page it
      cannot parse.
    - Only rewrites a data file when its content actually changed, so a
-     quiet day produces no git diff. The per-run log
+     quiet day produces no git diff to the schedule data. The exception is
+     `data/source-checks.json`, which records when each source was last read
+     and verified, so it changes (and is committed) daily. The per-run log
      (`data/scraped.json`) and the last-checked stamp
      (`data/last-checked.json`) are never committed.
 3. Runs `node scripts/build.mjs`, which injects `data/events.json`,
@@ -80,12 +82,33 @@ morning at 8:00am Pacific and:
 - `scripts/rules.mjs` — the standing-rule evaluator, shared by the scraper
   and inlined into the page by the build.
 - `scripts/validate-data.mjs` — data integrity checks; also run by the build.
+- `scripts/freshness.mjs` — verified / stale / blocked states, closure and
+  cancellation matching, and the "Report a mistake" link (a prefilled public
+  GitHub issue, so no email address is published).
 - `scripts/read-json.mjs` — JSON reads that fail loudly on corrupt files
   (only a missing file falls back to a default).
 - `data/standing-rules.json` — the standing weekly rules (StrongStart,
   Thrive, library baby sessions, Parkgate) used by both scraper and page.
 - `data/highlights.json` — the seasonal holiday list and sign-up cards,
   with `expiresAfter` dates so stale items hide themselves.
+
+## Freshness, cancellations and closures
+
+Each activity in a day's list and in Your plan shows how current it is:
+
+- **Verified** — the scraper matched its dates against the source
+  (`lastVerified` in `data/source-checks.json`).
+- **Entered by hand** — the source page is only read and watched for changes.
+  A hand-check date comes from `handVerified` in `data/sources.json`; only set
+  it when someone really checked the page that day.
+- **Flagged** — the source blocked us or could not be read, lists no dates, or
+  has not been checked for more than 3 days.
+
+A usual session that the source stops listing is shown as "Not on the source
+schedule" instead of disappearing. "Cancelled" comes from cancellation wording
+in the Thrive and Harry Jerome calendars. Closures and cancellations published
+elsewhere go in `data/notices.json`, with the source URL; a facility closure
+uses `match.centres`. Each standing rule names its source in `sourceId`.
 
 ## Sources
 

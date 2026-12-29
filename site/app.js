@@ -11,6 +11,31 @@ const RULE_EXCEPTIONS = /*__RULE_EXCEPTIONS__*/{};
 /* Date the data was last checked, injected by the build (data/events.json). */
 const DATA_UPDATED = "__UPDATED__";
 /*__CALENDAR__*/
+/*__FRESHNESS__*/
+/* Per-source check dates (data/source-checks.json) and published closures
+   and cancellations (data/notices.json). */
+const SOURCE_STATUS = /*__SOURCE_STATUS__*/{};
+const NOTICES = /*__NOTICES__*/[];
+function freshnessHTML(ev){
+  const f=freshness(ev, SOURCE_STATUS, dateStrOf(new Date()));
+  return `<span class="fresh ${f.warn?'fresh-warn':''}">${f.warn?'⚠ ':''}${escapeHtml(f.text)}</span>`;
+}
+function stateHTML(ev){ return ev.state ? `<span class="state-tag">${escapeHtml(STATE_LABELS[ev.state])}</span>` : ""; }
+function reportHTML(ev){
+  return `<a class="report-link" href="${escapeHtml(reportUrl(ev, dayUrl(ev.dateStr)))}" target="_blank" rel="noopener" aria-label="Report a mistake in ${escapeHtml(ev.title)}">Report a mistake</a>`;
+}
+/* Sources that could not be read, or have not been for several days. */
+function renderSourceStatus(){
+  const el=document.getElementById("sourceStatus"); if(!el) return;
+  const today=dateStrOf(new Date());
+  const bad=Object.keys(SOURCE_STATUS).map(id=>{
+    const rec=SOURCE_STATUS[id];
+    const f=freshness({sourceId:id, auto:!!(rec.lastVerified || rec.noDates), dateStr:today}, SOURCE_STATUS, today);
+    return f.warn ? `<li><strong>${escapeHtml(rec.name)}</strong>: ${escapeHtml(f.text)}</li>` : "";
+  }).join("");
+  el.classList.toggle("hidden", !bad);
+  el.innerHTML = bad ? `<strong>⚠ Some sources need checking — confirm with the provider before you go</strong><ul>${bad}</ul>` : "";
+}
 /* Source pages behind each day-view item's title link. Gym sessions link to
    NVRC's own program page for that exact session where NVRC publishes one;
    the rest link to the North Shore toddler listings page, which lists every
@@ -130,6 +155,8 @@ function getUpcoming(limitDays=7, useFilter=true){
     for(const s of todays){
       const effEnd=sessionEndOn(s,ds);
       if(!effEnd) continue;
+      const ev={centre:s.centre, label:s.label};
+      if(noticesOn(NOTICES, ds).some(n=>noticeApplies(n, ev))) continue;
       const startDt=parseDateWithTime(date,s.start);
       const endDt=parseDateWithTime(date,effEnd);
       if(offset===0 && endDt<=now) continue;
@@ -167,6 +194,7 @@ function renderUpNext(){
   if(next){
     document.getElementById("nextCentre").textContent = next.centre;
     document.getElementById("nextTime").textContent = `${relativeLabel(next, now)} • ${DAY_NAMES[next.date.getDay()]} ${MONTHS[next.date.getMonth()]} ${next.date.getDate()} • ${fmtRange(next)}`;
+    document.getElementById("nextFresh").textContent = freshness({sourceId:`nvrc-${next.centre}-${next.day}-${next.start}`, auto:true, dateStr:dateStrOf(next.date)}, SOURCE_STATUS, dateStrOf(now)).text;
     document.getElementById("nextWhen").textContent = next.isToday ? (next.startDt<=now ? "● NOW" : "TODAY") : next.isTomorrow ? "TOMORROW" : DAY_SHORT[next.date.getDay()].toUpperCase();
     // widget
     document.getElementById("wCentre").textContent = next.centre;
@@ -276,7 +304,7 @@ const PAGE_EVENTS_CTX = {
   sessions: SESSIONS, swimSessions: SWIM_SESSIONS, specialEvents: SPECIAL_EVENTS,
   specialUrls: SPECIAL_URLS, standingRules: STANDING_RULES, ruleExceptions: RULE_EXCEPTIONS,
   gymUrls: GYM_URLS, gymFallbackUrl: GYM_FALLBACK_URL, swimUrl: SWIM_URL,
-  register: registerEvent, ruleApplies,
+  register: registerEvent, ruleApplies, notices: NOTICES, noticeApplies,
 };
 function renderCalendar(){
   const title=document.getElementById("calTitle"); if(!title) return;
@@ -291,11 +319,13 @@ function renderCalendar(){
     const ds=dateStrOf(d), outside=d.getMonth()!==calCursor.m;
     const evs=getEventsForDate(d, PAGE_EVENTS_CTX).filter(e=>kidMatch(e.kids) && sourceMatch(e.source));
     const pickedCount=evs.filter(e=>isPicked(e.id)).length;
-    html+=`<button type="button" class="cal-cell ${outside?'outside':''} ${ds===todayStr?'today':''} ${ds===selectedDateStr?'selected':''}" data-cal-date="${ds}" aria-label="${DAY_NAMES[d.getDay()]} ${MONTHS_FULL[d.getMonth()]} ${d.getDate()} — ${evs.length} activities">
+    const running=evs.filter(e=>!e.state), off=evs.length-running.length;
+    html+=`<button type="button" class="cal-cell ${outside?'outside':''} ${ds===todayStr?'today':''} ${ds===selectedDateStr?'selected':''}" data-cal-date="${ds}" aria-label="${DAY_NAMES[d.getDay()]} ${MONTHS_FULL[d.getMonth()]} ${d.getDate()} — ${running.length} activities${off?`, ${off} cancelled, closed or not listed`:''}">
       <span class="cal-num">${d.getDate()}</span>${pickedCount?`<span class="cal-picked">${pickedCount} picked</span>`:""}
-      ${evs.slice(0,2).map((e,idx)=>`<span class="cal-ev ${idx===0?'first':''}"><b>${e.start?fmtTime(e.start):''}</b> ${escapeHtml(e.title.split(" — ")[0])}</span>`).join("")}
-      ${evs.length>2?`<span class="cal-more">+${evs.length-2} more</span>`:""}
-      ${evs.length===0?`<span class="cal-ev first">Nothing on</span>`:""}
+      ${running.slice(0,2).map((e,idx)=>`<span class="cal-ev ${idx===0?'first':''}"><b>${e.start?fmtTime(e.start):''}</b> ${escapeHtml(e.title.split(" — ")[0])}</span>`).join("")}
+      ${running.length>2?`<span class="cal-more">+${running.length-2} more</span>`:""}
+      ${off?`<span class="cal-off">⚠ ${off} off</span>`:""}
+      ${running.length===0?`<span class="cal-ev first">Nothing on</span>`:""}
     </button>`;
   }
   grid.innerHTML=html;
@@ -316,9 +346,11 @@ function renderDayDetail(){
   const d=parseDateStr(selectedDateStr);
   const evs=getEventsForDate(d, PAGE_EVENTS_CTX).filter(e=>kidMatch(e.kids) && sourceMatch(e.source));
   const label=`${DAY_NAMES[d.getDay()]}, ${MONTHS_FULL[d.getMonth()]} ${d.getDate()}`;
+  const noticeRows=noticesOn(NOTICES, selectedDateStr).map(n=>`<div class="day-notice"><strong>${escapeHtml(STATE_LABELS[n.type])}:</strong> ${escapeHtml(n.message)} <a href="${escapeHtml(safeUrl(n.url))}" target="_blank" rel="noopener">Source ↗</a></div>`).join("");
+  const onCount=evs.filter(e=>!e.state).length;
   if(!evs.length){
     tlWindow=null;
-    el.innerHTML=`<div class="day-detail-head"><div class="day-title"><h3>${label}</h3><button type="button" class="day-link-btn" id="copyDayLink" aria-label="Copy link to ${label}">🔗</button></div><span class="badge">Nothing scheduled</span></div><div class="up-item"><div class="up-info"><strong>Nothing on this day for these filters</strong><span>No gym playtime, StrongStart, Thrive, baby session or special event matches the current filters. Try the next day, switch to Both kids, or set the source filter to All sources.</span></div></div>`;
+    el.innerHTML=`<div class="day-detail-head"><div class="day-title"><h3>${label}</h3><button type="button" class="day-link-btn" id="copyDayLink" aria-label="Copy link to ${label}">🔗</button></div><span class="badge">Nothing scheduled</span></div>${noticeRows}<div class="up-item"><div class="up-info"><strong>Nothing on this day for these filters</strong><span>No gym playtime, StrongStart, Thrive, baby session or special event matches the current filters. Try the next day, switch to Both kids, or set the source filter to All sources.</span></div></div>`;
     return;
   }
   // Build timed items (every calendar event carries a start/end)
@@ -363,13 +395,14 @@ function renderDayDetail(){
     const picked=isPicked(e.id);
     const showVenue = dur>=75 && e.cols<=2;
     const safe = safeUrl(e.url);
-    return `<article class="tl-ev ${tlKindClass(e.kind)} ${picked?'picked':''} ${dur<45?'short':''}" style="top:${top+2}px;height:${height}px;left:calc(${leftPct}% + 3px);width:calc(${widthPct}% - 6px)">
+    const warn=freshness(e, SOURCE_STATUS, dateStrOf(now)).warn;
+    return `<article class="tl-ev ${tlKindClass(e.kind)} ${e.state?'tl-off':''} ${picked?'picked':''} ${dur<45?'short':''}" style="top:${top+2}px;height:${height}px;left:calc(${leftPct}% + 3px);width:calc(${widthPct}% - 6px)">
       <div class="tl-ev-main">
-        <span class="tl-ev-time">${escapeHtml(e.timeLabel || fmtRange(e))}</span>
+        <span class="tl-ev-time">${stateHTML(e)}${warn?'⚠ ':''}${escapeHtml(e.timeLabel || fmtRange(e))}</span>
         ${safe?`<a class="tl-ev-title" href="${escapeHtml(safe)}" target="_blank" rel="noopener" title="Open the page about this activity">${escapeHtml(e.title)} ↗</a>`:`<span class="tl-ev-title">${escapeHtml(e.title)}</span>`}
         ${showVenue?`<span class="tl-ev-venue">${escapeHtml(e.kind)} • ${escapeHtml(e.venue)}</span>`:`<span class="tl-ev-venue">${escapeHtml(e.kind)}</span>`}
       </div>
-      <button type="button" class="pick-btn ${picked?'picked':''}" data-pick-id="${escapeHtml(e.id)}" aria-pressed="${picked}" aria-label="${picked?'Remove':'Pick'} ${escapeHtml(e.title)}">${picked?'✓':'+ Pick'}</button>
+      ${e.state&&!picked?'':`<button type="button" class="pick-btn ${picked?'picked':''}" data-pick-id="${escapeHtml(e.id)}" aria-pressed="${picked}" aria-label="${picked?'Remove':'Pick'} ${escapeHtml(e.title)}">${picked?'✓':'+ Pick'}</button>`}
     </article>`;
   }).join("");
 
@@ -377,10 +410,10 @@ function renderDayDetail(){
   const listRows=evs.map(e=>{
     const picked=isPicked(e.id);
     const safe = safeUrl(e.url);
-    return `<div class="ev-item ${picked?'picked':''}"><div class="up-info"><strong>${safe?`<a href="${escapeHtml(safe)}" target="_blank" rel="noopener">${escapeHtml(e.title)}</a>`:escapeHtml(e.title)} ${kidTagHTML(e.kids)}</strong><span>${escapeHtml(e.kind)}${e.source&&SOURCE_LABELS[e.source]?` • ${SOURCE_LABELS[e.source]}`:""} • ${escapeHtml(e.timeLabel||fmtRange(e))} • ${escapeHtml(e.venue)}</span></div><button type="button" class="pick-btn ${picked?'picked':''}" data-pick-id="${escapeHtml(e.id)}" aria-pressed="${picked}" aria-label="${picked?'Remove':'Pick'} ${escapeHtml(e.title)}">${picked?'✓ Picked':'+ Pick'}</button></div>`;
+    return `<div class="ev-item ${e.state?'ev-off':''} ${picked?'picked':''}"><div class="up-info"><strong>${safe?`<a href="${escapeHtml(safe)}" target="_blank" rel="noopener">${escapeHtml(e.title)}</a>`:escapeHtml(e.title)} ${kidTagHTML(e.kids)} ${stateHTML(e)}</strong><span>${escapeHtml(e.kind)}${e.source&&SOURCE_LABELS[e.source]?` • ${SOURCE_LABELS[e.source]}`:""} • ${escapeHtml(e.timeLabel||fmtRange(e))} • ${escapeHtml(e.venue)}</span>${freshnessHTML(e)}${reportHTML(e)}</div>${e.state&&!picked?'':`<button type="button" class="pick-btn ${picked?'picked':''}" data-pick-id="${escapeHtml(e.id)}" aria-pressed="${picked}" aria-label="${picked?'Remove':'Pick'} ${escapeHtml(e.title)}">${picked?'✓ Picked':'+ Pick'}</button>`}</div>`;
   }).join("");
 
-  el.innerHTML=`<div class="day-detail-head"><div class="day-title"><h3>${label}</h3><button type="button" class="day-link-btn" id="copyDayLink" aria-label="Copy link to ${label}">🔗</button></div><span class="badge">${evs.length} thing${evs.length>1?"s":""} on</span></div>
+  el.innerHTML=`<div class="day-detail-head"><div class="day-title"><h3>${label}</h3><button type="button" class="day-link-btn" id="copyDayLink" aria-label="Copy link to ${label}">🔗</button></div><span class="badge">${onCount} thing${onCount===1?"":"s"} on</span></div>${noticeRows}
     <p class="day-detail-note">Hour by hour, like a day view in Google Calendar — each block's height is how long it runs, and things that overlap sit side by side instead of hiding each other. Tap a block's <strong>title</strong> to open the page about that activity, and tap <strong>+ Pick</strong> to add it to Your plan.</p>
     <div class="tl-scroll"><div class="tl-body" style="height:${totalMin/60*HOUR_PX}px">${grid}${nowLine}${blocks}</div></div>
     <h4 class="tl-section-title">Same day, as a list</h4>
@@ -400,8 +433,10 @@ function renderPlan(){
   }
   list.innerHTML=Object.keys(groups).sort().map(ds=>{
     const d=parseDateStr(ds);
+    // Re-read the day so a pick that has since been cancelled says so.
+    const live=Object.fromEntries(getEventsForDate(d, PAGE_EVENTS_CTX).map(e=>[e.id,e]));
     return `<div class="plan-group"><h4>${DAY_NAMES[d.getDay()]} · ${MONTHS_FULL[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}</h4>`+
-      groups[ds].map(p=>{ const safe=safeUrl(p.url); return `<div class="plan-item"><div class="up-info"><strong>${safe?`<a href="${escapeHtml(safe)}" target="_blank" rel="noopener">${escapeHtml(p.title)}</a>`:escapeHtml(p.title)} ${kidTagHTML(p.kids)}</strong><span>${p.kind?`${escapeHtml(p.kind)} • `:""}${escapeHtml(p.timeLabel||"")} • ${escapeHtml(p.venue)}</span></div><button type="button" class="remove-btn" data-remove-id="${escapeHtml(p.id)}" aria-label="Remove ${escapeHtml(p.title)}">✕</button></div>`; }).join("")+`</div>`;
+      groups[ds].map(p=>{ const safe=safeUrl(p.url); return `<div class="plan-item"><div class="up-info"><strong>${safe?`<a href="${escapeHtml(safe)}" target="_blank" rel="noopener">${escapeHtml(p.title)}</a>`:escapeHtml(p.title)} ${kidTagHTML(p.kids)} ${live[p.id]?stateHTML(live[p.id]):'<span class="state-tag">No longer listed</span>'}</strong><span>${p.kind?`${escapeHtml(p.kind)} • `:""}${escapeHtml(p.timeLabel||"")} • ${escapeHtml(p.venue)}</span>${live[p.id]?freshnessHTML(live[p.id]):''}</div><button type="button" class="remove-btn" data-remove-id="${escapeHtml(p.id)}" aria-label="Remove ${escapeHtml(p.title)}">✕</button></div>`; }).join("")+`</div>`;
   }).join("");
 }
 /* Calendar nav + plan actions + delegated pick/remove clicks (wired once) */
@@ -467,7 +502,7 @@ function renderPlan(){
     if(!el || typeof DATA_UPDATED!=="string") return;
     const parts=DATA_UPDATED.split("-");
     if(parts.length!==3) return;
-    el.textContent=`Schedules last checked ${MONTHS[Number(parts[1])-1]} ${Number(parts[2])}, ${parts[0]}.`;
+    el.textContent=`Daily check last ran ${MONTHS[Number(parts[1])-1]} ${Number(parts[2])}, ${parts[0]}.`;
   })();
   document.addEventListener("click",async e=>{
     const copyBtn=e.target.closest("#copyDayLink");
@@ -524,6 +559,7 @@ function render(){
   renderCalendar();
   renderDayDetail();
   renderPlan();
+  renderSourceStatus();
   renderHolidays();
   renderSignups();
   document.querySelectorAll('[data-age]').forEach((el) => { el.textContent = ageLabel(el.getAttribute('data-age')); });

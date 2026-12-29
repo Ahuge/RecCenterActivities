@@ -28,6 +28,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { iso, stripHtml, parsePerfectMindRows, parseThrive, parseCapilano, parseNsnh, parseNvcl, parseHarryJeromeSwims, to24, nextMonthName, vancouverDateString } from './parsers.mjs';
 import { fetchText, mapWithConcurrency } from './lib/utils.mjs';
 import { ruleApplies } from './rules.mjs';
+import { nextSourceRecord } from './freshness.mjs';
 import { readJsonOrDefault } from './read-json.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -132,6 +133,8 @@ async function checkNvrc(wired) {
       check.note = 'No matching weekly session in events.json; left unchanged.';
       return check;
     }
+    check.reconciled = true;
+    check.through = maxObserved;
     // Expected weekly dates from tomorrow through the latest date the page
     // lists. PerfectMind lists upcoming sessions, so today's session is
     // already gone from the list once its day is under way; starting
@@ -192,10 +195,12 @@ async function checkNvrc(wired) {
 
 const parsers = {
   async thrive(check, plain) {
-    const { blocks, programs } = parseThrive(plain, today);
+    const { blocks, programs, cancelled } = parseThrive(plain, today);
     check.parsed = { blocks: blocks.length, coverage: blocks.length ? `${blocks[0].date}..${blocks.at(-1).date}` : null, programs };
     if (!blocks.length) { check.note = 'No date blocks parsed; left unchanged.'; return; }
     const lo = blocks[0].date, hi = blocks.at(-1).date;
+    check.reconciled = true;
+    check.through = hi;
     // Standing rules as they appear in the template (data/standing-rules.json).
     // Exceptions are dates inside coverage where the rule would show a
     // session but the live calendar has none (Dec 21 Learning Together is
@@ -214,19 +219,23 @@ const parsers = {
       if (todayStr > startFrom) startFrom = todayStr;
       for (let d = new Date(`${startFrom}T12:00:00`); iso(d) <= hi; d.setDate(d.getDate() + 1)) {
         const ds = iso(d);
-        if (rule.expected(d) && !have.has(ds)) off.push(ds);
+        if (rule.expected(d) && !have.has(ds) && !cancelled[rule.id].includes(ds)) off.push(ds);
       }
       const before = (ruleExceptions[rule.id]?.off ?? []).slice().sort();
       if (JSON.stringify(off.sort()) !== JSON.stringify(before)) {
         changes.push(`Thrive ${rule.id}: rule exceptions ${JSON.stringify(before)} -> ${JSON.stringify(off.sort())}`);
       }
-      ruleExceptions[rule.id] = { off: off.sort(), coverage: `${lo}..${hi}` };
+      const called = cancelled[rule.id].filter((ds) => ds >= todayStr);
+      if (called.length) changes.push(`Thrive ${rule.id}: published cancellations ${JSON.stringify(called)}`);
+      ruleExceptions[rule.id] = { off: off.sort(), coverage: `${lo}..${hi}`, ...(called.length && { cancelled: called }) };
     }
   },
   async capilano(check, plain) {
     const found = parseCapilano(plain, today);
     check.parsed = { datedDropIns: found.length, dates: found.map((f) => f.date) };
     if (!found.length) { check.note = 'No dated drop-ins parsed; kept last verified dates.'; return; }
+    check.reconciled = true;
+    check.through = found.map((f) => f.date).sort().at(-1);
     let added = 0, removed = 0;
     for (const ev of found) if (upsertSpecial(ev)) added++;
     // Drop Capilano sessions the live calendar no longer lists (future only,
@@ -258,6 +267,8 @@ const parsers = {
     // becomes a rule exception.
     const off = [];
     const lo = dates[0], hi = dates.at(-1);
+    check.reconciled = true;
+    check.through = hi;
     let startFrom = lo;
     if (todayStr > startFrom) startFrom = todayStr;
     for (let d = new Date(`${startFrom}T12:00:00`); iso(d) <= hi; d.setDate(d.getDate() + 1)) {
@@ -273,6 +284,8 @@ const parsers = {
     const { sessions, coverageEnd } = parseHarryJeromeSwims(text);
     check.parsed = { publicSwims: sessions.length, coverage: sessions.length ? `${sessions[0].date}..${coverageEnd}` : null };
     if (!sessions.length || !coverageEnd) { check.note = 'No Harry Jerome public swims parsed; kept last verified dates.'; return; }
+    check.reconciled = true;
+    check.through = coverageEnd;
     // Reconcile only the window the NVRC calendar lists (today through its
     // coverage end). Dated sessions past that window were verified from
     // program pages and stay until the calendar reaches them; past dated
@@ -300,6 +313,7 @@ const parsers = {
         kids: ['jasper', 'gemma'],
         note: `${/Early Years/.test(s.label) ? 'Ages 0–6' : 'Age 0+'}${s.facility ? ` · ${s.facility}` : ''} · Dated NVRC schedule`,
         url: s.url ?? 'https://www.nvrc.ca/drop-in-schedules?activity=512&location=1922&service=All',
+        ...(s.cancelled && { cancelled: true }),
       };
       const i = events.swimSessions.findIndex((x) => x.centre === 'Harry Jerome' && x.dates?.[0] === s.date && x.start === s.start && x.end === s.end && x.label === s.label);
       if (i >= 0) {
@@ -356,7 +370,7 @@ async function checkPage(page) {
     if (check.changed) changes.push(`Source changed: ${page.name} (${page.url})`);
     if (page.parser && parsers[page.parser]) {
       try { await parsers[page.parser](check, plain, text); }
-      catch (perr) { check.parserError = String(perr.message ?? perr); }
+      catch (perr) { check.parserError = String(perr.message ?? perr); check.reconciled = false; }
     }
   } catch (err) {
     check.status = 'error';
@@ -395,7 +409,7 @@ async function main() {
   };
   writeJson(join(root, 'data', 'scraped.json'), scraped);
   const byId = {};
-  for (const c of sourceChecks) byId[c.id] = { hash: c.hash, status: c.status };
+  for (const c of sourceChecks) byId[c.id] = nextSourceRecord(previousChecks[c.id], c, todayStr);
   writeJson(join(root, 'data', 'source-checks.json'), { byId });
   // The visible "last checked" stamp lives here, not in events.json, so the
   // page can show today's check without a commit on a quiet day.

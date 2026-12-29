@@ -189,7 +189,8 @@
       ],
       "name": "Harry Jerome public swims (NVRC drop-in calendar)",
       "url": "https://www.nvrc.ca/drop-in-schedules?activity=512&location=1922&service=All",
-      "parser": "harry-jerome-swims"
+      "parser": "harry-jerome-swims",
+      "handVerified": "2026-12-26"
     },
     {
       "id": "sd44-strongstart",
@@ -239,7 +240,8 @@
       "name": "NVDPL December at the library",
       "parser": "nvdpl-rss",
       "skipHash": true,
-      "url": "https://www.nvdpl.ca/post/december-at-the-library"
+      "url": "https://www.nvdpl.ca/post/december-at-the-library",
+      "handVerified": "2026-12-26"
     },
     {
       "id": "nvcl-baby-storytime",
@@ -286,7 +288,8 @@
       ],
       "name": "Capilano Community Services family programs",
       "parser": "capilano",
-      "url": "https://capservices.ca/programs-services/family-and-children/"
+      "url": "https://capservices.ca/programs-services/family-and-children/",
+      "handVerified": "2026-12-26"
     },
     {
       "id": "united-strangers",
