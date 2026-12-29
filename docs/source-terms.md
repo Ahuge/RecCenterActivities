@@ -157,6 +157,15 @@ waits 10 seconds first.
 - **Terms and robots.txt not read**: every request, including `/robots.txt`,
   returned HTTP 403 (bot challenge).
 
+### monova.ca
+
+- Museum site, linked from its accessibility card; the scraper does not fetch
+  it. No terms of use link found on the home page, and `/terms`,
+  `/terms-of-use` and `/disclaimer` returned HTTP 404; there is a
+  [privacy policy](https://monova.ca/privacy-policy/).
+- robots.txt: disallows WordPress system, search and feed paths. The visit page
+  is allowed.
+
 ## Adding or re-checking a source
 
 Add a `### host` section here for any new host in `data/sources.json` (a test
