@@ -666,6 +666,17 @@
       "changeRooms": [],
       "other": [],
       "programs": []
+    },
+    {
+      "id": "silver-harbour",
+      "name": "Silver Harbour Centre",
+      "match": [
+        "Silver Harbour"
+      ],
+      "access": [],
+      "changeRooms": [],
+      "other": [],
+      "programs": []
     }
   ]
 }

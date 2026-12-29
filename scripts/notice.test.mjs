@@ -13,7 +13,7 @@ test('the page says it is not affiliated and links to each official site', () =>
   assert.match(notice, /not affiliated with[^.]*NVRC/i);
   // The kid and source filters must never hide it.
   assert.doesNotMatch(notice, /data-(kids|source)=/);
-  for (const host of ['nvrc.ca', 'sd44.ca', 'familyservices.bc.ca', 'parkgatesociety.ca', 'nvdpl.ca', 'nvcl.ca', 'westvanlibrary.ca', 'nsnh.bc.ca', 'capservices.ca', 'unitedstrangerscoffee.com']) {
+  for (const host of ['nvrc.ca', 'sd44.ca', 'familyservices.bc.ca', 'parkgatesociety.ca', 'nvdpl.ca', 'nvcl.ca', 'westvanlibrary.ca', 'nsnh.bc.ca', 'capservices.ca', 'unitedstrangerscoffee.com', 'silverharbourcentre.com']) {
     assert.match(notice, new RegExp(`href="https://(www\\.)?${host.replaceAll('.', '\\.')}[/"]`), `no official link for ${host}`);
   }
 });

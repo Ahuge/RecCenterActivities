@@ -73,8 +73,8 @@ function ageHint(){
   const who = activeAge==="any" ? "every age" : activeAge==="adult" ? "adults and seniors going on their own" : `ages ${AGE_GROUPS[activeAge].label}`;
   return `Showing activities for <strong>${who}</strong>${withAdultOnly ? " where an adult takes part with the child" : ""}. Activities with no published age are tagged “Age not listed” and are not ruled out by age.`;
 }
-let activeSource = "all"; // "all" | "nvrc" | "sd44" | "thrive" | "parkgate" | "libraries" | "nsnh" | "capilano"
-const SOURCE_LABELS = {nvrc:"NVRC", sd44:"StrongStart · SD44", thrive:"Thrive", parkgate:"Parkgate", libraries:"Libraries", nsnh:"NS Neighbourhood House", capilano:"Capilano Community Services"};
+let activeSource = "all"; // "all" or a key of SOURCE_LABELS
+const SOURCE_LABELS = {nvrc:"NVRC", sd44:"StrongStart · SD44", thrive:"Thrive", parkgate:"Parkgate", libraries:"Libraries", nsnh:"NS Neighbourhood House", capilano:"Capilano Community Services", seniors:"Seniors (55+)"};
 function sourceMatch(source){
   if(!source) return true;
   if(activeSource==="all") return true;
@@ -90,7 +90,8 @@ const SOURCE_HINTS = {
   parkgate: '<strong>Parkgate only</strong> — Parkgate Society programs: Mother Goose and Baby &amp; Me in the calendar and Sign-ups.',
   libraries: '<strong>Libraries only</strong> — NVDPL, City Library and West Van library times: Babytime, Baby Social, Baby Storytime, storytimes and library Mother Goose sign-ups.',
   nsnh: '<strong>North Shore Neighbourhood House only</strong> — Family Playgroup Drop In (winter term from Jan 5, 225 East 2nd St), Sunshine Song &amp; Play Time (Mondays from Jan 11), and the Easter Bunny Breakfast (Mar 13, 2027).',
-  capilano: '<strong>Capilano Community Services only</strong> — by-donation drop-ins at Lions Gate (Dec 7, 2026 – Jan 28, 2027, including the holiday week): Family Playgroup and Play &amp; Ask, plus Mother Goose as a watched item in Sign-ups (fall series ended Nov 13).'
+  capilano: '<strong>Capilano Community Services only</strong> — by-donation drop-ins at Lions Gate (Dec 7, 2026 – Jan 28, 2027, including the holiday week): Family Playgroup and Play &amp; Ask, plus Mother Goose as a watched item in Sign-ups (fall series ended Nov 13).',
+  seniors: '<strong>Seniors (55+) only</strong> — social, arts, cards, lunches and talks from Silver Harbour, Parkgate seniors and Capilano seniors.'
 };
 // The hints are live regions, so they are only rewritten when the choice
 // changes; an hourly re-render must not make a screen reader repeat them.
