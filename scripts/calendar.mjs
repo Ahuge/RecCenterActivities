@@ -73,7 +73,7 @@ export function getEventsForDate(date, ctx) {
   // the live calendar does not list.
   for (const rule of ctx.standingRules) {
     if (ctx.ruleApplies(rule, ds)) {
-      out.push({ dateStr: ds, title: rule.title, venue: rule.venue, start: rule.start, end: rule.end, timeLabel: rule.timeLabel, ages: rule.ages, adultParticipates: rule.adultParticipates, kind: rule.kind, source: rule.source, url: rule.url, ruleId: rule.id, sourceId: rule.sourceId, auto: !!rule.autoChecked, state: ruleState(ctx.ruleExceptions, rule.id, ds) });
+      out.push({ dateStr: ds, title: rule.title, venue: rule.venue, start: rule.start, end: rule.end, timeLabel: rule.timeLabel, unclearTimes: !!rule.timeLabel, ages: rule.ages, adultParticipates: rule.adultParticipates, kind: rule.kind, source: rule.source, url: rule.url, ruleId: rule.id, sourceId: rule.sourceId, auto: !!rule.autoChecked, state: ruleState(ctx.ruleExceptions, rule.id, ds) });
     }
   }
   for (const e of ctx.specialEvents.filter((e) => e.date === ds)) {
@@ -112,4 +112,25 @@ export function layoutTimeline(items) {
   });
   flush();
   return sorted;
+}
+
+/* The day a key press moves to in the calendar grid (the ARIA grid pattern),
+   or null when the key isn't one of the grid's. */
+export function calendarKeyTarget(ds, key) {
+  const [y, m, day] = ds.split('-').map(Number);
+  const dow = new Date(y, m - 1, day).getDay();
+  const days = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7, Home: -dow, End: 6 - dow }[key];
+  if (days !== undefined) return dateStrOf(new Date(y, m - 1, day + days));
+  const months = { PageUp: -1, PageDown: 1 }[key];
+  if (months === undefined) return null;
+  // Jan 31 + one month is the last day of February, not early March.
+  const lastDay = new Date(y, m + months, 0).getDate();
+  return dateStrOf(new Date(y, m - 1 + months, Math.min(day, lastDay)));
+}
+
+/* Pixels per hour for the day timeline: at least basePx, tall enough that
+   every block fits its measured content, and never above maxPx. */
+export function fitHourPx(blocks, basePx, maxPx) {
+  const needed = blocks.map((b) => ((b.height + 4) * 60) / b.minutes);
+  return Math.min(Math.max(basePx, maxPx), Math.ceil(Math.max(basePx, ...needed)));
 }

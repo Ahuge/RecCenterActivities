@@ -42,8 +42,8 @@ morning at 8:00am Pacific and:
      (`data/scraped.json`) and the last-checked stamp
      (`data/last-checked.json`) are never committed.
 3. Runs `node scripts/build.mjs`, which injects `data/events.json`,
-   `data/rule-exceptions.json`, `data/standing-rules.json` and
-   `data/highlights.json` into `site/app.js`, inlines `site/styles.css`
+   `data/rule-exceptions.json`, `data/standing-rules.json`,
+   `data/highlights.json` and `data/venues.json` into `site/app.js`, inlines `site/styles.css`
    and `site/app.js` into `site/index.html`, and writes one
    self-contained `dist/index.html` (plus `index.html` at the repo root
    for local preview). The build stamps the visible "Schedules last
@@ -93,7 +93,7 @@ says "Age not listed"). Take ages from the source; never guess them.
 - `scripts/parsers.mjs` — pure, I/O-free parsers and helpers (importable by
   the tests without network or filesystem side effects).
 - `scripts/calendar.mjs` — the page's calendar logic (session end dates,
-  day events, timeline layout), shared by the page and the tests; the build
+  day events, timeline layout and sizing, calendar keyboard moves), shared by the page and the tests; the build
   inlines it into `site/app.js` the same way it inlines the rule evaluator.
 - `scripts/ages.mjs` — age ranges, the age filter and age labels.
 - `scripts/picks.mjs` — loads saved and imported picks, including ones saved
@@ -108,6 +108,13 @@ says "Age not listed"). Take ages from the source; never guess them.
   (only a missing file falls back to a default).
 - `data/standing-rules.json` — the standing weekly rules (StrongStart,
   Thrive, library baby sessions, Parkgate) used by both scraper and page.
+- `data/venues.json` — published accessibility details and adaptive
+  programs per venue, quoted from the source with a link. Edited by hand; an
+  empty list renders as "Unknown", never as absent. When a re-check changes
+  it, update `checked`. The scraper only watches the NVRC and City Library
+  accessibility pages for changes.
+- `scripts/venues.mjs` — matches events to venues and renders the venue
+  cards, shared by the tests and inlined into the page by the build.
 - `data/highlights.json` — the seasonal holiday list and sign-up cards,
   with `expiresAfter` dates so stale items hide themselves.
 
@@ -163,6 +170,25 @@ Standing rules carried over from the original page:
   not follow you between links or devices, so the page has Export picks
   (.json) and Import picks buttons in Your Plan to move them.
 - Widget mode: open the page with `?widget=1` for the small glanceable view.
+
+## Accessibility
+
+The page aims at WCAG 2.2 AA. Keep these when changing it:
+
+- Font sizes are in `rem`, so the browser setting and the page's **Text size**
+  control (saved as `ppgt-text-v1`) reach 200%. Let text wrap; don't fix the
+  height of anything that holds it.
+- The calendar is an ARIA grid: one Tab stop, then arrows, Home/End and
+  Page Up/Down. The day's list is the full equivalent of the timeline, which
+  is left out at 150% text and above.
+- Anything that re-renders goes through `keepFocus` in `site/app.js`, so
+  keyboard focus is not dropped.
+- Buttons and stand-alone links are at least 44px (`2.75rem`) tall; timeline
+  titles are the exception (the list below repeats them at full size).
+- White text sits on `--green-fill`, not `--green`. `scripts/a11y.test.mjs`
+  checks the theme colour pairs.
+- axe reports `label-content-name-mismatch` on calendar days on purpose: a
+  day's name is its date and counts, not the event previews drawn in the cell.
 
 ## Running it locally
 

@@ -300,6 +300,23 @@
       ],
       "name": "United Strangers events (paused)",
       "url": "https://www.unitedstrangerscoffee.com/events-happenings"
+    },
+    {
+      "id": "nvrc-accessibility",
+      "keywords": [
+        "wheelchair",
+        "change room"
+      ],
+      "name": "NVRC facility accessibility chart",
+      "url": "https://www.nvrc.ca/facilities-fields/accessibility"
+    },
+    {
+      "id": "nvcl-accessibility",
+      "keywords": [
+        "wheelchair"
+      ],
+      "name": "City Library accessibility",
+      "url": "https://www.nvcl.ca/accessibility"
     }
   ],
   "poolRule": "Karen Magnussen and Harry Jerome swims are shown when they at least partially overlap 8:00am-5:00pm (Alex, Dec 8, 2026: anything at least partially in our good time is included). Harry Jerome dated sessions are reconciled daily from the NVRC drop-in calendar embedded events; sessions past the calendar window are kept until the window reaches them."

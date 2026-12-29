@@ -63,6 +63,11 @@ for (const p of sources.pages ?? []) {
 inject('/*__SOURCE_STATUS__*/{}', safeJsonForScript(sourceStatus));
 const notices = readJsonOrDefault(join(root, 'data', 'notices.json'), { notices: [] });
 inject('/*__NOTICES__*/[]', safeJsonForScript(notices.notices));
+const venues = readJsonOrDefault(join(root, 'data', 'venues.json'), null);
+if (!venues) throw new Error('data/venues.json is missing');
+inject('/*__VENUES__*/{ checked: "", sources: {}, general: { support: [], programs: [] }, venues: [] }', safeJsonForScript(venues));
+const venuesSrc = readFileSync(join(root, 'scripts', 'venues.mjs'), 'utf8').replace(/^export /gm, '');
+inject('/*__VENUES_LIB__*/', venuesSrc);
 // Age filtering and saved-pick loading, shared with the tests the same way.
 for (const [token, file] of [['/*__AGES__*/', 'ages.mjs'], ['/*__PICKS__*/', 'picks.mjs']]) {
   inject(token, readFileSync(join(root, 'scripts', file), 'utf8').replace(/^export /gm, ''));
