@@ -170,7 +170,8 @@
         "Playtime"
       ],
       "name": "NVRC parent participation playtime",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/2-parent-participation-playtime-0-5yrs-jbcc-sunday-900am-1100am-0"
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/2-parent-participation-playtime-0-5yrs-jbcc-sunday-900am-1100am-0",
+      "provider": "nvrc"
     },
     {
       "id": "nvrc-karen-magnussen-swims",
@@ -179,7 +180,8 @@
         "Public Swim"
       ],
       "name": "Karen Magnussen swims (SwimScout mirror)",
-      "url": "https://swimscout.ca/bc/north-vancouver/pools/karen-magnussen-community-recreation-centre/"
+      "url": "https://swimscout.ca/bc/north-vancouver/pools/karen-magnussen-community-recreation-centre/",
+      "provider": "nvrc"
     },
     {
       "id": "nvrc-harry-jerome-swims",
@@ -190,7 +192,8 @@
       "name": "Harry Jerome public swims (NVRC drop-in calendar)",
       "url": "https://www.nvrc.ca/drop-in-schedules?activity=512&location=1922&service=All",
       "parser": "harry-jerome-swims",
-      "handVerified": "2026-12-26"
+      "handVerified": "2026-12-26",
+      "provider": "nvrc"
     },
     {
       "id": "sd44-strongstart",
@@ -200,7 +203,8 @@
         "Winter break"
       ],
       "name": "SD44 StrongStart",
-      "url": "https://www.sd44.ca/programs--services/early-learning/strongstart/"
+      "url": "https://www.sd44.ca/programs--services/early-learning/strongstart/",
+      "provider": "sd44"
     },
     {
       "id": "thrive-calendar",
@@ -211,7 +215,8 @@
       ],
       "name": "Thrive family program calendar",
       "parser": "thrive",
-      "url": "https://www.familyservices.bc.ca/find-support/thrive-family-program-calendar/"
+      "url": "https://www.familyservices.bc.ca/find-support/thrive-family-program-calendar/",
+      "provider": "thrive"
     },
     {
       "id": "parkgate",
@@ -221,13 +226,15 @@
         "Playgroup"
       ],
       "name": "Parkgate Society family programs",
-      "url": "https://parkgatesociety.ca/family/mother-goose/"
+      "url": "https://parkgatesociety.ca/family/mother-goose/",
+      "provider": "parkgate"
     },
     {
       "id": "parkgate-guide",
       "keywords": [],
       "name": "Parkgate fall/winter program guide (PDF)",
-      "url": "https://parkgatesociety.ca/wp-content/uploads/2026/09/Fall-Winter-Program-Guide-2026-2027.pdf"
+      "url": "https://parkgatesociety.ca/wp-content/uploads/2026/09/Fall-Winter-Program-Guide-2026-2027.pdf",
+      "provider": "parkgate"
     },
     {
       "id": "nvdpl-december",
@@ -241,7 +248,8 @@
       "parser": "nvdpl-rss",
       "skipHash": true,
       "url": "https://www.nvdpl.ca/post/december-at-the-library",
-      "handVerified": "2026-12-26"
+      "handVerified": "2026-12-26",
+      "provider": "libraries"
     },
     {
       "id": "nvcl-baby-storytime",
@@ -251,7 +259,8 @@
       ],
       "name": "NVCL Baby Storytime",
       "parser": "nvcl",
-      "url": "https://www.nvcl.ca/events/baby-storytime-305"
+      "url": "https://www.nvcl.ca/events/baby-storytime-305",
+      "provider": "libraries"
     },
     {
       "id": "westvan-library",
@@ -260,7 +269,8 @@
         "Babytime"
       ],
       "name": "West Vancouver library",
-      "url": "https://westvanlibrary.ca"
+      "url": "https://westvanlibrary.ca",
+      "provider": "libraries"
     },
     {
       "id": "nsnh-family",
@@ -271,13 +281,15 @@
       ],
       "name": "North Shore Neighbourhood House family programs",
       "parser": "nsnh",
-      "url": "https://www.nsnh.bc.ca/family-programs/"
+      "url": "https://www.nsnh.bc.ca/family-programs/",
+      "provider": "nsnh"
     },
     {
       "id": "nsnh-playgroup-flyer",
       "keywords": [],
       "name": "NSNH family playgroup flyer (PDF)",
-      "url": "https://www.nsnh.bc.ca/wp-content/uploads/2026/08/Family-Playgroup-Drop-In-Fall-2026-2.pdf"
+      "url": "https://www.nsnh.bc.ca/wp-content/uploads/2026/08/Family-Playgroup-Drop-In-Fall-2026-2.pdf",
+      "provider": "nsnh"
     },
     {
       "id": "capilano-family",
@@ -289,7 +301,8 @@
       "name": "Capilano Community Services family programs",
       "parser": "capilano",
       "url": "https://capservices.ca/programs-services/family-and-children/",
-      "handVerified": "2026-12-26"
+      "handVerified": "2026-12-26",
+      "provider": "capilano"
     },
     {
       "id": "united-strangers",
@@ -299,7 +312,8 @@
         "Meetup"
       ],
       "name": "United Strangers events (paused)",
-      "url": "https://www.unitedstrangerscoffee.com/events-happenings"
+      "url": "https://www.unitedstrangerscoffee.com/events-happenings",
+      "provider": "other"
     },
     {
       "id": "parkgate-seniors",
@@ -307,7 +321,8 @@
       "name": "Parkgate seniors drop-ins (NVRC drop-in calendar)",
       "parser": "parkgate-seniors",
       "skipHash": true,
-      "url": "https://www.nvrc.ca/drop-in-schedules?activity=1704&location=All&service=All"
+      "url": "https://www.nvrc.ca/drop-in-schedules?activity=1704&location=All&service=All",
+      "provider": "seniors"
     },
     {
       "id": "capilano-seniors",
@@ -317,7 +332,8 @@
       ],
       "name": "Capilano Community Services seniors programs",
       "parser": "capilano-seniors",
-      "url": "https://www.capservices.ca/programs-services/seniors/"
+      "url": "https://www.capservices.ca/programs-services/seniors/",
+      "provider": "seniors"
     },
     {
       "handVerified": "2026-12-29",
@@ -327,7 +343,8 @@
         "Program Schedule"
       ],
       "name": "Silver Harbour Seniors’ Activity Centre",
-      "url": "https://silverharbourcentre.com/programs-services/"
+      "url": "https://silverharbourcentre.com/programs-services/",
+      "provider": "seniors"
     },
     {
       "id": "nsnh-seniors",
@@ -335,7 +352,8 @@
         "Brochure"
       ],
       "name": "North Shore Neighbourhood House seniors programs",
-      "url": "https://www.nsnh.bc.ca/seniors/"
+      "url": "https://www.nsnh.bc.ca/seniors/",
+      "provider": "seniors"
     },
     {
       "id": "parkgate-seniors-page",
@@ -343,7 +361,8 @@
         "Drop-In"
       ],
       "name": "Parkgate Society seniors social page",
-      "url": "https://parkgatesociety.ca/seniors/social/"
+      "url": "https://parkgatesociety.ca/seniors/social/",
+      "provider": "seniors"
     },
     {
       "id": "nvrc-accessibility",
@@ -352,7 +371,8 @@
         "change room"
       ],
       "name": "NVRC facility accessibility chart",
-      "url": "https://www.nvrc.ca/facilities-fields/accessibility"
+      "url": "https://www.nvrc.ca/facilities-fields/accessibility",
+      "provider": "nvrc"
     },
     {
       "id": "nvcl-accessibility",
@@ -360,8 +380,35 @@
         "wheelchair"
       ],
       "name": "City Library accessibility",
-      "url": "https://www.nvcl.ca/accessibility"
+      "url": "https://www.nvcl.ca/accessibility",
+      "provider": "libraries"
     }
   ],
-  "poolRule": "Karen Magnussen and Harry Jerome swims are shown when they at least partially overlap 8:00am-5:00pm (Alex, Dec 8, 2026: anything at least partially in our good time is included). Harry Jerome dated sessions are reconciled daily from the NVRC drop-in calendar embedded events; sessions past the calendar window are kept until the window reaches them."
+  "poolRule": "Karen Magnussen and Harry Jerome swims are shown when they at least partially overlap 8:00am-5:00pm (Alex, Dec 8, 2026: anything at least partially in our good time is included). Harry Jerome dated sessions are reconciled daily from the NVRC drop-in calendar embedded events; sessions past the calendar window are kept until the window reaches them.",
+  "nvrcRegistrationUrl": "https://www.nvrc.ca/programs-memberships/register-program",
+  "nvrcBooking": [
+    {
+      "id": "nvrc-camps",
+      "name": "NVRC day camps",
+      "list": "camps",
+      "url": "https://www.nvrc.ca/programs-memberships/program-directory/camps",
+      "calendars": [
+        "559f4e3d-a158-4d38-b6c4-75f3dfd5ef5b",
+        "c1436297-5778-4fd3-86c8-69ac0be8f80d",
+        "f1adccd4-3f98-4801-a79d-6bad2015627f",
+        "583e03ee-01a3-4c2a-a798-15eea7db348a",
+        "1110b89d-5137-4e62-baed-654c9a9bc078",
+        "bf655e3a-a4c0-4229-80ac-b39f2a99fc6f"
+      ]
+    },
+    {
+      "id": "nvrc-youth-centres",
+      "name": "NVRC youth centre drop-ins",
+      "list": "teen",
+      "url": "https://www.nvrc.ca/programs-memberships/program-directory/youth",
+      "calendars": [
+        "829acf32-dd84-43cd-9401-6ef950a813a4"
+      ]
+    }
+  ]
 }

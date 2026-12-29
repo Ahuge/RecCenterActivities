@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { getEventsForDate } from './calendar.mjs';
+import { campEventsOn, teenEventsOn } from './camps.mjs';
 import { activeFilterCount, extraFiltersMatch, isDropIn, isFree, NO_EXTRA_FILTERS, settingOf, statedSettings, timeOfDay } from './filters.mjs';
 import { noticeApplies } from './freshness.mjs';
 import { priceOn } from './join.mjs';
@@ -100,7 +101,7 @@ test('the filters travel in the URL and read back', () => {
   assert.equal(link, 'https://example.org/?days=0,6&time=morning,evening&free=1&dropin=1&setting=indoor');
   assert.deepEqual(filtersFromQuery(new URL(link).search, [], []), filters);
   assert.deepEqual(filtersFromQuery('?days=7,x,&time=night&free=yes&setting=roof', [], []), { age: 'any', adult: false, source: 'all', ...NO_EXTRA_FILTERS });
-  assert.equal(filtersFromQuery('?setting=outdoor', [], [], ['indoor']).setting, '');
+  assert.equal(filtersFromQuery('?setting=outdoor', [], [], [], ['indoor']).setting, '');
   // Changing filters keeps the day and language and drops what was turned off.
   assert.equal(withFilters('https://example.org/?day=20270102&free=1&lang=zh#x', { ...NO_EXTRA_FILTERS, days: [1] }), 'https://example.org/?day=20270102&lang=zh&days=1#x');
 });
@@ -111,16 +112,38 @@ test('a link with filters wins over the saved ones', () => {
   assert.equal(startingQuery('', undefined), '');
 });
 
+test('camps and teen drop-ins are filtered by the offer they carry', () => {
+  const camp = (price) => campEventsOn('2027-03-22', [{ id: '1', title: 'Camp', venue: 'Hall', dates: ['2027-03-22'], start: '09:00', end: '15:00', price }])[0];
+  const teen = (price) => teenEventsOn('2027-03-22', [{ title: 'Youth night', venue: 'Hall', date: '2027-03-22', start: '18:00', end: '20:00', price }])[0];
+  assert.equal(isFree(camp('$100.62'), JOIN), false);
+  assert.equal(isFree(camp(null), JOIN), false);
+  assert.equal(isFree(teen('No fee'), JOIN), true);
+  assert.equal(isFree(teen('$6'), JOIN), false);
+  assert.equal(isDropIn(camp('$100.62'), JOIN), false);
+  assert.equal(isDropIn(teen('$6'), JOIN), true);
+  assert.equal(extraFiltersMatch(teen('No fee'), only({ times: ['evening'], free: true, dropin: true }), JOIN), true);
+});
+
+test('the area is one more filter in the link and the count', () => {
+  const link = viewLink('https://x/', { area: 'west-vancouver', free: true });
+  assert.equal(filtersFromQuery(new URL(link).search, [], [], ['west-vancouver']).area, 'west-vancouver');
+  assert.equal(startingQuery('?area=all', '?free=1'), '?area=all');
+  assert.equal(withFilters('https://x/?area=west-vancouver&day=20270322', NO_EXTRA_FILTERS), 'https://x/?day=20270322');
+  assert.equal(activeFilterCount({ area: 'west-vancouver' }), 1);
+  assert.equal(activeFilterCount({ area: 'all' }), 0);
+});
+
 /* The real schedule, so a new price wording cannot slip into "free". */
 test('nothing in the real data is "free" without a published free price', () => {
   const read = (f) => JSON.parse(readFileSync(new URL(`../data/${f}`, import.meta.url), 'utf8'));
-  const events = read('events.json'), join = read('join.json');
-  const ctx = { sessions: events.sessions, swimSessions: events.swimSessions, specialEvents: events.specialEvents, specialUrls: events.specialUrls, standingRules: read('standing-rules.json').rules, ruleExceptions: read('rule-exceptions.json'), gymUrls: events.gymUrls, gymFallbackUrl: '', swimUrl: '', register: (e) => e, ruleApplies, notices: [], noticeApplies };
+  const events = read('events.json'), join = read('join.json'), camps = read('camps.json');
+  const ctx = { sessions: events.sessions, swimSessions: events.swimSessions, specialEvents: events.specialEvents, specialUrls: events.specialUrls, standingRules: read('standing-rules.json').rules, ruleExceptions: read('rule-exceptions.json'), gymUrls: events.gymUrls, gymFallbackUrl: '', swimUrl: '', register: (e) => e, ruleApplies, notices: [], noticeApplies, camps: camps.camps, teen: camps.teen, campEventsOn, teenEventsOn };
   const all = [];
   for (let i = 0; i < 90; i++) all.push(...getEventsForDate(new Date(2026, 11, 20 + i), ctx));
   const free = all.filter((e) => isFree(e, join));
   assert.ok(free.length > 0);
   for (const e of free) {
+    if (e.offer) { assert.equal(e.offer.price, 'No fee', e.title); continue; }
     const offers = join.match.find((m) => e.title.includes(m.title));
     const prices = [offers.offer].flat().map((id) => priceOn(join.offers[id], e.dateStr));
     for (const price of prices) assert.ok(price?.startsWith('Free') || (price?.startsWith('Varies') && /\bfree\b/i.test(e.venue)), `${e.title}: ${price} / ${e.venue}`);

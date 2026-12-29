@@ -21,9 +21,10 @@ export function timeOfDay(start) {
 // The venue line's " · " separated facts, as the provider published them.
 const facts = (activity) => String(activity.venue ?? '').split(' · ');
 
-const offersFor = (activity, join) => joinOfferIds(activity.title, join).map((id) => join.offers[id]);
+// Camps and teen drop-ins carry their own offer (scripts/camps.mjs).
+const offersFor = (activity, join) => (activity.offer ? [activity.offer] : joinOfferIds(activity.title, join).map((id) => join.offers[id]));
 
-const FREE_PRICE = /^Free(?: \(.*\))?$/;
+const FREE_PRICE = /^(?:Free(?: \(.*\))?|No fee)$/;
 const FREE_FACT = /^Free(?: drop-in|\. Registration required\.?|, pre-register(?: with .*)?)?$/i;
 
 /* Free only when every offer the activity covers publishes it as free. Where
@@ -79,6 +80,6 @@ export function extraFiltersMatch(activity, filters, join) {
 }
 
 /* How many filters are on: each kind counts once, however many days or times. */
-export function activeFilterCount({ age = 'any', adult = false, source = 'all', days = [], times = [], free = false, dropin = false, setting = '' }) {
-  return [age !== 'any', adult, source !== 'all', days.length, times.length, free, dropin, setting].filter(Boolean).length;
+export function activeFilterCount({ age = 'any', adult = false, source = 'all', area = 'all', days = [], times = [], free = false, dropin = false, setting = '' }) {
+  return [age !== 'any', adult, source !== 'all', area !== 'all', days.length, times.length, free, dropin, setting].filter(Boolean).length;
 }

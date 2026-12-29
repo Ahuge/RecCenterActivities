@@ -129,7 +129,7 @@
   "age.yrs": "{lo} تا {hi} سال",
   "age.mo": "{lo} تا {hi} ماه",
   "hint.all": "<strong>همه منابع</strong> — نمایش تقویم، فهرست تعطیلات و ثبت‌نام‌ها از همه ارائه‌دهندگان. با انتخاب یک منبع، همه صفحه به همان ارائه‌دهنده محدود می‌شود. برای توضیح هر کدام، <a href=\"#sources\">درباره منابع</a> در پایین صفحه را ببینید.",
-  "hint.nvrc": "<strong>فقط NVRC</strong> — ساعت بازی سالن، شنای استخرهای Karen Magnussen و Harry Jerome، رویدادها و اردوهای تعطیلات NVRC. موارد StrongStart، Thrive، Parkgate و کتابخانه پنهان‌اند.",
+  "hint.nvrc": "<strong>فقط NVRC</strong> — ساعت بازی سالن، شنای استخرهای Karen Magnussen و Harry Jerome، رویدادهای تعطیلات NVRC، اردوهای روزانه و برنامه‌های بدون ثبت‌نام مراکز جوانان. موارد StrongStart، Thrive، Parkgate و کتابخانه پنهان‌اند.",
   "hint.sd44": "<strong>فقط StrongStart · SD44</strong> — برنامه آزاد و رایگان مدرسه (در تقویم، روزهای مدرسه) و ثبت‌نام یک‌باره آن در بخش ثبت‌نام. باقی موارد پنهان‌اند.",
   "hint.thrive": "<strong>فقط Thrive</strong> — Pancakes &amp; Play، Learning Together Through Play، Baby Basics و دیگر برنامه‌های خدمات خانواده، به‌اضافه ثبت‌نام‌های Mother Goose که Thrive برگزار می‌کند.",
   "hint.parkgate": "<strong>فقط Parkgate</strong> — برنامه‌های Parkgate Society: Mother Goose و Baby &amp; Me در تقویم و ثبت‌نام‌ها.",
@@ -369,5 +369,55 @@
   "filters.indoor": "فضای بسته",
   "filters.outdoor": "فضای باز",
   "filters.settingHint": "فقط فعالیت‌هایی نشان داده می‌شوند که منبع آن‌ها فضای بسته یا باز را ذکر کرده است.",
-  "filters.noOutdoor": "فقط فعالیت‌هایی نشان داده می‌شوند که منبع آن‌ها فضای بسته را ذکر کرده است. هیچ منبعی فعالیتی را در فضای باز اعلام نکرده است."
+  "filters.noOutdoor": "فقط فعالیت‌هایی نشان داده می‌شوند که منبع آن‌ها فضای بسته را ذکر کرده است. هیچ منبعی فعالیتی را در فضای باز اعلام نکرده است.",
+  "nav.camps": "اردوهای تعطیلات مدرسه",
+  "camps.heading": "اردوهای روزانه در تعطیلات مدرسه",
+  "camps.intro": "اردوهای ثبت‌نامی NVRC؛ هر کدام یک بار با بازهٔ تاریخ، قیمت و پیوند ثبت‌نام نشان داده می‌شود. این اردوها در روزهای خودشان در تقویم هم می‌آیند، همراه با برنامه‌های بدون ثبت‌نام مراکز جوانان. فیلترهای بالا اینجا هم اعمال می‌شوند. مراکز جوانان همکار (Parkgate، Neighbourhood House، Capilano، Lynn Valley Services) در اینجا فهرست نشده‌اند: <a href=\"https://www.nvrc.ca/programs-memberships/program-directory/youth\" target=\"_blank\" rel=\"noopener\">صفحهٔ جوانان NVRC</a> را ببینید.",
+  "camps.registration": "تاریخ‌های ثبت‌نام، به نقل از NVRC:",
+  "camps.registrationLink": "تاریخ‌های ثبت‌نام NVRC",
+  "camps.registrationUnread": "تاریخ‌های شروع ثبت‌نام: خوانده نشد. از NVRC بپرسید.",
+  "camps.summer": "<strong>تابستان {year}:</strong> هنوز هیچ اردوی روزانه‌ای در سامانهٔ رزرو NVRC منتشر نشده است.",
+  "camps.none": "هنوز اردویی برای تعطیلات بعدی مدرسه منتشر نشده است، یا این صفحه نتوانسته آن‌ها را بخواند.",
+  "camps.break.winter": "تعطیلات زمستانی {year}",
+  "camps.break.spring": "تعطیلات بهاری {year}",
+  "camps.break.summer": "تابستان {year}",
+  "camps.break.other": "روزهای تعطیل دیگر، {month}",
+  "camps.summary": {
+    "one": "{name}: {range} ({n} اردو)",
+    "other": "{name}: {range} ({n} اردو)"
+  },
+  "camps.noTeens": "برای این تعطیلات اردویی برای 13 سال به بالا منتشر نشده است.",
+  "camps.noMatch": "هیچ اردویی با فیلترهای فعلی مطابقت ندارد.",
+  "camps.days": {
+    "one": "{n} روز",
+    "other": "{n} روز"
+  },
+  "camps.see": "دیدن {date} در تقویم",
+  "camps.dayOf": "روز {day} از {total}",
+  "camps.dayHeading": "اردوهای روزانه در این روز",
+  "camps.dayNote": "اردوهای ثبت‌نامی: برای کل بازهٔ تاریخ ثبت‌نام می‌کنید.",
+  "camps.printCount": {
+    "one": "{n} اردوی روزانه برقرار است: بخش اردوهای تعطیلات را در صفحه ببینید.",
+    "other": "{n} اردوی روزانه برقرار است: بخش اردوهای تعطیلات را در صفحه ببینید."
+  },
+  "camps.register": "ثبت‌نام در NVRC",
+  "camps.listing": "فهرست NVRC",
+  "camps.status.open": "در آخرین بررسی جای خالی داشت.",
+  "camps.status.waitlist": "در آخرین بررسی پر بود: فقط فهرست انتظار.",
+  "camps.status.closed": "در آخرین بررسی ثبت‌نام بسته بود.",
+  "cal.camps": {
+    "one": "{n} اردو",
+    "other": "{n} اردو"
+  },
+  "cal.campsLabel": {
+    "one": "شامل {n} اردوی روزانه",
+    "other": "شامل {n} اردوی روزانه"
+  },
+  "kind.day-camp": "اردوی روزانه",
+  "kind.teen-drop-in": "برنامهٔ بدون ثبت‌نام نوجوانان",
+  "filters.areaHeading": "کدام منطقه؟",
+  "filters.areaLabel": "فیلتر بر اساس منطقه",
+  "area.all": "همه مناطق",
+  "day.emptyArea": "همچنین می‌توانید فیلتر منطقه را روی «همه مناطق» بگذارید.",
+  "print.area": " · منطقه: {area}"
 }

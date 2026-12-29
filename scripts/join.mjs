@@ -49,6 +49,8 @@ function describe(offer, activity, join) {
   const price = priceOn(offer, activity.dateStr);
   const dated = Array.isArray(offer?.price);
   let booking = offer?.booking ?? null;
+  // Camps and teen drop-ins name the page's own wording by key.
+  if (booking?.labelKey) booking = { label: tr(booking.labelKey), url: booking.url, translated: true };
   const own = offer?.classPages ? classPage(activity, join) : '';
   if (own) booking = { label: tr('join.classPage'), url: own, translated: true };
   return {
@@ -58,7 +60,9 @@ function describe(offer, activity, join) {
     type: JOIN_TYPES[offer?.type] ? tr(JOIN_TYPES[offer.type]) : missing(offer, 'type'),
     booking,
     bookingMissing: booking ? '' : missing(offer, 'booking'),
-    note: offer?.note ?? '',
+    note: offer?.noteKey ? tr(offer.noteKey) : offer?.note ?? '',
+    // The page's own wording, not the provider's: not to be marked as English.
+    noteTranslated: !!offer?.noteKey,
     source: offer?.source ?? '',
     also: offer?.also ?? '',
     assistance: offer?.assistance ?? '',
@@ -67,8 +71,10 @@ function describe(offer, activity, join) {
 }
 
 // One entry per offer the activity covers (always at least one, so every
-// activity says something). activity: { title, dateStr, start }.
+// activity says something). activity: { title, dateStr, start, offer? }.
 export function joinInfo(activity, join) {
+  // Camps and teen drop-ins carry their own offer (scripts/camps.mjs).
+  if (activity.offer) return [describe(activity.offer, activity, join)];
   const ids = joinOfferIds(activity.title, join);
   return (ids.length ? ids : ['']).map((id) => describe(join.offers[id], activity, join));
 }

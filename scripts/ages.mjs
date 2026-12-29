@@ -37,6 +37,8 @@ export function ageMatches(activity, groupKey, withAdultOnly = false) {
   if (groupKey === 'adult' && activity.adultParticipates) return false;
   const group = AGE_GROUPS[groupKey];
   if (!group || groupKey === 'any') return true;
+  // Youth centres publish school grades instead of ages: school-age only.
+  if (activity.grades) return groupKey === 'youth';
   return agesOverlap(activity.ages, group);
 }
 

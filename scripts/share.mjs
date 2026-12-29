@@ -5,14 +5,14 @@
 import { NO_EXTRA_FILTERS, SETTINGS, TIMES } from './filters.mjs';
 import { tr } from './i18n.mjs';
 
-const FILTER_PARAMS = ['age', 'adult', 'source', 'days', 'time', 'free', 'dropin', 'setting'];
+const FILTER_PARAMS = ['age', 'adult', 'source', 'days', 'time', 'free', 'dropin', 'setting', 'area'];
 
 // Enough for months of picks, and a bound on what a pasted link can ask for.
 const MAX_SHARED_PICKS = 100;
 
 /* A link to one day with the current filters. `base` is the page address
    without its query or fragment. */
-export function viewLink(base, { day, age = 'any', adult = false, source = 'all', days = [], times = [], free = false, dropin = false, setting = '' }) {
+export function viewLink(base, { day, age = 'any', adult = false, source = 'all', area, days = [], times = [], free = false, dropin = false, setting = '' }) {
   const params = new URLSearchParams();
   if (day) params.set('day', day.replaceAll('-', ''));
   if (age !== 'any') params.set('age', age);
@@ -23,15 +23,18 @@ export function viewLink(base, { day, age = 'any', adult = false, source = 'all'
   if (free) params.set('free', '1');
   if (dropin) params.set('dropin', '1');
   if (setting) params.set('setting', setting);
+  // Passed only while the area filter is shown; "all" too, so that it wins
+  // over the area the recipient last chose.
+  if (area) params.set('area', area);
   // Commas are safe in a query, and a shared link reads better with them.
   const query = params.toString().replaceAll('%2C', ',');
   return query ? `${base}?${query}` : base;
 }
 
 /* The filters a link asks for; anything unknown falls back to showing all. */
-export function filtersFromQuery(search, ageKeys, sourceKeys, settingKeys = SETTINGS) {
+export function filtersFromQuery(search, ageKeys, sourceKeys, areaKeys = [], settingKeys = SETTINGS) {
   const params = new URLSearchParams(search);
-  const age = params.get('age'), source = params.get('source'), setting = params.get('setting');
+  const age = params.get('age'), source = params.get('source'), area = params.get('area'), setting = params.get('setting');
   const list = (key) => (params.get(key) ?? '').split(',');
   const days = list('days'), times = list('time');
   return {
@@ -44,6 +47,8 @@ export function filtersFromQuery(search, ageKeys, sourceKeys, settingKeys = SETT
     age: ageKeys.includes(age) ? age : 'any',
     adult: params.get('adult') === '1',
     source: sourceKeys.includes(source) ? source : 'all',
+    // Absent unless the link asks, so a remembered choice can apply.
+    ...((area === 'all' || areaKeys.includes(area)) && { area }),
   };
 }
 
