@@ -145,6 +145,12 @@
         </div>
         <p class="cal-legend">The number under a date is how many activities are on.</p>
       </div>
+      <div class="take-along">
+        <button type="button" class="chip" id="printWeek">Print this week</button>
+        <button type="button" class="chip" id="shareView">Share this view</button>
+        <span id="shareStatus" role="status"></span>
+        <p>Both use the filters you have chosen. The printed sheet covers the week of the selected day.</p>
+      </div>
       <div class="day-detail" id="dayDetail"></div>
       <p class="cal-note">Calendar shows the regular weekly gym times, Karen Magnussen and Harry Jerome pool swims, StrongStart (school days only — closed Dec 21–Jan 1), Thrive (Pancakes &amp; Play Sundays, Learning Together Through Play and Baby Basics), the main baby sessions, North Shore Neighbourhood House Family Playgroup (winter term from Jan 5) and Capilano Community Services drop-ins at Lions Gate (listed here Dec 7, 2026 – Jan 28, 2027, including the holiday week; the series continue into February and March), and the one-off holiday events. The weekly programs keep running past Jan 5 — that's the standing week; the holiday events are the seasonal layer on top. Ron Andrews runs extended holiday playtime Dec 28–Jan 3 (Mon–Tue 11 AM–5:30 PM, Wed–Sat 8:30 AM–5:30 PM, Sun Jan 3 10:30 AM–5:30 PM). On Jan 1 that Ron Andrews session and John Braithwaite playtime (9:30–11:30 AM) both run, plus holiday public swims at Karen Magnussen (9 AM–5 PM) and Harry Jerome. Parkgate's Friday playtime is posted in PerfectMind for Dec 11 &amp; 18 only — later Fridays aren't posted yet, so they aren't shown. Karen Magnussen runs a holiday public swim schedule Dec 19 – Jan 3, with no Adult / Early Years swims Dec 21 – Jan 3; the standard pattern resumes Jan 4. Harry Jerome public swims are the dated NVRC schedule through Fri Jan 8, 2027 — Sat Jan 2 Whole Pool 9:00 AM–12:00 PM; Sun Jan 3 Whole Pool 1:45–4:30 PM and Leisure Pool 4:30–7:45 PM; Mon Jan 4 Leisure Pool 5:30–9:00 AM and 1:00–3:30 PM; Tue Jan 5 Leisure Pool 5:30–8:45 AM and 11:00 AM–12:00 PM, $2 Accessible Public Swim Leisure Pool 12:00–4:00 PM, plus $2 Whole Pool 4:00–5:30 PM; Wed Jan 6 Leisure Pool 5:30–9:00 AM and 12:00–3:30 PM; Thu Jan 7 Leisure Pool 5:30–8:45 AM, 11:00 AM–1:00 PM and 2:00–4:00 PM, plus Whole Pool 4:00–5:30 PM; Fri Jan 8 Leisure Pool 5:30 AM–1:00 PM is the only session posted so far that day. Harry Jerome Adult/Early Years (0–6 yrs) Leisure Pool swims run Sat Jan 2, 7–9 AM, Mon Jan 4 and Wed Jan 6, 9 AM–12 PM. The Jan 9–10 Harry Jerome calendar isn't posted yet (checked Dec 26, 2026); the sessions shown those days come from NVRC program pages and may not be the full day. Thrive's January calendar is posted: programming restarts Jan 4, Pancakes &amp; Play resumes Sun Jan 10, Learning Together runs Mon–Wed at Maplewood and Mon–Thu at the Community Hub, and Baby Basics runs Wednesdays 1–3 PM at the Community Hub plus Thursday mornings at Maplewood. Parkgate Family Playgroups restart Mon Jan 4 (Mon–Thu &amp; Sat 9:30–11:15 AM, free). NSNH's winter term is posted too: Family Playgroup restarts Tue Jan 5 and Sunshine Song &amp; Play Time Mon Jan 11. <span id="lastChecked">Daily check last ran Dec 26, 2026.</span> Each activity in a day's list shows when it was last verified.</p>
     </section>
@@ -154,9 +160,11 @@
         <div class="plan-head">
           <div>
             <h2 id="planHeading" tabindex="-1">Your plan <span class="plan-count" id="planCount">0 picked</span></h2>
-            <p class="plan-blurb">The menu of what you're going to — built from your picks in the calendar. Saved in this browser (local storage on this device), so it survives closing the page here, but it won't follow you to another device or link — use Export picks to take them with you, and Import picks to load them back.</p>
+            <p class="plan-blurb">The menu of what you're going to — built from your picks in the calendar. Saved in this browser (local storage on this device), so it survives closing the page here, but it won't follow you to another device by itself. Share my plan makes a link with your upcoming picks; Add to calendar puts them in your own calendar; Export picks and Import picks move them as a file.</p>
           </div>
           <div class="plan-actions">
+            <button type="button" class="btn-solid" id="planIcs">Add to calendar (.ics)</button>
+            <button type="button" class="btn-solid" id="planShare">Share my plan</button>
             <button type="button" class="btn-solid" id="planDownload">Download plan (.txt)</button>
             <button type="button" class="btn-outline" id="planExport">Export picks (.json)</button>
             <button type="button" class="btn-outline" id="planImport">Import picks</button>
@@ -165,6 +173,7 @@
           </div>
         </div>
         <div id="planStatus" class="plan-status" role="status"></div>
+        <div id="sharedPlan" class="shared-plan hidden"></div>
         <div id="planList"></div>
       </div>
     </section>
@@ -289,6 +298,9 @@
   </div>
   <div class="sr-only" id="announce" role="status"></div>
 </div>
+
+<!-- PRINTED WEEKLY SHEET (only shown on paper) -->
+<div id="printSheet"></div>
 
 <!-- WIDGET VIEW -->
 <main id="widget-view">
