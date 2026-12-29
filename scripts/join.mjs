@@ -39,10 +39,15 @@ function provenance(offer, join) {
   return tr('join.manual', { fields: manual.map((f) => tr(`join.field.${f}`)).join(tr('join.listSeparator')), date });
 }
 
+// The offer's published price on a date; dated rates may not reach it.
+export function priceOn(offer, dateStr) {
+  const price = offer?.price;
+  return Array.isArray(price) ? price.find((p) => (!p.from || dateStr >= p.from) && (!p.to || dateStr <= p.to))?.text : price;
+}
+
 function describe(offer, activity, join) {
-  let price = offer?.price;
-  const dated = Array.isArray(price);
-  if (dated) price = price.find((p) => (!p.from || activity.dateStr >= p.from) && (!p.to || activity.dateStr <= p.to))?.text;
+  const price = priceOn(offer, activity.dateStr);
+  const dated = Array.isArray(offer?.price);
   let booking = offer?.booking ?? null;
   // Camps and teen drop-ins name the page's own wording by key.
   if (booking?.labelKey) booking = { label: tr(booking.labelKey), url: booking.url, translated: true };
