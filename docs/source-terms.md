@@ -127,6 +127,29 @@ The scraper (`scripts/scrape.mjs`) does not read `robots.txt`.
 - Fallback link for gym sessions without an NVRC page; the scraper does not
   fetch it. No terms found. robots.txt disallows `/data/` only.
 
+### campmatch.ca
+
+- Third-party camp listing, linked for the Delbrook winter camp.
+- **Terms not read**: the home page and guessed terms addresses returned
+  HTTP 403.
+- robots.txt: `User-agent: *` allows the camp page. It blocks named AI training
+  and SEO crawlers from the whole site.
+
+### vancouversnorthshore.com
+
+- Third-party tourism site, linked for one holiday event.
+- No terms of use page found. The
+  [disclaimer](https://www.vancouversnorthshore.com/about-us/disclaimer/) says
+  text "may be copied provided that it is copied accurately or in its entirely
+  and credit is given to the source"; photos are restricted.
+- robots.txt: disallows WordPress admin and one plugin file.
+
+### nvdpl.events.mylibrary.digital
+
+- NVDPL's event pages on a third-party platform, linked from library sessions.
+- **Terms and robots.txt not read**: every request, including `/robots.txt`,
+  returned HTTP 403 (bot challenge).
+
 ## Adding or re-checking a source
 
 Add a `### host` section here for any new host in `data/sources.json` (a test
