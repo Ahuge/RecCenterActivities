@@ -26,10 +26,12 @@ function toMinutes(hhmm) {
                 or lacks a start or end, so start/end cannot
                 say whether it is running (several sittings, or hours that
                 differ by centre); the page should show these as published
-   Finished events are dropped. Empty now and next means nothing timed is left. */
+   Finished events are dropped, as are cancelled, closed and unlisted ones
+   (those carry a `state`). Empty now and next means nothing timed is left. */
 export function nowAndNext(events, minutes) {
   const now = [], next = [], checkTimes = [];
   for (const e of events) {
+    if (e.state) continue;
     if (e.unclearTimes || !e.start || !e.end) checkTimes.push(e);
     else if (toMinutes(e.start) > minutes) next.push(e);
     else if (toMinutes(e.end) > minutes) now.push(e);

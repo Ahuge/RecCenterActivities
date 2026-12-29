@@ -454,3 +454,17 @@ a.tl-ev-title{min-height:1.75rem;padding:4px 0}
 @media (prefers-reduced-motion: reduce){
   html{ scroll-behavior:auto }
 }
+
+/* Freshness, cancellations and closures */
+.fresh, .report-link { display:block; font-size:.8125rem; opacity:.85; margin-top:2px; }
+.fresh-warn { font-weight:700; opacity:1; }
+.report-link { display:flex; align-items:center; min-height:2.75rem; color:inherit; }
+.state-tag, .up-info .state-tag, .tl-ev .state-tag { display:inline-block; margin-right:4px; padding:1px 6px; border-radius:6px; background:#b91c1c; color:#fff; font-size:.72rem; font-weight:700; text-decoration:none; }
+.ev-off .up-info > span:not(.fresh):not(.state-tag):not(.venue-link), .tl-off .tl-ev-title { text-decoration:line-through; }
+.tl-off { border-style:dashed; }
+.cal-off { font-size:min(.75rem,5vw); font-weight:700; white-space:nowrap; }
+@media(max-width:640px){.cal-off-word{display:none}}
+html[data-text-size]:not([data-text-size="normal"]) .cal-off-word{display:none}
+.source-status, .day-notice { border:2px solid #b91c1c; border-radius:10px; padding:10px 12px; margin:10px 0; font-size:.9rem; }
+.source-status ul { margin:6px 0 0; padding-left:18px; }
+.next-fresh { font-size:.8rem; opacity:.85; }
