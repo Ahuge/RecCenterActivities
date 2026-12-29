@@ -165,6 +165,8 @@ says "Age not listed"). Take ages from the source; never guess them.
   printed weekly sheet (see "Take it with you"). Inlined into the page too.
 - `scripts/rules.mjs` — the standing-rule evaluator, shared by the scraper
   and inlined into the page by the build.
+- `scripts/card.mjs` — the one activity card (see "Activity cards"), inlined
+  into the page too.
 - `scripts/join.mjs` — turns an activity into its price, drop-in or
   registration and booking link, shared by the page and the tests.
 - `scripts/join-parsers.mjs`, `scripts/join-refresh.mjs` — the daily refresh of
@@ -276,6 +278,23 @@ what is published:
   from the provider and entered by hand. The Outdoor chip appears once one says so.
 
 Cards without a date or start time are hidden by the day or time filter.
+
+## Activity cards
+
+Every place that lists an activity renders `cardHtml` (`scripts/card.mjs`): Up
+next, the day timeline (its compact form), the day list, Your plan, a shared
+plan, camps, holidays and sign-ups. Calendar days show one-line previews, and
+the day's cards sit below the calendar. The widget and the printed week are
+their own small layouts.
+
+A card has the type and audience (icon plus words), title, time, venue, price
+and drop-in or registration, how current it is, one filled primary button and a
+**Details** section (price sources, maps, accessibility, add to calendar,
+report). The primary button is Book where the provider asks for registration
+and publishes a link (not for a camp whose registration has closed), Pick
+otherwise, and Add to calendar in Your plan. A timeline title opens the same
+activity's full card. Anything unpublished says so. `scripts/card.test.mjs`
+runs the built page on made-up activities and checks each view.
 
 ## Freshness, cancellations and closures
 

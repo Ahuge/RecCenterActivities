@@ -58,6 +58,7 @@ function describe(offer, activity, join) {
     // Dated rates that do not reach this date say nothing about it.
     price: price || (dated ? tr('join.notChecked') : missing(offer, 'price')),
     type: JOIN_TYPES[offer?.type] ? tr(JOIN_TYPES[offer.type]) : missing(offer, 'type'),
+    way: JOIN_TYPES[offer?.type] ? offer.type : '',
     booking,
     bookingMissing: booking ? '' : missing(offer, 'booking'),
     note: offer?.noteKey ? tr(offer.noteKey) : offer?.note ?? '',
