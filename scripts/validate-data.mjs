@@ -5,6 +5,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { joinOfferIds } from './join.mjs';
+import { overlapsWindow } from './parsers.mjs';
 import { VENUE_FIELDS, venueFor } from './venues.mjs';
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -139,7 +140,7 @@ export function validateData(root) {
     for (const range of s.skipRanges ?? []) {
       if (!isRealDate(range.from) || !isRealDate(range.to) || range.from > range.to) err(where, `bad skipRange ${JSON.stringify(range)}`);
     }
-    if (TIME_RE.test(s.start ?? '') && TIME_RE.test(s.end ?? '') && !(s.start < '17:00' && s.end > '08:00')) {
+    if (TIME_RE.test(s.start ?? '') && TIME_RE.test(s.end ?? '') && !overlapsWindow(s)) {
       err(where, 'swim does not overlap the 8:00am-5:00pm window');
     }
   }

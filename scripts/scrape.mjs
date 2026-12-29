@@ -26,7 +26,8 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { iso, stripHtml, parsePerfectMindRows, parseThrive, parseCapilano, parseNsnh, parseNvcl, parseHarryJeromeSwims, to24, nextMonthName, vancouverDateString } from './parsers.mjs';
-import { parseNvrcDropIns, parseNvrcProgram, isSeniorAges, isExercise, parseCapilanoSeniorAge, parseIcs, toSeniorEvent, reconcileSeniors } from './seniors.mjs';
+import { parseNvrcDropIns, parseNvrcProgram, isSeniorAges, isExercise, parseCapilanoSeniorAge, parseIcs, toSeniorEvent, reconcileDated } from './seniors.mjs';
+import { readSports } from './sports.mjs';
 import { createFetcher } from './lib/utils.mjs';
 import { ruleApplies } from './rules.mjs';
 import { nextSourceRecord } from './freshness.mjs';
@@ -207,11 +208,11 @@ async function checkNvrc(wired) {
 
 const CAPILANO_SENIORS_ICS = 'https://www.capservices.ca/?post_type=tribe_events&ical=1&eventDisplay=list&tribe_events_cat=seniors-drop-in-programs%2Cseniors-events%2Cseniors-off-site-programs%2Cseniors-outreach-programs';
 
-function applySeniors(check, found, options) {
+function applyDated(check, found, options) {
   const mine = () => events.specialEvents.filter((e) => e.sourceId === check.id);
   const sorted = (list) => JSON.stringify(list.map((e) => JSON.stringify(e)).sort());
   const before = sorted(mine());
-  const next = reconcileSeniors(events.specialEvents, found, { sourceId: check.id, today: todayStr, ...options });
+  const next = reconcileDated(events.specialEvents, found, { sourceId: check.id, today: todayStr, ...options });
   if (!next.through) { check.note = 'No upcoming sessions listed; kept last verified dates.'; return; }
   events.specialEvents = next.events;
   check.reconciled = true;
@@ -375,7 +376,16 @@ const parsers = {
       });
     check.parsed = { listed: listed.length, seniors: found.length, noAge: [...new Set(listed.filter((s) => !programs.get(s.url).ages).map((s) => s.title))] };
     if (!found.length) { check.note = 'No 55+ programs among the listed drop-ins; kept last verified dates.'; return; }
-    applySeniors(check, found);
+    applyDated(check, found);
+  },
+  // NVRC drop-in sports at every centre (scripts/sports.mjs).
+  async 'nvrc-sports'(check, _plain, text) {
+    const previous = events.specialEvents.filter((e) => e.sourceId === check.id);
+    const { listed, events: found, failed } = await readSports(text, { fetchText, previous, sourceId: check.id });
+    check.observedSessions = listed;
+    check.parsed = { listed, sports: found.length, failed };
+    if (!found.length) { check.note = 'No drop-in sports parsed; kept last verified dates.'; return; }
+    applyDated(check, found);
   },
   // Capilano Community Services' seniors calendar, as its iCal feed.
   async 'capilano-seniors'(check, plain) {
@@ -389,7 +399,7 @@ const parsers = {
       .map((s) => toSeniorEvent(s, { host: 'Capilano seniors', sourceId: check.id, ages, venue: [s.location, s.cost, s.timeNote] }));
     check.parsed = { listed: listed.length, seniors: found.length };
     // The feed stops at 30 events, which can cut its last day short.
-    applySeniors(check, found, { partialLastDay: listed.length >= 30 });
+    applyDated(check, found, { partialLastDay: listed.length >= 30 });
   },
   async 'nvdpl-rss'(check) {
     // The December post is a JS-rendered Wix page, so watch the RSS feed
@@ -415,13 +425,14 @@ async function checkPage(page) {
     // Hash the visible text, not the raw HTML: some pages (Cloudflare
     // challenge scripts, rotating tokens) change on every fetch even when
     // the content is identical. PDFs are hashed from their raw bytes.
-    // A source with skipHash (NVDPL's Wix page: its text shifts on every
-    // fetch) is not hashed at all — its RSS parser is the change signal instead.
+    // A source with skipHash is not hashed, because its text shifts on every
+    // fetch (NVDPL's Wix page, NVRC's sports calendar): its parser is the
+    // change signal instead.
     check.status = 'ok';
     if (page.skipHash) {
       check.hash = null;
       check.changed = false;
-      check.note = 'Hash skipped: page text shifts on every fetch; RSS watch is the change signal.';
+      check.note = 'Hash skipped: page text shifts on every fetch; its parser is the change signal.';
     } else {
       const hash = createHash('sha256').update(contentType.includes('pdf') ? buffer : plain).digest('hex');
       check.hash = hash;
