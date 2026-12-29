@@ -29,8 +29,13 @@ function kindLabel(kind){
   return text===key ? published(kind) : escapeHtml(text);
 }
 /* A rule's own time wording is shown as published. */
-function timeText(ev){ return ev.unclearTimes || !ev.start || !ev.end ? (ev.timeLabel||"") : fmtRange(ev); }
-function timeHTML(ev){ return ev.unclearTimes || !ev.start || !ev.end ? published(ev.timeLabel||"") : escapeHtml(fmtRange(ev)); }
+/* A camp, live or picked, leads with its date range. */
+function campDates(ev){
+  const dates=ev.dates || (ev.endDate ? [ev.dateStr, ev.endDate] : null);
+  return dates ? `${dateRange(dates)} · ` : "";
+}
+function timeText(ev){ return ev.unclearTimes || !ev.start || !ev.end ? (ev.timeLabel||"") : campDates(ev)+fmtRange(ev); }
+function timeHTML(ev){ return ev.unclearTimes || !ev.start || !ev.end ? published(ev.timeLabel||"") : escapeHtml(campDates(ev)+fmtRange(ev)); }
 function reportHTML(ev){
   return `<a class="report-link" href="${escapeHtml(reportUrl(ev, dayUrl(ev.dateStr)))}" target="_blank" rel="noopener" aria-label="${escapeHtml(tr('report.label',{title:ev.title, time:timeText(ev)}))}">${tr('report.link')}</a>`;
 }
@@ -68,6 +73,9 @@ function safeUrl(u){
   catch{ return ""; }
 }
 
+/* NVRC day camps and youth centre drop-ins (data/camps.json). */
+const CAMPS = /*__CAMPS__*/{ registration: null, camps: [], teen: [] };
+/*__CAMPS_LIB__*/
 /*__AGES__*/
 /*__PICKS__*/
 /*__ICS__*/
@@ -79,9 +87,9 @@ let activeAge = "any"; // a key of AGE_GROUPS
 let withAdultOnly = false;
 function ageFilterMatch(item){ return ageMatches(item, activeAge, withAdultOnly); }
 function ageTagHTML(item){
-  const label = formatAges(item.ages);
+  const label = item.grades || formatAges(item.ages);
   if(!label) return "";
-  return `<span class="age-tag">${escapeHtml(label)}${item.adultParticipates ? ` · ${tr('age.withAdultTag')}` : ""}</span>`;
+  return `<span class="age-tag">${item.grades ? published(label) : escapeHtml(label)}${item.adultParticipates ? ` · ${tr('age.withAdultTag')}` : ""}</span>`;
 }
 function ageHint(){
   const who = activeAge==="any" ? tr('age.who.any') : activeAge==="adult" ? tr('age.who.adult') : tr('age.who.group',{label:tr(`age.${activeAge}`)});
@@ -257,7 +265,7 @@ function joinHTML(activity){
     const help=JOIN.assistance[i.assistance];
     return `<div class="join">${info.length>1?`<b>${published(i.name)}</b>`:""}
       <div>${tr('join.price',{value:[tr('join.notPublished'),tr('join.notChecked')].includes(i.price)?escapeHtml(i.price):published(i.price)})}</div>
-      <div>${tr('join.how',{value:escapeHtml(i.type)})}${i.note?`. ${published(i.note)}`:""}</div>
+      <div>${tr('join.how',{value:escapeHtml(i.type)})}${i.note?`. ${i.noteTranslated?escapeHtml(i.note):published(i.note)}`:""}</div>
       <div>${tr('join.booking',{value:i.booking?bookingLink(i.booking):escapeHtml(i.bookingMissing)})}</div>
       ${i.provenance?`<div>${escapeHtml(i.provenance)}</div>`:""}
       <div class="join-links">${[extLink(i.source,tr('join.source')), extLink(i.also,tr('join.secondSource')), help?extLink(help.url,tr('join.feeHelp')):""].filter(Boolean).join(" · ")}</div></div>`;
@@ -296,7 +304,7 @@ function announce(msg){ const el=document.getElementById("announce"); if(el) el.
    focus to the top of the page. Note what had focus, then put it back. */
 function keepFocus(update){
   const a=document.activeElement;
-  const box=a?.closest("#calRows,#dayDetail,#planList,#holidayList,#signupGrid");
+  const box=a?.closest("#calRows,#dayDetail,#planList,#campList,#holidayList,#signupGrid");
   if(!box){ update(); return; }
   const attr=["data-cal-date","data-pick-id","data-remove-id","id","aria-label","href"].find(n=>a.getAttribute(n));
   const selector=attr ? `[${attr}="${CSS.escape(a.getAttribute(attr))}"]` : "a[href],button";
@@ -334,7 +342,9 @@ function icsEvent(e){
   return {...e, url: safeUrl(e.url), description};
 }
 function downloadIcs(name, events){
-  downloadFile(name, buildIcs(events.map(icsEvent)), "text/calendar;charset=utf-8");
+  const today=dateStrOf(new Date());
+  const entries=events.flatMap(ev=>calendarEntries(ev, today, ds=>getEventsForDate(parseDateStr(ds), PAGE_EVENTS_CTX).find(e=>e.id===ev.id)));
+  downloadFile(name, buildIcs(entries.map(icsEvent)), "text/calendar;charset=utf-8");
 }
 async function copyText(text){
   try { await navigator.clipboard.writeText(text); return true; }
@@ -365,10 +375,14 @@ function renderPrintSheet(){
     if(!prices.includes(full)) prices.push(full);
     return tr('print.priceRef',{n:prices.indexOf(full)+1});
   };
-  const days=week.map(ds=>({
+  const days=week.map(ds=>{
+    const evs=getEventsForDate(parseDateStr(ds), PAGE_EVENTS_CTX).filter(e=>ageFilterMatch(e) && sourceMatch(e.source));
+    // A dozen camps repeated on five days would swamp the sheet: count them.
+    const camps=evs.filter(e=>e.type==="camp" && !e.state).length;
+    return {
     label: longDay(ds),
-    notices: noticesOn(NOTICES, ds).map(n=>`${stateLabel(n.type)}: ${n.message}`),
-    rows: getEventsForDate(parseDateStr(ds), PAGE_EVENTS_CTX).filter(e=>ageFilterMatch(e) && sourceMatch(e.source)).map(e=>{
+    notices: [...noticesOn(NOTICES, ds).map(n=>`${stateLabel(n.type)}: ${n.message}`), ...(camps?[tr('camps.printCount',{n:camps})]:[])],
+    rows: evs.filter(e=>e.type!=="camp").map(e=>{
       const info=joinInfo(e, JOIN);
       const fresh=freshness(e, SOURCE_STATUS, today);
       return {
@@ -380,7 +394,8 @@ function renderPrintSheet(){
         ],
       };
     }),
-  }));
+  };
+  });
   el.innerHTML=weekSheetHtml({
     title: tr('print.title',{from:longDay(week[0]), to:longDay(week[6]), year:week[6].slice(0,4)}),
     filters: tr('print.filters',{age:tr(`age.${activeAge}`), adult:withAdultOnly?tr('print.adultOnly'):"", source:activeSource==="all"?tr('source.all'):sourceLabel(activeSource)}),
@@ -403,7 +418,7 @@ function renderSharedPlan(){
   if(!wanted.length){ el.innerHTML=""; return false; }
   // A link can be opened days after it was sent: offer only what is still to come.
   const today=dateStrOf(new Date());
-  const found=wanted.filter(w=>w.dateStr>=today).map(w=>getEventsForDate(parseDateStr(w.dateStr), PAGE_EVENTS_CTX).find(e=>e.id===w.id)).filter(Boolean);
+  const found=wanted.map(w=>getEventsForDate(parseDateStr(w.dateStr), PAGE_EVENTS_CTX).find(e=>e.id===w.id)).filter(e=>e && (e.dates?.at(-1) ?? e.dateStr)>=today);
   const missing=wanted.length-found.length;
   el.innerHTML=`<h3 id="sharedHeading" tabindex="-1">${tr('shared.heading')}</h3>`+
     (found.length?`<ul>${found.map(e=>`<li>${escapeHtml(longDay(e.dateStr))}: ${published(e.title)}, ${timeHTML(e)} ${stateHTML(e)}</li>`).join("")}</ul>`:"")+
@@ -469,6 +484,7 @@ const PAGE_EVENTS_CTX = {
   specialUrls: SPECIAL_URLS, standingRules: STANDING_RULES, ruleExceptions: RULE_EXCEPTIONS,
   gymUrls: GYM_URLS, gymFallbackUrl: GYM_FALLBACK_URL, swimUrl: SWIM_URL,
   register: registerEvent, ruleApplies, notices: NOTICES, noticeApplies,
+  camps: CAMPS.camps, teen: CAMPS.teen, campEventsOn, teenEventsOn,
 };
 // Bring a saved or imported pick up to date; null when it is not a pick.
 function loadPick(raw){
@@ -494,15 +510,20 @@ function renderCalendar(){
     const evs=getEventsForDate(d, PAGE_EVENTS_CTX).filter(e=>ageFilterMatch(e) && sourceMatch(e.source));
     const pickedCount=evs.filter(e=>isPicked(e.id)).length;
     const running=evs.filter(e=>!e.state), off=evs.length-running.length;
+    const camps=running.filter(e=>e.type==='camp').length;
+    const others=running.filter(e=>e.type!=='camp');
+    const more=others.length-2;
     const label=[fmtDate(d,'monthDay'), fmtDate(d,'weekday'),
       running.length ? tr('cal.activities',{n:running.length}) : tr('cal.nothingLabel'),
+      camps ? tr('cal.campsLabel',{n:camps}) : "",
       off ? tr('cal.offLabel',{n:off}) : "",
       pickedCount ? tr('cal.pickedLabel',{n:pickedCount}) : "", ds===todayStr ? tr('cal.todayLabel') : ""].filter(Boolean).join(tr('cal.labelSeparator'));
     if(i%7===0) html+='<div class="cal-row" role="row">';
     html+=`<div class="cal-slot" role="gridcell" aria-selected="${ds===selectedDateStr}"><button type="button" class="cal-cell ${outside?'outside':''} ${ds===todayStr?'today':''} ${ds===selectedDateStr?'selected':''}" data-cal-date="${ds}" tabindex="${ds===tabStop?0:-1}"${ds===todayStr?' aria-current="date"':''} aria-label="${escapeHtml(label)}">
       <span class="cal-num">${d.getDate()}</span>${pickedCount?`<span class="cal-picked">✓ ${pickedCount}<span class="cal-picked-word"> ${tr('cal.pickedWord')}</span></span>`:""}
-      ${running.slice(0,2).map((e,idx)=>`<span class="cal-ev ${idx===0?'first':''}"><b>${e.start?fmtTime(e.start):''}</b> ${published(e.title.split(" — ")[0])}</span>`).join("")}
-      ${running.length>2?`<span class="cal-more">${tr('cal.more',{n:running.length-2})}</span>`:""}
+      ${camps?`<span class="cal-camps">${tr('cal.camps',{n:camps})}</span>`:""}
+      ${others.slice(0,2).map((e,idx)=>`<span class="cal-ev ${idx===0?'first':''}"><b>${e.start?fmtTime(e.start):''}</b> ${published(e.title.split(" — ")[0])}</span>`).join("")}
+      ${more>0?`<span class="cal-more">${tr('cal.more',{n:more})}</span>`:""}
       ${running.length===0?`<span class="cal-ev first">${tr('cal.nothing')}</span>`:""}
       <span class="cal-count">${running.length||"–"}</span>
       ${off?`<span class="cal-off">⚠ ${off}<span class="cal-off-word"> ${tr('cal.off')}</span></span>`:""}
@@ -555,7 +576,11 @@ function renderDayDetail(){
   // list (same activities, same Pick buttons) stands in for the graph.
   const showTimeline=rootPx<24;
   const baseHourPx=(window.innerWidth < 560 ? 60 : 68)*rootPx/16;
-  const items=evs.map(e=>{
+  // Camps run all day and there can be a dozen at once, so they are listed
+  // under their date range instead of being drawn on the timeline.
+  const campEvs=evs.filter(e=>e.type==='camp');
+  const timed=evs.filter(e=>e.type!=='camp');
+  const items=timed.map(e=>{
     const sMin=timeToMin(e.start), eRaw=timeToMin(e.end);
     const eMin=(eRaw!=null && eRaw>sMin) ? eRaw : sMin+60;
     return {...e, sMin, eMin};
@@ -565,9 +590,9 @@ function renderDayDetail(){
   const startHour=Math.max(0, Math.min(8, Math.floor(minStart/60)));
   const endHour=Math.min(24, Math.max(17, Math.ceil(maxEnd/60)));
   const startMin=startHour*60, totalMin=(endHour-startHour)*60;
-  tlWindow=showTimeline ? {startMin, totalMin, hourPx:baseHourPx} : null;
+  tlWindow=showTimeline && items.length ? {startMin, totalMin, hourPx:baseHourPx} : null;
   const laid=layoutTimeline(items);
-  const maxCols=Math.max(...laid.map(e=>e.cols));
+  const maxCols=Math.max(1, ...laid.map(e=>e.cols));
 
   // Hour grid lines + labels (plus a closing label at the end hour).
   // data-min is minutes from the top; fitTimeline turns it into pixels.
@@ -608,17 +633,20 @@ function renderDayDetail(){
       ${e.state&&!isPicked(e.id)?'':pickButton(e,'✓')}
     </div>`;
   }).join("");
-  const timeline=showTimeline
+  const timeline=showTimeline && items.length
     ? `<a class="tl-skip" href="#dayList">${tr('tl.skip')}</a>
     <div class="tl-scroll" id="tlScroll" role="region" aria-label="${escapeHtml(tr('tl.region',{day:label}))}" tabindex="0"><div class="tl-body" style="min-width:${maxCols*8}rem">${grid}${nowLine}<div role="list">${blocks}</div></div></div>`
     : "";
   const note=tr(showTimeline ? 'tl.note' : 'tl.noteList');
   // Same items again as a plain list under the timeline: by time, or nearest
   // venue first (then by time) once the visitor has shared their location.
-  const listRows=sortByDistance(evs, here, e=>venueFor(e, VENUES.venues)?.location).map(e=>{
+  const rowsFor=list=>sortByDistance(list, here, e=>venueFor(e, VENUES.venues)?.location).map(e=>{
     const safe = safeUrl(e.url);
-    return `<li class="ev-item ${e.state?'ev-off':''} ${isPicked(e.id)?'picked':''}"><div class="up-info"><strong>${safe?`<a href="${escapeHtml(safe)}" target="_blank" rel="noopener">${published(e.title)}</a>`:published(e.title)} ${ageTagHTML(e)} ${adaptiveTagHTML(e.title)} ${stateHTML(e)}</strong><span>${kindLabel(e.kind)}${sourceLabel(e.source)?` • ${sourceLabel(e.source)}`:""} • ${timeHTML(e)} • ${published(e.venue)}</span>${freshnessHTML(e)}${goLinksHTML(e)}${venueLinkHTML(e)}${joinHTML(e)}${e.state?'':`<button type="button" class="ics-btn" data-ics-id="${escapeHtml(e.id)}" aria-label="${escapeHtml(tr('ics.label',{title:e.title, time:timeText(e)}))}">${tr('ics.add')}</button>`}${reportHTML(e)}</div>${e.state&&!isPicked(e.id)?'':pickButton(e,tr('pick.picked'))}</li>`;
+    return `<li class="ev-item ${e.state?'ev-off':''} ${isPicked(e.id)?'picked':''}"><div class="up-info"><strong>${safe?`<a href="${escapeHtml(safe)}" target="_blank" rel="noopener">${published(e.title)}</a>`:published(e.title)} ${ageTagHTML(e)} ${adaptiveTagHTML(e.title)} ${stateHTML(e)}</strong><span>${kindLabel(e.kind)}${sourceLabel(e.source)?` • ${sourceLabel(e.source)}`:""} • ${timeHTML(e)}${e.dayCount>1?` • ${tr('camps.dayOf',{day:e.dayNumber, total:e.dayCount})}`:""} • ${published(e.venue)}</span>${freshnessHTML(e)}${goLinksHTML(e)}${venueLinkHTML(e)}${joinHTML(e)}${e.state?'':`<button type="button" class="ics-btn" data-ics-id="${escapeHtml(e.id)}" aria-label="${escapeHtml(tr('ics.label',{title:e.title, time:timeText(e)}))}">${tr('ics.add')}</button>`}${reportHTML(e)}</div>${e.state&&!isPicked(e.id)?'':pickButton(e,tr('pick.picked'))}</li>`;
   }).join("");
+  const campList=campEvs.length?`<h4 class="tl-section-title">${tr('camps.dayHeading')}</h4>
+    <p class="day-detail-note">${tr('camps.dayNote')}</p>
+    <ul class="ev-list">${rowsFor(campEvs)}</ul>`:"";
 
   // Picking re-renders the day; keep a wide timeline scrolled where it was.
   const scrolled=el.dataset.date===selectedDateStr ? el.querySelector(".tl-scroll")?.scrollLeft : 0;
@@ -628,7 +656,8 @@ function renderDayDetail(){
     ${timeline}
     <h4 class="tl-section-title" id="dayList" tabindex="-1">${tr(here?'list.headingNear':'list.heading',{day:label})}</h4>
     ${nearMeHTML()}
-    <ul class="ev-list">${listRows}</ul>`;
+    <ul class="ev-list">${rowsFor(timed)}</ul>
+    ${campList}`;
   fitTimeline();
   // There is no timeline to restore if the text size just went to 150% or more.
   const scroller=el.querySelector(".tl-scroll");
@@ -666,7 +695,7 @@ function renderPlan(){
     // picks are left alone: the daily run prunes past dated sessions.
     const live=Object.fromEntries(getEventsForDate(d, PAGE_EVENTS_CTX).map(e=>[e.id,e]));
     return `<div class="plan-group"><h3>${fmtDate(d,'dayYear')}</h3>`+
-      groups[ds].map(p=>{ const safe=safeUrl(p.url), time=timeText(live[p.id]||p); return `<div class="plan-item"><div class="up-info"><strong>${safe?`<a href="${escapeHtml(safe)}" target="_blank" rel="noopener">${published(p.title)}</a>`:published(p.title)} ${ageTagHTML(p)} ${live[p.id]?stateHTML(live[p.id]):(p.dateStr>=today?`<span class="state-tag">${tr('state.gone')}</span>`:'')}</strong><span>${p.kind?`${kindLabel(p.kind)} • `:""}<bdi>${escapeHtml(time)}</bdi> • ${published(p.venue)}</span>${live[p.id]?freshnessHTML(live[p.id]):''}${joinHTML(p)}</div><button type="button" class="remove-btn" data-remove-id="${escapeHtml(p.id)}" aria-label="${escapeHtml(tr('plan.remove',{title:p.title, time}))}">✕</button></div>`; }).join("")+`</div>`;
+      groups[ds].map(p=>{ const safe=safeUrl(p.url), time=timeText(live[p.id]||p); return `<div class="plan-item"><div class="up-info"><strong>${safe?`<a href="${escapeHtml(safe)}" target="_blank" rel="noopener">${published(p.title)}</a>`:published(p.title)} ${ageTagHTML(p)} ${live[p.id]?stateHTML(live[p.id]):((p.endDate||p.dateStr)>=today?`<span class="state-tag">${tr('state.gone')}</span>`:'')}</strong><span>${p.kind?`${kindLabel(p.kind)} • `:""}<bdi>${escapeHtml(time)}</bdi> • ${published(p.venue)}</span>${live[p.id]?freshnessHTML(live[p.id]):''}${joinHTML(p)}</div><button type="button" class="remove-btn" data-remove-id="${escapeHtml(p.id)}" aria-label="${escapeHtml(tr('plan.remove',{title:p.title, time}))}">✕</button></div>`; }).join("")+`</div>`;
   }).join("");
 }
 /* Calendar nav + plan actions + delegated pick/remove clicks (wired once) */
@@ -690,7 +719,7 @@ function renderPlan(){
     if(!picks.length){ showPlanStatus(tr('plan.nothingIcs')); return; }
     // Only what is still coming up and still running, as the schedule has it now.
     const today=dateStrOf(new Date());
-    const live=picks.filter(p=>p.dateStr>=today)
+    const live=picks.filter(p=>(p.endDate||p.dateStr)>=today)
       .map(p=>getEventsForDate(parseDateStr(p.dateStr), PAGE_EVENTS_CTX).find(e=>e.id===p.id))
       .filter(e=>e && !e.state);
     const left=picks.length-live.length;
@@ -702,7 +731,7 @@ function renderPlan(){
   const share=document.getElementById("planShare");
   if(share) share.onclick=()=>{
     const today=dateStrOf(new Date());
-    const upcoming=picks.filter(p=>p.dateStr>=today);
+    const upcoming=picks.filter(p=>(p.endDate||p.dateStr)>=today);
     if(!upcoming.length){ showPlanStatus(tr('plan.nothingShare')); return; }
     shareLink(planLink(pageBase(), upcoming), tr('share.planTitle'), showPlanStatus);
   };
@@ -829,6 +858,7 @@ function render(){
   renderDayDetail();
   renderPlan();
   renderSourceStatus();
+  renderCamps();
   renderHolidays();
   renderSignups();
   renderFeeHelp();
@@ -878,6 +908,37 @@ function renderSignups(){
     return `<div class="prog"><h3>${published(s.title)} ${ageTagHTML(s)}${label ? `<span class="source-tag">${label}</span>` : ''}</h3><div class="when" lang="en" dir="ltr">${escapeHtml(s.when)}</div><p lang="en" dir="ltr">${s.body}</p>${joinHTML({title:s.title, dateStr:today})}</div>`;
   }).join('');
   section.classList.toggle('hidden', !items.length && !noticeLive);
+}
+
+/* ===== SCHOOL-BREAK CAMPS =====
+   Each camp once, with its whole date range, grouped by break. */
+function renderCamps(){
+  const el=document.getElementById("campList"); if(!el) return;
+  const today=dateStrOf(new Date());
+  const open=new Set([...el.querySelectorAll("details[open]")].map(d=>d.dataset.break));
+  const fresh=freshness({sourceId:"nvrc-camps", auto:true, dateStr:today}, SOURCE_STATUS, today);
+  const summer=unpublishedSummer(CAMPS.camps, today);
+  const breaks=campBreaks(CAMPS.camps, today);
+  const notes=[
+    `<p class="src"><span class="fresh ${fresh.warn?'fresh-warn':''}">${fresh.warn?'⚠ ':''}${escapeHtml(fresh.text)}</span></p>`,
+    CAMPS.registration ? `<p><strong>${tr('camps.registration')}</strong> “<bdi lang="en">${escapeHtml(CAMPS.registration.note)}</bdi>” ${extLink(CAMPS.registration.url,tr('camps.registrationLink'))}</p>` : `<p>${tr('camps.registrationUnread')}</p>`,
+    summer ? `<p>${tr('camps.summer',{year:summer})}</p>` : "",
+    breaks.length ? "" : `<p>${tr('camps.none')}</p>`,
+  ].join("");
+  const groups=breaks.map((b,i)=>{
+    const shown=ageFilterMatchList(b.camps);
+    const rows=shown.map(c=>{
+      const e=campEventsOn(c.dates[0], [c])[0];
+      return `<li class="ev-item"><div class="up-info"><strong>${published(c.title)} ${ageTagHTML(c)}</strong><span>${escapeHtml(dateRange(c.dates))} • ${tr('camps.days',{n:c.dates.length})} • ${escapeHtml(fmtRange(c))} • ${published(c.venue)}</span>${joinHTML(e)}<a href="?day=${c.dates[0].replaceAll('-','')}">${tr('camps.see',{date:escapeHtml(dateRange([c.dates[0]]))})}</a></div></li>`;
+    }).join("");
+    const heading=tr(`camps.break.${b.season}`,{year:b.year, month:fmtDate(b.from,'month')});
+    return `<details class="camp-break" data-break="${b.key}"${open.has(b.key)||(!el.dataset.shown&&i===0)?" open":""}><summary>${tr('camps.summary',{name:escapeHtml(heading), range:escapeHtml(b.range), n:shown.length})}</summary>${b.teens?"":`<p class="src">${tr('camps.noTeens')}</p>`}<ul class="ev-list">${rows||`<li class="src">${tr('camps.noMatch')}</li>`}</ul></details>`;
+  }).join("");
+  el.innerHTML=notes+groups;
+  el.dataset.shown="1";
+}
+function ageFilterMatchList(camps){
+  return sourceMatch('nvrc') ? camps.filter(c=>ageFilterMatch({...c, adultParticipates:false})) : [];
 }
 
 /* ===== NEAR ME =====

@@ -66,6 +66,12 @@ export function fmtDate(date, style = 'short') {
   return format(DATE_STYLES[style]).format(d);
 }
 
+// Two YYYY-MM-DD strings as one range, the way the language writes it.
+export function fmtDateRange(from, to) {
+  const day = (ds) => new Date(...ds.split('-').map((n, i) => Number(n) - (i === 1 ? 1 : 0)));
+  return format(DATE_STYLES.short).formatRange(day(from), day(to));
+}
+
 // An "HH:MM" time. English drops ":00" ("9 AM").
 export function fmtTime(time) {
   const [h, m] = time.split(':').map(Number);

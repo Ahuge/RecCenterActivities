@@ -78,7 +78,11 @@ times are reused; the others are extra requests, spaced by each host's
   page. Whether NVRC's terms or the software vendor's apply is not confirmed.
 - robots.txt: none (HTTP 404).
 - Scraper: fetches the wired class pages and one course page daily, at most 4
-  at a time.
+  at a time. It also
+  reads the day camp and youth centre calendars daily: each calendar page, then
+  POSTs to the unauthenticated JSON endpoints that page itself calls
+  (`BookMe4BookingPages/Services`, `BookMe4BookingPagesV2/CoursesV2` and
+  `ClassesV2`), about 55 requests in all.
 
 ### swimscout.ca
 

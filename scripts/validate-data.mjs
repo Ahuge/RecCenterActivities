@@ -235,6 +235,32 @@ export function validateData(root) {
 
   checkVenues(root, events, rules, err, warn);
 
+  // Day camps and teen drop-ins (data/camps.json, written by the scraper).
+  try {
+    const { camps, teen } = JSON.parse(readFileSync(join(root, 'data', 'camps.json'), 'utf8'));
+    const ids = new Set();
+    const checkItem = (where, item) => {
+      if (!item.title || !item.venue) err(where, 'missing title or venue');
+      checkTime(where, item.start ?? '', item.end ?? '');
+      checkAges(where, { ages: item.ages, adultParticipates: false });
+      if (!/^https:\/\//.test(item.url ?? '')) err(where, 'url must be https');
+    };
+    for (const [i, c] of camps.entries()) {
+      const where = `data/camps.json camps[${i}] (${c.title ?? '?'})`;
+      checkItem(where, c);
+      if (!c.id || ids.has(c.id)) err(where, `missing or duplicate id ${c.id}`);
+      ids.add(c.id);
+      if (!c.dates?.length) err(where, 'needs dates');
+      else if (c.dates.join() !== [...c.dates].sort().join()) err(where, 'dates must be in order');
+      checkDates(where, c.dates);
+    }
+    for (const [i, s] of teen.entries()) {
+      const where = `data/camps.json teen[${i}] (${s.title ?? '?'})`;
+      checkItem(where, s);
+      checkDates(where, [s.date]);
+    }
+  } catch (e) { err('data/camps.json', `unreadable: ${e.message}`); }
+
   // Warnings, not errors: sessions without a source page fall back to momiga.
   // gymUrls is keyed "centre|day|start".
   for (const s of events.sessions ?? []) {

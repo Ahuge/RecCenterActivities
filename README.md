@@ -121,6 +121,10 @@ says "Age not listed"). Take ages from the source; never guess them.
   registration and booking link, shared by the page and the tests.
 - `scripts/join-parsers.mjs`, `scripts/join-refresh.mjs` — the daily refresh of
   `data/join.json`.
+- `scripts/nvrc-youth.mjs` — reads NVRC day camps and youth centre drop-ins
+  from the JSON endpoints behind NVRC's booking pages, and the registration
+  dates section of nvrc.ca. `scripts/camps.mjs` (inlined into the page) turns
+  them into calendar events and date ranges. See "Camps and teen drop-ins".
 - `scripts/validate-data.mjs` — data integrity checks; also run by the build.
 - `scripts/freshness.mjs` — verified / stale / blocked states, closure and
   cancellation matching, and the "Report a mistake" link (a prefilled public
@@ -168,6 +172,26 @@ sentences.
   the source could not give them at all.
 - `classPages`: the NVRC class page per weekly session, with the last date it
   listed. Later dates link NVRC's general booking page.
+
+## Camps and teen drop-ins
+
+`data/camps.json` is written by the daily scrape; don't edit it. The booking
+calendars read are listed under `nvrcBooking` in `data/sources.json`.
+
+- A camp is one registered program with the dates NVRC lists for it. It is
+  shown with its date range, picked as a whole, and listed below the timeline
+  in the day view rather than drawn on it. Calendar cells show a camp count.
+- Add to calendar writes one entry per camp day still to come. The printed
+  week counts camps per day instead of listing them.
+- Youth centres publish school grades, not ages. The grades are stored as
+  written and match only the "6–18 yrs" age filter.
+- A list that cannot be read in full keeps its last version and is flagged.
+  A list that comes back empty while the last one still has future dates is
+  treated the same way.
+- Registration opening dates are quoted from nvrc.ca; the booking listings
+  give none. A break with nothing listed says it is not published.
+- Partner youth centres (Parkgate Society, North Shore Neighbourhood House,
+  Capilano, Lynn Valley Services) are not read.
 
 ## Take it with you
 
