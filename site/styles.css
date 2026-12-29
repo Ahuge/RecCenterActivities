@@ -134,6 +134,10 @@ h1{font-family:"Fraunces",serif;font-weight:900}
 .venue-unknown{color:var(--muted)}
 .venue .venue-src{font-size:12.5px;color:var(--muted)}
 .venue-src a{text-decoration:underline;text-underline-offset:2px}
+.venue-go{display:block;font-size:13px;font-weight:700}
+.venue-go a{text-decoration:underline;text-underline-offset:2px;display:inline-block;padding:4px 0}
+.venue summary .venue-far{color:var(--text)}
+.near-me{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 12px;font-size:13px;color:var(--muted)}
 .venue-link{display:block;font-size:13px;font-weight:700;color:var(--muted)}
 
 /* HOLIDAY + PROGRAMS */

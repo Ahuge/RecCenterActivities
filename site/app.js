@@ -36,6 +36,9 @@ function safeUrl(u){
 
 /*__AGES__*/
 /*__PICKS__*/
+// "Near me" state (see NEAR ME below); declared here for the first render.
+let here = null;
+let nearMeState = 'off'; // off | asking | on | failed
 let activeAge = "any"; // a key of AGE_GROUPS
 let withAdultOnly = false;
 function ageFilterMatch(item){ return ageMatches(item, activeAge, withAdultOnly); }
@@ -307,6 +310,12 @@ function venueLinkHTML(e){
   const v=venueFor(e, VENUES.venues);
   return v ? `<a class="venue-link" href="#venue-${escapeHtml(v.id)}">Accessibility: ${escapeHtml(v.name)}</a>` : '<span class="venue-link">Accessibility: unknown</span>';
 }
+function goLinksHTML(e){
+  const v=venueFor(e, VENUES.venues);
+  const far=distanceLabel(v?.location, here);
+  const links=v?.location ? directionsHtml(v.location, v.name, escapeHtml) : "";
+  return far || links ? `<span class="venue-go">${escapeHtml(far)}${far && links ? " · " : ""}${links}</span>` : "";
+}
 function renderDayDetail(){
   const el=document.getElementById("dayDetail"); if(!el) return;
   const d=parseDateStr(selectedDateStr);
@@ -370,17 +379,19 @@ function renderDayDetail(){
     </article>`;
   }).join("");
 
-  // Same items again as a plain chronological list under the timeline
-  const listRows=evs.map(e=>{
+  // Same items again as a plain list under the timeline: by time, or nearest
+  // venue first (then by time) once the visitor has shared their location.
+  const listRows=sortByDistance(evs, here, e=>venueFor(e, VENUES.venues)?.location).map(e=>{
     const picked=isPicked(e.id);
     const safe = safeUrl(e.url);
-    return `<div class="ev-item ${picked?'picked':''}"><div class="up-info"><strong>${safe?`<a href="${escapeHtml(safe)}" target="_blank" rel="noopener">${escapeHtml(e.title)}</a>`:escapeHtml(e.title)} ${ageTagHTML(e)} ${adaptiveTagHTML(e.title)}</strong><span>${escapeHtml(e.kind)}${e.source&&SOURCE_LABELS[e.source]?` • ${SOURCE_LABELS[e.source]}`:""} • ${escapeHtml(e.timeLabel||fmtRange(e))} • ${escapeHtml(e.venue)}</span>${venueLinkHTML(e)}</div><button type="button" class="pick-btn ${picked?'picked':''}" data-pick-id="${escapeHtml(e.id)}" aria-pressed="${picked}" aria-label="${picked?'Remove':'Pick'} ${escapeHtml(e.title)}">${picked?'✓ Picked':'+ Pick'}</button></div>`;
+    return `<div class="ev-item ${picked?'picked':''}"><div class="up-info"><strong>${safe?`<a href="${escapeHtml(safe)}" target="_blank" rel="noopener">${escapeHtml(e.title)}</a>`:escapeHtml(e.title)} ${ageTagHTML(e)} ${adaptiveTagHTML(e.title)}</strong><span>${escapeHtml(e.kind)}${e.source&&SOURCE_LABELS[e.source]?` • ${SOURCE_LABELS[e.source]}`:""} • ${escapeHtml(e.timeLabel||fmtRange(e))} • ${escapeHtml(e.venue)}</span>${goLinksHTML(e)}${venueLinkHTML(e)}</div><button type="button" class="pick-btn ${picked?'picked':''}" data-pick-id="${escapeHtml(e.id)}" aria-pressed="${picked}" aria-label="${picked?'Remove':'Pick'} ${escapeHtml(e.title)}">${picked?'✓ Picked':'+ Pick'}</button></div>`;
   }).join("");
 
   el.innerHTML=`<div class="day-detail-head"><div class="day-title"><h3>${label}</h3><button type="button" class="day-link-btn" id="copyDayLink" aria-label="Copy link to ${label}">🔗</button></div><span class="badge">${evs.length} thing${evs.length>1?"s":""} on</span></div>
     <p class="day-detail-note">Hour by hour, like a day view in Google Calendar — each block's height is how long it runs, and things that overlap sit side by side instead of hiding each other. Tap a block's <strong>title</strong> to open the page about that activity, and tap <strong>+ Pick</strong> to add it to Your plan.</p>
     <div class="tl-scroll"><div class="tl-body" style="height:${totalMin/60*HOUR_PX}px">${grid}${nowLine}${blocks}</div></div>
-    <h4 class="tl-section-title">Same day, as a list</h4>
+    <h4 class="tl-section-title">Same day, as a list${here?", nearest first":""}</h4>
+    ${nearMeHTML()}
     <div>${listRows}</div>`;
 }
 function renderPlan(){
@@ -569,18 +580,68 @@ function renderSignups(){
   section.classList.toggle('hidden', !items.length && !noticeLive);
 }
 
-/* The venue cards do not depend on the filters, so they render once and keep
-   whatever the visitor has opened. A link to #venue-<id> opens that card. */
+/* ===== NEAR ME =====
+   The position is asked for only when the visitor presses the button, and is
+   kept in `here` alone: never saved, put in a URL or sent anywhere. */
+let nearMeRequest = 0;
+const NEAR_ME_TEXT = {
+  off: 'Your browser will ask first. Your location stays on this device: this page does not save or send it.',
+  asking: 'Waiting for your location… If your browser is asking, choose whether to allow it.',
+  on: 'Nearest first, by straight-line distance (not travel time). Your location stays on this device.',
+  failed: 'We could not get your location, so the usual order is shown. The map and transit links still work.',
+};
+function nearMeHTML(){
+  const label = here ? 'Use the usual order' : '📍 Sort by distance';
+  return `<div class="near-me"><button type="button" class="chip" data-near-me aria-pressed="${!!here}">${label}</button><span role="status">${NEAR_ME_TEXT[nearMeState]}</span></div>`;
+}
+function updateNearMe(state, position){
+  nearMeState = state;
+  here = position;
+  // Re-rendering replaces the button, so put focus back on its successor.
+  const id = document.activeElement?.closest('[data-near-me]')?.closest('#venues, #dayDetail')?.id;
+  renderDayDetail();
+  renderVenueList();
+  if (id) document.querySelector(`#${id} [data-near-me]`)?.focus({ preventScroll: true });
+}
+function toggleNearMe(){
+  const request = ++nearMeRequest;
+  if (here) { updateNearMe('off', null); return; }
+  if (!navigator.geolocation) { updateNearMe('failed', null); return; }
+  updateNearMe('asking', null);
+  navigator.geolocation.getCurrentPosition(
+    (p) => { if (request === nearMeRequest) updateNearMe('on', { lat: p.coords.latitude, lon: p.coords.longitude }); },
+    () => { if (request === nearMeRequest) updateNearMe('failed', null); },
+    { timeout: 15000, maximumAge: 300000 },
+  );
+}
+document.addEventListener('click', (ev) => {
+  const button = ev.target.closest('[data-near-me]');
+  if (!button) return;
+  button.focus({ preventScroll: true }); // Safari does not focus a clicked button
+  toggleNearMe();
+});
+/* ===== END NEAR ME ===== */
+
+/* The venue cards do not depend on the filters, so render() leaves them alone
+   and they keep whatever the visitor has opened. A link to #venue-<id> opens
+   that card. */
 function openLinkedVenue(){
   const card = location.hash.startsWith('#venue-') && document.getElementById(location.hash.slice(1));
   if (!card) return;
   card.open = true;
   card.scrollIntoView({ block: 'start' });
 }
-function renderVenues(){
+function renderVenueList(){
   const list = document.getElementById('venueList');
   if (!list) return;
-  list.innerHTML = venuesHtml(VENUES, escapeHtml);
+  const open = [...list.querySelectorAll('details[open]')].map((d) => d.id);
+  list.innerHTML = venuesHtml(VENUES, escapeHtml, here);
+  for (const id of open) document.getElementById(id).open = true;
+  document.getElementById('venuesNearMe').innerHTML = nearMeHTML();
+}
+function renderVenues(){
+  if (!document.getElementById('venueList')) return;
+  renderVenueList();
   document.getElementById('venuesChecked').textContent = VENUES.checked;
   window.addEventListener('hashchange', openLinkedVenue);
   // A second tap on the same link does not change the hash.
