@@ -116,10 +116,11 @@ export function layoutTimeline(items) {
 
 /* The day a key press moves to in the calendar grid (the ARIA grid pattern),
    or null when the key isn't one of the grid's. */
-export function calendarKeyTarget(ds, key) {
+export function calendarKeyTarget(ds, key, rtl = false) {
   const [y, m, day] = ds.split('-').map(Number);
   const dow = new Date(y, m - 1, day).getDay();
-  const days = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7, Home: -dow, End: 6 - dow }[key];
+  // In a right-to-left grid the next day is to the left.
+  const days = { ArrowLeft: rtl ? 1 : -1, ArrowRight: rtl ? -1 : 1, ArrowUp: -7, ArrowDown: 7, Home: -dow, End: 6 - dow }[key];
   if (days !== undefined) return dateStrOf(new Date(y, m - 1, day + days));
   const months = { PageUp: -1, PageDown: 1 }[key];
   if (months === undefined) return null;

@@ -3,6 +3,8 @@
 // functions; the link builders do not take it, so it cannot end up in a URL.
 // The build inlines this module into site/app.js, like scripts/venues.mjs.
 
+import { tr } from './i18n.mjs';
+
 /* Straight-line (great circle) distance in km between two { lat, lon }. */
 export function distanceKm(a, b) {
   const rad = (deg) => (deg * Math.PI) / 180;
@@ -24,14 +26,14 @@ export function sortByDistance(items, here, locate) {
 }
 
 export function formatDistance(km) {
-  if (km < 1) return `${Math.max(1, Math.round(km * 10)) * 100} m`;
-  return `${km < 10 ? km.toFixed(1) : Math.round(km)} km`;
+  if (km < 1) return tr('distance.m', { n: Math.max(1, Math.round(km * 10)) * 100 });
+  return tr('distance.km', { n: km < 10 ? km.toFixed(1) : Math.round(km) });
 }
 
 /* How far a venue's location is, in words, or '' when not sorting. */
 export function distanceLabel(location, here) {
   if (!here) return '';
-  return location ? `${formatDistance(distanceKm(here, location))} away` : 'Distance unknown';
+  return location ? tr('distance.away', { distance: formatDistance(distanceKm(here, location)) }) : tr('distance.unknown');
 }
 
 export function mapUrl(location) {
@@ -44,6 +46,6 @@ export function transitUrl(location) {
 }
 
 export function directionsHtml(location, name, esc) {
-  const link = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(`${text}: ${name}`)}">${text} ↗</a>`;
-  return `${link(mapUrl(location), 'Map')} · ${link(transitUrl(location), 'Transit directions')}`;
+  const link = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(tr('map.label', { text, name }))}">${text} ↗</a>`;
+  return `${link(mapUrl(location), tr('map.map'))} · ${link(transitUrl(location), tr('map.transit'))}`;
 }

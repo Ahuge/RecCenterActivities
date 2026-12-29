@@ -11,7 +11,8 @@ const sources = JSON.parse(read('data/sources.json'));
 test('the page says it is not affiliated and links to each official site', () => {
   const notice = html.match(/<aside[^>]*id="notOfficial"[\s\S]*?<\/aside>/)?.[0];
   assert.ok(notice, 'site/index.html has no #notOfficial notice');
-  assert.match(notice, /not affiliated with[^.]*NVRC/i);
+  assert.match(notice, /data-i18n="notice.body"/);
+  assert.match(JSON.parse(read('site/i18n/en.json'))['notice.body'], /not affiliated with[^.]*NVRC/i);
   // The kid and source filters must never hide it.
   assert.doesNotMatch(notice, /data-(kids|source)=/);
   for (const host of ['nvrc.ca', 'sd44.ca', 'familyservices.bc.ca', 'parkgatesociety.ca', 'nvdpl.ca', 'nvcl.ca', 'westvanlibrary.ca', 'nsnh.bc.ca', 'capservices.ca', 'unitedstrangerscoffee.com']) {
