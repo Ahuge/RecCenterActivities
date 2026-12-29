@@ -129,6 +129,8 @@ The page aims at WCAG 2.2 AA. Keep these when changing it:
   is left out at 150% text and above.
 - Anything that re-renders goes through `keepFocus` in `site/app.js`, so
   keyboard focus is not dropped.
+- Buttons and stand-alone links are at least 44px (`2.75rem`) tall; timeline
+  titles are the exception (the list below repeats them at full size).
 - White text sits on `--green-fill`, not `--green`. `scripts/a11y.test.mjs`
   checks the theme colour pairs.
 - axe reports `label-content-name-mismatch` on calendar days on purpose: a

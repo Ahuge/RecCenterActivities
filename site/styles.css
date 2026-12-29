@@ -430,8 +430,14 @@ html[data-text-size]:not([data-text-size="normal"]) .cal-cell{align-items:center
 .tl-ev-main{width:100%;flex:0 0 auto}
 .tl-ev.wide .tl-ev-main{flex:1;width:auto}
 .tl-ev-title{font-size:.8125rem}
-.tl-ev .pick-btn{min-height:2.25rem;padding:4px 10px;font-size:.8125rem;margin:0}
-.tl-skip{display:inline-block;padding:6px 0;margin-bottom:6px;font-weight:800;font-size:.875rem}
+.tl-ev .pick-btn{min-height:2.75rem;padding:4px 10px;font-size:.8125rem;margin:0}
+.tl-skip{display:inline-flex;align-items:center;min-height:2.75rem;font-weight:800;font-size:.875rem}
+
+/* Tap targets: controls and stand-alone links are 44px tall. Links inside a
+   sentence stay as text. Timeline titles are shorter so blocks stay readable;
+   the list under the timeline has the same link at full size. */
+:is(.up-info strong,.src,.src-contact,.link-row) a{display:inline-flex;align-items:center;min-height:2.75rem}
+a.tl-ev-title{min-height:1.75rem;padding:4px 0}
 
 @media (prefers-reduced-motion: reduce){
   html{ scroll-behavior:auto }
