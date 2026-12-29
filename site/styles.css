@@ -160,11 +160,7 @@ h1{font-family:"Fraunces",serif;font-weight:900}
 .footer{margin-top:36px;padding:18px;border-radius:18px;background:var(--surface);border:1px solid var(--line);display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
 .footer p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.6;max-width:560px}
 .footer strong{color:var(--text)}
-.kid-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.04em;padding:3px 7px;border-radius:999px;vertical-align:middle;margin-left:6px;white-space:nowrap}
-.kid-both{background:var(--green-light);color:var(--green-2)}
-.kid-jasper{background:#FEF3C7;color:#92400E}
-.kid-gemma{background:#FCE7F3;color:#9D174D}
-@media(prefers-color-scheme:dark){.kid-jasper{background:#451A03;color:#FCD34D}.kid-gemma{background:#500724;color:#F9A8D4}}
+.age-tag{background:var(--green-light);color:var(--green-2);display:inline-block;font-size:11px;font-weight:800;letter-spacing:.04em;padding:3px 7px;border-radius:999px;vertical-align:middle;margin-left:6px;white-space:nowrap}
 .filter-hint{font-size:13.5px;color:var(--muted);font-weight:600;margin-top:8px;line-height:1.5}
 .filter-hint a{font-weight:800;text-decoration:underline;text-underline-offset:2px}
 /* Status banner for plan import/save feedback (replaces alert()). */
@@ -172,10 +168,10 @@ h1{font-family:"Fraunces",serif;font-weight:900}
 /* Visible keyboard focus on every interactive element. */
 :focus-visible{outline:3px solid var(--green-2);outline-offset:2px;border-radius:6px}
 .filter-hint strong{color:var(--text)}
-.gemma-note{background:#FDF2F8;border:1px solid #FBCFE8;border-radius:18px;padding:16px 18px;margin-top:14px}
-@media(prefers-color-scheme:dark){.gemma-note{background:#2A1220;border-color:#831843}}
-.gemma-note strong{font-size:15px}
-.gemma-note p{margin:6px 0 0;font-size:14px;line-height:1.6;color:var(--muted)}
+.notice-box{background:#FDF2F8;border:1px solid #FBCFE8;border-radius:18px;padding:16px 18px;margin-top:14px}
+@media(prefers-color-scheme:dark){.notice-box{background:#2A1220;border-color:#831843}}
+.notice-box strong{font-size:15px}
+.notice-box p{margin:6px 0 0;font-size:14px;line-height:1.6;color:var(--muted)}
 .hidden{display:none !important}
 .install-banner{margin-top:16px;background:var(--green);color:#fff;border:1px solid var(--green);border-radius:18px;padding:14px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;box-shadow:var(--shadow)}
 .install-banner p{margin:2px 0 0;color:rgba(255,255,255,.85);font-size:14px}
@@ -374,7 +370,7 @@ body{ overflow-x:hidden }
   /* Sign-ups & programmes */
   .prog{ padding:15px 14px }
   .prog h3{ font-size:16px; line-height:1.35 }
-  .gemma-note, .note-card, .verdict{ padding:14px }
+  .notice-box, .note-card, .verdict{ padding:14px }
   /* Sources tabs become a swipeable row */
   .src-tabs{ flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; margin:0 -14px; padding:2px 14px 6px }
   .src-tabs::-webkit-scrollbar{ display:none }
