@@ -76,6 +76,10 @@
     "silver-harbour-newsletter": {
       "title": "Silver Harbour January 2027 newsletter",
       "url": "https://silverharbourcentre.com/january-2027-newsletter/"
+    },
+    "nvrc-skate-calendar": {
+      "title": "NVRC online booking: Skate Schedules",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4BookingPages/Classes?calendarId=9290cb7e-d450-4972-b327-b89aa12b2a69&widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&embed=False"
     }
   },
   "general": {
@@ -352,6 +356,25 @@
         "lat": 49.330593,
         "lon": -123.0457305,
         "source": "nvrc-locations"
+      }
+    },
+    {
+      "id": "canlan-north-shore",
+      "name": "Canlan Ice Sports North Shore",
+      "area": "north-vancouver",
+      "provider": "nvrc",
+      "match": [
+        "Canlan"
+      ],
+      "access": [],
+      "changeRooms": [],
+      "other": [],
+      "programs": [],
+      "location": {
+        "address": "2411 Mount Seymour Parkway, North Vancouver, BC",
+        "lat": 49.3136065,
+        "lon": -123.0032428,
+        "source": "nvrc-skate-calendar"
       }
     },
     {

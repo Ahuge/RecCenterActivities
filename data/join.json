@@ -494,6 +494,67 @@
       ],
       "checked": "2026-12-29"
     },
+    "skate": {
+      "name": "NVRC public and family skates",
+      "price": [
+        {
+          "from": "2026-01-05",
+          "to": "2027-01-03",
+          "text": "Day visit: adult $7.80, senior or student $5.86, youth $4.84, child (3–12) $3.82, plus tax. No under-3 price listed"
+        },
+        {
+          "from": "2027-01-04",
+          "text": "Day visit: adult $7.96, senior or student $5.98, youth $4.94, child (3–12) $3.98, plus tax. No under-3 price listed"
+        }
+      ],
+      "type": "drop-in",
+      "booking": {
+        "label": "NVRC skate calendar",
+        "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4BookingPages/Classes?calendarId=9290cb7e-d450-4972-b327-b89aa12b2a69&widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&embed=False"
+      },
+      "assistance": "nvrc",
+      "source": "https://www.nvrc.ca/programs-memberships/fitness-memberships-fees",
+      "note": "NVRC says helmets and skates are available to rent.",
+      "manual": [
+        "booking"
+      ],
+      "checked": "2026-12-29"
+    },
+    "toonieSkate": {
+      "name": "NVRC $2 skate",
+      "price": "$2",
+      "type": "drop-in",
+      "booking": {
+        "label": "NVRC skate calendar",
+        "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4BookingPages/Classes?calendarId=9290cb7e-d450-4972-b327-b89aa12b2a69&widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&embed=False"
+      },
+      "assistance": "nvrc",
+      "source": "https://nvrc.perfectmind.com/23734/Clients/BookMe4BookingPages/Classes?calendarId=9290cb7e-d450-4972-b327-b89aa12b2a69&widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&embed=False",
+      "manual": [
+        "price",
+        "type",
+        "booking"
+      ],
+      "checked": "2026-12-29"
+    },
+    "parentSkate": {
+      "name": "NVRC $2 Parent Participation Skate",
+      "price": "$2",
+      "type": "drop-in",
+      "booking": {
+        "label": "NVRC skate calendar",
+        "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4BookingPages/Classes?calendarId=9290cb7e-d450-4972-b327-b89aa12b2a69&widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&embed=False"
+      },
+      "assistance": "nvrc",
+      "source": "https://www.nvrc.ca/programs-memberships/find-program/2-parent-participation-skate-harry-jerome-wednesday-900-1030am",
+      "note": "NVRC says skate rentals are included.",
+      "manual": [
+        "price",
+        "type",
+        "booking"
+      ],
+      "checked": "2026-12-29"
+    },
     "nvrcSports": {
       "name": "NVRC drop-in sports",
       "price": "Shown with each session where NVRC publishes it",
@@ -705,6 +766,26 @@
         "gooseParkgate",
         "babyAndMe"
       ]
+    },
+    {
+      "title": "$2 Parent Participation Skate",
+      "offer": "parentSkate"
+    },
+    {
+      "title": "$2 Family Skate",
+      "offer": "toonieSkate"
+    },
+    {
+      "title": "$2 Queer All Ages Skate",
+      "offer": "toonieSkate"
+    },
+    {
+      "title": "Skate — ",
+      "offer": "skate"
+    },
+    {
+      "title": "Skate 19yrs+ — ",
+      "offer": "skate"
     },
     {
       "title": "Pickleball",
