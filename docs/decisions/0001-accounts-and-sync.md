@@ -121,8 +121,8 @@ services are primarily hosted in the US, and it runs on AWS regions).
 | Stored | Detail |
 | --- | --- |
 | Email address and account ID | Needed to sign in |
-| Saved picks | Upcoming only; delete after the date passes |
-| Filters | Age, source, area, "with adult" (plus #35's filters if merged) |
+| Saved picks | Upcoming only; delete after the last day passes (a camp pick runs to its end date) |
+| Filters | Age, "with adult", source, area, day, time of day, free, drop-in only, indoor/outdoor |
 | Followed venues and activities | New; nothing can be followed today |
 | Sync times | When each item was added or removed |
 
@@ -160,7 +160,7 @@ and no picks in logs. The existing share link stays as it is, without an account
    through `upgradePick`. Running it twice changes nothing.
 3. Followed items merge the same way. For filters, a link's filters win, then
    the account's, then the browser's.
-4. Keep removals as dated markers until the activity date passes. Otherwise a
+4. Keep removals as dated markers until the activity's last day passes. Otherwise a
    second device brings removed picks back.
 5. Signing out asks: keep the picks on this device, or remove them.
 6. If a different account signs in on the same browser, ask again. Never move
@@ -195,6 +195,9 @@ What the build needs:
 
 For review by a person, ideally a privacy professional. Brackets are undecided.
 It must be translated like all other page text.
+Before using it, confirm where Supabase keeps backups and logs (see "Not
+checked"): "stored in Canada" is so far confirmed only for the primary project
+data.
 
 **On the sign-in screen:**
 
