@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { getEventsForDate } from './calendar.mjs';
-import { isExercise, isSeniorAges, parseCapilanoSeniorAge, parseIcs, parseNvrcDropIns, parseNvrcProgram, reconcileSeniors, seniorKind, toSeniorEvent } from './seniors.mjs';
+import { isExercise, isSeniorAges, parseCapilanoSeniorAge, parseIcs, parseNvrcDropIns, parseNvrcProgram, reconcileDated, seniorKind, toSeniorEvent } from './seniors.mjs';
 import { joinInfo } from './join.mjs';
 import { ruleApplies } from './rules.mjs';
 
@@ -60,13 +60,13 @@ test('reconciling drops past and delisted sessions and keeps the rest', () => {
   const before = [other, session('Past', '2026-12-28'), session('Gone', '2027-01-04'), session('Last day', '2027-01-08'), session('Later', '2027-02-01')];
   const found = [session('Kept', '2027-01-05'), session('New', '2027-01-08')];
   const titles = (r) => r.events.map((e) => e.title);
-  const full = reconcileSeniors(before, found, { sourceId: 'x', today: '2026-12-29' });
+  const full = reconcileDated(before, found, { sourceId: 'x', today: '2026-12-29' });
   assert.deepEqual(titles(full), ['Other', 'Later — H', 'Kept — H', 'New — H']);
   assert.equal(full.through, '2027-01-08');
   // A capped feed may have cut its last day short.
-  const capped = reconcileSeniors(before, found, { sourceId: 'x', today: '2026-12-29', partialLastDay: true });
+  const capped = reconcileDated(before, found, { sourceId: 'x', today: '2026-12-29', partialLastDay: true });
   assert.ok(titles(capped).includes('Last day — H'));
-  assert.deepEqual(reconcileSeniors(full.events, found, { sourceId: 'x', today: '2026-12-29' }).events, full.events);
+  assert.deepEqual(reconcileDated(full.events, found, { sourceId: 'x', today: '2026-12-29' }).events, full.events);
 });
 
 test('holiday listings are flagged', () => {
