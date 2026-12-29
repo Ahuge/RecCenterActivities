@@ -11,8 +11,9 @@ export const USER_AGENT = `${AGENT_TOKEN}/1.0 (+https://github.com/Ahuge/RecCent
 
 const MAX_PER_HOST = 4;
 const MAX_REDIRECTS = 10;
-// A host asking us to wait longer than this gets no more requests this run.
-const MAX_RETRY_AFTER_MS = 60_000;
+// A host asking us to wait longer than this, by Crawl-delay or Retry-After,
+// gets no more requests this run: we neither hang on it nor ignore it.
+const MAX_WAIT_MS = 60_000;
 
 // An error that another attempt would only repeat.
 const final = (message) => Object.assign(new Error(message), { final: true });
@@ -41,7 +42,7 @@ export function createFetcher({ fetch: request = globalThis.fetch, sleep: wait =
   const reported = new Set();
 
   function hostState(name) {
-    if (!hosts.has(name)) hosts.set(name, { active: 0, queue: [], delayMs: 0, lastEnd: -Infinity, notBefore: 0 });
+    if (!hosts.has(name)) hosts.set(name, { active: 0, queue: [], delayMs: 0, lastEnd: -Infinity, notBefore: 0, refused: null });
     return hosts.get(name);
   }
 
@@ -53,9 +54,8 @@ export function createFetcher({ fetch: request = globalThis.fetch, sleep: wait =
     host.active++;
     try {
       for (;;) {
-        const asked = host.notBefore - now();
-        if (asked > MAX_RETRY_AFTER_MS) throw final(`not fetched: ${url.host} sent Retry-After ${Math.ceil(asked / 1000)}s`);
-        const ms = Math.max(asked, host.lastEnd + host.delayMs - now());
+        if (host.refused) throw final(`not fetched: ${url.host} ${host.refused}`);
+        const ms = Math.max(host.notBefore - now(), host.lastEnd + host.delayMs - now());
         if (ms <= 0) break;
         await wait(ms);
       }
@@ -66,7 +66,9 @@ export function createFetcher({ fetch: request = globalThis.fetch, sleep: wait =
           headers: { 'user-agent': USER_AGENT, accept: 'text/html,application/pdf,*/*' },
         });
         if (res.status === 429 || res.status === 503) {
-          host.notBefore = Math.max(host.notBefore, now() + retryAfterMs(res.headers.get('retry-after'), now()));
+          const asked = retryAfterMs(res.headers.get('retry-after'), now());
+          if (asked > MAX_WAIT_MS) host.refused = `sent Retry-After ${Math.ceil(asked / 1000)}s`;
+          host.notBefore = Math.max(host.notBefore, now() + asked);
         }
         return { res, buffer: Buffer.from(await res.arrayBuffer()) };
       } finally {
@@ -112,8 +114,14 @@ export function createFetcher({ fetch: request = globalThis.fetch, sleep: wait =
     try {
       const { buffer } = await withRetries(`${origin}/robots.txt`, 20000, 2, false);
       const robots = parseRobots(buffer.toString('utf8'), AGENT_TOKEN);
-      hostState(host).delayMs = robots.crawlDelay * 1000;
-      if (robots.crawlDelay) log(`robots.txt: ${host} asks for Crawl-delay ${robots.crawlDelay}s; spacing requests`);
+      const state = hostState(host);
+      if (robots.crawlDelay * 1000 > MAX_WAIT_MS) {
+        state.refused = `asks for Crawl-delay ${robots.crawlDelay}s`;
+        log(`robots.txt: ${host} ${state.refused}, too long to wait; not fetching it`);
+      } else if (robots.crawlDelay) {
+        state.delayMs = robots.crawlDelay * 1000;
+        log(`robots.txt: ${host} asks for Crawl-delay ${robots.crawlDelay}s; spacing requests`);
+      }
       return robots;
     } catch (err) {
       // 404 means the host has no rules.

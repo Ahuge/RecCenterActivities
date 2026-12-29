@@ -109,6 +109,23 @@ test('a Retry-After too long to wait ends requests to that host only', async () 
   assert.ok(clock.sleeps.every((ms) => ms <= 2000));
 });
 
+test('a long Retry-After still refuses the host once less than 60s of it is left', async () => {
+  const { fetchText, web, clock } = fetcherFor({ 'https://a.test/x': [[429, '', { 'retry-after': '90' }]] });
+  await assert.rejects(() => fetchText('https://a.test/x'), /Retry-After/);
+  await clock.sleep(45_000);
+  await assert.rejects(() => fetchText('https://a.test/y'), /Retry-After 90s/);
+  assert.ok(!web.urls().includes('https://a.test/y'));
+});
+
+for (const delay of ['3600', 'Infinity']) {
+  test(`Crawl-delay ${delay} is neither waited out nor ignored`, async () => {
+    const { fetchText, web, clock } = fetcherFor({ 'https://a.test/robots.txt': [[200, `User-agent: *\nCrawl-delay: ${delay}`]] });
+    await assert.rejects(() => fetchText('https://a.test/x'), /not fetched: a\.test asks for Crawl-delay/);
+    assert.deepEqual(web.urls(), ['https://a.test/robots.txt']);
+    assert.deepEqual(clock.sleeps, []);
+  });
+}
+
 test('server errors are retried with 1s/2s backoff; 403 is final', async () => {
   const { fetchText, web, clock } = fetcherFor({
     'https://a.test/x': [[500], [502], [200, 'ok']],

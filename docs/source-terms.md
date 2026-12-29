@@ -27,8 +27,9 @@ whether to ask any source for permission.
 - Logs a `Disallow` that covers a fetched page once per host per run, as a
   known, accepted restriction, and fetches the page.
 - On HTTP 429 or 503 waits for `Retry-After` before retrying (at most two
-  retries). If asked to wait more than 60 seconds, it sends that host nothing
-  more in that run.
+  retries).
+- If a `Retry-After` or `Crawl-delay` asks for more than 60 seconds, sends that
+  host nothing more in that run; its sources are recorded as errors.
 - Sends `ParentParticipationGymTimes/1.0
   (+https://github.com/Ahuge/RecCenterActivities)` as its User-Agent.
 

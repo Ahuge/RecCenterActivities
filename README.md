@@ -28,9 +28,9 @@ morning at 8:00am Pacific and:
    - is polite about *how* it fetches: each host's `robots.txt` is read once
      per run and its `Crawl-delay` honoured (Parkgate asks for 10 s), with at
      most 4 requests in flight per host and other hosts in parallel. A
-     `Retry-After` on 429/503 is waited out (over 60 s, that host gets no more
-     requests this run), and the User-Agent links to this repo. `Disallow` is
-     logged, not obeyed: see [`docs/source-terms.md`](docs/source-terms.md).
+     `Retry-After` on 429/503 is waited out, and the User-Agent links to this repo. `Disallow` is
+     logged, not obeyed. A host asking for a wait over 60 s (either way) gets
+     no more requests that run: see [`docs/source-terms.md`](docs/source-terms.md).
    - parses Thrive, Capilano, NSNH and NVCL structurally: dated events are
      merged into `data/events.json`, and dates a standing weekly rule would
      show but the live calendar does not list become rule exceptions in
