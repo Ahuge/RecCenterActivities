@@ -112,6 +112,8 @@
   "footer.goodToKnow": "<strong>Good to know:</strong> Gym playtime is $2 drop-in, parent participation — you stay and play. StrongStart, Thrive, Parkgate family programs and library baby times are free. Use the filters at the top to narrow by age, and to show only one source at a time. After Jan 5 the page keeps working as your standing week — gym playtime, swims, StrongStart, Thrive and the library baby sessions all continue; the Dec 18 – Jan 5 list is just the holiday layer on top.",
   "report.link": "Report a mistake",
   "footer.report": "opens a public report on GitHub (free account needed). Please leave out personal details.",
+  "suggest.link": "Suggest an activity or source",
+  "footer.suggest": "opens a short public form in English on GitHub (free account needed). Please leave out personal details.",
   "widget.label": "__WIDGET_NAME__ • Up Next",
   "widget.foot": "$2 • Ages 0–5 • NVRC • Unofficial site",
   "lang.label": "Language",
