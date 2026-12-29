@@ -46,6 +46,12 @@ It does not act on terms of use or on `Content-Signal`.
 | parkgatesociety.ca | `Crawl-delay: 10`, which the scraper honours | Three pages fetched daily, 10 seconds apart |
 | silverharbourcentre.com | `Crawl-delay: 10`, which the scraper honours | One page fetched daily |
 
+The daily run also reads price and booking details (`data/join.json`) from
+pages on nvrc.ca, sd44.ca, familyservices.bc.ca, parkgatesociety.ca,
+nsnh.bc.ca, capservices.ca, nvcl.ca and nvdpl.ca. Pages it already fetched for
+times are reused; the others are extra requests, spaced by each host's
+`Crawl-delay` like the rest.
+
 ## Per source
 
 ### nvrc.ca
@@ -232,6 +238,17 @@ a web search, which does not show that none exists.
   [privacy policy](https://monova.ca/privacy-policy/).
 - robots.txt: disallows WordPress system, search and feed paths. The visit page
   is allowed.
+
+## Addresses, coordinates and directions
+
+Venue addresses in `data/venues.json` were read by hand on December 29, 2026
+from the page each entry names; the scraper does not fetch them. Coordinates
+came from one-off requests to the
+[BC Address Geocoder](https://www2.gov.bc.ca/gov/content/data/geographic-data-services/location-services/geocoder)
+(geocoder.api.gov.bc.ca), whose responses name the Open Government Licence –
+British Columbia; the page carries its attribution. Map and transit links open
+Google Maps with the venue's address only; the page requests nothing from
+Google Maps itself.
 
 ## Adding or re-checking a source
 

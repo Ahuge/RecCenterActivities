@@ -41,6 +41,10 @@ inject('/*__STANDING_RULES__*/[]', safeJsonForScript(standingRules.rules));
 // The shared rule evaluator is dependency-free; strip its export and inline it.
 const rulesEvalSrc = readFileSync(join(root, 'scripts', 'rules.mjs'), 'utf8').replace(/^export /gm, '');
 inject('/*__RULES_EVAL__*/', rulesEvalSrc);
+const joinData = readJsonOrDefault(join(root, 'data', 'join.json'), null);
+if (!joinData) throw new Error('data/join.json is missing');
+inject('/*__JOIN__*/{ offers: {}, match: [], assistance: {} }', safeJsonForScript(joinData));
+inject('/*__JOIN_EVAL__*/', readFileSync(join(root, 'scripts', 'join.mjs'), 'utf8').replace(/^export /gm, ''));
 // The shared calendar logic (sessionEndOn, getEventsForDate, layoutTimeline)
 // is dependency-free too; same treatment. It takes its data as a ctx the
 // page assembles in PAGE_EVENTS_CTX, so the tests can feed it fixtures.
@@ -66,7 +70,9 @@ inject('/*__NOTICES__*/[]', safeJsonForScript(notices.notices));
 const venues = readJsonOrDefault(join(root, 'data', 'venues.json'), null);
 if (!venues) throw new Error('data/venues.json is missing');
 inject('/*__VENUES__*/{ checked: "", sources: {}, general: { support: [], programs: [] }, venues: [] }', safeJsonForScript(venues));
-const venuesSrc = readFileSync(join(root, 'scripts', 'venues.mjs'), 'utf8').replace(/^export /gm, '');
+const venuesSrc = ['nearby.mjs', 'venues.mjs']
+  .map((f) => readFileSync(join(root, 'scripts', f), 'utf8').replace(/^import .*\n/gm, '').replace(/^export /gm, ''))
+  .join('\n');
 inject('/*__VENUES_LIB__*/', venuesSrc);
 // Age filtering and saved-pick loading, shared with the tests the same way.
 for (const [token, file] of [['/*__AGES__*/', 'ages.mjs'], ['/*__PICKS__*/', 'picks.mjs']]) {

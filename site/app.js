@@ -61,6 +61,9 @@ function safeUrl(u){
 
 /*__AGES__*/
 /*__PICKS__*/
+// "Near me" state (see NEAR ME below); declared here for the first render.
+let here = null;
+let nearMeState = 'off'; // off | asking | on | failed
 let activeAge = "any"; // a key of AGE_GROUPS
 let withAdultOnly = false;
 function ageFilterMatch(item){ return ageMatches(item, activeAge, withAdultOnly); }
@@ -180,6 +183,7 @@ function renderUpNext(){
     const nf = freshness({sourceId:`nvrc-${next.centre}-${next.day}-${next.start}`, auto:true, dateStr:dateStrOf(next.date)}, SOURCE_STATUS, dateStrOf(now));
     document.getElementById("nextFresh").textContent = `${nf.warn?'⚠ ':''}${nf.text}`;
     document.getElementById("nextWhen").textContent = next.isToday ? (next.startDt<=now ? "● NOW" : "TODAY") : next.isTomorrow ? "TOMORROW" : DAY_SHORT[next.date.getDay()].toUpperCase();
+    document.getElementById("nextJoin").innerHTML = joinHTML({title:`${next.centre} — ${next.label}`, dateStr:dateStrOf(next.date), start:next.start});
     // widget
     document.getElementById("wCentre").textContent = next.centre;
     document.getElementById("wTime").textContent = `${DAY_SHORT[next.date.getDay()]} ${fmtRange(next)}`;
@@ -233,6 +237,30 @@ function registerEvent(ev){
   return full;
 }
 /*__RULES_EVAL__*/
+/* How to join: price, drop-in or registration, booking (data/join.json). */
+const JOIN = /*__JOIN__*/{ offers: {}, match: [], assistance: {} };
+/*__JOIN_EVAL__*/
+function extLink(url, label){
+  const safe=safeUrl(url);
+  return safe?`<a href="${escapeHtml(safe)}" target="_blank" rel="noopener">${escapeHtml(label)}</a>`:"";
+}
+function joinHTML(activity){
+  const info=joinInfo(activity, JOIN);
+  return info.map(i=>{
+    const help=JOIN.assistance[i.assistance];
+    return `<div class="join">${info.length>1?`<b>${escapeHtml(i.name)}</b>`:""}
+      <div>Price: ${escapeHtml(i.price)}</div>
+      <div>How to join: ${escapeHtml(i.type)}${i.note?`. ${escapeHtml(i.note)}`:""}</div>
+      <div>Booking link: ${i.booking?extLink(i.booking.url, i.booking.label):escapeHtml(i.bookingMissing)}</div>
+      ${i.provenance?`<div>${escapeHtml(i.provenance)}</div>`:""}
+      <div class="join-links">${[extLink(i.source,"Source"), extLink(i.also,"Second source"), help?extLink(help.url,"Help with fees"):""].filter(Boolean).join(" · ")}</div></div>`;
+  }).join("");
+}
+function renderFeeHelp(){
+  const el=document.getElementById("feeHelp"); if(!el) return;
+  el.innerHTML=Object.values(JOIN.assistance).map(a=>`<p>${extLink(a.url,a.name)} — ${escapeHtml(a.about)}</p>`).join("")+
+    `<p class="src">This is the only fee assistance program we found among the providers listed here. A daily check reads prices and booking details where it can; each activity says what was not read automatically. Confirm with the provider before you go.</p>`;
+}
 /* Picks — saved in this browser only (localStorage, this device) */
 const PICKS_KEY="ppgt-picks-v1";
 let picks=[];
@@ -261,7 +289,7 @@ function keepFocus(update){
   const a=document.activeElement;
   const box=a?.closest("#calRows,#dayDetail,#planList,#holidayList,#signupGrid");
   if(!box){ update(); return; }
-  const attr=["data-cal-date","data-pick-id","data-remove-id","id"].find(n=>a.getAttribute(n));
+  const attr=["data-cal-date","data-pick-id","data-remove-id","id","aria-label","href"].find(n=>a.getAttribute(n));
   const selector=attr ? `[${attr}="${CSS.escape(a.getAttribute(attr))}"]` : "a[href],button";
   const index=[...box.querySelectorAll(selector)].indexOf(a);
   const removeIndex=[...box.querySelectorAll("[data-remove-id]")].indexOf(a);
@@ -379,6 +407,12 @@ function venueLinkHTML(e){
   const v=venueFor(e, VENUES.venues);
   return v ? `<a class="venue-link" href="#venue-${escapeHtml(v.id)}">Accessibility: ${escapeHtml(v.name)}</a>` : '<span class="venue-link">Accessibility: unknown</span>';
 }
+function goLinksHTML(e){
+  const v=venueFor(e, VENUES.venues);
+  const far=distanceLabel(v?.location, here);
+  const links=v?.location ? directionsHtml(v.location, v.name, escapeHtml) : "";
+  return far || links ? `<span class="venue-go">${escapeHtml(far)}${far && links ? " · " : ""}${links}</span>` : "";
+}
 function renderDayDetail(){
   const el=document.getElementById("dayDetail"); if(!el) return;
   const d=parseDateStr(selectedDateStr);
@@ -459,10 +493,11 @@ function renderDayDetail(){
     ? `Hour by hour, then the same day as a list. A block's height is how long it runs, and things that overlap sit side by side. Tap a <strong>title</strong> to open the page about that activity, and tap <strong>+ Pick</strong> to add it to Your plan.`
     : `At this text size the day is shown as a list. Tap a <strong>title</strong> to open the page about that activity, and tap <strong>+ Pick</strong> to add it to Your plan.`;
 
-  // Same items again as a plain chronological list under the timeline
-  const listRows=evs.map(e=>{
+  // Same items again as a plain list under the timeline: by time, or nearest
+  // venue first (then by time) once the visitor has shared their location.
+  const listRows=sortByDistance(evs, here, e=>venueFor(e, VENUES.venues)?.location).map(e=>{
     const safe = safeUrl(e.url);
-    return `<li class="ev-item ${e.state?'ev-off':''} ${isPicked(e.id)?'picked':''}"><div class="up-info"><strong>${safe?`<a href="${escapeHtml(safe)}" target="_blank" rel="noopener">${escapeHtml(e.title)}</a>`:escapeHtml(e.title)} ${ageTagHTML(e)} ${adaptiveTagHTML(e.title)} ${stateHTML(e)}</strong><span>${escapeHtml(e.kind)}${e.source&&SOURCE_LABELS[e.source]?` • ${SOURCE_LABELS[e.source]}`:""} • ${escapeHtml(e.timeLabel||fmtRange(e))} • ${escapeHtml(e.venue)}</span>${freshnessHTML(e)}${venueLinkHTML(e)}${reportHTML(e)}</div>${e.state&&!isPicked(e.id)?'':pickButton(e,'✓ Picked')}</li>`;
+    return `<li class="ev-item ${e.state?'ev-off':''} ${isPicked(e.id)?'picked':''}"><div class="up-info"><strong>${safe?`<a href="${escapeHtml(safe)}" target="_blank" rel="noopener">${escapeHtml(e.title)}</a>`:escapeHtml(e.title)} ${ageTagHTML(e)} ${adaptiveTagHTML(e.title)} ${stateHTML(e)}</strong><span>${escapeHtml(e.kind)}${e.source&&SOURCE_LABELS[e.source]?` • ${SOURCE_LABELS[e.source]}`:""} • ${escapeHtml(e.timeLabel||fmtRange(e))} • ${escapeHtml(e.venue)}</span>${freshnessHTML(e)}${goLinksHTML(e)}${venueLinkHTML(e)}${joinHTML(e)}${reportHTML(e)}</div>${e.state&&!isPicked(e.id)?'':pickButton(e,'✓ Picked')}</li>`;
   }).join("");
 
   // Picking re-renders the day; keep a wide timeline scrolled where it was.
@@ -471,7 +506,8 @@ function renderDayDetail(){
   el.innerHTML=`<div class="day-detail-head"><div class="day-title"><h3>${label}</h3>${copyBtn}</div><span class="badge">${onCount} thing${onCount===1?"":"s"} on</span></div>${noticeRows}
     <p class="day-detail-note">${note}</p>
     ${timeline}
-    <h4 class="tl-section-title" id="dayList" tabindex="-1">${label}, as a list</h4>
+    <h4 class="tl-section-title" id="dayList" tabindex="-1">${label}, as a list${here?", nearest first":""}</h4>
+    ${nearMeHTML()}
     <ul class="ev-list">${listRows}</ul>`;
   fitTimeline();
   // There is no timeline to restore if the text size just went to 150% or more.
@@ -510,7 +546,7 @@ function renderPlan(){
     // picks are left alone: the daily run prunes past dated sessions.
     const live=Object.fromEntries(getEventsForDate(d, PAGE_EVENTS_CTX).map(e=>[e.id,e]));
     return `<div class="plan-group"><h3>${DAY_NAMES[d.getDay()]} · ${MONTHS_FULL[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}</h3>`+
-      groups[ds].map(p=>{ const safe=safeUrl(p.url); return `<div class="plan-item"><div class="up-info"><strong>${safe?`<a href="${escapeHtml(safe)}" target="_blank" rel="noopener">${escapeHtml(p.title)}</a>`:escapeHtml(p.title)} ${ageTagHTML(p)} ${live[p.id]?stateHTML(live[p.id]):(p.dateStr>=today?'<span class="state-tag">No longer listed</span>':'')}</strong><span>${p.kind?`${escapeHtml(p.kind)} • `:""}${escapeHtml(p.timeLabel||"")} • ${escapeHtml(p.venue)}</span>${live[p.id]?freshnessHTML(live[p.id]):''}</div><button type="button" class="remove-btn" data-remove-id="${escapeHtml(p.id)}" aria-label="Remove ${escapeHtml(p.title)}, ${escapeHtml(p.timeLabel||"")}">✕</button></div>`; }).join("")+`</div>`;
+      groups[ds].map(p=>{ const safe=safeUrl(p.url); return `<div class="plan-item"><div class="up-info"><strong>${safe?`<a href="${escapeHtml(safe)}" target="_blank" rel="noopener">${escapeHtml(p.title)}</a>`:escapeHtml(p.title)} ${ageTagHTML(p)} ${live[p.id]?stateHTML(live[p.id]):(p.dateStr>=today?'<span class="state-tag">No longer listed</span>':'')}</strong><span>${p.kind?`${escapeHtml(p.kind)} • `:""}${escapeHtml(p.timeLabel||"")} • ${escapeHtml(p.venue)}</span>${live[p.id]?freshnessHTML(live[p.id]):''}${joinHTML(p)}</div><button type="button" class="remove-btn" data-remove-id="${escapeHtml(p.id)}" aria-label="Remove ${escapeHtml(p.title)}, ${escapeHtml(p.timeLabel||"")}">✕</button></div>`; }).join("")+`</div>`;
   }).join("");
 }
 /* Calendar nav + plan actions + delegated pick/remove clicks (wired once) */
@@ -526,7 +562,7 @@ function renderPlan(){
     if(!picks.length){ showPlanStatus("Nothing picked yet, so there is nothing to download."); return; }
     const lines=["Our plan — Parent Participation & family activities",""];
     let last="";
-    picks.forEach(p=>{ const d=parseDateStr(p.dateStr); const h=`${DAY_NAMES[d.getDay()]}, ${MONTHS_FULL[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`; if(h!==last){ lines.push(h); last=h; } lines.push(`  • ${p.timeLabel||""} — ${p.title}`); lines.push(`    ${p.venue}`); if(p.url) lines.push(`    ${p.url}`); });
+    picks.forEach(p=>{ const d=parseDateStr(p.dateStr); const h=`${DAY_NAMES[d.getDay()]}, ${MONTHS_FULL[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`; if(h!==last){ lines.push(h); last=h; } lines.push(`  • ${p.timeLabel||""} — ${p.title}`); lines.push(`    ${p.venue}`); if(p.url) lines.push(`    ${p.url}`); for(const t of joinText(joinInfo(p, JOIN))) lines.push(`    ${t}`); });
     const blob=new Blob([lines.join("\n")],{type:"text/plain"});
     const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="our-plan.txt"; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(()=>URL.revokeObjectURL(a.href),2000);
@@ -656,6 +692,7 @@ function render(){
   renderSourceStatus();
   renderHolidays();
   renderSignups();
+  renderFeeHelp();
   if (planStatusPending) { showPlanStatus(planStatusPending); planStatusPending = null; }
 }
 
@@ -678,7 +715,7 @@ function renderHolidays(){
     const box = h.dateBox || `<span>${DAY_NAMES[d.getDay()].slice(0, 3)}</span><b>${d.getDate()}</b><span>${MONTHS[d.getMonth()]}</span>`;
     const tag = h.tag ? `<span class="tag ${escapeHtml(h.tagClass || 'tag-free')}">${escapeHtml(h.tag)}</span>` : '';
     const ages = h.always ? '' : ageTagHTML(h);
-    return `<article class="hol-item ${h.always ? 'closed' : ''}"><div class="date-box">${box}</div><div class="up-info"><strong>${escapeHtml(h.title)} ${tag}${ages}</strong><span>${h.blurb}</span></div></article>`;
+    return `<article class="hol-item ${h.always ? 'closed' : ''}"><div class="date-box">${box}</div><div class="up-info"><strong>${escapeHtml(h.title)} ${tag}${ages}</strong><span>${h.blurb}</span>${h.always?'':joinHTML({title:h.title, dateStr:h.date})}</div></article>`;
   }).join('');
 }
 
@@ -699,23 +736,81 @@ function renderSignups(){
     ageFilterMatch(s) && sourceMatch(s.source));
   grid.innerHTML = items.map((s) => {
     const label = s.sourceLabel || s.source.map((x) => SOURCE_LABELS[x]).filter(Boolean).join(' · ');
-    return `<div class="prog"><h3>${escapeHtml(s.title)} ${ageTagHTML(s)}${label ? `<span class="source-tag">${escapeHtml(label)}</span>` : ''}</h3><div class="when">${escapeHtml(s.when)}</div><p>${s.body}</p></div>`;
+    return `<div class="prog"><h3>${escapeHtml(s.title)} ${ageTagHTML(s)}${label ? `<span class="source-tag">${escapeHtml(label)}</span>` : ''}</h3><div class="when">${escapeHtml(s.when)}</div><p>${s.body}</p>${joinHTML({title:s.title, dateStr:today})}</div>`;
   }).join('');
   section.classList.toggle('hidden', !items.length && !noticeLive);
 }
 
-/* The venue cards do not depend on the filters, so they render once and keep
-   whatever the visitor has opened. A link to #venue-<id> opens that card. */
+/* ===== NEAR ME =====
+   The position is asked for only when the visitor presses the button, and is
+   kept in `here` alone: never saved, put in a URL or sent anywhere. */
+let nearMeRequest = 0;
+const NEAR_ME_TEXT = {
+  off: 'Your browser will ask first. Your location stays on this device: this page does not save or send it.',
+  asking: 'Waiting for your location… If your browser is asking, choose whether to allow it.',
+  on: 'Nearest first, by straight-line distance (not travel time). Your location stays on this device.',
+  failed: 'We could not get your location, so the usual order is shown. The map and transit links still work.',
+};
+function nearMeHTML(){
+  const label = here ? 'Use the usual order' : '📍 Sort by distance';
+  return `<div class="near-me"><button type="button" class="chip" data-near-me >${label}</button><span>${NEAR_ME_TEXT[nearMeState]}</span></div>`;
+}
+function updateNearMe(state, position){
+  nearMeState = state;
+  here = position;
+  // Re-rendering replaces the button, so put focus back on its successor.
+  // The answer can arrive after the visitor has moved on, so keep any other
+  // focus in the day or the venue cards too.
+  const id = document.activeElement?.closest('[data-near-me]')?.closest('#venues, #dayDetail')?.id;
+  keepFocus(renderDayDetail);
+  renderVenueList();
+  if (id) document.querySelector(`#${id} [data-near-me]`)?.focus({ preventScroll: true });
+  if (state !== 'asking') announce(state === 'off' ? 'Showing the usual order.' : NEAR_ME_TEXT[state]);
+}
+function toggleNearMe(){
+  const request = ++nearMeRequest;
+  if (here) { updateNearMe('off', null); return; }
+  if (!navigator.geolocation) { updateNearMe('failed', null); return; }
+  updateNearMe('asking', null);
+  navigator.geolocation.getCurrentPosition(
+    (p) => { if (request === nearMeRequest) updateNearMe('on', { lat: p.coords.latitude, lon: p.coords.longitude }); },
+    () => { if (request === nearMeRequest) updateNearMe('failed', null); },
+    { timeout: 15000, maximumAge: 300000 },
+  );
+}
+document.addEventListener('click', (ev) => {
+  const button = ev.target.closest('[data-near-me]');
+  if (!button) return;
+  button.focus({ preventScroll: true }); // Safari does not focus a clicked button
+  toggleNearMe();
+});
+/* ===== END NEAR ME ===== */
+
+/* The venue cards do not depend on the filters, so render() leaves them alone
+   and they keep whatever the visitor has opened. A link to #venue-<id> opens
+   that card. */
 function openLinkedVenue(){
   const card = location.hash.startsWith('#venue-') && document.getElementById(location.hash.slice(1));
   if (!card) return;
   card.open = true;
   card.scrollIntoView({ block: 'start' });
 }
-function renderVenues(){
+function renderVenueList(){
   const list = document.getElementById('venueList');
   if (!list) return;
-  list.innerHTML = venuesHtml(VENUES, escapeHtml);
+  const open = [...list.querySelectorAll('details[open]')].map((d) => d.id);
+  // Cards move when sorted, so note the focused one by id.
+  const focused = list.contains(document.activeElement) ? document.activeElement : null;
+  const card = focused?.closest('.venue');
+  const index = card ? [...card.querySelectorAll('summary,a[href]')].indexOf(focused) : -1;
+  list.innerHTML = venuesHtml(VENUES, escapeHtml, here);
+  for (const id of open) document.getElementById(id).open = true;
+  if (card) document.getElementById(card.id).querySelectorAll('summary,a[href]')[index]?.focus({ preventScroll: true });
+  document.getElementById('venuesNearMe').innerHTML = nearMeHTML();
+}
+function renderVenues(){
+  if (!document.getElementById('venueList')) return;
+  renderVenueList();
   document.getElementById('venuesChecked').textContent = VENUES.checked;
   window.addEventListener('hashchange', openLinkedVenue);
   // A second tap on the same link does not change the hash.

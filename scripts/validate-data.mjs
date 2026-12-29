@@ -4,6 +4,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { joinOfferIds } from './join.mjs';
 import { VENUE_FIELDS, venueFor } from './venues.mjs';
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -15,6 +16,19 @@ function isRealDate(s) {
   const [y, m, d] = s.split('-').map(Number);
   const dt = new Date(y, m - 1, d);
   return dt.getFullYear() === y && dt.getMonth() === m - 1 && dt.getDate() === d;
+}
+
+// A venue's address and coordinates, or null with a note saying why not. The
+// bounds catch swapped or mistyped coordinates (North Shore only).
+function checkLocation(where, venue, sources, err) {
+  const at = venue.location;
+  if (at === null) {
+    if (!venue.locationNote) err(where, 'a null location needs a locationNote');
+    return;
+  }
+  if (!at?.address) err(where, 'location needs an address (or null with a locationNote)');
+  if (!(at?.lat > 49.2 && at.lat < 49.5 && at.lon > -123.4 && at.lon < -122.8)) err(where, 'location lat/lon is not on the North Shore');
+  if (!sources?.[at?.source]) err(where, `unknown location source ${JSON.stringify(at?.source)}`);
 }
 
 // Venue accessibility (data/venues.json): every published item needs a source
@@ -43,6 +57,7 @@ function checkVenues(root, events, rules, err, warn) {
     if (!v.id || !v.name || !Array.isArray(v.match) || !v.match.length) err(where, 'missing id/name/match');
     if (ids.has(v.id)) err(where, `duplicate id ${v.id}`);
     ids.add(v.id);
+    checkLocation(where, v, data.sources, err);
     for (const { key } of VENUE_FIELDS) checkItems(`${where} ${key}`, v[key]);
   }
   if (hasBadShape(data)) return;
@@ -226,6 +241,35 @@ export function validateData(root) {
   }
   for (const e of events.specialEvents ?? []) {
     if (!e.url && !events.specialUrls?.[e.title]) warn(`data/events.json specialEvents (${e.title} ${e.date})`, 'no entry in specialUrls; event renders without a source link');
+  }
+
+  // A title join.json does not cover renders as "not checked". A warning,
+  // not an error: the daily scrape must not stop on a new event title.
+  let joinData = null;
+  try { joinData = JSON.parse(readFileSync(join(root, 'data', 'join.json'), 'utf8')); }
+  catch (e) { err('data/join.json', `unreadable: ${e.message}`); }
+  if (joinData) {
+    const fields = ['price', 'type', 'booking'];
+    for (const [id, o] of Object.entries(joinData.offers ?? {})) {
+      const where = `data/join.json offers.${id}`;
+      for (const f of fields) if (!(f in o)) err(where, `missing ${f}`);
+      for (const f of [...(o.manual ?? []), ...(o.unchecked ?? [])]) if (!fields.includes(f)) err(where, `unknown field ${f}`);
+      if (o.booking && !/^https:\/\//.test(o.booking.url)) err(where, 'booking url must be https');
+      if (o.checked && !isRealDate(o.checked)) err(where, `bad checked date ${o.checked}`);
+    }
+    if (!isRealDate(joinData.checked)) err('data/join.json', `bad checked date ${joinData.checked}`);
+    for (const [key, p] of Object.entries(joinData.classPages ?? {})) {
+      if (!isRealDate(p.through)) err(`data/join.json classPages ${key}`, `bad through date ${p.through}`);
+    }
+    const titles = new Set([
+      ...(events.sessions ?? []).map((s) => `${s.centre} — ${s.label}`),
+      ...(events.swimSessions ?? []).map((s) => `${s.centre} Pool — ${s.label}`),
+      ...[...(events.specialEvents ?? []), ...rules, ...(highlights?.signups ?? [])].map((e) => e.title),
+      ...(highlights?.holidays ?? []).filter((h) => !h.always).map((h) => h.title),
+    ]);
+    for (const title of titles) {
+      if (!joinOfferIds(title, joinData).length) warn('data/join.json', `no offer for "${title}"; page says price and booking are not checked`);
+    }
   }
 
   // Every data/*.json file must be 2-space pretty-printed (keeps diffs readable).

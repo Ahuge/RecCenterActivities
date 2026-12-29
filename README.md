@@ -38,6 +38,8 @@ morning at 8:00am Pacific and:
      (First catch, Dec 7, 2026: the Thrive calendar has no Learning
      Together at Maplewood on Thu Dec 10 or Thu Dec 17, and no Baby Basics
      on Dec 17, even though the standing rules said otherwise.)
+   - refreshes price, drop-in or registration and booking links in
+     `data/join.json` (see "How to join" below).
    - fetches every other source page, hashes its visible text, and records
      changes in the run log. It never invents event dates from a page it
      cannot parse.
@@ -109,6 +111,10 @@ says "Age not listed"). Take ages from the source; never guess them.
   before age ranges. Both are inlined into the page like `rules.mjs`.
 - `scripts/rules.mjs` — the standing-rule evaluator, shared by the scraper
   and inlined into the page by the build.
+- `scripts/join.mjs` — turns an activity into its price, drop-in or
+  registration and booking link, shared by the page and the tests.
+- `scripts/join-parsers.mjs`, `scripts/join-refresh.mjs` — the daily refresh of
+  `data/join.json`.
 - `scripts/validate-data.mjs` — data integrity checks; also run by the build.
 - `scripts/freshness.mjs` — verified / stale / blocked states, closure and
   cancellation matching, and the "Report a mistake" link (a prefilled public
@@ -121,11 +127,41 @@ says "Age not listed"). Take ages from the source; never guess them.
   programs per venue, quoted from the source with a link. Edited by hand; an
   empty list renders as "Unknown", never as absent. When a re-check changes
   it, update `checked`. The scraper only watches the NVRC and City Library
-  accessibility pages for changes.
+  accessibility pages for changes. Each venue also has a `location`
+  (`address`, `lat`, `lon`, `source`), or `null` with a `locationNote` when it
+  has no single published address. Take the address from the venue's source and
+  the coordinates from the
+  [BC Address Geocoder](https://www2.gov.bc.ca/gov/content/data/geographic-data-services/location-services/geocoder);
+  never guess either. The scraper does not watch addresses.
+- `scripts/nearby.mjs` — map and transit links and the optional sort by
+  distance, inlined like `venues.mjs`. The visitor's position is asked for only
+  on a button press, held in memory, and never saved, sent or put in a URL.
 - `scripts/venues.mjs` — matches events to venues and renders the venue
   cards, shared by the tests and inlined into the page by the build.
 - `data/highlights.json` — the seasonal holiday list and sign-up cards,
   with `expiresAfter` dates so stale items hide themselves.
+
+## How to join (price, registration, booking)
+
+`data/join.json` holds what each provider publishes: `offers` (price, type,
+booking link, source page) and `match` (which offer an activity title gets;
+first match wins). `npm run validate` warns about titles with no offer. Fee
+assistance programs are under `assistance` (hand-entered).
+
+The daily scrape refreshes it. `scripts/join-parsers.mjs` has one parser per
+offer id, reading `read` (or else `source`); `scripts/join-refresh.mjs` applies
+the result. Parsers return only what they found, and put amounts into fixed
+sentences.
+
+- `manual`: fields the last scrape did not read (no parser, unfamiliar wording,
+  or a PDF). The recorded value is kept and the page says it was not read
+  automatically, with the date in `checked` (the offer's, else the file's).
+  When you re-verify one by hand, update the value and that date.
+- `unreadable`: why the last fetch failed. Values are kept.
+- `null` shows as "not published". Fields in `unchecked` show as "not checked":
+  the source could not give them at all.
+- `classPages`: the NVRC class page per weekly session, with the last date it
+  listed. Later dates link NVRC's general booking page.
 
 ## Freshness, cancellations and closures
 
