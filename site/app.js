@@ -194,7 +194,8 @@ function renderUpNext(){
   if(next){
     document.getElementById("nextCentre").textContent = next.centre;
     document.getElementById("nextTime").textContent = `${relativeLabel(next, now)} • ${DAY_NAMES[next.date.getDay()]} ${MONTHS[next.date.getMonth()]} ${next.date.getDate()} • ${fmtRange(next)}`;
-    document.getElementById("nextFresh").textContent = freshness({sourceId:`nvrc-${next.centre}-${next.day}-${next.start}`, auto:true, dateStr:dateStrOf(next.date)}, SOURCE_STATUS, dateStrOf(now)).text;
+    const nf = freshness({sourceId:`nvrc-${next.centre}-${next.day}-${next.start}`, auto:true, dateStr:dateStrOf(next.date)}, SOURCE_STATUS, dateStrOf(now));
+    document.getElementById("nextFresh").textContent = `${nf.warn?'⚠ ':''}${nf.text}`;
     document.getElementById("nextWhen").textContent = next.isToday ? (next.startDt<=now ? "● NOW" : "TODAY") : next.isTomorrow ? "TOMORROW" : DAY_SHORT[next.date.getDay()].toUpperCase();
     // widget
     document.getElementById("wCentre").textContent = next.centre;
@@ -431,12 +432,14 @@ function renderPlan(){
     if (!groups[p.dateStr]) groups[p.dateStr] = [];
     groups[p.dateStr].push(p);
   }
+  const today=dateStrOf(new Date());
   list.innerHTML=Object.keys(groups).sort().map(ds=>{
     const d=parseDateStr(ds);
-    // Re-read the day so a pick that has since been cancelled says so.
+    // Re-read the day so a pick that has since been cancelled says so. Past
+    // picks are left alone: the daily run prunes past dated sessions.
     const live=Object.fromEntries(getEventsForDate(d, PAGE_EVENTS_CTX).map(e=>[e.id,e]));
     return `<div class="plan-group"><h4>${DAY_NAMES[d.getDay()]} · ${MONTHS_FULL[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}</h4>`+
-      groups[ds].map(p=>{ const safe=safeUrl(p.url); return `<div class="plan-item"><div class="up-info"><strong>${safe?`<a href="${escapeHtml(safe)}" target="_blank" rel="noopener">${escapeHtml(p.title)}</a>`:escapeHtml(p.title)} ${kidTagHTML(p.kids)} ${live[p.id]?stateHTML(live[p.id]):'<span class="state-tag">No longer listed</span>'}</strong><span>${p.kind?`${escapeHtml(p.kind)} • `:""}${escapeHtml(p.timeLabel||"")} • ${escapeHtml(p.venue)}</span>${live[p.id]?freshnessHTML(live[p.id]):''}</div><button type="button" class="remove-btn" data-remove-id="${escapeHtml(p.id)}" aria-label="Remove ${escapeHtml(p.title)}">✕</button></div>`; }).join("")+`</div>`;
+      groups[ds].map(p=>{ const safe=safeUrl(p.url); return `<div class="plan-item"><div class="up-info"><strong>${safe?`<a href="${escapeHtml(safe)}" target="_blank" rel="noopener">${escapeHtml(p.title)}</a>`:escapeHtml(p.title)} ${kidTagHTML(p.kids)} ${live[p.id]?stateHTML(live[p.id]):(p.dateStr>=today?'<span class="state-tag">No longer listed</span>':'')}</strong><span>${p.kind?`${escapeHtml(p.kind)} • `:""}${escapeHtml(p.timeLabel||"")} • ${escapeHtml(p.venue)}</span>${live[p.id]?freshnessHTML(live[p.id]):''}</div><button type="button" class="remove-btn" data-remove-id="${escapeHtml(p.id)}" aria-label="Remove ${escapeHtml(p.title)}">✕</button></div>`; }).join("")+`</div>`;
   }).join("");
 }
 /* Calendar nav + plan actions + delegated pick/remove clicks (wired once) */

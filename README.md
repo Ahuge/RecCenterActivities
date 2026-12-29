@@ -104,8 +104,10 @@ Each activity in a day's list and in Your plan shows how current it is:
 - **Flagged** — the source blocked us or could not be read, lists no dates, or
   has not been checked for more than 3 days.
 
-A usual session that the source stops listing is shown as "Not on the source
-schedule" instead of disappearing. "Cancelled" comes from cancellation wording
+A usual session that the source stops listing is shown as "Not listed by
+source" instead of disappearing. This covers the weekly gym times and standing
+rules; dated Harry Jerome swims and Capilano drop-ins that a calendar drops are
+still removed from the data. "Cancelled" comes from cancellation wording
 in the Thrive and Harry Jerome calendars. Closures and cancellations published
 elsewhere go in `data/notices.json`, with the source URL; a facility closure
 uses `match.centres`. Each standing rule names its source in `sourceId`.
