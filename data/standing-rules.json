@@ -525,6 +525,1106 @@
       "url": "https://parkgatesociety.ca/wp-content/uploads/2026/09/Fall-Winter-Program-Guide-2026-2027.pdf",
       "venue": "Lynnmour / Seylynn · $2 per family",
       "sourceId": "parkgate-guide"
+    },
+    {
+      "id": "sh-lunch",
+      "title": "Hot lunch — Silver Harbour",
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "silver-harbour",
+      "url": "https://silverharbourcentre.com/january-2027-newsletter/",
+      "venue": "Silver Harbour Centre, 2325 St Georges Ave · Entrée $10, full meal $14 · No membership needed",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "start": "11:30",
+      "end": "12:45",
+      "daysOfWeek": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "startDate": "2027-01-04",
+      "endDate": "2027-01-29"
+    },
+    {
+      "id": "sh-dance",
+      "title": "Daytime Dance — Silver Harbour",
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "silver-harbour",
+      "url": "https://silverharbourcentre.com/january-2027-newsletter/",
+      "venue": "Silver Harbour Centre, 2325 St Georges Ave · Free · No membership needed",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "start": "13:00",
+      "end": "14:30",
+      "daysOfWeek": [
+        2
+      ],
+      "startDate": "2027-01-04",
+      "endDate": "2027-01-31"
+    },
+    {
+      "id": "sh-cribbage",
+      "title": "Cribbage — Silver Harbour",
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "silver-harbour",
+      "url": "https://silverharbourcentre.com/january-2027-newsletter/",
+      "venue": "Silver Harbour Centre, 2325 St Georges Ave · $5 drop-in · Membership required",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "start": "13:00",
+      "end": "15:00",
+      "daysOfWeek": [
+        2
+      ],
+      "startDate": "2027-01-04",
+      "endDate": "2027-01-31"
+    },
+    {
+      "id": "sh-tile-rummy",
+      "title": "Tile Rummy — Silver Harbour",
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "silver-harbour",
+      "url": "https://silverharbourcentre.com/january-2027-newsletter/",
+      "venue": "Silver Harbour Centre, 2325 St Georges Ave · $1 drop-in · No membership needed",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "start": "11:00",
+      "end": "12:00",
+      "daysOfWeek": [
+        3
+      ],
+      "startDate": "2027-01-04",
+      "endDate": "2027-01-31"
+    },
+    {
+      "id": "sh-bingo",
+      "title": "Bingo (open to the public) — Silver Harbour",
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "silver-harbour",
+      "url": "https://silverharbourcentre.com/january-2027-newsletter/",
+      "venue": "Silver Harbour Centre, 2325 St Georges Ave · Doors 11:30 AM, sales from noon · No membership needed",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "start": "13:00",
+      "end": "15:30",
+      "daysOfWeek": [
+        4
+      ],
+      "startDate": "2027-01-04",
+      "endDate": "2027-01-31"
+    },
+    {
+      "id": "sh-bridge",
+      "title": "Duplicate Bridge — Silver Harbour",
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "silver-harbour",
+      "url": "https://silverharbourcentre.com/january-2027-newsletter/",
+      "venue": "Silver Harbour Centre, 2325 St Georges Ave · $4 drop-in · Partners required · Membership required",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "start": "12:30",
+      "end": "16:00",
+      "daysOfWeek": [
+        5
+      ],
+      "startDate": "2027-01-04",
+      "endDate": "2027-01-31"
+    },
+    {
+      "id": "sh-mens-club",
+      "title": "Men’s Club — Silver Harbour",
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "silver-harbour",
+      "url": "https://silverharbourcentre.com/january-2027-newsletter/",
+      "venue": "Silver Harbour Centre, 2325 St Georges Ave · $3 · No membership needed · Full: join the waitlist",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "start": "10:00",
+      "end": "12:00",
+      "daysOfWeek": [
+        1
+      ],
+      "startDate": "2027-01-04",
+      "endDate": "2027-01-31"
+    },
+    {
+      "id": "sh-circle",
+      "title": "Circle of Friends — Silver Harbour",
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "silver-harbour",
+      "url": "https://silverharbourcentre.com/january-2027-newsletter/",
+      "venue": "Silver Harbour Centre, 2325 St Georges Ave · $3 · No membership needed · Full: join the waitlist",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "start": "13:00",
+      "end": "14:30",
+      "daysOfWeek": [
+        3
+      ],
+      "startDate": "2027-01-04",
+      "endDate": "2027-01-31"
+    },
+    {
+      "id": "sh-tea-talk",
+      "title": "Tea & Talk — Silver Harbour",
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "silver-harbour",
+      "url": "https://silverharbourcentre.com/january-2027-newsletter/",
+      "venue": "Silver Harbour Centre, 2325 St Georges Ave · $3 · No membership needed · Full: join the waitlist",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "start": "10:00",
+      "end": "11:30",
+      "daysOfWeek": [
+        4
+      ],
+      "startDate": "2027-01-04",
+      "endDate": "2027-01-31"
+    },
+    {
+      "id": "sh-conversations",
+      "title": "Current Conversations — Silver Harbour",
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "silver-harbour",
+      "url": "https://silverharbourcentre.com/january-2027-newsletter/",
+      "venue": "Silver Harbour Centre, 2325 St Georges Ave · $3 · No membership needed · Full: join the waitlist",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "start": "13:00",
+      "end": "14:30",
+      "daysOfWeek": [
+        5
+      ],
+      "startDate": "2027-01-04",
+      "endDate": "2027-01-31"
+    },
+    {
+      "id": "sh-whats-news",
+      "title": "What’s News discussion group — Silver Harbour",
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "silver-harbour",
+      "url": "https://silverharbourcentre.com/january-2027-newsletter/",
+      "venue": "Silver Harbour Centre, 2325 St Georges Ave · $30 · Membership required",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "start": "13:30",
+      "end": "15:00",
+      "daysOfWeek": [
+        4
+      ],
+      "startDate": "2027-01-21",
+      "endDate": "2027-04-29",
+      "excludeDates": [
+        "2027-02-15",
+        "2027-03-26"
+      ]
+    },
+    {
+      "id": "sh-memory-cafe",
+      "title": "Memory Café — Silver Harbour",
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "silver-harbour",
+      "url": "https://silverharbourcentre.com/january-2027-newsletter/",
+      "venue": "Silver Harbour Centre, 2325 St Georges Ave · $99 a pair · For people with memory loss and family care partners · No membership needed",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "start": "13:30",
+      "end": "15:30",
+      "daysOfWeek": [
+        1
+      ],
+      "startDate": "2027-01-18",
+      "endDate": "2027-03-15",
+      "excludeDates": [
+        "2027-02-15"
+      ]
+    },
+    {
+      "id": "sh-book-club",
+      "title": "Book Club — Silver Harbour",
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "silver-harbour",
+      "url": "https://silverharbourcentre.com/january-2027-newsletter/",
+      "venue": "Silver Harbour Centre, 2325 St Georges Ave · Free, pre-register · Membership required · The newsletter also gives 1–2 PM; confirm",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "start": "13:00",
+      "end": "14:30",
+      "dates": [
+        "2027-01-25"
+      ]
+    },
+    {
+      "id": "sh-newcomers-tea",
+      "title": "Newcomers Tea and Tour — Silver Harbour",
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "silver-harbour",
+      "url": "https://silverharbourcentre.com/january-2027-newsletter/",
+      "venue": "Silver Harbour Centre, 2325 St Georges Ave · Free, pre-register",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "start": "10:15",
+      "timeLabel": "10:15 AM",
+      "dates": [
+        "2027-01-13"
+      ]
+    },
+    {
+      "id": "sh-sound-advice",
+      "title": "Sound Advice (hard of hearing) — Silver Harbour",
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "silver-harbour",
+      "url": "https://silverharbourcentre.com/january-2027-newsletter/",
+      "venue": "Silver Harbour Centre, 2325 St Georges Ave · Free drop-in",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "start": "13:00",
+      "end": "14:30",
+      "dates": [
+        "2027-01-18"
+      ]
+    },
+    {
+      "id": "sh-sound-advice-feb",
+      "title": "Sound Advice (hard of hearing) — Silver Harbour",
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "silver-harbour",
+      "url": "https://silverharbourcentre.com/january-2027-newsletter/",
+      "venue": "Silver Harbour Centre, 2325 St Georges Ave · Free drop-in · A week early for Family Day; the newsletter does not restate the time, confirm",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "start": "13:00",
+      "end": "14:30",
+      "dates": [
+        "2027-02-08"
+      ]
+    },
+    {
+      "id": "sh-right-sizing",
+      "title": "Talk: Right Sizing your home — Silver Harbour",
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "silver-harbour",
+      "url": "https://silverharbourcentre.com/january-2027-newsletter/",
+      "venue": "Silver Harbour Centre, 2325 St Georges Ave · Free, pre-register",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "start": "10:00",
+      "end": "11:30",
+      "dates": [
+        "2027-01-19"
+      ]
+    },
+    {
+      "id": "sh-fraud",
+      "title": "Talk: Senior Fraud Awareness — Silver Harbour",
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "silver-harbour",
+      "url": "https://silverharbourcentre.com/january-2027-newsletter/",
+      "venue": "Silver Harbour Centre, 2325 St Georges Ave · Free, pre-register",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "start": "10:00",
+      "end": "11:30",
+      "dates": [
+        "2027-01-26"
+      ]
+    },
+    {
+      "id": "sh-estate",
+      "title": "Talk: Estate Planning — Silver Harbour",
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "silver-harbour",
+      "url": "https://silverharbourcentre.com/january-2027-newsletter/",
+      "venue": "Silver Harbour Centre, 2325 St Georges Ave · Free, pre-register",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "start": "13:00",
+      "end": "14:30",
+      "dates": [
+        "2027-01-27"
+      ]
+    },
+    {
+      "id": "sh-arthritis",
+      "title": "Talk: Knee & Hip Arthritis — Silver Harbour",
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "silver-harbour",
+      "url": "https://silverharbourcentre.com/january-2027-newsletter/",
+      "venue": "Silver Harbour Centre, 2325 St Georges Ave · Free, pre-register",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "start": "13:00",
+      "end": "14:30",
+      "dates": [
+        "2027-02-03"
+      ]
+    },
+    {
+      "id": "sh-heart",
+      "title": "Talk: Heart Health — Silver Harbour",
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "silver-harbour",
+      "url": "https://silverharbourcentre.com/january-2027-newsletter/",
+      "venue": "Silver Harbour Centre, 2325 St Georges Ave · Free, pre-register",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "start": "10:00",
+      "end": "11:30",
+      "dates": [
+        "2027-02-09"
+      ]
+    },
+    {
+      "id": "sh-emergency",
+      "title": "Talk: Emergency Preparedness — Silver Harbour",
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "silver-harbour",
+      "url": "https://silverharbourcentre.com/january-2027-newsletter/",
+      "venue": "Silver Harbour Centre, 2325 St Georges Ave · Free, pre-register",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "start": "13:00",
+      "end": "14:30",
+      "dates": [
+        "2027-02-17"
+      ]
+    },
+    {
+      "id": "sh-dementia-series",
+      "title": "Dementia caregiver series — Silver Harbour",
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "silver-harbour",
+      "url": "https://silverharbourcentre.com/january-2027-newsletter/",
+      "venue": "Silver Harbour Centre, 2325 St Georges Ave · Free, pre-register with the First Link Dementia Helpline, 1-800-936-6033",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "start": "13:00",
+      "end": "15:30",
+      "dates": [
+        "2027-02-19",
+        "2027-02-26",
+        "2027-03-05",
+        "2027-03-12"
+      ]
+    },
+    {
+      "id": "sh-greece",
+      "title": "ElderCollege: Ancient Greece — Silver Harbour",
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "silver-harbour",
+      "url": "https://silverharbourcentre.com/january-2027-newsletter/",
+      "venue": "Silver Harbour Centre, 2325 St Georges Ave · $30 · Membership required",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "start": "10:00",
+      "end": "12:00",
+      "daysOfWeek": [
+        1
+      ],
+      "startDate": "2027-01-18",
+      "endDate": "2027-02-22",
+      "excludeDates": [
+        "2027-02-15"
+      ]
+    },
+    {
+      "id": "sh-environment",
+      "title": "ElderCollege: Champions of the Environment — Silver Harbour",
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "silver-harbour",
+      "url": "https://silverharbourcentre.com/january-2027-newsletter/",
+      "venue": "Silver Harbour Centre, 2325 St Georges Ave · $30 · Membership required",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "start": "13:30",
+      "end": "15:00",
+      "dates": [
+        "2027-03-01",
+        "2027-03-08",
+        "2027-03-15",
+        "2027-03-22",
+        "2027-04-05",
+        "2027-04-12"
+      ]
+    },
+    {
+      "id": "sh-choir",
+      "title": "Choir — Silver Harbour",
+      "kind": "Arts",
+      "source": "seniors",
+      "sourceId": "silver-harbour",
+      "url": "https://silverharbourcentre.com/january-2027-newsletter/",
+      "venue": "Silver Harbour Centre, 2325 St Georges Ave · $40 · Membership required",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "start": "10:00",
+      "end": "12:00",
+      "daysOfWeek": [
+        5
+      ],
+      "startDate": "2027-01-15",
+      "endDate": "2027-05-28",
+      "excludeDates": [
+        "2027-02-15",
+        "2027-03-26"
+      ]
+    },
+    {
+      "id": "sh-knit",
+      "title": "Knit & Crochet Circle — Silver Harbour",
+      "kind": "Arts",
+      "source": "seniors",
+      "sourceId": "silver-harbour",
+      "url": "https://silverharbourcentre.com/january-2027-newsletter/",
+      "venue": "Silver Harbour Centre, 2325 St Georges Ave · $30 · Membership required",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "start": "10:00",
+      "end": "12:00",
+      "daysOfWeek": [
+        3
+      ],
+      "startDate": "2027-01-06",
+      "endDate": "2027-03-24",
+      "excludeDates": [
+        "2027-02-15"
+      ]
+    },
+    {
+      "id": "sh-woodcarving",
+      "title": "Wood Carving open studio — Silver Harbour",
+      "kind": "Arts",
+      "source": "seniors",
+      "sourceId": "silver-harbour",
+      "url": "https://silverharbourcentre.com/january-2027-newsletter/",
+      "venue": "Silver Harbour Centre, 2325 St Georges Ave · $30 · Membership required",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "start": "10:00",
+      "end": "12:00",
+      "daysOfWeek": [
+        3
+      ],
+      "startDate": "2027-01-06",
+      "endDate": "2027-03-31",
+      "excludeDates": [
+        "2027-02-15",
+        "2027-03-26"
+      ]
+    },
+    {
+      "id": "sh-silk",
+      "title": "Silk Painting — Silver Harbour",
+      "kind": "Arts",
+      "source": "seniors",
+      "sourceId": "silver-harbour",
+      "url": "https://silverharbourcentre.com/january-2027-newsletter/",
+      "venue": "Silver Harbour Centre, 2325 St Georges Ave · $30 · Membership required",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "start": "13:00",
+      "end": "15:00",
+      "daysOfWeek": [
+        1
+      ],
+      "startDate": "2027-01-04",
+      "endDate": "2027-03-01",
+      "excludeDates": [
+        "2027-02-15"
+      ]
+    },
+    {
+      "id": "sh-glass",
+      "title": "Stained Glass — Silver Harbour",
+      "kind": "Arts",
+      "source": "seniors",
+      "sourceId": "silver-harbour",
+      "url": "https://silverharbourcentre.com/january-2027-newsletter/",
+      "venue": "Silver Harbour Centre, 2325 St Georges Ave · $30 · Membership required",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "start": "10:00",
+      "end": "12:00",
+      "daysOfWeek": [
+        4
+      ],
+      "startDate": "2027-01-07",
+      "endDate": "2027-03-11",
+      "excludeDates": [
+        "2027-02-15"
+      ]
+    },
+    {
+      "id": "sh-open-studio",
+      "title": "Open Studio (painting and textiles) — Silver Harbour",
+      "kind": "Arts",
+      "source": "seniors",
+      "sourceId": "silver-harbour",
+      "url": "https://silverharbourcentre.com/january-2027-newsletter/",
+      "venue": "Silver Harbour Centre, 2325 St Georges Ave · $30 · Membership required",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "start": "13:00",
+      "end": "15:00",
+      "daysOfWeek": [
+        5
+      ],
+      "startDate": "2027-01-08",
+      "endDate": "2027-03-19",
+      "excludeDates": [
+        "2027-02-15"
+      ]
+    },
+    {
+      "id": "sh-tapestry",
+      "title": "Tapestry — Silver Harbour",
+      "kind": "Arts",
+      "source": "seniors",
+      "sourceId": "silver-harbour",
+      "url": "https://silverharbourcentre.com/january-2027-newsletter/",
+      "venue": "Silver Harbour Centre, 2325 St Georges Ave · $30 · Membership required",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "start": "09:30",
+      "end": "15:00",
+      "daysOfWeek": [
+        2
+      ],
+      "startDate": "2027-01-05",
+      "endDate": "2027-03-30",
+      "excludeDates": [
+        "2027-02-15",
+        "2027-03-26"
+      ]
+    },
+    {
+      "id": "sh-dressmaking",
+      "title": "Dressmaking — Silver Harbour",
+      "kind": "Arts",
+      "source": "seniors",
+      "sourceId": "silver-harbour",
+      "url": "https://silverharbourcentre.com/january-2027-newsletter/",
+      "venue": "Silver Harbour Centre, 2325 St Georges Ave · $30 · Membership required",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "start": "13:00",
+      "end": "15:00",
+      "daysOfWeek": [
+        3
+      ],
+      "startDate": "2027-01-06",
+      "endDate": "2027-03-10",
+      "excludeDates": [
+        "2027-02-15"
+      ]
+    },
+    {
+      "id": "sh-fireflies",
+      "title": "Golden Fireflies storytelling — Silver Harbour",
+      "kind": "Arts",
+      "source": "seniors",
+      "sourceId": "silver-harbour",
+      "url": "https://silverharbourcentre.com/january-2027-newsletter/",
+      "venue": "Silver Harbour Centre, 2325 St Georges Ave · Free · No membership needed",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "start": "13:00",
+      "end": "15:00",
+      "daysOfWeek": [
+        2
+      ],
+      "startDate": "2027-01-05",
+      "endDate": "2027-03-09",
+      "excludeDates": [
+        "2027-02-15"
+      ]
+    },
+    {
+      "id": "sh-uke-beginner",
+      "title": "Beginners Ukulele — Silver Harbour",
+      "kind": "Arts",
+      "source": "seniors",
+      "sourceId": "silver-harbour",
+      "url": "https://silverharbourcentre.com/january-2027-newsletter/",
+      "venue": "Silver Harbour Centre, 2325 St Georges Ave · $30 · Bring your own ukulele · Membership required",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "start": "10:30",
+      "end": "11:20",
+      "daysOfWeek": [
+        1
+      ],
+      "startDate": "2027-01-11",
+      "endDate": "2027-03-22",
+      "excludeDates": [
+        "2027-02-15"
+      ]
+    },
+    {
+      "id": "sh-uke-intermediate",
+      "title": "Intermediate Ukulele — Silver Harbour",
+      "kind": "Arts",
+      "source": "seniors",
+      "sourceId": "silver-harbour",
+      "url": "https://silverharbourcentre.com/january-2027-newsletter/",
+      "venue": "Silver Harbour Centre, 2325 St Georges Ave · $30 · Bring your own ukulele · Membership required · The winter timetable ends at 10:20; confirm",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "start": "09:30",
+      "end": "10:30",
+      "daysOfWeek": [
+        1
+      ],
+      "startDate": "2027-01-11",
+      "endDate": "2027-03-22",
+      "excludeDates": [
+        "2027-02-15"
+      ]
+    },
+    {
+      "id": "sh-musical-journey",
+      "title": "Musical Journey — Silver Harbour",
+      "kind": "Arts",
+      "source": "seniors",
+      "sourceId": "silver-harbour",
+      "url": "https://silverharbourcentre.com/january-2027-newsletter/",
+      "venue": "Silver Harbour Centre, 2325 St Georges Ave · $30 · Membership required",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "start": "11:30",
+      "end": "12:20",
+      "daysOfWeek": [
+        1
+      ],
+      "startDate": "2027-01-11",
+      "endDate": "2027-03-22",
+      "excludeDates": [
+        "2027-02-15"
+      ]
+    },
+    {
+      "id": "sh-writing",
+      "title": "Juicy Wordplay writers’ group — Silver Harbour",
+      "kind": "Arts",
+      "source": "seniors",
+      "sourceId": "silver-harbour",
+      "url": "https://silverharbourcentre.com/january-2027-newsletter/",
+      "venue": "Silver Harbour Centre, 2325 St Georges Ave · Free · Registered participants only · Membership required",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "start": "10:00",
+      "end": "12:00",
+      "dates": [
+        "2027-01-11",
+        "2027-01-25",
+        "2027-02-08",
+        "2027-02-22",
+        "2027-03-08",
+        "2027-03-22"
+      ]
+    },
+    {
+      "id": "sh-water-beginner",
+      "title": "Beginner Watercolour — Silver Harbour",
+      "kind": "Arts",
+      "source": "seniors",
+      "sourceId": "silver-harbour",
+      "url": "https://silverharbourcentre.com/january-2027-newsletter/",
+      "venue": "Silver Harbour Centre, 2325 St Georges Ave · $20 · Membership required",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "start": "13:00",
+      "end": "15:00",
+      "daysOfWeek": [
+        4
+      ],
+      "startDate": "2027-01-14",
+      "endDate": "2027-01-28"
+    },
+    {
+      "id": "sh-water-advanced",
+      "title": "Advanced Watercolour — Silver Harbour",
+      "kind": "Arts",
+      "source": "seniors",
+      "sourceId": "silver-harbour",
+      "url": "https://silverharbourcentre.com/january-2027-newsletter/",
+      "venue": "Silver Harbour Centre, 2325 St Georges Ave · $45 · Membership required",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "start": "10:00",
+      "end": "12:00",
+      "daysOfWeek": [
+        2
+      ],
+      "startDate": "2027-01-12",
+      "endDate": "2027-01-26"
+    },
+    {
+      "id": "sh-inkle",
+      "title": "Inkle Loom Weaving — Silver Harbour",
+      "kind": "Arts",
+      "source": "seniors",
+      "sourceId": "silver-harbour",
+      "url": "https://silverharbourcentre.com/january-2027-newsletter/",
+      "venue": "Silver Harbour Centre, 2325 St Georges Ave · $30 · Membership required",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "start": "10:00",
+      "end": "12:00",
+      "daysOfWeek": [
+        5
+      ],
+      "startDate": "2027-01-08",
+      "endDate": "2027-01-29"
+    },
+    {
+      "id": "sh-vintage-car",
+      "title": "Acrylic Painting: Paint a Vintage Car — Silver Harbour",
+      "kind": "Arts",
+      "source": "seniors",
+      "sourceId": "silver-harbour",
+      "url": "https://silverharbourcentre.com/january-2027-newsletter/",
+      "venue": "Silver Harbour Centre, 2325 St Georges Ave · $55 · Membership required",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "start": "13:00",
+      "end": "15:00",
+      "daysOfWeek": [
+        5
+      ],
+      "startDate": "2027-01-29",
+      "endDate": "2027-02-26",
+      "excludeDates": [
+        "2027-02-15"
+      ]
+    },
+    {
+      "id": "sh-beading",
+      "title": "Indigenous Beaded Keychain Workshop — Silver Harbour",
+      "kind": "Arts",
+      "source": "seniors",
+      "sourceId": "silver-harbour",
+      "url": "https://silverharbourcentre.com/january-2027-newsletter/",
+      "venue": "Silver Harbour Centre, 2325 St Georges Ave · $15 · Membership required",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "start": "13:00",
+      "end": "15:00",
+      "dates": [
+        "2027-01-22"
+      ]
+    },
+    {
+      "id": "sh-paper",
+      "title": "Paper Making Workshop — Silver Harbour",
+      "kind": "Arts",
+      "source": "seniors",
+      "sourceId": "silver-harbour",
+      "url": "https://silverharbourcentre.com/january-2027-newsletter/",
+      "venue": "Silver Harbour Centre, 2325 St Georges Ave · $15 · Membership required",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "start": "13:00",
+      "end": "15:00",
+      "dates": [
+        "2027-01-11"
+      ]
+    },
+    {
+      "id": "sh-heddle",
+      "title": "Rigid Heddle Weaving 1 — Silver Harbour",
+      "kind": "Arts",
+      "source": "seniors",
+      "sourceId": "silver-harbour",
+      "url": "https://silverharbourcentre.com/january-2027-newsletter/",
+      "venue": "Silver Harbour Centre, 2325 St Georges Ave · $30 · Membership required",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "start": "13:00",
+      "end": "15:00",
+      "daysOfWeek": [
+        4
+      ],
+      "startDate": "2027-01-07",
+      "endDate": "2027-03-11",
+      "excludeDates": [
+        "2027-02-15"
+      ]
+    },
+    {
+      "id": "sh-handbuilding",
+      "title": "Beginners Handbuilding Pottery — Silver Harbour",
+      "kind": "Arts",
+      "source": "seniors",
+      "sourceId": "silver-harbour",
+      "url": "https://silverharbourcentre.com/january-2027-newsletter/",
+      "venue": "Silver Harbour Centre, 2325 St Georges Ave · $40 plus clay · Membership required",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "start": "13:00",
+      "end": "15:00",
+      "daysOfWeek": [
+        3,
+        5
+      ],
+      "startDate": "2027-01-06",
+      "endDate": "2027-02-05"
+    },
+    {
+      "id": "sh-pottery-studio",
+      "title": "Pottery open studio (intermediate and up) — Silver Harbour",
+      "kind": "Arts",
+      "source": "seniors",
+      "sourceId": "silver-harbour",
+      "url": "https://silverharbourcentre.com/january-2027-newsletter/",
+      "venue": "Silver Harbour Centre, 2325 St Georges Ave · $30 · Membership required",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "start": "13:00",
+      "end": "15:00",
+      "daysOfWeek": [
+        2,
+        4
+      ],
+      "startDate": "2027-01-05",
+      "endDate": "2027-02-04"
+    },
+    {
+      "id": "sh-mahjong",
+      "title": "Mah Jong lessons — Silver Harbour",
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "silver-harbour",
+      "url": "https://silverharbourcentre.com/january-2027-newsletter/",
+      "venue": "Silver Harbour Centre, 2325 St Georges Ave · $20 for 4 lessons · Membership required",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "start": "10:00",
+      "end": "12:00",
+      "daysOfWeek": [
+        3
+      ],
+      "startDate": "2027-01-13",
+      "endDate": "2027-02-03"
+    },
+    {
+      "id": "sh-memory-aging",
+      "title": "Memory & Aging course — Silver Harbour",
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "silver-harbour",
+      "url": "https://silverharbourcentre.com/january-2027-newsletter/",
+      "venue": "Silver Harbour Centre, 2325 St Georges Ave · $15 · No membership needed",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "start": "10:00",
+      "end": "12:00",
+      "daysOfWeek": [
+        3
+      ],
+      "startDate": "2027-02-03",
+      "endDate": "2027-03-03",
+      "excludeDates": [
+        "2027-02-15"
+      ]
+    },
+    {
+      "id": "sh-conversations-series",
+      "title": "Transform Your Conversations workshops (for caregivers and others) — Silver Harbour",
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "silver-harbour",
+      "url": "https://silverharbourcentre.com/january-2027-newsletter/",
+      "venue": "Silver Harbour Centre, 2325 St Georges Ave · Free, pre-register · No membership needed",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "start": "13:00",
+      "end": "14:30",
+      "daysOfWeek": [
+        4
+      ],
+      "startDate": "2027-01-14",
+      "endDate": "2027-02-18",
+      "excludeDates": [
+        "2027-02-15"
+      ]
     }
   ]
 }
