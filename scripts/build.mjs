@@ -53,6 +53,10 @@ inject('/*__JOIN_EVAL__*/', readFileSync(join(root, 'scripts', 'join.mjs'), 'utf
 // page assembles in PAGE_EVENTS_CTX, so the tests can feed it fixtures.
 const calendarSrc = readFileSync(join(root, 'scripts', 'calendar.mjs'), 'utf8').replace(/^export /gm, '');
 inject('/*__CALENDAR__*/', calendarSrc);
+// Age filtering and saved-pick loading, shared with the tests the same way.
+for (const [token, file] of [['/*__AGES__*/', 'ages.mjs'], ['/*__PICKS__*/', 'picks.mjs']]) {
+  inject(token, readFileSync(join(root, 'scripts', file), 'utf8').replace(/^export /gm, ''));
+}
 const ruleExceptions = readJsonOrDefault(join(root, 'data', 'rule-exceptions.json'), {});
 inject('/*__RULE_EXCEPTIONS__*/{}', safeJsonForScript(ruleExceptions));
 const highlights = readJsonOrDefault(join(root, 'data', 'highlights.json'), null);

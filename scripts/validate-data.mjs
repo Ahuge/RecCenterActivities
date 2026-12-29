@@ -47,6 +47,14 @@ export function validateData(root) {
     if (end !== undefined && !TIME_RE.test(end)) err(where, `bad end time ${JSON.stringify(end)}`);
     if (TIME_RE.test(start ?? '') && TIME_RE.test(end ?? '') && start >= end) err(where, `start ${start} is not before end ${end}`);
   };
+  // ages: whole months, inclusive, null = open end (see scripts/ages.mjs).
+  const checkAges = (where, item) => {
+    const { ages, adultParticipates } = item;
+    const bound = (v) => v === null || (Number.isInteger(v) && v >= 0);
+    if (!ages || !bound(ages.min) || !bound(ages.max)) err(where, 'ages must be { min, max } in whole months, null for an open end');
+    else if (ages.min !== null && ages.max !== null && ages.min > ages.max) err(where, `ages min ${ages.min} is above max ${ages.max}`);
+    if (typeof adultParticipates !== 'boolean') err(where, 'adultParticipates must be true or false');
+  };
   const checkDates = (where, dates) => {
     for (const ds of dates ?? []) if (!isRealDate(ds)) err(where, `bad date ${JSON.stringify(ds)}`);
   };
@@ -60,14 +68,14 @@ export function validateData(root) {
       if (!isRealDate(ds)) err(where, `bad endOverrides date ${JSON.stringify(ds)}`);
       if (!TIME_RE.test(end)) err(where, `bad endOverrides time ${JSON.stringify(end)} for ${ds}`);
     }
-    if (!Array.isArray(s.kids) || s.kids.some((k) => k !== 'jasper' && k !== 'gemma')) err(where, 'kids must be an array of jasper/gemma');
+    checkAges(where, s);
     if (!s.centre || typeof s.day !== 'number' || s.day < 0 || s.day > 6) err(where, 'missing/invalid centre or day');
   }
   for (const [i, s] of (events.swimSessions ?? []).entries()) {
     const where = `data/events.json swimSessions[${i}] (${s.centre ?? '?'} ${s.label ?? '?'})`;
     checkTime(where, s.start, s.end);
     if (!s.centre || !s.full || !s.label || !s.url) err(where, 'missing centre/full/label/url');
-    if (!Array.isArray(s.kids) || s.kids.some((k) => k !== 'jasper' && k !== 'gemma')) err(where, 'kids must be an array of jasper/gemma');
+    checkAges(where, s);
     const hasDay = typeof s.day === 'number' && s.day >= 0 && s.day <= 6;
     const hasDates = Array.isArray(s.dates) && s.dates.length > 0;
     if (hasDay === hasDates) err(where, 'needs exactly one of day or dates');
@@ -84,7 +92,7 @@ export function validateData(root) {
     if (!isRealDate(e.date)) err(where, `bad date ${JSON.stringify(e.date)}`);
     checkTime(where, e.start, e.end);
     if (!KNOWN_SOURCES.has(e.source)) err(where, `unknown source ${JSON.stringify(e.source)}`);
-    if (!Array.isArray(e.kids) || e.kids.some((k) => k !== 'jasper' && k !== 'gemma')) err(where, 'kids must be an array of jasper/gemma');
+    checkAges(where, e);
   }
   for (const [id, ex] of Object.entries(exceptions)) {
     checkDates(`data/rule-exceptions.json ${id}`, ex.off);
@@ -103,7 +111,7 @@ export function validateData(root) {
     ruleIds.add(r.id);
     for (const f of ['title', 'venue', 'kind', 'source', 'url']) if (typeof r[f] !== 'string' || !r[f]) err(where, `missing ${f}`);
     checkTime(where, r.start, r.end);
-    if (!Array.isArray(r.kids) || r.kids.some((k) => k !== 'jasper' && k !== 'gemma')) err(where, 'kids must be an array of jasper/gemma');
+    checkAges(where, r);
     if (!KNOWN_SOURCES.has(r.source)) err(where, `unknown source ${JSON.stringify(r.source)}`);
     if (r.daysOfWeek?.some((d) => typeof d !== 'number' || d < 0 || d > 6)) err(where, 'daysOfWeek must be 0-6');
     checkDates(where, r.dates);
@@ -130,7 +138,7 @@ export function validateData(root) {
       if (typeof h.blurb !== 'string' || !h.blurb) err(where, 'missing blurb');
       if (!isRealDate(h.date)) err(where, `bad date ${h.date}`);
       if (h.expiresAfter && !isRealDate(h.expiresAfter)) err(where, `bad expiresAfter ${h.expiresAfter}`);
-      if (!h.always && (!Array.isArray(h.kids) || h.kids.some((k) => k !== 'jasper' && k !== 'gemma'))) err(where, 'kids must be an array of jasper/gemma');
+      if (!h.always) checkAges(where, h);
       if (!h.always && (!Array.isArray(h.source) || h.source.some((s) => !KNOWN_SOURCES.has(s)))) err(where, 'unknown source');
     }
     for (const [i, s] of (highlights.signups ?? []).entries()) {
@@ -139,7 +147,7 @@ export function validateData(root) {
       if (typeof s.body !== 'string' || !s.body) err(where, 'missing body');
       if (typeof s.when !== 'string' || !s.when) err(where, 'missing when');
       if (s.expiresAfter && !isRealDate(s.expiresAfter)) err(where, `bad expiresAfter ${s.expiresAfter}`);
-      if (!Array.isArray(s.kids) || s.kids.some((k) => k !== 'jasper' && k !== 'gemma')) err(where, 'kids must be an array of jasper/gemma');
+      checkAges(where, s);
       if (!Array.isArray(s.source) || s.source.some((x) => !KNOWN_SOURCES.has(x))) err(where, 'unknown source');
     }
   }

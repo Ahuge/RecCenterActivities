@@ -17,10 +17,11 @@
         }
       ],
       "id": "strongStart",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 71
+      },
+      "adultParticipates": true,
       "kind": "StrongStart",
       "source": "sd44",
       "start": "09:00",
@@ -39,10 +40,11 @@
         "2027-01-03"
       ],
       "id": "pancakes",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": true,
       "kind": "Thrive",
       "source": "thrive",
       "start": "09:30",
@@ -67,10 +69,11 @@
         }
       ],
       "id": "learningTogether",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 83
+      },
+      "adultParticipates": true,
       "kind": "Thrive",
       "source": "thrive",
       "start": "09:30",
@@ -89,9 +92,11 @@
         "2027-01-08"
       ],
       "id": "babyStorytime",
-      "kids": [
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 24
+      },
+      "adultParticipates": true,
       "kind": "Baby",
       "source": "libraries",
       "start": "10:15",
@@ -113,9 +118,11 @@
         }
       ],
       "id": "babyBasics",
-      "kids": [
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 18
+      },
+      "adultParticipates": true,
       "kind": "Baby",
       "source": "thrive",
       "start": "13:00",
@@ -130,10 +137,11 @@
       "end": "11:30",
       "endDate": "2026-12-22",
       "id": "babySocialParkgateTue",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 18
+      },
+      "adultParticipates": true,
       "kind": "Baby",
       "source": "libraries",
       "start": "10:30",
@@ -149,10 +157,11 @@
       ],
       "end": "14:00",
       "id": "babySocialCapilano",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 18
+      },
+      "adultParticipates": true,
       "kind": "Baby",
       "source": "libraries",
       "start": "13:00",
@@ -166,10 +175,11 @@
       ],
       "end": "12:00",
       "id": "babySocialParkgateWed",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 18
+      },
+      "adultParticipates": true,
       "kind": "Baby",
       "source": "libraries",
       "start": "11:00",
@@ -184,10 +194,11 @@
       ],
       "end": "14:00",
       "id": "babySocialLynnValley",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 18
+      },
+      "adultParticipates": true,
       "kind": "Baby",
       "source": "libraries",
       "start": "13:00",
@@ -202,9 +213,11 @@
       ],
       "end": "11:00",
       "id": "babytimeLynnValley",
-      "kids": [
-        "gemma"
-      ],
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": true,
       "kind": "Baby",
       "source": "libraries",
       "start": "10:30",
@@ -219,9 +232,11 @@
       ],
       "end": "11:00",
       "id": "babytimeParkgate",
-      "kids": [
-        "gemma"
-      ],
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": true,
       "kind": "Baby",
       "source": "libraries",
       "start": "10:30",
@@ -236,9 +251,11 @@
       ],
       "end": "13:30",
       "id": "babytimeCapilano",
-      "kids": [
-        "gemma"
-      ],
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": true,
       "kind": "Baby",
       "source": "libraries",
       "start": "13:00",
@@ -253,9 +270,11 @@
       ],
       "end": "11:00",
       "id": "motherGooseParkgate",
-      "kids": [
-        "gemma"
-      ],
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": true,
       "kind": "Baby · Registered",
       "source": "parkgate",
       "start": "10:00",
@@ -270,10 +289,11 @@
       ],
       "end": "14:00",
       "id": "babyAndMeParkgate",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 18
+      },
+      "adultParticipates": true,
       "kind": "Baby",
       "source": "parkgate",
       "start": "12:30",
@@ -288,9 +308,11 @@
       ],
       "end": "15:00",
       "id": "babyBasicsWed",
-      "kids": [
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 18
+      },
+      "adultParticipates": true,
       "kind": "Baby",
       "source": "thrive",
       "start": "13:00",
@@ -305,9 +327,11 @@
       ],
       "end": "11:30",
       "id": "babyBasicsMorningThu",
-      "kids": [
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 18
+      },
+      "adultParticipates": true,
       "kind": "Baby",
       "source": "thrive",
       "start": "09:30",
@@ -324,10 +348,11 @@
       "end": "11:30",
       "endDate": "2027-03-11",
       "id": "nsnhPlaygroupAm",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 83
+      },
+      "adultParticipates": true,
       "kind": "Family playgroup",
       "source": "nsnh",
       "start": "10:00",
@@ -344,10 +369,11 @@
       "end": "14:00",
       "endDate": "2027-03-11",
       "id": "nsnhPlaygroupPm",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 83
+      },
+      "adultParticipates": true,
       "kind": "Family playgroup",
       "source": "nsnh",
       "start": "12:30",
@@ -363,10 +389,11 @@
       "end": "12:00",
       "endDate": "2027-03-13",
       "id": "nsnhPlaygroupSat",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 83
+      },
+      "adultParticipates": true,
       "kind": "Family playgroup",
       "source": "nsnh",
       "start": "10:00",
@@ -385,9 +412,11 @@
         "2027-02-15"
       ],
       "id": "sunshineSongPlay",
-      "kids": [
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 18
+      },
+      "adultParticipates": true,
       "kind": "Baby",
       "source": "nsnh",
       "start": "10:00",
@@ -411,10 +440,11 @@
         }
       ],
       "id": "learningTogetherHub",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 83
+      },
+      "adultParticipates": true,
       "kind": "Thrive",
       "source": "thrive",
       "start": "09:15",
@@ -436,10 +466,11 @@
         "2027-02-15"
       ],
       "id": "parkgatePlaygroup",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 83
+      },
+      "adultParticipates": true,
       "kind": "Family playgroup",
       "source": "parkgate",
       "start": "09:30",
@@ -455,10 +486,11 @@
       "end": "11:15",
       "endDate": "2027-03-10",
       "id": "lynnmourPlaygroup",
-      "kids": [
-        "jasper",
-        "gemma"
-      ],
+      "ages": {
+        "min": 0,
+        "max": 83
+      },
+      "adultParticipates": true,
       "kind": "Family playgroup",
       "source": "parkgate",
       "start": "09:30",
