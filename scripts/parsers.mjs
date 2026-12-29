@@ -156,6 +156,15 @@ export function parseNvcl(plain, today) {
   return [...new Set(out)].sort();
 }
 
+// The hours an activity must at least partly fall in to be listed, by who it is
+// for; null means any time. Alex's 8:00am-5:00pm rule (Dec 8, 2026) is for
+// family listings. Adult drop-ins are often evenings, so they have no window.
+export const WINDOWS = { family: { from: '08:00', to: '17:00' }, adult: null };
+export function overlapsWindow({ start, end }, audience = 'family') {
+  const window = WINDOWS[audience];
+  return !window || (start < window.to && end > window.from);
+}
+
 // Harry Jerome public swims: NVRC's drop-in calendar page embeds its
 // FullCalendar events in the drupalSettings JSON (calendar_options is a
 // JSON string inside it). Each event title is HTML carrying the program
@@ -194,7 +203,7 @@ export function parseHarryJeromeSwims(html) {
     const start = String(e.start).slice(11, 16);
     const end = String(e.end ?? '').slice(11, 16);
     if (!/^\d{2}:\d{2}$/.test(start) || !/^\d{2}:\d{2}$/.test(end)) continue;
-    if (!(start < '17:00' && end > '08:00')) continue;
+    if (!overlapsWindow({ start, end })) continue;
     const facility = e.title.match(/event-facility">([^<]+)</)?.[1]?.trim() ?? null;
     sessions.push({
       date,

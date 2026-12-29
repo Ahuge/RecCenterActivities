@@ -494,6 +494,24 @@
       ],
       "checked": "2026-12-29"
     },
+    "nvrcSports": {
+      "name": "NVRC drop-in sports",
+      "price": "Shown with each session where NVRC publishes it",
+      "type": "either",
+      "booking": {
+        "label": "NVRC drop-in sports schedule",
+        "url": "https://www.nvrc.ca/drop-in-schedules?activity=579&location=All&service=All"
+      },
+      "source": "https://www.nvrc.ca/drop-in-schedules?activity=579&location=All&service=All",
+      "note": "Some sessions ask you to register in advance; check the session page.",
+      "assistance": "nvrc",
+      "manual": [
+        "price",
+        "type",
+        "booking"
+      ],
+      "checked": "2026-12-29"
+    },
     "nvclPrograms": {
       "name": "City Library adult programs",
       "price": null,
@@ -715,6 +733,42 @@
         "gooseParkgate",
         "babyAndMe"
       ]
+    },
+    {
+      "title": "Pickleball",
+      "offer": "nvrcSports"
+    },
+    {
+      "title": "Badminton",
+      "offer": "nvrcSports"
+    },
+    {
+      "title": "Basketball",
+      "offer": "nvrcSports"
+    },
+    {
+      "title": "Volleyball",
+      "offer": "nvrcSports"
+    },
+    {
+      "title": "Table Tennis",
+      "offer": "nvrcSports"
+    },
+    {
+      "title": "Soccer",
+      "offer": "nvrcSports"
+    },
+    {
+      "title": "Futsal",
+      "offer": "nvrcSports"
+    },
+    {
+      "title": "Netball",
+      "offer": "nvrcSports"
+    },
+    {
+      "title": "Ball Hockey",
+      "offer": "nvrcSports"
     },
     {
       "title": "Books to Talk About",

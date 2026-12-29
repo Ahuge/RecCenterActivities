@@ -23,7 +23,7 @@ import { stripHtml } from '../parsers.mjs';
 import { venueFor } from '../venues.mjs';
 
 // Parsers that read session dates. The others only watch for a new schedule.
-const DATE_PARSERS = new Set(['thrive', 'capilano', 'nvcl', 'nvcl-programs', 'harry-jerome-swims', 'parkgate-seniors', 'capilano-seniors']);
+const DATE_PARSERS = new Set(['thrive', 'capilano', 'nvcl', 'nvcl-programs', 'harry-jerome-swims', 'parkgate-seniors', 'capilano-seniors', 'nvrc-sports']);
 
 // A date parser that could not reconcile anything (no dates read, or it threw)
 // marks the source, so the page says its dates are not confirmed.
@@ -44,13 +44,14 @@ async function checkPage(page, parsers, ctx) {
     // Hash the visible text, not the raw HTML: some pages (Cloudflare
     // challenge scripts, rotating tokens) change on every fetch even when
     // the content is identical. PDFs are hashed from their raw bytes.
-    // A source with skipHash (NVDPL's Wix page: its text shifts on every
-    // fetch) is not hashed at all — its RSS parser is the change signal instead.
+    // A source with skipHash is not hashed, because its text shifts on every
+    // fetch (NVDPL's Wix page, NVRC's sports calendar): its parser is the
+    // change signal instead.
     check.status = 'ok';
     if (page.skipHash) {
       check.hash = null;
       check.changed = false;
-      check.note = 'Hash skipped: page text shifts on every fetch.';
+      check.note = 'Hash skipped: page text shifts on every fetch; its parser is the change signal.';
     } else {
       const hash = createHash('sha256').update(contentType.includes('pdf') ? buffer : plain).digest('hex');
       check.hash = hash;

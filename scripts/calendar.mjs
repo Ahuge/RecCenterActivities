@@ -78,7 +78,7 @@ export function getEventsForDate(date, ctx) {
     }
   }
   for (const e of ctx.specialEvents.filter((e) => e.date === ds)) {
-    out.push({ dateStr: ds, title: e.title, venue: e.venue, start: e.start, end: e.end, ages: e.ages, adultParticipates: e.adultParticipates, ...(e.audience && { audience: e.audience }), ...(e.type && { type: e.type }), ...(e.unclearTimes && { unclearTimes: true, timeLabel: e.timeLabel }), kind: e.kind, source: e.source || 'other', url: e.url || ctx.specialUrls[e.title] || '', sourceId: specialSource(e, ctx.specialUrls[e.title] || ''), auto: !!e.auto || e.source === 'capilano', state: e.cancelled ? 'cancelled' : undefined, ...(e.venueIds && { venueIds: e.venueIds }) });
+    out.push({ dateStr: ds, title: e.title, venue: e.venue, start: e.start, end: e.end, ages: e.ages, adultParticipates: e.adultParticipates, ...(e.audience && { audience: e.audience }), ...(e.unclearTimes && { unclearTimes: true, timeLabel: e.timeLabel }), kind: e.kind, type: e.type, source: e.source || 'other', url: e.url || ctx.specialUrls[e.title] || '', sourceId: specialSource(e, ctx.specialUrls[e.title] || ''), auto: !!e.auto || e.source === 'capilano', state: e.cancelled ? 'cancelled' : undefined, ...(e.venueIds && { venueIds: e.venueIds }) });
   }
   if (ctx.camps) out.push(...ctx.campEventsOn(ds, ctx.camps));
   if (ctx.teen) out.push(...ctx.teenEventsOn(ds, ctx.teen));

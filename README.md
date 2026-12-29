@@ -152,6 +152,8 @@ says "Age not listed"). Take ages from the source; never guess them.
 - `scripts/library.mjs` — pure parsers for the City Library's adult programs.
 - `scripts/seniors.mjs` — pure parsers for the seniors' sources (NVRC drop-in
   calendar, program pages, iCal feed) and the reconciling of their dated sessions.
+- `scripts/sports.mjs` — NVRC drop-in sports (see "Drop-in sports"); the
+  fetcher is passed in.
 - `scripts/parsers.mjs` — pure, I/O-free parsers and helpers (importable by
   the tests without network or filesystem side effects).
 - `scripts/calendar.mjs` — the page's calendar logic (session end dates,
@@ -315,7 +317,7 @@ affiliated with any of them. The page covers NVRC Parent
 Participation Playtime and Karen Magnussen and Harry Jerome swims, SD44 StrongStart, Thrive,
 Parkgate Society, NVDPL / NVCL / West Vancouver library programs, North Shore
 Neighbourhood House, Capilano Community Services, United Strangers
-(currently paused), and seniors' programs (Silver Harbour, Parkgate, Capilano).
+(currently paused), NVRC drop-in sports, and seniors' programs (Silver Harbour, Parkgate, Capilano).
 
 Known fetch limits (recorded, not silently skipped):
 
@@ -331,7 +333,7 @@ Known fetch limits (recorded, not silently skipped):
 
 Standing rules carried over from the original page:
 
-- Anything at least partially inside 8:00am–5:00pm is shown (Alex's rule, Dec 8, 2026) — a swim running 1–6pm counts because 1–5pm is in the window. This is why the weekend public swims appear.
+- Family listings at least partially inside 8:00am–5:00pm are shown (Alex's rule, Dec 8, 2026) — a swim running 1–6pm counts because 1–5pm is in the window. This is why the weekend public swims appear. The window is set per audience (`WINDOWS` in `scripts/parsers.mjs`); adult drop-ins have none.
 - Never add NSNH ballet or yoga, Capilano Move With Me, or United Strangers
   while its meetup is paused.
 - Picks are stored per browser (localStorage key `ppgt-picks-v1`). They do
@@ -401,6 +403,19 @@ data. Dates are computed in America/Vancouver (the scraper runs on UTC
 runners), PDFs are hashed from their raw bytes, and event fields are
 HTML-escaped at render with `javascript:` URLs rejected, so a malicious pick
 file cannot inject markup.
+
+## Drop-in sports
+
+NVRC's Sports drop-in schedule, for all centres, is read daily into
+`specialEvents` with `"type": "sports"`, `"kind": "Drop-in sport"` and
+`"sourceId": "nvrc-drop-in-sports"`. Ages and fees come from each session's own
+program page (the age in the title only if the page states none). A page that
+asks for booking ahead, or points to a registration note, says so on the
+session, which keeps it out of the "Drop-in only" filter. A session
+already recorded keeps all of this, so only new ones cost a request. Every listed fee
+is shown, because the page does not say who pays which. Sessions open to adults
+are kept at any hour; child-only ones keep the daytime window. The Open Gym
+schedule is not included.
 
 ## Seniors' programs
 
