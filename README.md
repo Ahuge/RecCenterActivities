@@ -79,6 +79,8 @@ morning at 8:00am Pacific and:
   inlines it into `site/app.js` the same way it inlines the rule evaluator.
 - `scripts/rules.mjs` — the standing-rule evaluator, shared by the scraper
   and inlined into the page by the build.
+- `scripts/join.mjs` — turns an activity into its price, drop-in or
+  registration and booking link, shared by the page and the tests.
 - `scripts/validate-data.mjs` — data integrity checks; also run by the build.
 - `scripts/read-json.mjs` — JSON reads that fail loudly on corrupt files
   (only a missing file falls back to a default).
@@ -86,6 +88,17 @@ morning at 8:00am Pacific and:
   Thrive, library baby sessions, Parkgate) used by both scraper and page.
 - `data/highlights.json` — the seasonal holiday list and sign-up cards,
   with `expiresAfter` dates so stale items hide themselves.
+
+## How to join (price, registration, booking)
+
+`data/join.json` holds what each provider publishes: `offers` (price, type,
+booking link, source page) and `match` (which offer an activity title gets;
+first match wins). `null` shows as "not published". List the field in
+`unchecked` when the source could not be read, which shows as "not checked".
+The daily scrape does not refresh this file: when you re-verify prices, update
+`checked`. `npm run validate` warns about titles with no offer. Fee assistance
+programs are under `assistance`. NVRC gym sessions link to their class page,
+built from the last ID in `data/sources.json`.
 
 ## Sources
 

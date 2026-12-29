@@ -168,6 +168,7 @@ function renderUpNext(){
     document.getElementById("nextCentre").textContent = next.centre;
     document.getElementById("nextTime").textContent = `${relativeLabel(next, now)} • ${DAY_NAMES[next.date.getDay()]} ${MONTHS[next.date.getMonth()]} ${next.date.getDate()} • ${fmtRange(next)}`;
     document.getElementById("nextWhen").textContent = next.isToday ? (next.startDt<=now ? "● NOW" : "TODAY") : next.isTomorrow ? "TOMORROW" : DAY_SHORT[next.date.getDay()].toUpperCase();
+    document.getElementById("nextJoin").innerHTML = joinHTML({title:`${next.centre} — ${next.label}`, dateStr:dateStrOf(next.date), start:next.start});
     // widget
     document.getElementById("wCentre").textContent = next.centre;
     document.getElementById("wTime").textContent = `${DAY_SHORT[next.date.getDay()]} ${fmtRange(next)}`;
@@ -216,6 +217,31 @@ function registerEvent(ev){
   return full;
 }
 /*__RULES_EVAL__*/
+/* How to join: price, drop-in or registration, booking (data/join.json). */
+const JOIN = /*__JOIN__*/{ offers: {}, match: [], assistance: {} };
+const SESSION_BOOKING = /*__SESSION_BOOKING__*/{};
+/*__JOIN_EVAL__*/
+function extLink(url, label){
+  const safe=safeUrl(url);
+  return safe?`<a href="${escapeHtml(safe)}" target="_blank" rel="noopener">${escapeHtml(label)}</a>`:"";
+}
+function joinHTML(activity){
+  const info=joinInfo(activity, JOIN, SESSION_BOOKING);
+  return info.map(i=>{
+    const help=JOIN.assistance[i.assistance];
+    return `<div class="join">${info.length>1?`<b>${escapeHtml(i.name)}</b>`:""}
+      <div>Price: ${escapeHtml(i.price)}</div>
+      <div>How to join: ${escapeHtml(i.type)}${i.note?`. ${escapeHtml(i.note)}`:""}</div>
+      <div>Booking link: ${i.booking?extLink(i.booking.url, i.booking.label):escapeHtml(i.bookingMissing)}</div>
+      <div class="join-links">${[extLink(i.source,"Source"), extLink(i.also,"Second source"), help?extLink(help.url,"Help with fees"):""].filter(Boolean).join(" · ")}</div></div>`;
+  }).join("");
+}
+function renderFeeHelp(){
+  const el=document.getElementById("feeHelp"); if(!el) return;
+  const d=parseDateStr(JOIN.checked);
+  el.innerHTML=Object.values(JOIN.assistance).map(a=>`<p>${extLink(a.url,a.name)} — ${escapeHtml(a.about)}</p>`).join("")+
+    `<p class="src">This is the only fee assistance program we found among the providers listed here. Prices and booking details were checked ${MONTHS[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()} and are not updated daily. Confirm with the provider before you go.</p>`;
+}
 /* Picks — saved in this browser only (localStorage, this device) */
 const PICKS_KEY="ppgt-picks-v1";
 let picks=[];
@@ -377,7 +403,7 @@ function renderDayDetail(){
   const listRows=evs.map(e=>{
     const picked=isPicked(e.id);
     const safe = safeUrl(e.url);
-    return `<div class="ev-item ${picked?'picked':''}"><div class="up-info"><strong>${safe?`<a href="${escapeHtml(safe)}" target="_blank" rel="noopener">${escapeHtml(e.title)}</a>`:escapeHtml(e.title)} ${kidTagHTML(e.kids)}</strong><span>${escapeHtml(e.kind)}${e.source&&SOURCE_LABELS[e.source]?` • ${SOURCE_LABELS[e.source]}`:""} • ${escapeHtml(e.timeLabel||fmtRange(e))} • ${escapeHtml(e.venue)}</span></div><button type="button" class="pick-btn ${picked?'picked':''}" data-pick-id="${escapeHtml(e.id)}" aria-pressed="${picked}" aria-label="${picked?'Remove':'Pick'} ${escapeHtml(e.title)}">${picked?'✓ Picked':'+ Pick'}</button></div>`;
+    return `<div class="ev-item ${picked?'picked':''}"><div class="up-info"><strong>${safe?`<a href="${escapeHtml(safe)}" target="_blank" rel="noopener">${escapeHtml(e.title)}</a>`:escapeHtml(e.title)} ${kidTagHTML(e.kids)}</strong><span>${escapeHtml(e.kind)}${e.source&&SOURCE_LABELS[e.source]?` • ${SOURCE_LABELS[e.source]}`:""} • ${escapeHtml(e.timeLabel||fmtRange(e))} • ${escapeHtml(e.venue)}</span>${joinHTML(e)}</div><button type="button" class="pick-btn ${picked?'picked':''}" data-pick-id="${escapeHtml(e.id)}" aria-pressed="${picked}" aria-label="${picked?'Remove':'Pick'} ${escapeHtml(e.title)}">${picked?'✓ Picked':'+ Pick'}</button></div>`;
   }).join("");
 
   el.innerHTML=`<div class="day-detail-head"><div class="day-title"><h3>${label}</h3><button type="button" class="day-link-btn" id="copyDayLink" aria-label="Copy link to ${label}">🔗</button></div><span class="badge">${evs.length} thing${evs.length>1?"s":""} on</span></div>
@@ -401,7 +427,7 @@ function renderPlan(){
   list.innerHTML=Object.keys(groups).sort().map(ds=>{
     const d=parseDateStr(ds);
     return `<div class="plan-group"><h4>${DAY_NAMES[d.getDay()]} · ${MONTHS_FULL[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}</h4>`+
-      groups[ds].map(p=>{ const safe=safeUrl(p.url); return `<div class="plan-item"><div class="up-info"><strong>${safe?`<a href="${escapeHtml(safe)}" target="_blank" rel="noopener">${escapeHtml(p.title)}</a>`:escapeHtml(p.title)} ${kidTagHTML(p.kids)}</strong><span>${p.kind?`${escapeHtml(p.kind)} • `:""}${escapeHtml(p.timeLabel||"")} • ${escapeHtml(p.venue)}</span></div><button type="button" class="remove-btn" data-remove-id="${escapeHtml(p.id)}" aria-label="Remove ${escapeHtml(p.title)}">✕</button></div>`; }).join("")+`</div>`;
+      groups[ds].map(p=>{ const safe=safeUrl(p.url); return `<div class="plan-item"><div class="up-info"><strong>${safe?`<a href="${escapeHtml(safe)}" target="_blank" rel="noopener">${escapeHtml(p.title)}</a>`:escapeHtml(p.title)} ${kidTagHTML(p.kids)}</strong><span>${p.kind?`${escapeHtml(p.kind)} • `:""}${escapeHtml(p.timeLabel||"")} • ${escapeHtml(p.venue)}</span>${joinHTML(p)}</div><button type="button" class="remove-btn" data-remove-id="${escapeHtml(p.id)}" aria-label="Remove ${escapeHtml(p.title)}">✕</button></div>`; }).join("")+`</div>`;
   }).join("");
 }
 /* Calendar nav + plan actions + delegated pick/remove clicks (wired once) */
@@ -417,7 +443,7 @@ function renderPlan(){
     if(!picks.length) return;
     const lines=["Our plan — Parent Participation & family activities",""];
     let last="";
-    picks.forEach(p=>{ const d=parseDateStr(p.dateStr); const h=`${DAY_NAMES[d.getDay()]}, ${MONTHS_FULL[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`; if(h!==last){ lines.push(h); last=h; } lines.push(`  • ${p.timeLabel||""} — ${p.title}`); lines.push(`    ${p.venue}`); if(p.url) lines.push(`    ${p.url}`); });
+    picks.forEach(p=>{ const d=parseDateStr(p.dateStr); const h=`${DAY_NAMES[d.getDay()]}, ${MONTHS_FULL[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`; if(h!==last){ lines.push(h); last=h; } lines.push(`  • ${p.timeLabel||""} — ${p.title}`); lines.push(`    ${p.venue}`); if(p.url) lines.push(`    ${p.url}`); for(const t of joinText(joinInfo(p, JOIN, SESSION_BOOKING))) lines.push(`    ${t}`); });
     const blob=new Blob([lines.join("\n")],{type:"text/plain"});
     const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="our-plan.txt"; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(()=>URL.revokeObjectURL(a.href),2000);
@@ -526,6 +552,7 @@ function render(){
   renderPlan();
   renderHolidays();
   renderSignups();
+  renderFeeHelp();
   document.querySelectorAll('[data-age]').forEach((el) => { el.textContent = ageLabel(el.getAttribute('data-age')); });
   if (planStatusPending) { showPlanStatus(planStatusPending); planStatusPending = null; }
 }
@@ -551,7 +578,7 @@ function renderHolidays(){
     const kids = h.always ? '' : (h.kidLabel
       ? `<span class="kid-tag kid-${h.kids.length > 1 ? 'both' : (h.kids[0] || 'both')}">${escapeHtml(h.kidLabel)}</span>`
       : kidTagHTML(h.kids));
-    return `<article class="hol-item ${h.always ? 'closed' : ''}"><div class="date-box">${box}</div><div class="up-info"><strong>${escapeHtml(h.title)} ${tag}${kids}</strong><span>${h.blurb}</span></div></article>`;
+    return `<article class="hol-item ${h.always ? 'closed' : ''}"><div class="date-box">${box}</div><div class="up-info"><strong>${escapeHtml(h.title)} ${tag}${kids}</strong><span>${h.blurb}</span>${h.always?'':joinHTML({title:h.title, dateStr:h.date})}</div></article>`;
   }).join('');
 }
 
@@ -572,7 +599,7 @@ function renderSignups(){
     kidMatch(s.kids) && sourceMatch(s.source));
   grid.innerHTML = items.map((s) => {
     const label = s.sourceLabel || s.source.map((x) => SOURCE_LABELS[x]).filter(Boolean).join(' · ');
-    return `<div class="prog"><h3>${escapeHtml(s.title)} ${kidTagHTML(s.kids)}${label ? `<span class="source-tag">${escapeHtml(label)}</span>` : ''}</h3><div class="when">${escapeHtml(s.when)}</div><p>${s.body}</p></div>`;
+    return `<div class="prog"><h3>${escapeHtml(s.title)} ${kidTagHTML(s.kids)}${label ? `<span class="source-tag">${escapeHtml(label)}</span>` : ''}</h3><div class="when">${escapeHtml(s.when)}</div><p>${s.body}</p>${joinHTML({title:s.title, dateStr:today})}</div>`;
   }).join('');
   section.classList.toggle('hidden', !items.length && !noticeLive);
 }

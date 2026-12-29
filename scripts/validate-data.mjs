@@ -2,8 +2,9 @@
 // (or: npm run validate). build.mjs runs it before building, and CI runs it
 // on every push. Errors exit non-zero; warnings are printed but pass.
 import { readdirSync, readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, join as joinPath } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { joinOfferIds } from './join.mjs';
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
@@ -23,11 +24,11 @@ export function validateData(root) {
   const warn = (where, msg) => warnings.push(`${where}: ${msg}`);
 
   let sources, events, exceptions = {};
-  try { sources = JSON.parse(readFileSync(join(root, 'data', 'sources.json'), 'utf8')); }
+  try { sources = JSON.parse(readFileSync(joinPath(root, 'data', 'sources.json'), 'utf8')); }
   catch (e) { err('data/sources.json', `unreadable: ${e.message}`); return { errors, warnings }; }
-  try { events = JSON.parse(readFileSync(join(root, 'data', 'events.json'), 'utf8')); }
+  try { events = JSON.parse(readFileSync(joinPath(root, 'data', 'events.json'), 'utf8')); }
   catch (e) { err('data/events.json', `unreadable: ${e.message}`); return { errors, warnings }; }
-  try { exceptions = JSON.parse(readFileSync(join(root, 'data', 'rule-exceptions.json'), 'utf8')); }
+  try { exceptions = JSON.parse(readFileSync(joinPath(root, 'data', 'rule-exceptions.json'), 'utf8')); }
   catch (e) { if (e.code !== 'ENOENT') err('data/rule-exceptions.json', `unreadable: ${e.message}`); }
 
   // NVRC registry and sessions must match by (centre, day, start).
@@ -92,7 +93,7 @@ export function validateData(root) {
 
   // Standing rules: ids unique, fields present, dates/times valid.
   let rules = [];
-  try { rules = JSON.parse(readFileSync(join(root, 'data', 'standing-rules.json'), 'utf8')).rules ?? []; }
+  try { rules = JSON.parse(readFileSync(joinPath(root, 'data', 'standing-rules.json'), 'utf8')).rules ?? []; }
   catch (e) { err('data/standing-rules.json', `unreadable: ${e.message}`); }
   const ruleIds = new Set();
   for (const [i, r] of rules.entries()) {
@@ -120,7 +121,7 @@ export function validateData(root) {
 
   // Highlights: holiday items and sign-up cards.
   let highlights = null;
-  try { highlights = JSON.parse(readFileSync(join(root, 'data', 'highlights.json'), 'utf8')); }
+  try { highlights = JSON.parse(readFileSync(joinPath(root, 'data', 'highlights.json'), 'utf8')); }
   catch (e) { err('data/highlights.json', `unreadable: ${e.message}`); }
   if (highlights) {
     for (const [i, h] of (highlights.holidays ?? []).entries()) {
@@ -152,9 +153,26 @@ export function validateData(root) {
     if (!events.specialUrls?.[e.title]) warn(`data/events.json specialEvents (${e.title} ${e.date})`, 'no entry in specialUrls; event renders without a source link');
   }
 
+  // A title join.json does not cover renders as "not checked". A warning,
+  // not an error: the daily scrape must not stop on a new event title.
+  let join = null;
+  try { join = JSON.parse(readFileSync(joinPath(root, 'data', 'join.json'), 'utf8')); }
+  catch (e) { err('data/join.json', `unreadable: ${e.message}`); }
+  if (join) {
+    const titles = new Set([
+      ...(events.sessions ?? []).map((s) => `${s.centre} — ${s.label}`),
+      ...(events.swimSessions ?? []).map((s) => `${s.centre} Pool — ${s.label}`),
+      ...[...(events.specialEvents ?? []), ...rules, ...(highlights?.signups ?? [])].map((e) => e.title),
+      ...(highlights?.holidays ?? []).filter((h) => !h.always).map((h) => h.title),
+    ]);
+    for (const title of titles) {
+      if (!joinOfferIds(title, join).length) warn('data/join.json', `no offer for "${title}"; page says price and booking are not checked`);
+    }
+  }
+
   // Every data/*.json file must be 2-space pretty-printed (keeps diffs readable).
-  for (const f of readdirSync(join(root, 'data')).filter((n) => n.endsWith('.json'))) {
-    const raw = readFileSync(join(root, 'data', f), 'utf8');
+  for (const f of readdirSync(joinPath(root, 'data')).filter((n) => n.endsWith('.json'))) {
+    const raw = readFileSync(joinPath(root, 'data', f), 'utf8');
     let parsed;
     try { parsed = JSON.parse(raw); } catch { continue; } // unreadable already reported above
     if (raw !== `${JSON.stringify(parsed, null, 2)}\n`) err(`data/${f}`, 'not 2-space pretty-printed; run the formatter');
@@ -165,7 +183,7 @@ export function validateData(root) {
 
 const isMain = process.argv[1] === fileURLToPath(import.meta.url);
 if (isMain) {
-  const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+  const root = joinPath(dirname(fileURLToPath(import.meta.url)), '..');
   const { errors, warnings } = validateData(root);
   for (const w of warnings) console.log(`warning: ${w}`);
   if (errors.length) {
