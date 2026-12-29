@@ -32,19 +32,21 @@ export function applyRead(offer, { read = {}, error }, today) {
 export async function refreshJoin(join, { fetchPage, classPages, today }) {
   const changes = [];
   const unreadable = [];
-  for (const [id, offer] of Object.entries(join.offers)) {
+  // Ask for every page at once, so a host with a crawl delay holds up only its
+  // own pages; fetchPage does the per-host spacing. Results apply in order.
+  const reads = Object.entries(join.offers).map(async ([id, offer]) => {
     const parse = JOIN_PARSERS[id];
+    if (!parse) return { id, offer, result: {} };
     const url = offer.read ?? offer.source;
-    let result = {};
-    if (parse) {
-      try {
-        const page = await fetchPage(url);
-        result = { read: parse({ ...page, url }, { classPages }) };
-      } catch (err) {
-        result = { error: String(err.message ?? err) };
-        unreadable.push(`${id}: ${result.error}`);
-      }
+    try {
+      const page = await fetchPage(url);
+      return { id, offer, result: { read: parse({ ...page, url }, { classPages }) } };
+    } catch (err) {
+      return { id, offer, result: { error: String(err.message ?? err) } };
     }
+  });
+  for (const { id, offer, result } of await Promise.all(reads)) {
+    if (result.error) unreadable.push(`${id}: ${result.error}`);
     const { offer: next, changed } = applyRead(offer, result, today);
     for (const f of changed) changes.push(`Join info ${id}: ${f} ${JSON.stringify(offer[f])} -> ${JSON.stringify(next[f])}`);
     const lost = (next.manual ?? []).filter((f) => offer.manual && !offer.manual.includes(f));

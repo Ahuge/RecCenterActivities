@@ -118,3 +118,25 @@ test('class pages keep the latest term seen, and survive a failed fetch', () => 
   ]);
   assert.deepEqual(join.classPages, { a: { url: 'winter', through: '2027-03-07' }, b: { url: 'old-b', through: '2027-01-03' } });
 });
+
+test('a source that is slow to answer does not hold up reads from other hosts', async () => {
+  // Parsers are looked up by offer id, so these are real ids.
+  const slow = 'https://slow.example/a';
+  const fast = 'https://fast.example/b';
+  const join = { offers: { gooseParkgate: { ...hand, source: slow }, strongStart: { ...hand, source: fast } } };
+  const asked = [];
+  let release;
+  const held = new Promise((resolve) => { release = resolve; });
+  const done = refreshJoin(join, {
+    fetchPage: async (url) => {
+      asked.push(url);
+      if (url === slow) await held;
+      return { html: '', plain: '' };
+    },
+    classPages: [],
+    today: '2027-02-01',
+  });
+  assert.deepEqual(asked, [slow, fast]);
+  release();
+  await done;
+});
