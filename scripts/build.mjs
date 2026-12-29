@@ -63,6 +63,10 @@ for (const p of sources.pages ?? []) {
 inject('/*__SOURCE_STATUS__*/{}', safeJsonForScript(sourceStatus));
 const notices = readJsonOrDefault(join(root, 'data', 'notices.json'), { notices: [] });
 inject('/*__NOTICES__*/[]', safeJsonForScript(notices.notices));
+// Age filtering and saved-pick loading, shared with the tests the same way.
+for (const [token, file] of [['/*__AGES__*/', 'ages.mjs'], ['/*__PICKS__*/', 'picks.mjs']]) {
+  inject(token, readFileSync(join(root, 'scripts', file), 'utf8').replace(/^export /gm, ''));
+}
 const ruleExceptions = readJsonOrDefault(join(root, 'data', 'rule-exceptions.json'), {});
 inject('/*__RULE_EXCEPTIONS__*/{}', safeJsonForScript(ruleExceptions));
 const highlights = readJsonOrDefault(join(root, 'data', 'highlights.json'), null);

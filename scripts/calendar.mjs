@@ -51,7 +51,7 @@ export function getEventsForDate(date, ctx) {
       // is a usual week the source no longer lists.
       if (s.only && !s.only.includes(ds)) return;
       const state = s.skip?.includes(ds) ? 'unlisted' : undefined;
-      out.push({ dateStr: ds, title: `${s.centre} — ${s.label}`, venue: s.full, start: s.start, end: s.endOverrides?.[ds] || s.end, kids: s.kids, kind: 'Gym playtime', source: 'nvrc', url: gymUrl(ctx, s), centre: s.centre, label: s.label, sourceId: `nvrc-${s.centre}-${s.day}-${s.start}`, auto: true, state });
+      out.push({ dateStr: ds, title: `${s.centre} — ${s.label}`, venue: s.full, start: s.start, end: s.endOverrides?.[ds] || s.end, ages: s.ages, adultParticipates: s.adultParticipates, kind: 'Gym playtime', source: 'nvrc', url: gymUrl(ctx, s), centre: s.centre, label: s.label, sourceId: `nvrc-${s.centre}-${s.day}-${s.start}`, auto: true, state });
     });
   }
   // Pool swims. A swim session is either weekly (day) or dated (dates).
@@ -65,7 +65,7 @@ export function getEventsForDate(date, ctx) {
     }).forEach((s) => {
       const centre = s.centre || 'Karen Magnussen';
       const full = s.full || 'Karen Magnussen Community Recreation Centre';
-      out.push({ dateStr: ds, title: `${centre} Pool — ${s.label}`, venue: `${full} · Pool${s.note ? ` · ${s.note}` : ''}`, start: s.start, end: s.end, kids: s.kids, kind: 'Pool swim', source: 'nvrc', url: s.url || ctx.swimUrl, centre, label: s.label, sourceId: centre === 'Harry Jerome' ? 'nvrc-harry-jerome-swims' : 'nvrc-karen-magnussen-swims', auto: centre === 'Harry Jerome' && !!s.dates, state: s.cancelled ? 'cancelled' : undefined });
+      out.push({ dateStr: ds, title: `${centre} Pool — ${s.label}`, venue: `${full} · Pool${s.note ? ` · ${s.note}` : ''}`, start: s.start, end: s.end, ages: s.ages, adultParticipates: s.adultParticipates, kind: 'Pool swim', source: 'nvrc', url: s.url || ctx.swimUrl, centre, label: s.label, sourceId: centre === 'Harry Jerome' ? 'nvrc-harry-jerome-swims' : 'nvrc-karen-magnussen-swims', auto: centre === 'Harry Jerome' && !!s.dates, state: s.cancelled ? 'cancelled' : undefined });
     });
   }
   // Standing weekly rules from data/standing-rules.json (shared with the
@@ -73,11 +73,11 @@ export function getEventsForDate(date, ctx) {
   // the live calendar does not list.
   for (const rule of ctx.standingRules) {
     if (ctx.ruleApplies(rule, ds)) {
-      out.push({ dateStr: ds, title: rule.title, venue: rule.venue, start: rule.start, end: rule.end, timeLabel: rule.timeLabel, kids: rule.kids, kind: rule.kind, source: rule.source, url: rule.url, ruleId: rule.id, sourceId: rule.sourceId, auto: !!rule.autoChecked, state: ruleState(ctx.ruleExceptions, rule.id, ds) });
+      out.push({ dateStr: ds, title: rule.title, venue: rule.venue, start: rule.start, end: rule.end, timeLabel: rule.timeLabel, ages: rule.ages, adultParticipates: rule.adultParticipates, kind: rule.kind, source: rule.source, url: rule.url, ruleId: rule.id, sourceId: rule.sourceId, auto: !!rule.autoChecked, state: ruleState(ctx.ruleExceptions, rule.id, ds) });
     }
   }
   for (const e of ctx.specialEvents.filter((e) => e.date === ds)) {
-    out.push({ dateStr: ds, title: e.title, venue: e.venue, start: e.start, end: e.end, kids: e.kids, kind: e.kind, source: e.source || 'other', url: ctx.specialUrls[e.title] || '', sourceId: specialSource(e, ctx.specialUrls[e.title] || ''), auto: e.source === 'capilano', state: e.cancelled ? 'cancelled' : undefined });
+    out.push({ dateStr: ds, title: e.title, venue: e.venue, start: e.start, end: e.end, ages: e.ages, adultParticipates: e.adultParticipates, kind: e.kind, source: e.source || 'other', url: ctx.specialUrls[e.title] || '', sourceId: specialSource(e, ctx.specialUrls[e.title] || ''), auto: e.source === 'capilano', state: e.cancelled ? 'cancelled' : undefined });
   }
   const inForce = (ctx.notices ?? []).filter((n) => ds >= n.from && ds <= n.to);
   for (const ev of out) {

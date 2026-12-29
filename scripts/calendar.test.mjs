@@ -61,15 +61,15 @@ test('layoutTimeline reuses a freed column', () => {
 // registerEvent (id + timeLabel) without the DOM.
 function ctxFixture(overrides = {}) {
   return {
-    sessions: [{ centre: 'Lynn Valley', label: 'Parent Participation Playtime', full: 'Lynn Valley Community Centre', day: 1, start: '09:30', end: '11:30', kids: ['jasper', 'gemma'] }],
+    sessions: [{ centre: 'Lynn Valley', label: 'Parent Participation Playtime', full: 'Lynn Valley Community Centre', day: 1, start: '09:30', end: '11:30', ages: { min: 0, max: 71 }, adultParticipates: true }],
     swimSessions: [
-      { centre: 'Karen Magnussen', full: 'Karen Magnussen Community Recreation Centre', label: 'Early Years Swim', day: 1, start: '10:00', end: '11:00', kids: ['jasper', 'gemma'], skipRanges: [{ from: '2026-12-19', to: '2027-01-03' }], url: 'https://example.org/karen' },
-      { centre: 'Karen Magnussen', full: 'Karen Magnussen Community Recreation Centre', label: 'Public Swim', dates: ['2026-12-24'], start: '09:00', end: '16:00', kids: ['jasper'], url: 'https://example.org/karen' },
-      { centre: 'Harry Jerome', full: 'Harry Jerome Community Recreation Centre', label: 'Public Swim Leisure Pool', dates: ['2026-12-08'], start: '05:30', end: '13:00', kids: ['jasper', 'gemma'], url: 'https://example.org/harry' },
+      { centre: 'Karen Magnussen', full: 'Karen Magnussen Community Recreation Centre', label: 'Early Years Swim', day: 1, start: '10:00', end: '11:00', ages: { min: 0, max: 71 }, adultParticipates: true, skipRanges: [{ from: '2026-12-19', to: '2027-01-03' }], url: 'https://example.org/karen' },
+      { centre: 'Karen Magnussen', full: 'Karen Magnussen Community Recreation Centre', label: 'Public Swim', dates: ['2026-12-24'], start: '09:00', end: '16:00', ages: { min: 12, max: null }, adultParticipates: false, url: 'https://example.org/karen' },
+      { centre: 'Harry Jerome', full: 'Harry Jerome Community Recreation Centre', label: 'Public Swim Leisure Pool', dates: ['2026-12-08'], start: '05:30', end: '13:00', ages: { min: 0, max: null }, adultParticipates: false, url: 'https://example.org/harry' },
     ],
-    specialEvents: [{ title: 'Holiday Playgroup', venue: 'Lions Gate', date: '2026-12-21', start: '10:30', end: '12:00', kids: ['jasper', 'gemma'], kind: 'Playgroup', source: 'capilano' }],
+    specialEvents: [{ title: 'Holiday Playgroup', venue: 'Lions Gate', date: '2026-12-21', start: '10:30', end: '12:00', ages: { min: 0, max: 71 }, adultParticipates: true, kind: 'Playgroup', source: 'capilano' }],
     specialUrls: { 'Holiday Playgroup': 'https://example.org/playgroup' },
-    standingRules: [{ id: 'strongStart', daysOfWeek: [1, 2, 3, 4, 5], start: '09:00', end: '11:30', timeLabel: 'Morning', title: 'StrongStart — pick a centre', venue: 'Lynnmour', kids: ['jasper', 'gemma'], kind: 'StrongStart', source: 'sd44', url: 'https://example.org/strongstart', excludeRanges: [{ from: '2026-12-21', to: '2027-01-01' }] }],
+    standingRules: [{ id: 'strongStart', daysOfWeek: [1, 2, 3, 4, 5], start: '09:00', end: '11:30', timeLabel: 'Morning', title: 'StrongStart — pick a centre', venue: 'Lynnmour', ages: { min: 0, max: 71 }, adultParticipates: true, kind: 'StrongStart', source: 'sd44', url: 'https://example.org/strongstart', excludeRanges: [{ from: '2026-12-21', to: '2027-01-01' }] }],
     ruleExceptions: {},
     gymUrls: {},
     gymFallbackUrl: 'https://example.org/fallback',
@@ -87,20 +87,20 @@ test('getEventsForDate lists gym, swim and rule sessions on a normal weekday, so
 });
 
 test('getEventsForDate honours skip and only dates on a session', () => {
-  const skipCtx = ctxFixture({ sessions: [{ centre: 'Lynn Valley', label: 'Parent Participation Playtime', full: 'Lynn Valley Community Centre', day: 1, start: '09:30', end: '11:30', kids: ['jasper', 'gemma'], skip: ['2026-12-07'] }] });
+  const skipCtx = ctxFixture({ sessions: [{ centre: 'Lynn Valley', label: 'Parent Participation Playtime', full: 'Lynn Valley Community Centre', day: 1, start: '09:30', end: '11:30', ages: { min: 0, max: 71 }, adultParticipates: true, skip: ['2026-12-07'] }] });
   assert.deepEqual(getEventsForDate(d('2026-12-07'), skipCtx).filter((e) => e.kind === 'Gym playtime').map((e) => e.state), ['unlisted']);
-  const onlyCtx = ctxFixture({ sessions: [{ centre: 'Lynn Valley', label: 'Parent Participation Playtime', full: 'Lynn Valley Community Centre', day: 1, start: '09:30', end: '11:30', kids: ['jasper', 'gemma'], only: ['2026-12-14'] }] });
+  const onlyCtx = ctxFixture({ sessions: [{ centre: 'Lynn Valley', label: 'Parent Participation Playtime', full: 'Lynn Valley Community Centre', day: 1, start: '09:30', end: '11:30', ages: { min: 0, max: 71 }, adultParticipates: true, only: ['2026-12-14'] }] });
   assert.equal(getEventsForDate(d('2026-12-07'), onlyCtx).filter((e) => e.kind === 'Gym playtime').length, 0);
   assert.equal(getEventsForDate(d('2026-12-14'), onlyCtx).filter((e) => e.kind === 'Gym playtime').length, 1);
 });
 
 test('getEventsForDate applies an endOverride', () => {
-  const ctx = ctxFixture({ sessions: [{ centre: 'Lynn Valley', label: 'Parent Participation Playtime', full: 'Lynn Valley Community Centre', day: 1, start: '09:30', end: '11:30', kids: ['jasper', 'gemma'], endOverrides: { '2026-12-07': '11:00' } }] });
+  const ctx = ctxFixture({ sessions: [{ centre: 'Lynn Valley', label: 'Parent Participation Playtime', full: 'Lynn Valley Community Centre', day: 1, start: '09:30', end: '11:30', ages: { min: 0, max: 71 }, adultParticipates: true, endOverrides: { '2026-12-07': '11:00' } }] });
   assert.equal(getEventsForDate(d('2026-12-07'), ctx).find((e) => e.kind === 'Gym playtime').end, '11:00');
 });
 
 test('getEventsForDate shows nothing gym or swim on Christmas Day, but rules and specials still run', () => {
-  const ctx = ctxFixture({ specialEvents: [{ title: 'Christmas Special', venue: 'Somewhere', date: '2026-12-25', start: '10:00', end: '11:00', kids: ['jasper'], kind: 'Special', source: 'other' }] });
+  const ctx = ctxFixture({ specialEvents: [{ title: 'Christmas Special', venue: 'Somewhere', date: '2026-12-25', start: '10:00', end: '11:00', ages: { min: 12, max: null }, adultParticipates: false, kind: 'Special', source: 'other' }] });
   const evs = getEventsForDate(d('2026-12-25'), ctx);
   assert.equal(evs.filter((e) => e.kind === 'Gym playtime' || e.kind === 'Pool swim').length, 0);
   assert.equal(evs.filter((e) => e.title === 'Christmas Special').length, 1);
@@ -125,7 +125,8 @@ test('getEventsForDate lists dated Harry Jerome swims with their own centre and 
   const swim = evs.find((e) => e.title.startsWith('Harry Jerome Pool'));
   assert.equal(swim.title, 'Harry Jerome Pool — Public Swim Leisure Pool');
   assert.equal(swim.url, 'https://example.org/harry');
-  assert.deepEqual(swim.kids, ['jasper', 'gemma']);
+  assert.deepEqual(swim.ages, { min: 0, max: null });
+  assert.equal(swim.adultParticipates, false);
 });
 
 test('getEventsForDate flags a rule on an exception date', () => {

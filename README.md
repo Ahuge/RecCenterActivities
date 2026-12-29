@@ -1,8 +1,7 @@
 # Parent Participation Gym Times
 
 A page listing North Vancouver parent participation gym times and toddler/baby
-activities for Jasper (2½) and Gemma (1 month), with a calendar, a day-view
-timeline, and browser-local picks ("Your Plan").
+activities, with a calendar, a day-view timeline, an age filter, and browser-local picks ("Your Plan").
 
 Live site: https://alex-hughes.com/parent-participation-gym-times/
 (also reachable at https://ahuge.github.io/parent-participation-gym-times/,
@@ -57,6 +56,23 @@ morning at 8:00am Pacific and:
    issue (only if none is already open) so the breakage is visible without
    watching the Actions tab.
 
+## Ages
+
+Every activity (sessions, swims, special events, standing rules, highlights)
+carries the age range its source publishes and whether an adult takes part:
+
+```json
+"ages": { "min": 0, "max": 71 },
+"adultParticipates": true
+```
+
+`min` and `max` are whole months, inclusive; `null` leaves that end open.
+A published upper bound in years includes that whole year ("0–5 yrs" is 71,
+matching NVRC's "5 y 12m" registration limit); a bound in months is stored as
+is ("0–18 mo" is 18). Both `null` means the source publishes no age (the page
+says "Age not listed"). Take ages from the source; never guess them.
+`adultParticipates` is false when the source does not say an adult takes part.
+
 ## Layout
 
 - `site/index.html` — the page shell (markup only).
@@ -79,6 +95,9 @@ morning at 8:00am Pacific and:
 - `scripts/calendar.mjs` — the page's calendar logic (session end dates,
   day events, timeline layout), shared by the page and the tests; the build
   inlines it into `site/app.js` the same way it inlines the rule evaluator.
+- `scripts/ages.mjs` — age ranges, the age filter and age labels.
+- `scripts/picks.mjs` — loads saved and imported picks, including ones saved
+  before age ranges. Both are inlined into the page like `rules.mjs`.
 - `scripts/rules.mjs` — the standing-rule evaluator, shared by the scraper
   and inlined into the page by the build.
 - `scripts/validate-data.mjs` — data integrity checks; also run by the build.
@@ -114,7 +133,10 @@ uses `match.centres`. Each standing rule names its source in `sourceId`.
 
 ## Sources
 
-See `data/sources.json` for the full registry. The page covers NVRC Parent
+See `data/sources.json` for the full registry. Each source's
+terms of use and robots rules, and which of them restrict automated collection,
+are in [`docs/source-terms.md`](docs/source-terms.md). The page says it is not
+affiliated with any of them. The page covers NVRC Parent
 Participation Playtime and Karen Magnussen and Harry Jerome swims, SD44 StrongStart, Thrive,
 Parkgate Society, NVDPL / NVCL / West Vancouver library programs, North Shore
 Neighbourhood House, Capilano Community Services, and United Strangers
@@ -145,7 +167,7 @@ Standing rules carried over from the original page:
 ## Running it locally
 
 ```sh
-npm test                 # parser tests (node --test scripts/*.test.mjs)
+npm test                 # tests (node --test scripts/*.test.mjs)
 npm run validate         # data integrity checks for data/*.json
 npm run lint             # Biome lint for scripts/ and site/app.js
 node scripts/scrape.mjs   # fetch sources, update data/*.json (quiet days: no diff)

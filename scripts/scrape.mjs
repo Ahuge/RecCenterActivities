@@ -303,6 +303,7 @@ const parsers = {
     const removed = before - events.swimSessions.length;
     let added = 0, updated = 0;
     for (const s of live.values()) {
+      const earlyYears = /Early Years/.test(s.label);
       const session = {
         centre: 'Harry Jerome',
         full: 'Harry Jerome Community Recreation Centre',
@@ -310,8 +311,10 @@ const parsers = {
         dates: [s.date],
         start: s.start,
         end: s.end,
-        kids: ['jasper', 'gemma'],
-        note: `${/Early Years/.test(s.label) ? 'Ages 0–6' : 'Age 0+'}${s.facility ? ` · ${s.facility}` : ''} · Dated NVRC schedule`,
+        // NVRC names Early Years swims "0-6yrs"; public swims are listed as 0+.
+        ages: earlyYears ? { min: 0, max: 83 } : { min: 0, max: null },
+        adultParticipates: earlyYears,
+        note: `${earlyYears ? 'Ages 0–6' : 'Age 0+'}${s.facility ? ` · ${s.facility}` : ''} · Dated NVRC schedule`,
         url: s.url ?? 'https://www.nvrc.ca/drop-in-schedules?activity=512&location=1922&service=All',
         ...(s.cancelled && { cancelled: true }),
       };

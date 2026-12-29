@@ -117,11 +117,11 @@ export function parseCapilano(plain, today) {
     const ds = `${year}-${String(MONTHS[match[1]] + 1).padStart(2, '0')}-${String(Number(match[2])).padStart(2, '0')}`;
     const isWed = new Date(year, MONTHS[match[1]], Number(match[2])).getDay() === 3;
     if (match[3] === 'Family Playgroup (Newborn to 5 years)') {
-      out.push({ date: ds, title: 'Family Playgroup (newborn–5) — Capilano at Lions Gate', venue: isWed ? 'Lions Gate Community Recreation Centre · Newborn–5 · By donation · First-come · Wednesday includes library storytime' : 'Lions Gate Community Recreation Centre · Newborn–5 · By donation · First-come, first-served', start: '10:30', end: '12:00', kids: ['jasper', 'gemma'], kind: 'Family playgroup', source: 'capilano' });
+      out.push({ date: ds, title: 'Family Playgroup (newborn–5) — Capilano at Lions Gate', venue: isWed ? 'Lions Gate Community Recreation Centre · Newborn–5 · By donation · First-come · Wednesday includes library storytime' : 'Lions Gate Community Recreation Centre · Newborn–5 · By donation · First-come, first-served', start: '10:30', end: '12:00', ages: { min: 0, max: 71 }, adultParticipates: true, kind: 'Family playgroup', source: 'capilano' });
     } else if (match[3] === 'Play & Ask (Newborn to 30 months)') {
-      out.push({ date: ds, title: 'Play & Ask (newborn–30 mo) — Capilano at Lions Gate', venue: 'Lions Gate Community Recreation Centre · Newborn–30 mo · Jasper at upper age edge · By donation · First-come', start: '10:30', end: '12:00', kids: ['jasper', 'gemma'], kind: 'Family playgroup', source: 'capilano' });
+      out.push({ date: ds, title: 'Play & Ask (newborn–30 mo) — Capilano at Lions Gate', venue: 'Lions Gate Community Recreation Centre · Newborn–30 mo · By donation · First-come', start: '10:30', end: '12:00', ages: { min: 0, max: 30 }, adultParticipates: true, kind: 'Family playgroup', source: 'capilano' });
     } else {
-      out.push({ date: ds, title: 'Family Playgroup (newborn–30 mo) — Capilano at Lions Gate', venue: 'Lions Gate Community Recreation Centre · Newborn–30 mo · Jasper at upper age edge · By donation · First-come', start: '10:30', end: '12:00', kids: ['jasper', 'gemma'], kind: 'Family playgroup', source: 'capilano' });
+      out.push({ date: ds, title: 'Family Playgroup (newborn–30 mo) — Capilano at Lions Gate', venue: 'Lions Gate Community Recreation Centre · Newborn–30 mo · By donation · First-come', start: '10:30', end: '12:00', ages: { min: 0, max: 30 }, adultParticipates: true, kind: 'Family playgroup', source: 'capilano' });
     }
     match = re.exec(plain);
   }
@@ -183,7 +183,7 @@ export function parseHarryJeromeSwims(html) {
     // normalize it so the session is not silently dropped.
     const label = e.title?.match(/<strong>([^<]+)<\/strong>/)?.[1]?.trim().replace('Pubic Swim', 'Public Swim');
     // Public swims plus Adult/Early Years (0-6yrs) swims: the Early Years
-    // sessions fit both kids and were silently dropped before Dec 26, 2026.
+    // sessions are for young children and were silently dropped before Dec 26, 2026.
     if (!label || !(/Public Swim/.test(label) || /Early Years.*Swim/.test(label))) continue;
     if (!/Harry Jerome/.test(e.title)) continue;
     const start = String(e.start).slice(11, 16);

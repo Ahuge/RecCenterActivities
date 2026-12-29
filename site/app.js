@@ -47,8 +47,8 @@ const DAY_NAMES = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","
 const DAY_SHORT = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 // Event fields come from scraped data and from imported pick files, so
-// nothing dynamic goes into innerHTML or an href unescaped. FILTER_HINTS /
-// SOURCE_HINTS above are author-written static HTML and stay as they are.
+// nothing dynamic goes into innerHTML or an href unescaped. SOURCE_HINTS and
+// ageHint() are built from author-written strings and stay as they are.
 function escapeHtml(s){ return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
 function safeUrl(u){
   if(!u || typeof u!=="string") return "";
@@ -56,38 +56,20 @@ function safeUrl(u){
   catch{ return ""; }
 }
 
-let activeFilter = "both"; // "jasper" | "gemma" | "both" (both = show everything for either child)
-function kidMatch(kids){
-  if(!kids) return true;
-  if(activeFilter==="both") return true;
-  return kids.includes(activeFilter);
+/*__AGES__*/
+/*__PICKS__*/
+let activeAge = "any"; // a key of AGE_GROUPS
+let withAdultOnly = false;
+function ageFilterMatch(item){ return ageMatches(item, activeAge, withAdultOnly); }
+function ageTagHTML(item){
+  const label = formatAges(item.ages);
+  if(!label) return "";
+  return `<span class="age-tag">${escapeHtml(label)}${item.adultParticipates ? " · with an adult" : ""}</span>`;
 }
-function kidTagHTML(kids){
-  if(kids && kids.length===1 && kids[0]==="jasper") return '<span class="kid-tag kid-jasper">Jasper</span>';
-  if(kids && kids.length===1 && kids[0]==="gemma") return '<span class="kid-tag kid-gemma">Gemma</span>';
-  return '<span class="kid-tag kid-both">Jasper + Gemma</span>';
+function ageHint(){
+  const who = activeAge==="any" ? "every age" : activeAge==="adult" ? "adults and seniors going on their own" : `ages ${AGE_GROUPS[activeAge].label}`;
+  return `Showing activities for <strong>${who}</strong>${withAdultOnly ? " where an adult takes part with the child" : ""}. Activities with no published age are tagged “Age not listed” and are not ruled out by age.`;
 }
-/* The kids, for age labels shown on the page. Gemma's age is computed
-   from her birth date; Jasper's birth date is not on record, so his label
-   stays a stored string until it is. */
-const CHILDREN = {
-  jasper: { name: 'Jasper', ageLabel: '2½' },
-  gemma: { name: 'Gemma', born: '2026-11-25' },
-};
-function ageLabel(key){
-  const c = CHILDREN[key];
-  if (c.born) {
-    const b = parseDateStr(c.born), now = new Date();
-    const months = Math.max(1, (now.getFullYear() - b.getFullYear()) * 12 + (now.getMonth() - b.getMonth()));
-    return months === 1 ? '1 month' : `${months} months`;
-  }
-  return c.ageLabel;
-}
-const FILTER_HINTS = {
-  both: '<strong>Both kids</strong> — showing everything, for either child. Activities that work for taking both together are tagged <span class="kid-tag kid-both">Jasper + Gemma</span>',
-  jasper: `<strong>Jasper · ${ageLabel('jasper')}</strong> — showing what fits a toddler, including both-kids activities. Gemma-only baby sessions are hidden.`,
-  gemma: `<strong>Gemma · ${ageLabel('gemma')}</strong> — showing baby activities (mostly 0–18 months / pre-walkers), plus both-kids activities where she can come along. Jasper-only toddler sessions are hidden.`
-};
 let activeSource = "all"; // "all" | "nvrc" | "sd44" | "thrive" | "parkgate" | "libraries" | "nsnh" | "capilano"
 const SOURCE_LABELS = {nvrc:"NVRC", sd44:"StrongStart · SD44", thrive:"Thrive", parkgate:"Parkgate", libraries:"Libraries", nsnh:"NS Neighbourhood House", capilano:"Capilano Community Services"};
 function sourceMatch(source){
@@ -107,22 +89,13 @@ const SOURCE_HINTS = {
   nsnh: '<strong>North Shore Neighbourhood House only</strong> — Family Playgroup Drop In (winter term from Jan 5, 225 East 2nd St), Sunshine Song &amp; Play Time (Mondays from Jan 11), and the Easter Bunny Breakfast (Mar 13, 2027).',
   capilano: '<strong>Capilano Community Services only</strong> — by-donation drop-ins at Lions Gate (Dec 7, 2026 – Jan 28, 2027, including the holiday week): Family Playgroup and Play &amp; Ask, plus Mother Goose as a watched item in Sign-ups (fall series ended Nov 13).'
 };
-function applyKidFilterToPage(){
-  const seen=new Set();
-  document.querySelectorAll("[data-kids],[data-source]").forEach(el=>{
-    if(seen.has(el)) return; seen.add(el);
-    const kv = el.getAttribute("data-kids");
+function applyFiltersToPage(){
+  document.querySelectorAll("[data-source]").forEach(el=>{
     const sv = el.getAttribute("data-source");
-    const kidOk = (!kv || kv==="always") ? true : kidMatch(kv.split(/\s+/));
-    const srcOk = (!sv || sv==="always") ? true : sourceMatch(sv);
-    el.classList.toggle("hidden", !(kidOk && srcOk));
+    el.classList.toggle("hidden", !(!sv || sv==="always" || sourceMatch(sv)));
   });
   const hint=document.getElementById("filterHint");
-  if(hint) hint.innerHTML = FILTER_HINTS[activeFilter] || FILTER_HINTS.both;
-  document.querySelectorAll("[data-kid-filter]").forEach(b=>{
-    b.classList.toggle("active", b.getAttribute("data-kid-filter")===activeFilter);
-    b.setAttribute("aria-pressed", b.getAttribute("data-kid-filter")===activeFilter ? "true" : "false");
-  });
+  if(hint) hint.innerHTML = ageHint();
   const shint=document.getElementById("sourceHint");
   if(shint) shint.innerHTML = SOURCE_HINTS[activeSource] || SOURCE_HINTS.all;
   document.querySelectorAll("[data-source-filter]").forEach(b=>{
@@ -151,7 +124,7 @@ function getUpcoming(limitDays=7, useFilter=true){
     const date=new Date(now); date.setDate(now.getDate()+offset); date.setHours(0,0,0,0);
     const dow=date.getDay();
     const ds=dateStrOf(date);
-    const todays=SESSIONS.filter(s=>s.day===dow && (!useFilter || kidMatch(s.kids))).sort((a,b)=>a.start.localeCompare(b.start));
+    const todays=SESSIONS.filter(s=>s.day===dow && (!useFilter || ageFilterMatch(s))).sort((a,b)=>a.start.localeCompare(b.start));
     for(const s of todays){
       const effEnd=sessionEndOn(s,ds);
       if(!effEnd) continue;
@@ -189,7 +162,9 @@ function renderUpNext(){
   const upcomingAll=getUpcoming(7,false);
   const upcomingFiltered=getUpcoming(7,true);
 
-  // Next card follows the active child filter
+  // Next card follows the active age filter
+  // No gym session fits the age filter: hide the card rather than show one that doesn't.
+  if(!upcomingFiltered.length) document.getElementById("nextCard").classList.add("hidden");
   const next = upcomingFiltered[0] || upcomingAll[0];
   if(next){
     document.getElementById("nextCentre").textContent = next.centre;
@@ -207,10 +182,15 @@ function renderUpNext(){
   wList.innerHTML = upcomingAll.slice(1,3).map(s=>`<div><span>${DAY_SHORT[s.date.getDay()]} • ${escapeHtml(s.centre)}</span><span>${fmtTime(s.start)}</span></div>`).join("");
 
   // Chips (static in HTML) — wire clicks once
-  document.querySelectorAll("[data-kid-filter]").forEach(b=>{
-    if(!b.dataset.wired){ b.dataset.wired="1"; b.onclick=()=>{activeFilter=b.getAttribute("data-kid-filter"); render();}; }
-    b.classList.toggle("active", b.getAttribute("data-kid-filter")===activeFilter);
-    b.setAttribute("aria-pressed", b.getAttribute("data-kid-filter")===activeFilter ? "true" : "false");
+  document.querySelectorAll("[data-age-filter]").forEach(b=>{
+    if(!b.dataset.wired){ b.dataset.wired="1"; b.onclick=()=>{activeAge=b.getAttribute("data-age-filter"); render();}; }
+    b.classList.toggle("active", b.getAttribute("data-age-filter")===activeAge);
+    b.setAttribute("aria-pressed", b.getAttribute("data-age-filter")===activeAge ? "true" : "false");
+  });
+  document.querySelectorAll("[data-adult-filter]").forEach(b=>{
+    if(!b.dataset.wired){ b.dataset.wired="1"; b.onclick=()=>{withAdultOnly=!withAdultOnly; render();}; }
+    b.classList.toggle("active", withAdultOnly);
+    b.setAttribute("aria-pressed", withAdultOnly ? "true" : "false");
   });
   document.querySelectorAll("[data-source-filter]").forEach(b=>{
     if(!b.dataset.wired){ b.dataset.wired="1"; b.onclick=()=>{activeSource=b.getAttribute("data-source-filter"); render();}; }
@@ -260,7 +240,7 @@ function savePicks(){ try{ localStorage.setItem(PICKS_KEY, JSON.stringify(picks)
 function isPicked(id){ return picks.some(p=>p.id===id); }
 function togglePick(id){
   if(isPicked(id)){ picks=picks.filter(p=>p.id!==id); }
-  else { const ev=EVENT_REGISTRY[id]; if(!ev) return; picks.push({id:ev.id, dateStr:ev.dateStr, title:ev.title, venue:ev.venue, timeLabel:ev.timeLabel, kids:ev.kids, kind:ev.kind, source:ev.source||"", url:ev.url||""}); }
+  else { const ev=EVENT_REGISTRY[id]; if(!ev) return; picks.push(upgradePick(ev)); }
   picks.sort((a,b)=> a.dateStr.localeCompare(b.dateStr) || (a.timeLabel||"").localeCompare(b.timeLabel||""));
   savePicks(); render();
 }
@@ -307,6 +287,12 @@ const PAGE_EVENTS_CTX = {
   gymUrls: GYM_URLS, gymFallbackUrl: GYM_FALLBACK_URL, swimUrl: SWIM_URL,
   register: registerEvent, ruleApplies, notices: NOTICES, noticeApplies,
 };
+// Bring a saved or imported pick up to date; null when it is not a pick.
+function loadPick(raw){
+  if(!raw || typeof raw.dateStr!=="string") return null;
+  return upgradePick(raw, getEventsForDate(parseDateStr(raw.dateStr), PAGE_EVENTS_CTX));
+}
+picks = (Array.isArray(picks) ? picks : []).map(loadPick).filter(Boolean);
 function renderCalendar(){
   const title=document.getElementById("calTitle"); if(!title) return;
   title.textContent=`${MONTHS_FULL[calCursor.m]} ${calCursor.y}`;
@@ -318,7 +304,7 @@ function renderCalendar(){
   for(let i=0;i<42;i++){
     const d=new Date(startDate); d.setDate(startDate.getDate()+i);
     const ds=dateStrOf(d), outside=d.getMonth()!==calCursor.m;
-    const evs=getEventsForDate(d, PAGE_EVENTS_CTX).filter(e=>kidMatch(e.kids) && sourceMatch(e.source));
+    const evs=getEventsForDate(d, PAGE_EVENTS_CTX).filter(e=>ageFilterMatch(e) && sourceMatch(e.source));
     const pickedCount=evs.filter(e=>isPicked(e.id)).length;
     const running=evs.filter(e=>!e.state), off=evs.length-running.length;
     html+=`<button type="button" class="cal-cell ${outside?'outside':''} ${ds===todayStr?'today':''} ${ds===selectedDateStr?'selected':''}" data-cal-date="${ds}" aria-label="${DAY_NAMES[d.getDay()]} ${MONTHS_FULL[d.getMonth()]} ${d.getDate()} — ${running.length} activities${off?`, ${off} cancelled, closed or not listed`:''}">
@@ -345,13 +331,13 @@ function tlKindClass(kind){
 function renderDayDetail(){
   const el=document.getElementById("dayDetail"); if(!el) return;
   const d=parseDateStr(selectedDateStr);
-  const evs=getEventsForDate(d, PAGE_EVENTS_CTX).filter(e=>kidMatch(e.kids) && sourceMatch(e.source));
+  const evs=getEventsForDate(d, PAGE_EVENTS_CTX).filter(e=>ageFilterMatch(e) && sourceMatch(e.source));
   const label=`${DAY_NAMES[d.getDay()]}, ${MONTHS_FULL[d.getMonth()]} ${d.getDate()}`;
   const noticeRows=noticesOn(NOTICES, selectedDateStr).map(n=>`<div class="day-notice"><strong>${escapeHtml(STATE_LABELS[n.type])}:</strong> ${escapeHtml(n.message)} <a href="${escapeHtml(safeUrl(n.url))}" target="_blank" rel="noopener">Source ↗</a></div>`).join("");
   const onCount=evs.filter(e=>!e.state).length;
   if(!evs.length){
     tlWindow=null;
-    el.innerHTML=`<div class="day-detail-head"><div class="day-title"><h3>${label}</h3><button type="button" class="day-link-btn" id="copyDayLink" aria-label="Copy link to ${label}">🔗</button></div><span class="badge">Nothing scheduled</span></div>${noticeRows}<div class="up-item"><div class="up-info"><strong>Nothing on this day for these filters</strong><span>No gym playtime, StrongStart, Thrive, baby session or special event matches the current filters. Try the next day, switch to Both kids, or set the source filter to All sources.</span></div></div>`;
+    el.innerHTML=`<div class="day-detail-head"><div class="day-title"><h3>${label}</h3><button type="button" class="day-link-btn" id="copyDayLink" aria-label="Copy link to ${label}">🔗</button></div><span class="badge">Nothing scheduled</span></div>${noticeRows}<div class="up-item"><div class="up-info"><strong>Nothing on this day for these filters</strong><span>No gym playtime, StrongStart, Thrive, baby session or special event matches the current filters. Try the next day, set the age filter to Any age, or set the source filter to All sources.</span></div></div>`;
     return;
   }
   // Build timed items (every calendar event carries a start/end)
@@ -411,7 +397,7 @@ function renderDayDetail(){
   const listRows=evs.map(e=>{
     const picked=isPicked(e.id);
     const safe = safeUrl(e.url);
-    return `<div class="ev-item ${e.state?'ev-off':''} ${picked?'picked':''}"><div class="up-info"><strong>${safe?`<a href="${escapeHtml(safe)}" target="_blank" rel="noopener">${escapeHtml(e.title)}</a>`:escapeHtml(e.title)} ${kidTagHTML(e.kids)} ${stateHTML(e)}</strong><span>${escapeHtml(e.kind)}${e.source&&SOURCE_LABELS[e.source]?` • ${SOURCE_LABELS[e.source]}`:""} • ${escapeHtml(e.timeLabel||fmtRange(e))} • ${escapeHtml(e.venue)}</span>${freshnessHTML(e)}${reportHTML(e)}</div>${e.state&&!picked?'':`<button type="button" class="pick-btn ${picked?'picked':''}" data-pick-id="${escapeHtml(e.id)}" aria-pressed="${picked}" aria-label="${picked?'Remove':'Pick'} ${escapeHtml(e.title)}">${picked?'✓ Picked':'+ Pick'}</button>`}</div>`;
+    return `<div class="ev-item ${e.state?'ev-off':''} ${picked?'picked':''}"><div class="up-info"><strong>${safe?`<a href="${escapeHtml(safe)}" target="_blank" rel="noopener">${escapeHtml(e.title)}</a>`:escapeHtml(e.title)} ${ageTagHTML(e)} ${stateHTML(e)}</strong><span>${escapeHtml(e.kind)}${e.source&&SOURCE_LABELS[e.source]?` • ${SOURCE_LABELS[e.source]}`:""} • ${escapeHtml(e.timeLabel||fmtRange(e))} • ${escapeHtml(e.venue)}</span>${freshnessHTML(e)}${reportHTML(e)}</div>${e.state&&!picked?'':`<button type="button" class="pick-btn ${picked?'picked':''}" data-pick-id="${escapeHtml(e.id)}" aria-pressed="${picked}" aria-label="${picked?'Remove':'Pick'} ${escapeHtml(e.title)}">${picked?'✓ Picked':'+ Pick'}</button>`}</div>`;
   }).join("");
 
   el.innerHTML=`<div class="day-detail-head"><div class="day-title"><h3>${label}</h3><button type="button" class="day-link-btn" id="copyDayLink" aria-label="Copy link to ${label}">🔗</button></div><span class="badge">${onCount} thing${onCount===1?"":"s"} on</span></div>${noticeRows}
@@ -439,7 +425,7 @@ function renderPlan(){
     // picks are left alone: the daily run prunes past dated sessions.
     const live=Object.fromEntries(getEventsForDate(d, PAGE_EVENTS_CTX).map(e=>[e.id,e]));
     return `<div class="plan-group"><h4>${DAY_NAMES[d.getDay()]} · ${MONTHS_FULL[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}</h4>`+
-      groups[ds].map(p=>{ const safe=safeUrl(p.url); return `<div class="plan-item"><div class="up-info"><strong>${safe?`<a href="${escapeHtml(safe)}" target="_blank" rel="noopener">${escapeHtml(p.title)}</a>`:escapeHtml(p.title)} ${kidTagHTML(p.kids)} ${live[p.id]?stateHTML(live[p.id]):(p.dateStr>=today?'<span class="state-tag">No longer listed</span>':'')}</strong><span>${p.kind?`${escapeHtml(p.kind)} • `:""}${escapeHtml(p.timeLabel||"")} • ${escapeHtml(p.venue)}</span>${live[p.id]?freshnessHTML(live[p.id]):''}</div><button type="button" class="remove-btn" data-remove-id="${escapeHtml(p.id)}" aria-label="Remove ${escapeHtml(p.title)}">✕</button></div>`; }).join("")+`</div>`;
+      groups[ds].map(p=>{ const safe=safeUrl(p.url); return `<div class="plan-item"><div class="up-info"><strong>${safe?`<a href="${escapeHtml(safe)}" target="_blank" rel="noopener">${escapeHtml(p.title)}</a>`:escapeHtml(p.title)} ${ageTagHTML(p)} ${live[p.id]?stateHTML(live[p.id]):(p.dateStr>=today?'<span class="state-tag">No longer listed</span>':'')}</strong><span>${p.kind?`${escapeHtml(p.kind)} • `:""}${escapeHtml(p.timeLabel||"")} • ${escapeHtml(p.venue)}</span>${live[p.id]?freshnessHTML(live[p.id]):''}</div><button type="button" class="remove-btn" data-remove-id="${escapeHtml(p.id)}" aria-label="Remove ${escapeHtml(p.title)}">✕</button></div>`; }).join("")+`</div>`;
   }).join("");
 }
 /* Calendar nav + plan actions + delegated pick/remove clicks (wired once) */
@@ -478,14 +464,12 @@ function renderPlan(){
           const data=JSON.parse(r.result);
           if(!Array.isArray(data)) throw new Error("not a list");
           let added=0;
-          data.forEach(p=>{
-            // Validate shape before trusting anything from the file: ids and
-            // titles must be strings, dates must be real YYYY-MM-DD dates,
-            // and urls must be http(s) — anything else is dropped.
-            const okDate = typeof p.dateStr==="string" && /^\d{4}-\d{2}-\d{2}$/.test(p.dateStr) && !Number.isNaN(parseDateStr(p.dateStr));
-            const url = safeUrl(p.url);
-            if(p && typeof p.id==="string" && okDate && typeof p.title==="string" && !isPicked(p.id)){
-              picks.push({id:p.id, dateStr:p.dateStr, title:p.title, venue:typeof p.venue==="string"?p.venue:"", timeLabel:typeof p.timeLabel==="string"?p.timeLabel:"", kids:Array.isArray(p.kids)?p.kids.filter(k=>k==="jasper"||k==="gemma"):[], kind:typeof p.kind==="string"?p.kind:"", source:typeof p.source==="string"?p.source:"", url});
+          data.forEach(raw=>{
+            // loadPick checks the shape before anything from the file is
+            // trusted, and urls must be http(s) — anything else is dropped.
+            const p = loadPick(raw);
+            if(p && !Number.isNaN(parseDateStr(p.dateStr).getTime()) && !isPicked(p.id)){
+              picks.push({...p, url: safeUrl(p.url)});
               added++;
             }
           });
@@ -557,7 +541,7 @@ function renderPlan(){
    events on screen instead of growing forever. */
 function render(){
   for (const k of Object.keys(EVENT_REGISTRY)) delete EVENT_REGISTRY[k];
-  applyKidFilterToPage();
+  applyFiltersToPage();
   renderUpNext();
   renderCalendar();
   renderDayDetail();
@@ -565,7 +549,6 @@ function render(){
   renderSourceStatus();
   renderHolidays();
   renderSignups();
-  document.querySelectorAll('[data-age]').forEach((el) => { el.textContent = ageLabel(el.getAttribute('data-age')); });
   if (planStatusPending) { showPlanStatus(planStatusPending); planStatusPending = null; }
 }
 
@@ -580,17 +563,15 @@ function renderHolidays(){
   const today = dateStrOf(new Date());
   const items = (HIGHLIGHTS.holidays || []).filter((h) =>
     (!h.expiresAfter || today <= h.expiresAfter) &&
-    (h.always || (kidMatch(h.kids) && sourceMatch(h.source))));
+    (h.always || (ageFilterMatch(h) && sourceMatch(h.source))));
   if (!items.length) { section.classList.add('hidden'); list.innerHTML = ''; return; }
   section.classList.remove('hidden');
   list.innerHTML = items.map((h) => {
     const d = parseDateStr(h.date);
     const box = h.dateBox || `<span>${DAY_NAMES[d.getDay()].slice(0, 3)}</span><b>${d.getDate()}</b><span>${MONTHS[d.getMonth()]}</span>`;
     const tag = h.tag ? `<span class="tag ${escapeHtml(h.tagClass || 'tag-free')}">${escapeHtml(h.tag)}</span>` : '';
-    const kids = h.always ? '' : (h.kidLabel
-      ? `<span class="kid-tag kid-${h.kids.length > 1 ? 'both' : (h.kids[0] || 'both')}">${escapeHtml(h.kidLabel)}</span>`
-      : kidTagHTML(h.kids));
-    return `<article class="hol-item ${h.always ? 'closed' : ''}"><div class="date-box">${box}</div><div class="up-info"><strong>${escapeHtml(h.title)} ${tag}${kids}</strong><span>${h.blurb}</span></div></article>`;
+    const ages = h.always ? '' : ageTagHTML(h);
+    return `<article class="hol-item ${h.always ? 'closed' : ''}"><div class="date-box">${box}</div><div class="up-info"><strong>${escapeHtml(h.title)} ${tag}${ages}</strong><span>${h.blurb}</span></div></article>`;
   }).join('');
 }
 
@@ -608,10 +589,10 @@ function renderSignups(){
   }
   const items = (HIGHLIGHTS.signups || []).filter((s) =>
     (!s.expiresAfter || today <= s.expiresAfter) &&
-    kidMatch(s.kids) && sourceMatch(s.source));
+    ageFilterMatch(s) && sourceMatch(s.source));
   grid.innerHTML = items.map((s) => {
     const label = s.sourceLabel || s.source.map((x) => SOURCE_LABELS[x]).filter(Boolean).join(' · ');
-    return `<div class="prog"><h3>${escapeHtml(s.title)} ${kidTagHTML(s.kids)}${label ? `<span class="source-tag">${escapeHtml(label)}</span>` : ''}</h3><div class="when">${escapeHtml(s.when)}</div><p>${s.body}</p></div>`;
+    return `<div class="prog"><h3>${escapeHtml(s.title)} ${ageTagHTML(s)}${label ? `<span class="source-tag">${escapeHtml(label)}</span>` : ''}</h3><div class="when">${escapeHtml(s.when)}</div><p>${s.body}</p></div>`;
   }).join('');
   section.classList.toggle('hidden', !items.length && !noticeLive);
 }
