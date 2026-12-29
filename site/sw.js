@@ -1,4 +1,4 @@
-// Service worker for the Parent Participation Gym Times PWA.
+// Service worker for the PWA.
 // The page itself is one self-contained file, so offline support is a small
 // cache: the page, manifest and icons are cached on install, and the page is
 // re-fetched in the background on each visit so daily scrape updates still

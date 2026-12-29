@@ -355,5 +355,10 @@
   "cal.camps": "19484bf3",
   "cal.campsLabel": "6ee4ac47",
   "kind.day-camp": "26c85d5f",
-  "kind.teen-drop-in": "c5e0ec3d"
+  "kind.teen-drop-in": "c5e0ec3d",
+  "filters.areaHeading": "adc5fda7",
+  "filters.areaLabel": "601406fd",
+  "area.all": "fb9aa724",
+  "day.emptyArea": "e50c8914",
+  "print.area": "a61c37d5"
 }

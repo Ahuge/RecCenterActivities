@@ -18,6 +18,7 @@ export function isAdaptiveTitle(title) {
    the title (a title can name the organiser rather than the place), and the
    longest match wins, so "Parkgate Library" is not read as "Parkgate". */
 export function venueFor(event, venues) {
+  if (event.venueIds?.length) return venues.find((v) => v.id === event.venueIds[0]) ?? null;
   for (const text of [event.venue, event.title]) {
     let best = null, length = 0;
     for (const venue of venues) {
@@ -53,7 +54,8 @@ function venueFieldHtml(label, items, sources, esc) {
 
 /* With `here` ({ lat, lon }) the cards run nearest first and say how far. */
 export function venuesHtml(data, esc, here = null) {
-  const cards = sortByDistance(data.venues, here, (v) => v.location).map((v) => {
+  // A placeholder stands for no one place, so it has no card.
+  const cards = sortByDistance(data.venues.filter((v) => !v.placeholder), here, (v) => v.location).map((v) => {
     const status = VENUE_FIELDS.filter((key) => key !== 'other')
       .map((key) => tr(v[key].length ? 'venue.published' : 'venue.unknownShort', { what: tr(`venue.${key}Short`) }))
       .join(' · ');

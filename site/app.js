@@ -95,16 +95,53 @@ function ageHint(){
   const who = activeAge==="any" ? tr('age.who.any') : activeAge==="adult" ? tr('age.who.adult') : tr('age.who.group',{label:tr(`age.${activeAge}`)});
   return tr('age.showing',{who, adult:withAdultOnly ? tr('age.adultOnly') : ""});
 }
-let activeSource = "all"; // "all" | "nvrc" | "sd44" | "thrive" | "parkgate" | "libraries" | "nsnh" | "capilano" | "seniors"
-const SOURCE_IDS = ["nvrc","sd44","thrive","parkgate","libraries","nsnh","capilano","seniors"];
+let activeSource = "all"; // "all" or one of SOURCE_IDS
+/*__AREAS__*/
+/* Providers (scripts/providers/) and areas (data/site.json), injected by the build. */
+const SOURCE_IDS = /*__PROVIDERS__*/[]; // the providers with a filter chip
+const AREAS = /*__SITE_AREAS__*/[];
+const AREA_KEY = "ppgt-area-v1";
 function sourceLabel(id){ return SOURCE_IDS.includes(id) ? tr(`source.${id}`) : ""; }
 // A shared link carries its filters.
-({age:activeAge, adult:withAdultOnly, source:activeSource} = filtersFromQuery(location.search, Object.keys(AGE_GROUPS), SOURCE_IDS));
+let storedArea = "all";
+try { storedArea = localStorage.getItem(AREA_KEY) || "all"; } catch (_e) {}
+let activeArea = storedArea;
+({age:activeAge, adult:withAdultOnly, source:activeSource, area:activeArea=storedArea} = filtersFromQuery(location.search, Object.keys(AGE_GROUPS), SOURCE_IDS, AREAS.map(a=>a.id)));
+// The areas with something still to come; the filter needs two to be worth showing.
+let shownAreas = [];
+// The choice in force: a remembered area with nothing in it shows everything.
+function currentArea(){ return shownAreas.length>1 && shownAreas.some(a=>a.id===activeArea) ? activeArea : "all"; }
+function areaFilterMatch(item){ return areaMatches(item, currentArea(), VENUES.venues); }
+function areaName(){ return shownAreas.find(a=>a.id===currentArea())?.name ?? tr('area.all'); }
+function visible(e){ return ageFilterMatch(e) && sourceMatch(e.source) && areaFilterMatch(e); }
+function renderAreaFilter(){
+  const box=document.getElementById("areaFilter"), chips=document.getElementById("areaChips"); if(!box||!chips) return;
+  const today=dateStrOf(new Date());
+  shownAreas=areasWithActivities(currentActivities({sessions:SESSIONS, swimSessions:SWIM_SESSIONS, specialEvents:SPECIAL_EVENTS, standingRules:STANDING_RULES, holidays:HIGHLIGHTS.holidays, signups:HIGHLIGHTS.signups, camps:CAMPS.camps, teen:CAMPS.teen}, today), VENUES.venues, AREAS);
+  box.classList.toggle("hidden", shownAreas.length<2);
+  // Rebuilt only when the areas change, so a click keeps its focus.
+  const key=[lang, ...shownAreas.map(a=>a.id)].join(" ");
+  if(chips.dataset.shown!==key){
+    chips.dataset.shown=key;
+    const chip=(id,text)=>`<button type="button" class="chip" data-area-filter="${escapeHtml(id)}">${text}</button>`;
+    chips.innerHTML=chip("all", tr('area.all'))+shownAreas.map(a=>chip(a.id, published(a.name))).join("");
+    chips.querySelectorAll("button").forEach(b=>{ b.onclick=()=>{
+      activeArea=storedArea=b.getAttribute("data-area-filter");
+      try { localStorage.setItem(AREA_KEY, activeArea); } catch (_e) {}
+      syncFiltersInUrl(); render();
+    }; });
+  }
+  chips.querySelectorAll("button").forEach(b=>{
+    const on=b.getAttribute("data-area-filter")===currentArea();
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-pressed", String(on));
+  });
+}
 // Keep the address bar in step, so a reload does not bring back old filters.
 function syncFiltersInUrl(){
   try {
     const url = new URL(location.href);
-    const values = {age: activeAge==="any" ? "" : activeAge, adult: withAdultOnly ? "1" : "", source: activeSource==="all" ? "" : activeSource};
+    const values = {age: activeAge==="any" ? "" : activeAge, adult: withAdultOnly ? "1" : "", source: activeSource==="all" ? "" : activeSource, area: activeArea!=="all" ? activeArea : storedArea!=="all" ? "all" : ""};
     for (const [key, value] of Object.entries(values)) { if (value) url.searchParams.set(key, value); else url.searchParams.delete(key); }
     history.replaceState(null, '', url);
   } catch (_e) {}
@@ -149,7 +186,7 @@ function getUpcoming(limitDays=7, useFilter=true){
     const date=new Date(now); date.setDate(now.getDate()+offset); date.setHours(0,0,0,0);
     const dow=date.getDay();
     const ds=dateStrOf(date);
-    const todays=SESSIONS.filter(s=>s.day===dow && (!useFilter || ageFilterMatch(s))).sort((a,b)=>a.start.localeCompare(b.start));
+    const todays=SESSIONS.filter(s=>s.day===dow && (!useFilter || (ageFilterMatch(s) && areaFilterMatch({venue:s.full, title:s.centre})))).sort((a,b)=>a.start.localeCompare(b.start));
     for(const s of todays){
       const effEnd=sessionEndOn(s,ds);
       if(!effEnd) continue;
@@ -324,7 +361,7 @@ function keepFocus(update){
 /* ===== TAKE IT WITH YOU: calendar files, share links, the printed week ===== */
 const pageBase = () => `${location.origin}${location.pathname}`;
 function currentViewLink(){
-  return viewLink(pageBase(), {day:selectedDateStr, age:activeAge, adult:withAdultOnly, source:activeSource});
+  return viewLink(pageBase(), {day:selectedDateStr, age:activeAge, adult:withAdultOnly, source:activeSource, area:shownAreas.length>1 ? currentArea() : undefined});
 }
 function downloadFile(name, content, type){
   const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([content],{type})); a.download=name;
@@ -376,7 +413,7 @@ function renderPrintSheet(){
     return tr('print.priceRef',{n:prices.indexOf(full)+1});
   };
   const days=week.map(ds=>{
-    const evs=getEventsForDate(parseDateStr(ds), PAGE_EVENTS_CTX).filter(e=>ageFilterMatch(e) && sourceMatch(e.source));
+    const evs=getEventsForDate(parseDateStr(ds), PAGE_EVENTS_CTX).filter(visible);
     // A dozen camps repeated on five days would swamp the sheet: count them.
     const camps=evs.filter(e=>e.type==="camp" && !e.state).length;
     return {
@@ -398,7 +435,7 @@ function renderPrintSheet(){
   });
   el.innerHTML=weekSheetHtml({
     title: tr('print.title',{from:longDay(week[0]), to:longDay(week[6]), year:week[6].slice(0,4)}),
-    filters: tr('print.filters',{age:tr(`age.${activeAge}`), adult:withAdultOnly?tr('print.adultOnly'):"", source:activeSource==="all"?tr('source.all'):sourceLabel(activeSource)}),
+    filters: tr('print.filters',{age:tr(`age.${activeAge}`), adult:withAdultOnly?tr('print.adultOnly'):"", source:activeSource==="all"?tr('source.all'):sourceLabel(activeSource)})+(currentArea()==="all"?"":tr('print.area',{area:areaName()})),
     days,
     prices,
     footer: [
@@ -507,7 +544,7 @@ function renderCalendar(){
   for(let i=0;i<42;i++){
     const d=new Date(startDate); d.setDate(startDate.getDate()+i);
     const ds=dateStrOf(d), outside=d.getMonth()!==calCursor.m;
-    const evs=getEventsForDate(d, PAGE_EVENTS_CTX).filter(e=>ageFilterMatch(e) && sourceMatch(e.source));
+    const evs=getEventsForDate(d, PAGE_EVENTS_CTX).filter(visible);
     const pickedCount=evs.filter(e=>isPicked(e.id)).length;
     const running=evs.filter(e=>!e.state), off=evs.length-running.length;
     const camps=running.filter(e=>e.type==='camp').length;
@@ -548,7 +585,7 @@ function adaptiveTagHTML(title){
 }
 function venueLinkHTML(e){
   const v=venueFor(e, VENUES.venues);
-  return v ? `<a class="venue-link" href="#venue-${escapeHtml(v.id)}">${tr('venue.link',{name:published(v.name)})}</a>` : `<span class="venue-link">${tr('venue.linkUnknown')}</span>`;
+  return v && !v.placeholder ? `<a class="venue-link" href="#venue-${escapeHtml(v.id)}">${tr('venue.link',{name:published(v.name)})}</a>` : `<span class="venue-link">${tr('venue.linkUnknown')}</span>`;
 }
 function goLinksHTML(e){
   const v=venueFor(e, VENUES.venues);
@@ -560,14 +597,14 @@ function renderDayDetail(){
   const el=document.getElementById("dayDetail"); if(!el) return;
   renderPrintSheet();
   const d=parseDateStr(selectedDateStr);
-  const evs=getEventsForDate(d, PAGE_EVENTS_CTX).filter(e=>ageFilterMatch(e) && sourceMatch(e.source));
+  const evs=getEventsForDate(d, PAGE_EVENTS_CTX).filter(visible);
   const label=fmtDate(d,'day');
   const noticeRows=noticesOn(NOTICES, selectedDateStr).map(n=>`<div class="day-notice"><strong>${escapeHtml(stateLabel(n.type))}:</strong> ${published(n.message)} <a href="${escapeHtml(safeUrl(n.url))}" target="_blank" rel="noopener">${tr('link.source')} ↗</a></div>`).join("");
   const onCount=evs.filter(e=>!e.state).length;
   const copyBtn=`<button type="button" class="day-link-btn" id="copyDayLink" aria-label="${escapeHtml(tr('day.copy',{day:label}))}"><span aria-hidden="true">🔗</span></button>`;
   if(!evs.length){
     tlWindow=null;
-    el.innerHTML=`<div class="day-detail-head"><div class="day-title"><h3>${label}</h3>${copyBtn}</div><span class="badge">${tr('day.nothingBadge')}</span></div>${noticeRows}<div class="up-item"><div class="up-info"><strong>${tr('day.emptyTitle')}</strong><span>${tr('day.emptyBody')}</span></div></div>`;
+    el.innerHTML=`<div class="day-detail-head"><div class="day-title"><h3>${label}</h3>${copyBtn}</div><span class="badge">${tr('day.nothingBadge')}</span></div>${noticeRows}<div class="up-item"><div class="up-info"><strong>${tr('day.emptyTitle')}</strong><span>${tr('day.emptyBody')}${currentArea()==="all"?"":` ${tr('day.emptyArea')}`}</span></div></div>`;
     return;
   }
   // Build timed items (every calendar event carries a start/end)
@@ -852,6 +889,7 @@ function renderPlan(){
    events on screen instead of growing forever. */
 function render(){
   for (const k of Object.keys(EVENT_REGISTRY)) delete EVENT_REGISTRY[k];
+  renderAreaFilter();
   applyFiltersToPage();
   renderUpNext();
   renderCalendar();
@@ -876,7 +914,7 @@ function renderHolidays(){
   const today = dateStrOf(new Date());
   const items = (HIGHLIGHTS.holidays || []).filter((h) =>
     (!h.expiresAfter || today <= h.expiresAfter) &&
-    (h.always || (ageFilterMatch(h) && sourceMatch(h.source))));
+    (h.always || visible(h)));
   if (!items.length) { section.classList.add('hidden'); list.innerHTML = ''; return; }
   section.classList.remove('hidden');
   list.innerHTML = items.map((h) => {
@@ -902,7 +940,7 @@ function renderSignups(){
   }
   const items = (HIGHLIGHTS.signups || []).filter((s) =>
     (!s.expiresAfter || today <= s.expiresAfter) &&
-    ageFilterMatch(s) && sourceMatch(s.source));
+    visible(s));
   grid.innerHTML = items.map((s) => {
     const label = s.sourceLabel ? published(s.sourceLabel) : escapeHtml(s.source.map(sourceLabel).filter(Boolean).join(' · '));
     return `<div class="prog"><h3>${published(s.title)} ${ageTagHTML(s)}${label ? `<span class="source-tag">${label}</span>` : ''}</h3><div class="when" lang="en" dir="ltr">${escapeHtml(s.when)}</div><p lang="en" dir="ltr">${s.body}</p>${joinHTML({title:s.title, dateStr:today})}</div>`;
@@ -938,7 +976,7 @@ function renderCamps(){
   el.dataset.shown="1";
 }
 function ageFilterMatchList(camps){
-  return sourceMatch('nvrc') ? camps.filter(c=>ageFilterMatch({...c, adultParticipates:false})) : [];
+  return sourceMatch('nvrc') ? camps.filter(c=>ageFilterMatch({...c, adultParticipates:false}) && areaFilterMatch(c)) : [];
 }
 
 /* ===== NEAR ME =====

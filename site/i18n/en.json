@@ -9,7 +9,7 @@
   "filters.ageLabel": "Filter by age",
   "filters.sourceLabel": "Filter by source",
   "sources.tabsLabel": "Sources",
-  "page.title": "Parent Participation Gym Times",
+  "page.title": "__SITE_NAME__",
   "skip": "Skip to the calendar",
   "install.title": "Install this as an app",
   "install.hint": "Tap Install below and it will live on your home screen, with offline access.",
@@ -22,7 +22,7 @@
   "hero.pillArea": "North Vancouver Recreation",
   "hero.pillPrice": "$2 drop-in",
   "hero.pillType": "Parent participation",
-  "hero.title": "Parent Participation <em>Gym Times</em>",
+  "hero.title": "__SITE_HEADING__",
   "hero.lede": "All the <strong>Parent Participation Playtime</strong> sessions in one place — so you can look ahead, pick a morning, and just show up. Toys, ride-ons, and room to burn energy, with a parent or caregiver right there. Use the <strong>age filter</strong> and the <strong>source filter</strong> below to see what's right for the ages you have in mind, and to show only one provider at a time — NVRC, StrongStart, Thrive, Parkgate, the libraries, North Shore Neighbourhood House, Capilano Community Services or the seniors’ programs. The weekly line-up — gym playtime, pool swims, StrongStart, Thrive and library baby times — is the standing week, and it keeps running into January and beyond. Layered on top for the school break: a <strong>holiday plan for Dec 18 – Jan 5</strong>, a <strong>sign-ups section</strong> for anything you need to book ahead, and a short guide to each source at the bottom.",
   "nav.calendar": "📅 Calendar — pick your days",
   "nav.plan": "Your plan",
@@ -102,7 +102,7 @@
   "panel.libraries.2": "<strong>West Vancouver Memorial Library</strong> — registered Mother Goose groups (toddlers and infants, Wednesday mornings from Jan 6) and a Babytime for walkers (12–23 months) on Thursdays. <a href=\"https://westvanlibrary.ca\" target=\"_blank\" rel=\"noopener\">westvanlibrary.ca ↗</a>",
   "panel.libraries.3": "Library storytimes pause over the holidays — check the library calendar the week you go.",
   "panel.nsnh.title": "North Shore Neighbourhood House (NSNH)",
-  "panel.nsnh.0": "Community house running free family programs in North Vancouver. On this page: <strong>Family Playgroup Drop In</strong> (free, ages up to 6) — winter 2027 at <strong>225 East 2nd St</strong>: Tuesdays and Thursdays Jan 5 – Mar 11, 10:00–11:30 AM and 12:30–2:00 PM, plus Saturdays Jan 9 – Mar 13, 10:00 AM–12:00 PM. <strong>Sunshine Song &amp; Play Time</strong> (free drop-in, birth–18 months) runs Mondays Jan 11 – Mar 8, 2027, 10:00–11:30 AM (closed Feb 15). The <strong>Easter Bunny Breakfast</strong> (Sat Mar 13, 2027, 9:30–11:30 AM, $8 child / $15 adult, pre-register, space limited) is in the calendar as a one-off.",
+  "panel.nsnh.0": "Community house running free family programs in __AREA_NAME__. On this page: <strong>Family Playgroup Drop In</strong> (free, ages up to 6) — winter 2027 at <strong>225 East 2nd St</strong>: Tuesdays and Thursdays Jan 5 – Mar 11, 10:00–11:30 AM and 12:30–2:00 PM, plus Saturdays Jan 9 – Mar 13, 10:00 AM–12:00 PM. <strong>Sunshine Song &amp; Play Time</strong> (free drop-in, birth–18 months) runs Mondays Jan 11 – Mar 8, 2027, 10:00–11:30 AM (closed Feb 15). The <strong>Easter Bunny Breakfast</strong> (Sat Mar 13, 2027, 9:30–11:30 AM, $8 child / $15 adult, pre-register, space limited) is in the calendar as a one-off.",
   "panel.capilano.title": "Capilano Community Services",
   "panel.capilano.0": "Family and children's programs at <strong>Lions Gate Community Recreation Centre</strong>, <strong>by donation, first-come first-served</strong>. On this page: <strong>Family Playgroup, newborn–5</strong> Mon &amp; Wed 10:30 AM–12:00 PM — Wednesday includes library storytime; <strong>Play &amp; Ask, newborn–30 months</strong> Tue 10:30 AM–12:00 PM; <strong>Family Playgroup, newborn–30 months</strong> Thu 10:30 AM–12:00 PM. Dates listed here run Dec 7, 2026 – Jan 28, 2027, including the holiday week (Mon Dec 21 &amp; 28, Tue Dec 22 &amp; 29, Wed Dec 23 &amp; 30, Thu Dec 24 &amp; 31) and January (Mon/Wed Jan 4, 6, 11, 13, 18, 20, 25, 27; Tue Jan 5, 12, 19, 26; Thu Jan 7, 14, 21, 28; none Fri Jan 1) — the live Capilano calendar lists them, so they are confirmed here (checked Dec 26, 2026). The series continue into February and March; later dates get added as the refresh reaches them. These are Capilano's own drop-ins at Lions Gate — they're distinct from NVRC's Parent Participation Playtime at the same centre, so both can appear on the same day without duplicating. <strong>Mother Goose, newborn–15 months</strong> (registered) ended Nov 13, 2026 — listed as watched in Sign-ups with no new term invented.",
   "panel.united.title": "United Strangers Coffee",
@@ -110,7 +110,7 @@
   "footer.goodToKnow": "<strong>Good to know:</strong> Gym playtime is $2 drop-in, parent participation — you stay and play. StrongStart, Thrive, Parkgate family programs and library baby times are free. Use the filters at the top to narrow by age, and to show only one source at a time. After Jan 5 the page keeps working as your standing week — gym playtime, swims, StrongStart, Thrive and the library baby sessions all continue; the Dec 18 – Jan 5 list is just the holiday layer on top.",
   "report.link": "Report a mistake",
   "footer.report": "opens a public report on GitHub (free account needed). Please leave out personal details.",
-  "widget.label": "Parent Gym • Up Next",
+  "widget.label": "__WIDGET_NAME__ • Up Next",
   "widget.foot": "$2 • Ages 0–5 • NVRC • Unofficial site",
   "lang.label": "Language",
   "review.notice": "This translation was made by a machine and has not yet been checked by a fluent reader. If something looks wrong or unclear, check the English page.",
@@ -391,5 +391,10 @@
     "other": "including {n} day camps"
   },
   "kind.day-camp": "Day camp",
-  "kind.teen-drop-in": "Teen drop-in"
+  "kind.teen-drop-in": "Teen drop-in",
+  "filters.areaHeading": "Which area?",
+  "filters.areaLabel": "Filter by area",
+  "area.all": "All areas",
+  "day.emptyArea": "You can also set the area filter to All areas.",
+  "print.area": " · Area: {area}"
 }
