@@ -133,8 +133,11 @@ times are reused; the others are extra requests, spaced by each host's
   documents themselves were not read).
 - robots.txt: `Content-Signal: search=yes, ai-input=yes`, `Allow: /`,
   disallows `*?lightbox=`.
-- Scraper: fetches the December post, the RSS feed and the kids services page
-  daily.
+- Scraper: fetches the December post, the RSS feed, the book clubs page and the
+  kids services page daily.
+- The book club dates are typed in by hand from the 2026-2027 schedule PDF the
+  book clubs page links, on Wix's file host (usrfiles.com), read once and not
+  fetched by the scraper.
 
 ### nvcl.ca
 
@@ -143,6 +146,8 @@ times are reused; the others are extra requests, spaced by each host's
   out.
 - robots.txt: Drupal defaults (admin, search, user and system paths). `/events/`
   is allowed.
+- Scraper: also reads the calendar (up to 13 pages) and one page per adult
+  program title daily, about 60 requests, at most 4 at a time.
 - Scraper: fetches two storytime pages and the accessibility page daily. One
   storytime address (`/events/baby-storytime-305`) redirects to `/calendar`.
 

@@ -900,6 +900,38 @@
       "location": null,
       "locationNote": "These are outings or places that change. See the activity’s own listing.",
       "placeholder": true
+    },
+    {
+      "id": "library-online",
+      "name": "Online library programs",
+      "area": "north-vancouver",
+      "provider": "libraries",
+      "match": [
+        "Online library programs"
+      ],
+      "access": [],
+      "changeRooms": [],
+      "other": [],
+      "programs": [],
+      "location": null,
+      "locationNote": "Held online. See the program’s own listing.",
+      "placeholder": true
+    },
+    {
+      "id": "library-offsite",
+      "name": "Library programs elsewhere",
+      "area": "north-vancouver",
+      "provider": "libraries",
+      "match": [
+        "Library programs elsewhere"
+      ],
+      "access": [],
+      "changeRooms": [],
+      "other": [],
+      "programs": [],
+      "location": null,
+      "locationNote": "Held at places that change. See the program’s own listing.",
+      "placeholder": true
     }
   ],
   "coordinates": {

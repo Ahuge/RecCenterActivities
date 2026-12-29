@@ -1879,6 +1879,25 @@
       "source": "nvrc"
     },
     {
+      "title": "Open door community hub — City Library",
+      "date": "2026-12-30",
+      "start": "09:00",
+      "end": "12:00",
+      "venue": "North Vancouver City Library · Third floor program room · Drop-in",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Library program",
+      "type": "programs",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/open-door-community-hub-80",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
       "date": "2026-12-30",
       "title": "Toddler & Me — Harry Jerome",
       "venue": "Harry Jerome Community Recreation Centre · Ages 1–5 · $5 · Advance registration · Listed full",
@@ -2076,6 +2095,25 @@
       "source": "nvrc"
     },
     {
+      "title": "Silent writing group — City Library",
+      "date": "2027-01-02",
+      "start": "10:00",
+      "end": "12:00",
+      "venue": "North Vancouver City Library · Second floor teen room · Registration required",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Club",
+      "type": "clubs",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/silent-writing-group-19",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
       "date": "2027-01-03",
       "title": "Extended Holiday Playtime — Ron Andrews",
       "venue": "Ron Andrews Rec Centre · $2 · Extended Sunday session — replaces the usual 3–5 PM",
@@ -2102,6 +2140,25 @@
       "adultParticipates": true,
       "kind": "Gym playtime",
       "source": "nvrc"
+    },
+    {
+      "title": "Open door community hub — City Library",
+      "date": "2027-01-03",
+      "start": "13:00",
+      "end": "16:00",
+      "venue": "North Vancouver City Library · Third floor program room · Drop-in",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Library program",
+      "type": "programs",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/open-door-community-hub-89",
+      "auto": true,
+      "source": "libraries"
     },
     {
       "title": "Cardiac Coffee — Parkgate seniors",
@@ -2344,6 +2401,44 @@
       "auto": true
     },
     {
+      "title": "English Corner (in person) —January 2027 — City Library",
+      "date": "2027-01-05",
+      "start": "19:00",
+      "end": "20:30",
+      "venue": "North Vancouver City Library · Third floor program room",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Language practice",
+      "type": "classes",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/english-corner-person-january-2027",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Open door community hub — City Library",
+      "date": "2027-01-06",
+      "start": "09:00",
+      "end": "12:00",
+      "venue": "North Vancouver City Library · Third floor program room · Drop-in",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Library program",
+      "type": "programs",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/open-door-community-hub-127",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
       "date": "2027-01-06",
       "title": "Toddler & Me — Harry Jerome",
       "venue": "Harry Jerome Community Recreation Centre · Ages 1–5 · $5 · Advance registration · Listed full",
@@ -2550,6 +2645,25 @@
       "auto": true
     },
     {
+      "title": "North Shore knitters — City Library",
+      "date": "2027-01-07",
+      "start": "19:00",
+      "end": "20:30",
+      "venue": "North Vancouver City Library · 1st floor program room (Thursdays), 2nd floor boardroom (Sundays) · Drop-in",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Club",
+      "type": "clubs",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/north-shore-knitters-56",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
       "title": "Friday Morning Community Breakfast — Capilano seniors",
       "date": "2027-01-08",
       "start": "09:00",
@@ -2629,6 +2743,28 @@
       "source": "libraries"
     },
     {
+      "title": "English Corner (virtual) — January 2027 — City Library",
+      "date": "2027-01-08",
+      "start": "13:00",
+      "end": "14:30",
+      "venue": "Online via NVCL Zoom · Registration required",
+      "venueIds": [
+        "library-online"
+      ],
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Language practice",
+      "type": "classes",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/english-corner-virtual-january-2027",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
       "title": "Bridge Drop-In — Parkgate seniors",
       "date": "2027-01-08",
       "start": "13:00",
@@ -2678,6 +2814,63 @@
       "sourceId": "parkgate-seniors",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/movies-0",
       "auto": true
+    },
+    {
+      "title": "Beginner English Corner (in person) —January 2027 — City Library",
+      "date": "2027-01-08",
+      "start": "15:30",
+      "end": "16:30",
+      "venue": "North Vancouver City Library · Third floor program room",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Language practice",
+      "type": "classes",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/beginner-english-corner-person-january-2027",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Open door community hub — City Library",
+      "date": "2027-01-10",
+      "start": "13:00",
+      "end": "16:00",
+      "venue": "North Vancouver City Library · Third floor program room · Drop-in",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Library program",
+      "type": "programs",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/open-door-community-hub-102",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "North Shore knitters — City Library",
+      "date": "2027-01-10",
+      "start": "14:00",
+      "end": "15:30",
+      "venue": "North Vancouver City Library · 1st floor program room (Thursdays), 2nd floor boardroom (Sundays) · Drop-in",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Club",
+      "type": "clubs",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/north-shore-knitters-34",
+      "auto": true,
+      "source": "libraries"
     },
     {
       "title": "Cardiac Coffee — Parkgate seniors",
@@ -2762,6 +2955,25 @@
       "auto": true
     },
     {
+      "title": "Seniors’ Gathering: Navigating transitions — City Library",
+      "date": "2027-01-12",
+      "start": "10:00",
+      "end": "11:30",
+      "venue": "North Vancouver City Library · Third floor program room",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Talk",
+      "type": "talks",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/seniors-gathering-navigating-transitions",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
       "title": "Play & Ask (newborn–30 mo) — Capilano at Lions Gate",
       "venue": "Lions Gate Community Recreation Centre · Newborn–30 mo · By donation · First-come",
       "date": "2027-01-12",
@@ -2793,6 +3005,47 @@
       "auto": true
     },
     {
+      "title": "Books to Talk About: James — NVDPL",
+      "date": "2027-01-12",
+      "start": "12:30",
+      "unclearTimes": true,
+      "timeLabel": "Starts 12:30 PM",
+      "venue": "Online · Register with NVDPL for meeting instructions",
+      "venueIds": [
+        "library-online"
+      ],
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Book club",
+      "type": "clubs",
+      "source": "libraries",
+      "sourceId": "nvdpl-book-clubs",
+      "url": "https://www.nvdpl.ca/book-clubs"
+    },
+    {
+      "title": "Seniors Learning Circle (Beginner/Basic Level — City Library",
+      "date": "2027-01-12",
+      "start": "13:00",
+      "end": "14:30",
+      "venue": "Silver Harbour Centre, 2325 St Georges Ave , North Vancouver",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Language practice",
+      "type": "classes",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/seniors-learning-circle-beginnerbasic-level",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
       "title": "Persian Community Circle — Capilano seniors",
       "date": "2027-01-12",
       "start": "13:00",
@@ -2808,6 +3061,44 @@
       "sourceId": "capilano-seniors",
       "url": "https://www.capservices.ca/event/persian-community-circle-2/2027-01-12/",
       "auto": true
+    },
+    {
+      "title": "English Corner (in person) —January 2027 — City Library",
+      "date": "2027-01-12",
+      "start": "19:00",
+      "end": "20:30",
+      "venue": "North Vancouver City Library · Third floor program room",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Language practice",
+      "type": "classes",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/english-corner-person-january-2027-0",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Open door community hub — City Library",
+      "date": "2027-01-13",
+      "start": "09:00",
+      "end": "12:00",
+      "venue": "North Vancouver City Library · Third floor program room · Drop-in",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Library program",
+      "type": "programs",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/open-door-community-hub-128",
+      "auto": true,
+      "source": "libraries"
     },
     {
       "title": "Family Playgroup (newborn–5) — Capilano at Lions Gate",
@@ -2839,6 +3130,44 @@
       "sourceId": "capilano-seniors",
       "url": "https://www.capservices.ca/event/coffee-mates-city-of-north-vancouver/2027-01-13/",
       "auto": true
+    },
+    {
+      "title": "Books to Talk About: The Serviceberry — NVDPL",
+      "date": "2027-01-13",
+      "start": "19:00",
+      "unclearTimes": true,
+      "timeLabel": "Starts 7:00 PM",
+      "venue": "Lynn Valley Library · Drop-ins welcome",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Book club",
+      "type": "clubs",
+      "source": "libraries",
+      "sourceId": "nvdpl-book-clubs",
+      "url": "https://www.nvdpl.ca/book-clubs"
+    },
+    {
+      "title": "Adult book club: The Sideways Life of Denny Voss — City Library",
+      "date": "2027-01-13",
+      "start": "19:00",
+      "end": "20:30",
+      "venue": "North Vancouver City Library · Third floor program room, or Online via Zoom · Registration required",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Book club",
+      "type": "clubs",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/adult-book-club-sideways-life-denny-voss",
+      "auto": true,
+      "source": "libraries"
     },
     {
       "title": "Family Playgroup (newborn–30 mo) — Capilano at Lions Gate",
@@ -2889,6 +3218,47 @@
       "auto": true
     },
     {
+      "title": "Library champions info session — City Library",
+      "date": "2027-01-14",
+      "start": "18:00",
+      "end": "19:00",
+      "venue": "Online via NewToBC Zoom Link",
+      "venueIds": [
+        "library-online"
+      ],
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Talk",
+      "type": "talks",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/library-champions-info-session-0",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Learn to knit — City Library",
+      "date": "2027-01-14",
+      "start": "18:30",
+      "end": "20:30",
+      "venue": "North Vancouver City Library · Third floor program room",
+      "ages": {
+        "min": 192,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Class",
+      "type": "classes",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/learn-knit",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
       "title": "Friday Morning Community Breakfast — Capilano seniors",
       "date": "2027-01-15",
       "start": "09:00",
@@ -2937,6 +3307,28 @@
       "source": "libraries"
     },
     {
+      "title": "English Corner (virtual) — January 2027 — City Library",
+      "date": "2027-01-15",
+      "start": "13:00",
+      "end": "14:30",
+      "venue": "Online via NVCL Zoom · Registration required",
+      "venueIds": [
+        "library-online"
+      ],
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Language practice",
+      "type": "classes",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/english-corner-virtual-january-2027-0",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
       "title": "Bridge — Capilano seniors",
       "date": "2027-01-15",
       "start": "13:00",
@@ -2954,6 +3346,82 @@
       "auto": true
     },
     {
+      "title": "Beginner English Corner (in person) —January 2027 — City Library",
+      "date": "2027-01-15",
+      "start": "15:30",
+      "end": "16:30",
+      "venue": "North Vancouver City Library · Third floor program room",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Language practice",
+      "type": "classes",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/beginner-english-corner-person-january-2027-0",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Silent writing group — City Library",
+      "date": "2027-01-16",
+      "start": "10:00",
+      "end": "12:00",
+      "venue": "North Vancouver City Library · Second floor teen room · Registration required",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Club",
+      "type": "clubs",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/silent-writing-group-24",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Open door community hub — City Library",
+      "date": "2027-01-17",
+      "start": "13:00",
+      "end": "16:00",
+      "venue": "North Vancouver City Library · Third floor program room · Drop-in",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Library program",
+      "type": "programs",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/open-door-community-hub-103",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "iPhone and iPad help — City Library",
+      "date": "2027-01-18",
+      "start": "10:00",
+      "end": "11:00",
+      "venue": "North Vancouver City Library · Collaboratory · Registration recommended",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Tech help",
+      "type": "tech-help",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/iphone-and-ipad-help-18",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
       "title": "Family Playgroup (newborn–5) — Capilano at Lions Gate",
       "venue": "Lions Gate Community Recreation Centre · Newborn–5 · By donation · First-come, first-served",
       "date": "2027-01-18",
@@ -2966,6 +3434,66 @@
       "adultParticipates": true,
       "kind": "Family playgroup",
       "source": "capilano"
+    },
+    {
+      "title": "Drop-in technology help — City Library",
+      "date": "2027-01-18",
+      "start": "14:00",
+      "end": "15:00",
+      "venue": "North Vancouver City Library · Collaboratory · Drop-in",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Tech help",
+      "type": "tech-help",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/drop-technology-help-26",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Citizenship test preparation workshop — City Library",
+      "date": "2027-01-18",
+      "start": "15:30",
+      "end": "17:00",
+      "venue": "Online via MOSAIC Zoom link",
+      "venueIds": [
+        "library-online"
+      ],
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Class",
+      "type": "classes",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/citizenship-test-preparation-workshop-0",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Seniors’ Gathering: Navigating transitions — City Library",
+      "date": "2027-01-19",
+      "start": "10:00",
+      "end": "11:30",
+      "venue": "North Vancouver City Library · Third floor program room",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Talk",
+      "type": "talks",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/seniors-gathering-navigating-transitions-0",
+      "auto": true,
+      "source": "libraries"
     },
     {
       "title": "Play & Ask (newborn–30 mo) — Capilano at Lions Gate",
@@ -2999,6 +3527,44 @@
       "auto": true
     },
     {
+      "title": "Drop-in technology help — City Library",
+      "date": "2027-01-19",
+      "start": "11:30",
+      "end": "12:30",
+      "venue": "North Vancouver City Library · Collaboratory · Drop-in",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Tech help",
+      "type": "tech-help",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/drop-technology-help-28",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Seniors Learning Circle (Beginner/Basic Level — City Library",
+      "date": "2027-01-19",
+      "start": "13:00",
+      "end": "14:30",
+      "venue": "Silver Harbour Centre, 2325 St Georges Ave , North Vancouver",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Language practice",
+      "type": "classes",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/seniors-learning-circle-beginnerbasic-level-0",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
       "title": "Persian Community Circle — Capilano seniors",
       "date": "2027-01-19",
       "start": "13:00",
@@ -3014,6 +3580,85 @@
       "sourceId": "capilano-seniors",
       "url": "https://www.capservices.ca/event/persian-community-circle-2/2027-01-19/",
       "auto": true
+    },
+    {
+      "title": "Citizenship test preparation workshop — City Library",
+      "date": "2027-01-19",
+      "start": "15:30",
+      "end": "17:00",
+      "venue": "Online via MOSAIC Zoom link",
+      "venueIds": [
+        "library-online"
+      ],
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Class",
+      "type": "classes",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/citizenship-test-preparation-workshop-3",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "English Corner (in person) —January 2027 — City Library",
+      "date": "2027-01-19",
+      "start": "19:00",
+      "end": "20:30",
+      "venue": "North Vancouver City Library · Third floor program room",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Language practice",
+      "type": "classes",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/english-corner-person-january-2027-1",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Open door community hub — City Library",
+      "date": "2027-01-20",
+      "start": "09:00",
+      "end": "12:00",
+      "venue": "North Vancouver City Library · Third floor program room · Drop-in",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Library program",
+      "type": "programs",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/open-door-community-hub-129",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Seniors’ device clinic — City Library",
+      "date": "2027-01-20",
+      "start": "10:00",
+      "end": "11:30",
+      "venue": "North Vancouver City Library · Collaboratory · Registration recommended",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Tech help",
+      "type": "tech-help",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/seniors-device-clinic-8",
+      "auto": true,
+      "source": "libraries"
     },
     {
       "title": "Family Playgroup (newborn–5) — Capilano at Lions Gate",
@@ -3045,6 +3690,66 @@
       "sourceId": "capilano-seniors",
       "url": "https://www.capservices.ca/event/coffee-mates-city-of-north-vancouver/2027-01-20/",
       "auto": true
+    },
+    {
+      "title": "Android help — City Library",
+      "date": "2027-01-20",
+      "start": "14:00",
+      "end": "15:00",
+      "venue": "North Vancouver City Library · Collaboratory · Registration recommended",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Tech help",
+      "type": "tech-help",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/android-help-8",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Citizenship test preparation workshop — City Library",
+      "date": "2027-01-20",
+      "start": "15:30",
+      "end": "17:00",
+      "venue": "Online via MOSAIC Zoom link",
+      "venueIds": [
+        "library-online"
+      ],
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Class",
+      "type": "classes",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/citizenship-test-preparation-workshop-4",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Open sewing studio — City Library",
+      "date": "2027-01-20",
+      "start": "17:30",
+      "end": "20:00",
+      "venue": "North Vancouver City Library · Collaboratory, February 25th and March 6th: 3rd Floor Program Room",
+      "ages": {
+        "min": 156,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Library program",
+      "type": "programs",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/open-sewing-studio-2",
+      "auto": true,
+      "source": "libraries"
     },
     {
       "title": "Quilting Social — Capilano seniors",
@@ -3095,6 +3800,104 @@
       "auto": true
     },
     {
+      "title": "Books to Talk About: On the Calculation of Volume I — NVDPL",
+      "date": "2027-01-21",
+      "start": "14:00",
+      "unclearTimes": true,
+      "timeLabel": "Starts 2:00 PM",
+      "venue": "Capilano Library · Drop-ins welcome",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Book club",
+      "type": "clubs",
+      "source": "libraries",
+      "sourceId": "nvdpl-book-clubs",
+      "url": "https://www.nvdpl.ca/book-clubs"
+    },
+    {
+      "title": "Drop-in technology help in Farsi کمک به رفع اشکال تکنولوژی به زبان فارسی — City Library",
+      "date": "2027-01-21",
+      "start": "14:00",
+      "end": "15:30",
+      "venue": "North Vancouver City Library · Collaboratory · Drop-in",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Tech help",
+      "type": "tech-help",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/drop-technology-help-farsi-kmk-bh-rf-ashkal-tknwlwzhy-bh-zban-farsy-26",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Citizenship test preparation workshop — City Library",
+      "date": "2027-01-21",
+      "start": "15:30",
+      "end": "17:00",
+      "venue": "Online via MOSAIC Zoom link",
+      "venueIds": [
+        "library-online"
+      ],
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Class",
+      "type": "classes",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/citizenship-test-preparation-workshop-6",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "AI for school and learning — City Library",
+      "date": "2027-01-21",
+      "start": "18:30",
+      "end": "20:00",
+      "venue": "North Vancouver City Library · Collaboratory · Registration required",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Class",
+      "type": "classes",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/ai-school-and-learning-0",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "North Shore knitters — City Library",
+      "date": "2027-01-21",
+      "start": "19:00",
+      "end": "20:30",
+      "venue": "North Vancouver City Library · 1st floor program room (Thursdays), 2nd floor boardroom (Sundays) · Drop-in",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Club",
+      "type": "clubs",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/north-shore-knitters-66",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
       "title": "Friday Morning Community Breakfast — Capilano seniors",
       "date": "2027-01-22",
       "start": "09:00",
@@ -3129,6 +3932,104 @@
       "auto": true
     },
     {
+      "title": "English Corner (virtual) — January 2027 — City Library",
+      "date": "2027-01-22",
+      "start": "13:00",
+      "end": "14:30",
+      "venue": "Online via NVCL Zoom · Registration required",
+      "venueIds": [
+        "library-online"
+      ],
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Language practice",
+      "type": "classes",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/english-corner-virtual-january-2027-1",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Beginner English Corner (in person) —January 2027 — City Library",
+      "date": "2027-01-22",
+      "start": "15:30",
+      "end": "16:30",
+      "venue": "North Vancouver City Library · Third floor program room",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Language practice",
+      "type": "classes",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/beginner-english-corner-person-january-2027-1",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Open door community hub — City Library",
+      "date": "2027-01-24",
+      "start": "13:00",
+      "end": "16:00",
+      "venue": "North Vancouver City Library · Third floor program room · Drop-in",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Library program",
+      "type": "programs",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/open-door-community-hub-104",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "North Shore knitters — City Library",
+      "date": "2027-01-24",
+      "start": "14:00",
+      "end": "15:30",
+      "venue": "North Vancouver City Library · 1st floor program room (Thursdays), 2nd floor boardroom (Sundays) · Drop-in",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Club",
+      "type": "clubs",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/north-shore-knitters-47",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "iPhone and iPad help — City Library",
+      "date": "2027-01-25",
+      "start": "10:00",
+      "end": "11:00",
+      "venue": "North Vancouver City Library · Collaboratory · Registration recommended",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Tech help",
+      "type": "tech-help",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/iphone-and-ipad-help-19",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
       "title": "Family Playgroup (newborn–5) — Capilano at Lions Gate",
       "venue": "Lions Gate Community Recreation Centre · Newborn–5 · By donation · First-come, first-served",
       "date": "2027-01-25",
@@ -3141,6 +4042,44 @@
       "adultParticipates": true,
       "kind": "Family playgroup",
       "source": "capilano"
+    },
+    {
+      "title": "Drop-in technology help — City Library",
+      "date": "2027-01-25",
+      "start": "14:00",
+      "end": "15:00",
+      "venue": "North Vancouver City Library · Collaboratory · Drop-in",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Tech help",
+      "type": "tech-help",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/drop-technology-help-27",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Seniors’ Gathering: Navigating transitions — City Library",
+      "date": "2027-01-26",
+      "start": "10:00",
+      "end": "11:30",
+      "venue": "North Vancouver City Library · Third floor program room",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Talk",
+      "type": "talks",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/seniors-gathering-navigating-transitions-1",
+      "auto": true,
+      "source": "libraries"
     },
     {
       "title": "Play & Ask (newborn–30 mo) — Capilano at Lions Gate",
@@ -3157,6 +4096,120 @@
       "source": "capilano"
     },
     {
+      "title": "Drop-in technology help — City Library",
+      "date": "2027-01-26",
+      "start": "11:30",
+      "end": "12:30",
+      "venue": "North Vancouver City Library · Collaboratory · Drop-in",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Tech help",
+      "type": "tech-help",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/drop-technology-help-29",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Seniors Learning Circle (Beginner/Basic Level — City Library",
+      "date": "2027-01-26",
+      "start": "13:00",
+      "end": "14:30",
+      "venue": "Silver Harbour Centre, 2325 St Georges Ave , North Vancouver",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Language practice",
+      "type": "classes",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/seniors-learning-circle-beginnerbasic-level-1",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "WorkBC employment services — City Library",
+      "date": "2027-01-26",
+      "start": "14:00",
+      "end": "16:00",
+      "venue": "North Vancouver City Library · Third floor program room",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Library program",
+      "type": "programs",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/workbc-employment-services-0",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "English Corner (in person) —January 2027 — City Library",
+      "date": "2027-01-26",
+      "start": "19:00",
+      "end": "20:30",
+      "venue": "North Vancouver City Library · Third floor program room",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Language practice",
+      "type": "classes",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/english-corner-person-january-2027-2",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Open door community hub — City Library",
+      "date": "2027-01-27",
+      "start": "09:00",
+      "end": "12:00",
+      "venue": "North Vancouver City Library · Third floor program room · Drop-in",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Library program",
+      "type": "programs",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/open-door-community-hub-130",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Seniors’ device clinic — City Library",
+      "date": "2027-01-27",
+      "start": "10:00",
+      "end": "11:30",
+      "venue": "North Vancouver City Library · Collaboratory · Registration recommended",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Tech help",
+      "type": "tech-help",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/seniors-device-clinic-12",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
       "title": "Family Playgroup (newborn–5) — Capilano at Lions Gate",
       "venue": "Lions Gate Community Recreation Centre · Newborn–5 · By donation · First-come · Wednesday includes library storytime",
       "date": "2027-01-27",
@@ -3169,6 +4222,47 @@
       "adultParticipates": true,
       "kind": "Family playgroup",
       "source": "capilano"
+    },
+    {
+      "title": "North Shore Reads - Searching for the Best Place on Earth: Justin McElroy — City Library",
+      "date": "2027-01-27",
+      "start": "18:30",
+      "end": "20:00",
+      "venue": "Online via NVCL Zoom, Or streamed in-person · Drop-in",
+      "venueIds": [
+        "library-online"
+      ],
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Talk",
+      "type": "talks",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/north-shore-reads-searching-best-place-earth-justin-mcelroy",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Persian book club باشگاه کتابخوانی فارسی — City Library",
+      "date": "2027-01-27",
+      "start": "18:30",
+      "end": "20:30",
+      "venue": "North Vancouver City Library · Collaboratory, Or Online via Zoom · Registration required",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Book club",
+      "type": "clubs",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/persian-book-club-bashgah-ktabkhwany-farsy-2",
+      "auto": true,
+      "source": "libraries"
     },
     {
       "title": "Family Playgroup (newborn–30 mo) — Capilano at Lions Gate",
@@ -3185,6 +4279,1391 @@
       "source": "capilano"
     },
     {
+      "title": "Drop-in technology help in Farsi کمک به رفع اشکال تکنولوژی به زبان فارسی — City Library",
+      "date": "2027-01-28",
+      "start": "14:00",
+      "end": "15:30",
+      "venue": "North Vancouver City Library · Collaboratory · Drop-in",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Tech help",
+      "type": "tech-help",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/drop-technology-help-farsi-kmk-bh-rf-ashkal-tknwlwzhy-bh-zban-farsy-27",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Indigenous short films screening — City Library",
+      "date": "2027-01-28",
+      "start": "18:30",
+      "end": "19:30",
+      "venue": "North Vancouver City Library · Third floor program room · Drop-in",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Film screening",
+      "type": "talks",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/indigenous-short-films-screening",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "English Corner (virtual) — January 2027 — City Library",
+      "date": "2027-01-29",
+      "start": "13:00",
+      "end": "14:30",
+      "venue": "Online via NVCL Zoom · Registration required",
+      "venueIds": [
+        "library-online"
+      ],
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Language practice",
+      "type": "classes",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/english-corner-virtual-january-2027-2",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Beginner English Corner (in person) —January 2027 — City Library",
+      "date": "2027-01-29",
+      "start": "15:30",
+      "end": "16:30",
+      "venue": "North Vancouver City Library · Third floor program room",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Language practice",
+      "type": "classes",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/beginner-english-corner-person-january-2027-2",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Open door community hub — City Library",
+      "date": "2027-01-31",
+      "start": "13:00",
+      "end": "16:00",
+      "venue": "North Vancouver City Library · Third floor program room · Drop-in",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Library program",
+      "type": "programs",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/open-door-community-hub-105",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Conversation circles for community connection - Intermediate — City Library",
+      "date": "2027-02-01",
+      "start": "13:00",
+      "end": "14:30",
+      "venue": "In person at Impact North Shore and Online via Impact North Shore Zoom",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Language practice",
+      "type": "classes",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/conversation-circles-community-connection-intermediate-20",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Workplace culture and language training – Intermediate — City Library",
+      "date": "2027-02-01",
+      "start": "18:00",
+      "end": "19:30",
+      "venue": "Online via Impact North Shore Zoom",
+      "venueIds": [
+        "library-online"
+      ],
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Language practice",
+      "type": "classes",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/workplace-culture-and-language-training-intermediate-18",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Seniors’ Gathering: Navigating transitions — City Library",
+      "date": "2027-02-02",
+      "start": "10:00",
+      "end": "11:30",
+      "venue": "North Vancouver City Library · Third floor program room",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Talk",
+      "type": "talks",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/seniors-gathering-navigating-transitions-2",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Conversation circles for the workplace – Basic — City Library",
+      "date": "2027-02-02",
+      "start": "13:00",
+      "end": "15:30",
+      "venue": "In person at Impact North Shore and Online via Impact North Shore Zoom",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Language practice",
+      "type": "classes",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/conversation-circles-workplace-basic-46",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Seniors Learning Circle (Beginner/Basic Level — City Library",
+      "date": "2027-02-02",
+      "start": "13:00",
+      "end": "14:30",
+      "venue": "Silver Harbour Centre, 2325 St Georges Ave , North Vancouver",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Language practice",
+      "type": "classes",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/seniors-learning-circle-beginnerbasic-level-2",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Open door community hub — City Library",
+      "date": "2027-02-03",
+      "start": "09:00",
+      "end": "12:00",
+      "venue": "North Vancouver City Library · Third floor program room · Drop-in",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Library program",
+      "type": "programs",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/open-door-community-hub-131",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Books to Talk About: The High Mountains of Portugal — NVDPL",
+      "date": "2027-02-03",
+      "start": "13:00",
+      "unclearTimes": true,
+      "timeLabel": "Starts 1:00 PM",
+      "venue": "Parkgate Library · Drop-ins welcome",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Book club",
+      "type": "clubs",
+      "source": "libraries",
+      "sourceId": "nvdpl-book-clubs",
+      "url": "https://www.nvdpl.ca/book-clubs"
+    },
+    {
+      "title": "Conversation circles for community connection - Intermediate — City Library",
+      "date": "2027-02-03",
+      "start": "13:00",
+      "end": "14:30",
+      "venue": "In person at Impact North Shore and Online via Impact North Shore Zoom",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Language practice",
+      "type": "classes",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/conversation-circles-community-connection-intermediate-23",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Conversation circles for the workplace – Basic — City Library",
+      "date": "2027-02-03",
+      "start": "13:00",
+      "end": "15:30",
+      "venue": "In person at Impact North Shore and Online via Impact North Shore Zoom",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Language practice",
+      "type": "classes",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/conversation-circles-workplace-basic-50",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Workplace culture and language training – Intermediate — City Library",
+      "date": "2027-02-03",
+      "start": "18:00",
+      "end": "19:30",
+      "venue": "Online via Impact North Shore Zoom",
+      "venueIds": [
+        "library-online"
+      ],
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Language practice",
+      "type": "classes",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/workplace-culture-and-language-training-intermediate-22",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Conversation circles for the workplace – Basic — City Library",
+      "date": "2027-02-04",
+      "start": "13:00",
+      "end": "15:30",
+      "venue": "In person at Impact North Shore and Online via Impact North Shore Zoom",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Language practice",
+      "type": "classes",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/conversation-circles-workplace-basic-54",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "North Shore knitters — City Library",
+      "date": "2027-02-04",
+      "start": "19:00",
+      "end": "20:30",
+      "venue": "North Vancouver City Library · 1st floor program room (Thursdays), 2nd floor boardroom (Sundays) · Drop-in",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Club",
+      "type": "clubs",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/north-shore-knitters-57",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Silent writing group — City Library",
+      "date": "2027-02-06",
+      "start": "10:00",
+      "end": "12:00",
+      "venue": "North Vancouver City Library · Second floor teen room · Registration required",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Club",
+      "type": "clubs",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/silent-writing-group-20",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Open door community hub — City Library",
+      "date": "2027-02-07",
+      "start": "13:00",
+      "end": "16:00",
+      "venue": "North Vancouver City Library · Third floor program room · Drop-in",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Library program",
+      "type": "programs",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/open-door-community-hub-106",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Conversation circles for community connection - Intermediate — City Library",
+      "date": "2027-02-08",
+      "start": "13:00",
+      "end": "14:30",
+      "venue": "In person at Impact North Shore and Online via Impact North Shore Zoom",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Language practice",
+      "type": "classes",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/conversation-circles-community-connection-intermediate-21",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Workplace culture and language training – Intermediate — City Library",
+      "date": "2027-02-08",
+      "start": "18:00",
+      "end": "19:30",
+      "venue": "Online via Impact North Shore Zoom",
+      "venueIds": [
+        "library-online"
+      ],
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Language practice",
+      "type": "classes",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/workplace-culture-and-language-training-intermediate-19",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Seniors’ Gathering: Navigating transitions — City Library",
+      "date": "2027-02-09",
+      "start": "10:00",
+      "end": "11:30",
+      "venue": "North Vancouver City Library · Third floor program room",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Talk",
+      "type": "talks",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/seniors-gathering-navigating-transitions-3",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Books to Talk About: Brief History of a Long War — NVDPL",
+      "date": "2027-02-09",
+      "start": "12:30",
+      "unclearTimes": true,
+      "timeLabel": "Starts 12:30 PM",
+      "venue": "Online · Register with NVDPL for meeting instructions",
+      "venueIds": [
+        "library-online"
+      ],
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Book club",
+      "type": "clubs",
+      "source": "libraries",
+      "sourceId": "nvdpl-book-clubs",
+      "url": "https://www.nvdpl.ca/book-clubs"
+    },
+    {
+      "title": "Conversation circles for the workplace – Basic — City Library",
+      "date": "2027-02-09",
+      "start": "13:00",
+      "end": "15:30",
+      "venue": "In person at Impact North Shore and Online via Impact North Shore Zoom",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Language practice",
+      "type": "classes",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/conversation-circles-workplace-basic-47",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Seniors Learning Circle (Beginner/Basic Level — City Library",
+      "date": "2027-02-09",
+      "start": "13:00",
+      "end": "14:30",
+      "venue": "Silver Harbour Centre, 2325 St Georges Ave , North Vancouver",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Language practice",
+      "type": "classes",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/seniors-learning-circle-beginnerbasic-level-3",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Open door community hub — City Library",
+      "date": "2027-02-10",
+      "start": "09:00",
+      "end": "12:00",
+      "venue": "North Vancouver City Library · Third floor program room · Drop-in",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Library program",
+      "type": "programs",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/open-door-community-hub-132",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Conversation circles for community connection - Intermediate — City Library",
+      "date": "2027-02-10",
+      "start": "13:00",
+      "end": "14:30",
+      "venue": "In person at Impact North Shore and Online via Impact North Shore Zoom",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Language practice",
+      "type": "classes",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/conversation-circles-community-connection-intermediate-24",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Conversation circles for the workplace – Basic — City Library",
+      "date": "2027-02-10",
+      "start": "13:00",
+      "end": "15:30",
+      "venue": "In person at Impact North Shore and Online via Impact North Shore Zoom",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Language practice",
+      "type": "classes",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/conversation-circles-workplace-basic-51",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Workplace culture and language training – Intermediate — City Library",
+      "date": "2027-02-10",
+      "start": "18:00",
+      "end": "19:30",
+      "venue": "Online via Impact North Shore Zoom",
+      "venueIds": [
+        "library-online"
+      ],
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Language practice",
+      "type": "classes",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/workplace-culture-and-language-training-intermediate-24",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Books to Talk About: The Names — NVDPL",
+      "date": "2027-02-10",
+      "start": "19:00",
+      "unclearTimes": true,
+      "timeLabel": "Starts 7:00 PM",
+      "venue": "Lynn Valley Library · Drop-ins welcome",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Book club",
+      "type": "clubs",
+      "source": "libraries",
+      "sourceId": "nvdpl-book-clubs",
+      "url": "https://www.nvdpl.ca/book-clubs"
+    },
+    {
+      "title": "Writing for children — City Library",
+      "date": "2027-02-10",
+      "start": "19:00",
+      "end": "20:30",
+      "venue": "North Vancouver City Library · Third floor program room",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Class",
+      "type": "classes",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/writing-children",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Conversation circles for the workplace – Basic — City Library",
+      "date": "2027-02-11",
+      "start": "13:00",
+      "end": "15:30",
+      "venue": "In person at Impact North Shore and Online via Impact North Shore Zoom",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Language practice",
+      "type": "classes",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/conversation-circles-workplace-basic-55",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Open door community hub — City Library",
+      "date": "2027-02-14",
+      "start": "13:00",
+      "end": "16:00",
+      "venue": "North Vancouver City Library · Third floor program room · Drop-in",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Library program",
+      "type": "programs",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/open-door-community-hub-107",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "North Shore knitters — City Library",
+      "date": "2027-02-14",
+      "start": "14:00",
+      "end": "15:30",
+      "venue": "North Vancouver City Library · 1st floor program room (Thursdays), 2nd floor boardroom (Sundays) · Drop-in",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Club",
+      "type": "clubs",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/north-shore-knitters-38",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Conversation circles for the workplace – Basic — City Library",
+      "date": "2027-02-16",
+      "start": "13:00",
+      "end": "15:30",
+      "venue": "In person at Impact North Shore and Online via Impact North Shore Zoom",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Language practice",
+      "type": "classes",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/conversation-circles-workplace-basic-48",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Seniors Learning Circle (Beginner/Basic Level — City Library",
+      "date": "2027-02-16",
+      "start": "13:00",
+      "end": "14:30",
+      "venue": "Silver Harbour Centre, 2325 St Georges Ave , North Vancouver",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Language practice",
+      "type": "classes",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/seniors-learning-circle-beginnerbasic-level-4",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Open door community hub — City Library",
+      "date": "2027-02-17",
+      "start": "09:00",
+      "end": "12:00",
+      "venue": "North Vancouver City Library · Third floor program room · Drop-in",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Library program",
+      "type": "programs",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/open-door-community-hub-133",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Conversation circles for community connection - Intermediate — City Library",
+      "date": "2027-02-17",
+      "start": "13:00",
+      "end": "14:30",
+      "venue": "In person at Impact North Shore and Online via Impact North Shore Zoom",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Language practice",
+      "type": "classes",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/conversation-circles-community-connection-intermediate-25",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Conversation circles for the workplace – Basic — City Library",
+      "date": "2027-02-17",
+      "start": "13:00",
+      "end": "15:30",
+      "venue": "In person at Impact North Shore and Online via Impact North Shore Zoom",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Language practice",
+      "type": "classes",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/conversation-circles-workplace-basic-52",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Workplace culture and language training – Intermediate — City Library",
+      "date": "2027-02-17",
+      "start": "18:00",
+      "end": "19:30",
+      "venue": "Online via Impact North Shore Zoom",
+      "venueIds": [
+        "library-online"
+      ],
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Language practice",
+      "type": "classes",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/workplace-culture-and-language-training-intermediate-25",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Conversation circles for the workplace – Basic — City Library",
+      "date": "2027-02-18",
+      "start": "13:00",
+      "end": "15:30",
+      "venue": "In person at Impact North Shore and Online via Impact North Shore Zoom",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Language practice",
+      "type": "classes",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/conversation-circles-workplace-basic-56",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Books to Talk About: The Buffalo Hunter Hunter — NVDPL",
+      "date": "2027-02-18",
+      "start": "14:00",
+      "unclearTimes": true,
+      "timeLabel": "Starts 2:00 PM",
+      "venue": "Capilano Library · Drop-ins welcome",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Book club",
+      "type": "clubs",
+      "source": "libraries",
+      "sourceId": "nvdpl-book-clubs",
+      "url": "https://www.nvdpl.ca/book-clubs"
+    },
+    {
+      "title": "North Shore knitters — City Library",
+      "date": "2027-02-18",
+      "start": "19:00",
+      "end": "20:30",
+      "venue": "North Vancouver City Library · 1st floor program room (Thursdays), 2nd floor boardroom (Sundays) · Drop-in",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Club",
+      "type": "clubs",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/north-shore-knitters-67",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Silent writing group — City Library",
+      "date": "2027-02-20",
+      "start": "10:00",
+      "end": "12:00",
+      "venue": "North Vancouver City Library · Second floor teen room · Registration required",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Club",
+      "type": "clubs",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/silent-writing-group-25",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Open door community hub — City Library",
+      "date": "2027-02-21",
+      "start": "13:00",
+      "end": "16:00",
+      "venue": "North Vancouver City Library · Third floor program room · Drop-in",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Library program",
+      "type": "programs",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/open-door-community-hub-108",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Conversation circles for community connection - Intermediate — City Library",
+      "date": "2027-02-22",
+      "start": "13:00",
+      "end": "14:30",
+      "venue": "In person at Impact North Shore and Online via Impact North Shore Zoom",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Language practice",
+      "type": "classes",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/conversation-circles-community-connection-intermediate-22",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Workplace culture and language training – Intermediate — City Library",
+      "date": "2027-02-22",
+      "start": "18:00",
+      "end": "19:30",
+      "venue": "Online via Impact North Shore Zoom",
+      "venueIds": [
+        "library-online"
+      ],
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Language practice",
+      "type": "classes",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/workplace-culture-and-language-training-intermediate-20",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Building connections: networking event — City Library",
+      "date": "2027-02-23",
+      "start": "10:00",
+      "end": "13:00",
+      "venue": "North Vancouver City Library · Third floor program room",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Library program",
+      "type": "programs",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/building-connections-networking-event",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Conversation circles for the workplace – Basic — City Library",
+      "date": "2027-02-23",
+      "start": "13:00",
+      "end": "15:30",
+      "venue": "In person at Impact North Shore and Online via Impact North Shore Zoom",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Language practice",
+      "type": "classes",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/conversation-circles-workplace-basic-49",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Seniors Learning Circle (Beginner/Basic Level — City Library",
+      "date": "2027-02-23",
+      "start": "13:00",
+      "end": "14:30",
+      "venue": "Silver Harbour Centre, 2325 St Georges Ave , North Vancouver",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Language practice",
+      "type": "classes",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/seniors-learning-circle-beginnerbasic-level-5",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Open door community hub — City Library",
+      "date": "2027-02-24",
+      "start": "09:00",
+      "end": "12:00",
+      "venue": "North Vancouver City Library · Third floor program room · Drop-in",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Library program",
+      "type": "programs",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/open-door-community-hub-134",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Conversation circles for community connection - Intermediate — City Library",
+      "date": "2027-02-24",
+      "start": "13:00",
+      "end": "14:30",
+      "venue": "In person at Impact North Shore and Online via Impact North Shore Zoom",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Language practice",
+      "type": "classes",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/conversation-circles-community-connection-intermediate-26",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Conversation circles for the workplace – Basic — City Library",
+      "date": "2027-02-24",
+      "start": "13:00",
+      "end": "15:30",
+      "venue": "In person at Impact North Shore and Online via Impact North Shore Zoom",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Language practice",
+      "type": "classes",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/conversation-circles-workplace-basic-53",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Workplace culture and language training – Intermediate — City Library",
+      "date": "2027-02-24",
+      "start": "18:00",
+      "end": "19:30",
+      "venue": "Online via Impact North Shore Zoom",
+      "venueIds": [
+        "library-online"
+      ],
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Language practice",
+      "type": "classes",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/workplace-culture-and-language-training-intermediate-26",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Adult book club: The Stone Angel — City Library",
+      "date": "2027-02-24",
+      "start": "19:00",
+      "end": "20:30",
+      "venue": "North Vancouver City Library · Third floor program room, or Online via Zoom · Registration required",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Book club",
+      "type": "clubs",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/adult-book-club-stone-angel",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Conversation circles for the workplace – Basic — City Library",
+      "date": "2027-02-25",
+      "start": "13:00",
+      "end": "15:30",
+      "venue": "In person at Impact North Shore and Online via Impact North Shore Zoom",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Language practice",
+      "type": "classes",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/conversation-circles-workplace-basic-57",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Open sewing studio — City Library",
+      "date": "2027-02-25",
+      "start": "17:00",
+      "end": "20:00",
+      "venue": "North Vancouver City Library · Collaboratory, February 25th and March 6th: 3rd Floor Program Room",
+      "ages": {
+        "min": 156,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Library program",
+      "type": "programs",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/open-sewing-studio-3",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Open door community hub — City Library",
+      "date": "2027-02-28",
+      "start": "13:00",
+      "end": "16:00",
+      "venue": "North Vancouver City Library · Third floor program room · Drop-in",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Library program",
+      "type": "programs",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/open-door-community-hub-109",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "North Shore knitters — City Library",
+      "date": "2027-02-28",
+      "start": "14:00",
+      "end": "15:30",
+      "venue": "North Vancouver City Library · 1st floor program room (Thursdays), 2nd floor boardroom (Sundays) · Drop-in",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Club",
+      "type": "clubs",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/north-shore-knitters-48",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Workplace culture and language training – Intermediate — City Library",
+      "date": "2027-03-01",
+      "start": "18:00",
+      "end": "19:30",
+      "venue": "Online via Impact North Shore Zoom",
+      "venueIds": [
+        "library-online"
+      ],
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Language practice",
+      "type": "classes",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/workplace-culture-and-language-training-intermediate-21",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Seniors Learning Circle (Beginner/Basic Level — City Library",
+      "date": "2027-03-02",
+      "start": "13:00",
+      "end": "14:30",
+      "venue": "Silver Harbour Centre, 2325 St Georges Ave , North Vancouver",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Language practice",
+      "type": "classes",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/seniors-learning-circle-beginnerbasic-level-6",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Open door community hub — City Library",
+      "date": "2027-03-03",
+      "start": "09:00",
+      "end": "12:00",
+      "venue": "North Vancouver City Library · Third floor program room · Drop-in",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Library program",
+      "type": "programs",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/open-door-community-hub-135",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Books to Talk About: On the Calculation of Volume I — NVDPL",
+      "date": "2027-03-03",
+      "start": "13:00",
+      "unclearTimes": true,
+      "timeLabel": "Starts 1:00 PM",
+      "venue": "Parkgate Library · Drop-ins welcome",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Book club",
+      "type": "clubs",
+      "source": "libraries",
+      "sourceId": "nvdpl-book-clubs",
+      "url": "https://www.nvdpl.ca/book-clubs"
+    },
+    {
+      "title": "Workplace culture and language training – Intermediate — City Library",
+      "date": "2027-03-03",
+      "start": "18:00",
+      "end": "19:30",
+      "venue": "Online via Impact North Shore Zoom",
+      "venueIds": [
+        "library-online"
+      ],
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Language practice",
+      "type": "classes",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/workplace-culture-and-language-training-intermediate-27",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "North Shore knitters — City Library",
+      "date": "2027-03-04",
+      "start": "19:00",
+      "end": "20:30",
+      "venue": "North Vancouver City Library · 1st floor program room (Thursdays), 2nd floor boardroom (Sundays) · Drop-in",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Club",
+      "type": "clubs",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/north-shore-knitters-58",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Silent writing group — City Library",
+      "date": "2027-03-06",
+      "start": "10:00",
+      "end": "12:00",
+      "venue": "North Vancouver City Library · Second floor teen room · Registration required",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Club",
+      "type": "clubs",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/silent-writing-group-21",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Open door community hub — City Library",
+      "date": "2027-03-07",
+      "start": "13:00",
+      "end": "16:00",
+      "venue": "North Vancouver City Library · Third floor program room · Drop-in",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Library program",
+      "type": "programs",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/open-door-community-hub-110",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Seniors’ gathering: Tax basics — City Library",
+      "date": "2027-03-09",
+      "start": "10:00",
+      "end": "11:30",
+      "venue": "North Vancouver City Library · Third floor program room · Registration recommended",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Talk",
+      "type": "talks",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/seniors-gathering-tax-basics",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Books to Talk About: The Serviceberry — NVDPL",
+      "date": "2027-03-09",
+      "start": "12:30",
+      "unclearTimes": true,
+      "timeLabel": "Starts 12:30 PM",
+      "venue": "Online · Register with NVDPL for meeting instructions",
+      "venueIds": [
+        "library-online"
+      ],
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Book club",
+      "type": "clubs",
+      "source": "libraries",
+      "sourceId": "nvdpl-book-clubs",
+      "url": "https://www.nvdpl.ca/book-clubs"
+    },
+    {
+      "title": "Open door community hub — City Library",
+      "date": "2027-03-10",
+      "start": "09:00",
+      "end": "12:00",
+      "venue": "North Vancouver City Library · Third floor program room · Drop-in",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Library program",
+      "type": "programs",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/open-door-community-hub-136",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Books to Talk About: At a Loss for Words — NVDPL",
+      "date": "2027-03-10",
+      "start": "19:00",
+      "unclearTimes": true,
+      "timeLabel": "Starts 7:00 PM",
+      "venue": "Lynn Valley Library · Drop-ins welcome",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Book club",
+      "type": "clubs",
+      "source": "libraries",
+      "sourceId": "nvdpl-book-clubs",
+      "url": "https://www.nvdpl.ca/book-clubs"
+    },
+    {
       "date": "2027-03-13",
       "title": "Easter Bunny Breakfast — NSNH",
       "venue": "North Shore Neighbourhood House · $8 child / $15 adult · Pre-register, space limited",
@@ -3197,6 +5676,414 @@
       "adultParticipates": true,
       "kind": "Family event",
       "source": "nsnh"
+    },
+    {
+      "title": "Open door community hub — City Library",
+      "date": "2027-03-14",
+      "start": "13:00",
+      "end": "16:00",
+      "venue": "North Vancouver City Library · Third floor program room · Drop-in",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Library program",
+      "type": "programs",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/open-door-community-hub-111",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "North Shore knitters — City Library",
+      "date": "2027-03-14",
+      "start": "14:00",
+      "end": "15:30",
+      "venue": "North Vancouver City Library · 1st floor program room (Thursdays), 2nd floor boardroom (Sundays) · Drop-in",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Club",
+      "type": "clubs",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/north-shore-knitters-39",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Open door community hub — City Library",
+      "date": "2027-03-17",
+      "start": "09:00",
+      "end": "12:00",
+      "venue": "North Vancouver City Library · Third floor program room · Drop-in",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Library program",
+      "type": "programs",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/open-door-community-hub-137",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Books to Talk About: James — NVDPL",
+      "date": "2027-03-18",
+      "start": "14:00",
+      "unclearTimes": true,
+      "timeLabel": "Starts 2:00 PM",
+      "venue": "Capilano Library · Drop-ins welcome",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Book club",
+      "type": "clubs",
+      "source": "libraries",
+      "sourceId": "nvdpl-book-clubs",
+      "url": "https://www.nvdpl.ca/book-clubs"
+    },
+    {
+      "title": "North Shore knitters — City Library",
+      "date": "2027-03-18",
+      "start": "19:00",
+      "end": "20:30",
+      "venue": "North Vancouver City Library · 1st floor program room (Thursdays), 2nd floor boardroom (Sundays) · Drop-in",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Club",
+      "type": "clubs",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/north-shore-knitters-68",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Silent writing group — City Library",
+      "date": "2027-03-20",
+      "start": "10:00",
+      "end": "12:00",
+      "venue": "North Vancouver City Library · Second floor teen room · Registration required",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Club",
+      "type": "clubs",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/silent-writing-group-26",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Open door community hub — City Library",
+      "date": "2027-03-21",
+      "start": "13:00",
+      "end": "16:00",
+      "venue": "North Vancouver City Library · Third floor program room · Drop-in",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Library program",
+      "type": "programs",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/open-door-community-hub-112",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Open door community hub — City Library",
+      "date": "2027-03-24",
+      "start": "09:00",
+      "end": "12:00",
+      "venue": "North Vancouver City Library · Third floor program room · Drop-in",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Library program",
+      "type": "programs",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/open-door-community-hub-138",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Open door community hub — City Library",
+      "date": "2027-03-28",
+      "start": "13:00",
+      "end": "16:00",
+      "venue": "North Vancouver City Library · Third floor program room · Drop-in",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Library program",
+      "type": "programs",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/open-door-community-hub-113",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "North Shore knitters — City Library",
+      "date": "2027-03-28",
+      "start": "14:00",
+      "end": "15:30",
+      "venue": "North Vancouver City Library · 1st floor program room (Thursdays), 2nd floor boardroom (Sundays) · Drop-in",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Club",
+      "type": "clubs",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/north-shore-knitters-49",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "Books to Talk About: The Buffalo Hunter Hunter — NVDPL",
+      "date": "2027-04-07",
+      "start": "13:00",
+      "unclearTimes": true,
+      "timeLabel": "Starts 1:00 PM",
+      "venue": "Parkgate Library · Drop-ins welcome",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Book club",
+      "type": "clubs",
+      "source": "libraries",
+      "sourceId": "nvdpl-book-clubs",
+      "url": "https://www.nvdpl.ca/book-clubs"
+    },
+    {
+      "title": "Books to Talk About: The Names — NVDPL",
+      "date": "2027-04-13",
+      "start": "12:30",
+      "unclearTimes": true,
+      "timeLabel": "Starts 12:30 PM",
+      "venue": "Online · Register with NVDPL for meeting instructions",
+      "venueIds": [
+        "library-online"
+      ],
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Book club",
+      "type": "clubs",
+      "source": "libraries",
+      "sourceId": "nvdpl-book-clubs",
+      "url": "https://www.nvdpl.ca/book-clubs"
+    },
+    {
+      "title": "Books to Talk About: The High Mountains of Portugal — NVDPL",
+      "date": "2027-04-14",
+      "start": "19:00",
+      "unclearTimes": true,
+      "timeLabel": "Starts 7:00 PM",
+      "venue": "Lynn Valley Library · Drop-ins welcome",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Book club",
+      "type": "clubs",
+      "source": "libraries",
+      "sourceId": "nvdpl-book-clubs",
+      "url": "https://www.nvdpl.ca/book-clubs"
+    },
+    {
+      "title": "Books to Talk About: Brief History of a Long War — NVDPL",
+      "date": "2027-04-15",
+      "start": "14:00",
+      "unclearTimes": true,
+      "timeLabel": "Starts 2:00 PM",
+      "venue": "Capilano Library · Drop-ins welcome",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Book club",
+      "type": "clubs",
+      "source": "libraries",
+      "sourceId": "nvdpl-book-clubs",
+      "url": "https://www.nvdpl.ca/book-clubs"
+    },
+    {
+      "title": "Books to Talk About: James — NVDPL",
+      "date": "2027-05-05",
+      "start": "13:00",
+      "unclearTimes": true,
+      "timeLabel": "Starts 1:00 PM",
+      "venue": "Parkgate Library · Drop-ins welcome",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Book club",
+      "type": "clubs",
+      "source": "libraries",
+      "sourceId": "nvdpl-book-clubs",
+      "url": "https://www.nvdpl.ca/book-clubs"
+    },
+    {
+      "title": "Books to Talk About: At a Loss for Words — NVDPL",
+      "date": "2027-05-11",
+      "start": "12:30",
+      "unclearTimes": true,
+      "timeLabel": "Starts 12:30 PM",
+      "venue": "Online · Register with NVDPL for meeting instructions",
+      "venueIds": [
+        "library-online"
+      ],
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Book club",
+      "type": "clubs",
+      "source": "libraries",
+      "sourceId": "nvdpl-book-clubs",
+      "url": "https://www.nvdpl.ca/book-clubs"
+    },
+    {
+      "title": "Books to Talk About: On the Calculation of Volume I — NVDPL",
+      "date": "2027-05-12",
+      "start": "19:00",
+      "unclearTimes": true,
+      "timeLabel": "Starts 7:00 PM",
+      "venue": "Lynn Valley Library · Drop-ins welcome",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Book club",
+      "type": "clubs",
+      "source": "libraries",
+      "sourceId": "nvdpl-book-clubs",
+      "url": "https://www.nvdpl.ca/book-clubs"
+    },
+    {
+      "title": "Books to Talk About: The Serviceberry — NVDPL",
+      "date": "2027-05-20",
+      "start": "14:00",
+      "unclearTimes": true,
+      "timeLabel": "Starts 2:00 PM",
+      "venue": "Capilano Library · Drop-ins welcome",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Book club",
+      "type": "clubs",
+      "source": "libraries",
+      "sourceId": "nvdpl-book-clubs",
+      "url": "https://www.nvdpl.ca/book-clubs"
+    },
+    {
+      "title": "Books to Talk About: Brief History of a Long War — NVDPL",
+      "date": "2027-06-02",
+      "start": "13:00",
+      "unclearTimes": true,
+      "timeLabel": "Starts 1:00 PM",
+      "venue": "Parkgate Library · Drop-ins welcome",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Book club",
+      "type": "clubs",
+      "source": "libraries",
+      "sourceId": "nvdpl-book-clubs",
+      "url": "https://www.nvdpl.ca/book-clubs"
+    },
+    {
+      "title": "Books to Talk About: The High Mountains of Portugal — NVDPL",
+      "date": "2027-06-08",
+      "start": "12:30",
+      "unclearTimes": true,
+      "timeLabel": "Starts 12:30 PM",
+      "venue": "Online · Register with NVDPL for meeting instructions",
+      "venueIds": [
+        "library-online"
+      ],
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Book club",
+      "type": "clubs",
+      "source": "libraries",
+      "sourceId": "nvdpl-book-clubs",
+      "url": "https://www.nvdpl.ca/book-clubs"
+    },
+    {
+      "title": "Books to Talk About: The Buffalo Hunter Hunter — NVDPL",
+      "date": "2027-06-09",
+      "start": "19:00",
+      "unclearTimes": true,
+      "timeLabel": "Starts 7:00 PM",
+      "venue": "Lynn Valley Library · Drop-ins welcome",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Book club",
+      "type": "clubs",
+      "source": "libraries",
+      "sourceId": "nvdpl-book-clubs",
+      "url": "https://www.nvdpl.ca/book-clubs"
     }
   ],
   "specialUrls": {

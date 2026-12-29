@@ -36,6 +36,7 @@ export function upgradePick(raw, current = []) {
   if (validAges(known.ages)) {
     pick.ages = { min: known.ages.min, max: known.ages.max };
     pick.adultParticipates = known.adultParticipates === true;
+    if (known.audience === 'adult') pick.audience = 'adult';
   }
   const last = known.dates?.at?.(-1) ?? raw.endDate;
   if (/^\d{4}-\d{2}-\d{2}$/.test(last)) pick.endDate = last;
