@@ -10,8 +10,14 @@ import { fileURLToPath } from 'node:url';
 import { LANGS } from './i18n.mjs';
 import { PROVIDERS, providerFilters, providerStrings, sourceChipsHtml } from './providers/index.mjs';
 import { readJsonOrDefault } from './read-json.mjs';
+import { getEventsForDate } from './calendar.mjs';
+import { campEventsOn, teenEventsOn } from './camps.mjs';
+import { noticeApplies } from './freshness.mjs';
+import { ruleApplies } from './rules.mjs';
 import { fillNames, siteNames } from './site-names.mjs';
+import { scheduleIndex } from './follow.mjs';
 import { validateData } from './validate-data.mjs';
+import { venueFor } from './venues.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const events = readJsonOrDefault(join(root, 'data', 'events.json'), null);
@@ -103,7 +109,7 @@ if (!camps) throw new Error('data/camps.json is missing');
 inject('/*__CAMPS__*/{ registration: null, camps: [], teen: [] }', safeJsonForScript(camps));
 inject('/*__CAMPS_LIB__*/', inlined('camps.mjs'));
 // Age filtering, saved-pick loading, calendar files and share links, shared with the tests the same way.
-for (const [token, file] of [['/*__AGES__*/', 'ages.mjs'], ['/*__PICKS__*/', 'picks.mjs'], ['/*__FILTERS__*/', 'filters.mjs'], ['/*__ICS__*/', 'ics.mjs'], ['/*__SHARE__*/', 'share.mjs'], ['/*__AREAS__*/', 'areas.mjs']]) {
+for (const [token, file] of [['/*__AGES__*/', 'ages.mjs'], ['/*__PICKS__*/', 'picks.mjs'], ['/*__FILTERS__*/', 'filters.mjs'], ['/*__ICS__*/', 'ics.mjs'], ['/*__SHARE__*/', 'share.mjs'], ['/*__AREAS__*/', 'areas.mjs'], ['/*__FOLLOW__*/', 'follow.mjs']]) {
   inject(token, inlined(file));
 }
 const ruleExceptions = readJsonOrDefault(join(root, 'data', 'rule-exceptions.json'), {});
@@ -137,6 +143,17 @@ const lastChecked = readJsonOrDefault(join(root, 'data', 'last-checked.json'), n
 const updated = lastChecked?.date ?? events.updated ?? new Date().toISOString().slice(0, 10);
 html = html.replaceAll('__UPDATED__', updated);
 
+// The same calendar the page draws, by activity (scripts/follow.mjs).
+function publishedSchedule(today) {
+  const ctx = {
+    sessions: events.sessions, swimSessions: events.swimSessions, specialEvents: events.specialEvents,
+    specialUrls: events.specialUrls, standingRules: standingRules.rules, ruleExceptions, gymUrls: events.gymUrls,
+    register: (e) => e, ruleApplies, notices: notices.notices, noticeApplies,
+    camps: camps.camps, teen: camps.teen, campEventsOn, teenEventsOn,
+  };
+  return scheduleIndex(today, (ds) => getEventsForDate(new Date(`${ds}T12:00:00`), ctx), (e) => venueFor(e, venues.venues)?.id);
+}
+
 mkdirSync(join(root, 'dist'), { recursive: true });
 writeFileSync(join(root, 'dist', 'index.html'), html);
 writeFileSync(join(root, 'index.html'), html);
@@ -147,7 +164,13 @@ writeFileSync(join(root, 'index.html'), html);
 const fillManifest = (text) => Object.entries(siteNames(site)).reduce((out, [token, value]) => out.replaceAll(token, () => JSON.stringify(value).slice(1, -1)), text);
 const manifest = readFileSync(join(root, 'site', 'manifest.webmanifest'), 'utf8');
 writeFileSync(join(root, 'dist', 'manifest.webmanifest'), fillManifest(manifest));
-for (const f of ['sw.js', 'icon-192.png', 'icon-512.png']) {
+// The service worker runs the same follow checks as the page, against the same
+// schedule, published beside it (only an installed app with notifications on
+// asks for it).
+const follow = readFileSync(join(root, 'scripts', 'follow.mjs'), 'utf8').replace(/^export /gm, '');
+writeFileSync(join(root, 'dist', 'sw.js'), `${follow}\n${readFileSync(join(root, 'site', 'sw.js'), 'utf8')}`);
+writeFileSync(join(root, 'dist', 'schedule.json'), JSON.stringify({ data: updated, ...publishedSchedule(updated) }));
+for (const f of ['icon-192.png', 'icon-512.png']) {
   copyFileSync(join(root, 'site', f), join(root, 'dist', f));
 }
 console.log(`Built dist/index.html (${events.sessions.length} weekly sessions, ${events.specialEvents.length} special events, ${events.swimSessions.length} swim sessions; data updated ${events.updated})`);

@@ -162,6 +162,8 @@ says "Age not listed"). Take ages from the source; never guess them.
 - `scripts/filters.mjs` — the day, time, free, drop-in and indoor/outdoor filters.
 - `scripts/picks.mjs` — loads saved and imported picks, including ones saved
   before age ranges. Both are inlined into the page like `rules.mjs`.
+- `scripts/follow.mjs` — followed activities and venues: what changed and what
+  to notify (see "Following"). Inlined into the page and the service worker.
 - `scripts/ics.mjs`, `scripts/share.mjs` — calendar files, share links and the
   printed weekly sheet (see "Take it with you"). Inlined into the page too.
 - `scripts/rules.mjs` — the standing-rule evaluator, shared by the scraper
@@ -277,6 +279,27 @@ what is published:
   from the provider and entered by hand. The Outdoor chip appears once one says so.
 
 Cards without a date or start time are hidden by the day or time filter.
+
+## Following
+
+Visitors can follow an activity (from a day's list) or a venue (from its card).
+It works without accounts or a server: what is followed, and the schedule as last
+seen, stay in the browser (`ppgt-follows-v1`).
+
+- On each visit the page compares its schedule with what was last seen and lists
+  what changed for the next 150 days: dates added or no longer listed, new times,
+  cancellations and closures. It also shows the next 7 days.
+- Notifications are off until turned on, and one button turns them off. There is
+  at most one per check for changes, plus an optional weekly summary.
+- They are the browser's own, so they normally arrive when the site is opened. An
+  installed app where Periodic Background Sync exists (Chrome, Edge) also checks
+  `schedule.json` (written by the build) from the service worker, as often as the
+  browser allows.
+- **Not built:** web push and email. Both need a server that stores subscriptions
+  or addresses, which waits on the accounts decision (#41).
+
+`scripts/follow.mjs` holds the comparing and the wording of a notification; it
+takes the sender as an argument.
 
 ## Freshness, cancellations and closures
 

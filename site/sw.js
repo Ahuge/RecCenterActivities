@@ -3,6 +3,7 @@
 // cache: the page, manifest and icons are cached on install, and the page is
 // re-fetched in the background on each visit so daily scrape updates still
 // land. Bump CACHE when the cached files change shape.
+// The build puts scripts/follow.mjs in front of this file.
 const CACHE = 'gym-times-v1';
 const PRECACHE = ['./', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
@@ -13,7 +14,7 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))),
+    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k !== FOLLOW_CACHE).map((k) => caches.delete(k)))),
   );
   self.clients.claim();
 });
@@ -52,4 +53,34 @@ self.addEventListener('fetch', (event) => {
         }),
     ),
   );
+});
+
+// Followed activities (scripts/follow.mjs). Only an installed app whose visitor
+// turned notifications on registers this, and the browser decides how often.
+const followStore = {
+  read: async (name) => (await (await caches.open(FOLLOW_CACHE)).match(`${name}.json`))?.json() ?? null,
+  write: async (name, value) => (await caches.open(FOLLOW_CACHE)).put(`${name}.json`, new Response(JSON.stringify(value))),
+};
+
+self.addEventListener('periodicsync', (event) => {
+  if (event.tag !== FOLLOW_CACHE) return;
+  const now = new Date();
+  event.waitUntil(backgroundCheck({
+    store: followStore,
+    fetchSchedule: async () => {
+      const response = await fetch('./schedule.json', { cache: 'no-store' });
+      return response.ok ? response.json() : null;
+    },
+    send: ({ title, body, tag }) => self.registration.showNotification(title, { body, tag, icon: 'icon-192.png' }),
+    today: `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`,
+  }));
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  event.waitUntil((async () => {
+    const open = await self.clients.matchAll({ type: 'window' });
+    if (open.length) return open[0].focus();
+    return self.clients.openWindow('./#following');
+  })());
 });
