@@ -6,8 +6,10 @@ import { getEventsForDate } from './calendar.mjs';
 import { isDropIn } from './filters.mjs';
 import { joinInfo } from './join.mjs';
 import { overlapsWindow } from './parsers.mjs';
+import nvrc from './providers/nvrc.mjs';
+import { runProviders } from './providers/runtime.mjs';
 import { ruleApplies } from './rules.mjs';
-import { audienceOf, parseFees, parseRegistrationNeed, readSports, toSportsEvent } from './sports.mjs';
+import { audienceOf, SPORTS_URL, parseFees, parseRegistrationNeed, readSports, toSportsEvent } from './sports.mjs';
 
 // Saved from nvrc.ca on 2026-12-29: nine sessions of the Sports drop-in
 // schedule, and the details line of each session's program page.
@@ -84,6 +86,25 @@ test('a session whose page asks for booking ahead is not offered as drop-in', ()
   for (const text of ['Participants Must register in advance.', 'required in this registered drop-in.', 'only show up for bookings that you have booked in your name', 'Please read registration note']) assert.equal(dropIn(text), false, text);
   // The site's own menu says "Registration & Login" on every page.
   assert.equal(dropIn('Registration & Login. Student rate available, please call 604-987-7529 to register.'), true);
+});
+
+test('the NVRC provider records the sports, and an unchanged read leaves the file order alone', async () => {
+  const data = (name) => JSON.parse(readFileSync(new URL(`../data/${name}`, import.meta.url), 'utf8'));
+  const events = { sessions: [], swimSessions: [], specialEvents: [] };
+  const run = () => runProviders([nvrc], {
+    sources: { pages: [{ id: 'nvrc-drop-in-sports', name: 'Sports', url: SPORTS_URL, parser: 'nvrc-sports', provider: 'nvrc', skipHash: true }] },
+    events, camps: { camps: [], teen: [] }, venues: data('venues.json'), exceptions: {}, standingRules: [], previousChecks: {},
+    today: new Date('2026-12-29T12:00:00'), todayStr: '2026-12-29',
+    fetch: async (url) => ({ ...(url === SPORTS_URL ? { text: calendar } : await fetchText(url)), contentType: 'text/html' }),
+  });
+  const first = await run();
+  assert.equal(first.checks[0].reconciled, true);
+  assert.ok(events.specialEvents.length > 0 && events.specialEvents.every((e) => e.source === 'nvrc' && e.type === 'sports'));
+  // Another provider's activity added after them must stay after them.
+  events.specialEvents.push({ source: 'seniors', title: 'Later', date: '2027-01-04' });
+  const before = [...events.specialEvents];
+  assert.deepEqual((await run()).changes, []);
+  assert.deepEqual(events.specialEvents, before);
 });
 
 test('every sports session on the page has join details', () => {

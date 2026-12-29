@@ -126,10 +126,14 @@ const parsers = {
     if (!next.through) { check.note = 'No upcoming sessions listed; kept last verified dates.'; return; }
     const sorted = (list) => JSON.stringify(list.map((e) => JSON.stringify(e)).sort());
     const before = sorted(previous);
-    ctx.replaceActivities(next.events);
     check.reconciled = true;
     check.through = next.through;
-    if (sorted(mine()) !== before) ctx.change(`${check.name}: ${mine().length} dated session(s) through ${next.through}`);
+    // Swapping the list in moves it to the end of events.json, as the seniors'
+    // provider does, so only a real change does it: else the file would flip
+    // with whichever finished last.
+    if (sorted(next.events.filter((e) => e.sourceId === check.id)) === before) return;
+    ctx.replaceActivities(next.events);
+    ctx.change(`${check.name}: ${mine().length} dated session(s) through ${next.through}`);
   },
   async 'harry-jerome-swims'(check, _plain, text, ctx) {
     const { sessions, coverageEnd } = parseHarryJeromeSwims(text);
