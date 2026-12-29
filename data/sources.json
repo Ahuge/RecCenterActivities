@@ -259,7 +259,8 @@
       ],
       "name": "NVCL Baby Storytime",
       "parser": "nvcl",
-      "url": "https://www.nvcl.ca/events/baby-storytime-305",
+      "skipHash": true,
+      "url": "https://www.nvcl.ca/calendar",
       "provider": "libraries"
     },
     {
