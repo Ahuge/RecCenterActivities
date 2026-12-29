@@ -75,7 +75,7 @@ morning at 8:00am Pacific and:
 - `scripts/parsers.mjs` — pure, I/O-free parsers and helpers (importable by
   the tests without network or filesystem side effects).
 - `scripts/calendar.mjs` — the page's calendar logic (session end dates,
-  day events, timeline layout), shared by the page and the tests; the build
+  day events, timeline layout and sizing, calendar keyboard moves), shared by the page and the tests; the build
   inlines it into `site/app.js` the same way it inlines the rule evaluator.
 - `scripts/rules.mjs` — the standing-rule evaluator, shared by the scraper
   and inlined into the page by the build.
@@ -116,6 +116,23 @@ Standing rules carried over from the original page:
   not follow you between links or devices, so the page has Export picks
   (.json) and Import picks buttons in Your Plan to move them.
 - Widget mode: open the page with `?widget=1` for the small glanceable view.
+
+## Accessibility
+
+The page aims at WCAG 2.2 AA. Keep these when changing it:
+
+- Font sizes are in `rem`, so the browser setting and the page's **Text size**
+  control (saved as `ppgt-text-v1`) reach 200%. Let text wrap; don't fix the
+  height of anything that holds it.
+- The calendar is an ARIA grid: one Tab stop, then arrows, Home/End and
+  Page Up/Down. The day's list is the full equivalent of the timeline, which
+  is left out at 150% text and above.
+- Anything that re-renders goes through `keepFocus` in `site/app.js`, so
+  keyboard focus is not dropped.
+- White text sits on `--green-fill`, not `--green`. `scripts/a11y.test.mjs`
+  checks the theme colour pairs.
+- axe reports `label-content-name-mismatch` on calendar days on purpose: a
+  day's name is its date and counts, not the event previews drawn in the cell.
 
 ## Running it locally
 
