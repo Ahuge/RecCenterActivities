@@ -122,7 +122,7 @@ services are primarily hosted in the US, and it runs on AWS regions).
 | --- | --- |
 | Email address and account ID | Needed to sign in |
 | Saved picks | Upcoming only; delete after the date passes |
-| Filters | Age, source, "with adult" (plus area and #35's filters if merged) |
+| Filters | Age, source, area, "with adult" (plus #35's filters if merged) |
 | Followed venues and activities | New; nothing can be followed today |
 | Sync times | When each item was added or removed |
 
