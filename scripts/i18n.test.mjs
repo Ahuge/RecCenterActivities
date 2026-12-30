@@ -122,3 +122,11 @@ test('the interface wording has no emoji', () => {
     }
   }
 });
+
+test('the copy-day-link name starts with the words on its button', () => {
+  // WCAG 2.5.3: voice control users say what they see.
+  for (const code of ['en', ...others]) {
+    const words = json(code);
+    assert.ok(words['day.copy'].startsWith(words['day.copyShort']), code);
+  }
+});

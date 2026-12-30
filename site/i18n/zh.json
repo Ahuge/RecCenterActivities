@@ -223,7 +223,7 @@
   "venue.link": "无障碍信息：{name}",
   "venue.linkUnknown": "无障碍信息：未知",
   "link.source": "来源",
-  "day.copy": "复制{day}的链接",
+  "day.copy": "复制链接：{day}",
   "day.nothingBadge": "无安排",
   "day.emptyTitle": "按当前筛选，这一天没有活动",
   "day.emptyBody": "请试试第二天，或清除筛选。",

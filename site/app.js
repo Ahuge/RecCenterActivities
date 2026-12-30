@@ -1119,7 +1119,7 @@ function renderHolidays(){
   list.innerHTML = items.map((h) => {
     const activity = { id: `holiday-${h.date}-${slugify(h.title)}`, title: h.title, kind: 'Holiday', activityTypes: h.activityTypes, dateStr: h.date, venueIds: h.venueIds, ...(!h.always && { ages: h.ages, adultParticipates: h.adultParticipates, source: h.source }) };
     const tag = h.tag ? `<span class="tag ${escapeHtml(h.tagClass || 'tag-free')}">${published(h.tag)}</span>` : '';
-    const date = h.dateBox ? `<span class="card-datebox" lang="en">${h.dateBox}</span>` : escapeHtml(fmtDate(h.date, 'day'));
+    const date = h.dateBox ? `<span class="card-datebox" lang="en" dir="ltr">${h.dateBox}</span>` : escapeHtml(fmtDate(h.date, 'day'));
     return activityCard(activity, {
       context: 'highlight', tag: 'article', heading: 'h3', timeHtml: date, timeText: fmtDate(h.date, 'day'),
       venueHtml: venueNames(h.venueIds), extraTags: tag, noJoin: h.always, className: h.always ? 'closed' : '',
