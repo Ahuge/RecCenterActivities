@@ -40,6 +40,8 @@ function checkSite(root, err) {
   try { site = JSON.parse(readFileSync(join(root, 'data', 'site.json'), 'utf8')); }
   catch (e) { err('data/site.json', `unreadable: ${e.message}`); return new Set(); }
   for (const f of ['name', 'nameAccent', 'shortName', 'widgetName']) if (!site[f]) err('data/site.json', `missing ${f}`);
+  // Empty or absent turns usage counting off; it becomes a host name.
+  if (!/^([a-z0-9][a-z0-9-]*)?$/.test(site.goatcounter ?? '')) err('data/site.json', 'goatcounter must be the site code alone, as in <code>.goatcounter.com');
   const ids = new Set((site.areas ?? []).map((a) => a.id));
   for (const a of site.areas ?? []) if (!a.id || !a.name) err('data/site.json areas', 'each area needs an id and a name');
   if (!ids.has(site.homeArea)) err('data/site.json', `homeArea ${JSON.stringify(site.homeArea)} is not one of the areas`);
