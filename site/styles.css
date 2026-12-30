@@ -307,6 +307,7 @@ html[data-text-size]:not([data-text-size="normal"]) .cal-cell{align-items:center
    sentence stay as text. Timeline titles are shorter so blocks stay readable;
    the full row under the timeline is the same activity at full size. */
 :is(.src,.src-contact,.link-row) a{display:inline-flex;align-items:center;min-height:2.75rem}
+.src-contact a{gap:.4em}
 @media (prefers-reduced-motion: reduce){
   html{ scroll-behavior:auto }
 }
