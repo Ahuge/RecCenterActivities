@@ -161,7 +161,7 @@
   "report.where": "您在哪里看到了正确信息？",
   "report.public": "此报告公开可见，请勿填写个人信息。",
   "footer.reportForm": "简短表单，无需账户。您填写的内容会公开，您的联系方式不会公开。",
-  "form.privacy": "您的报告会发布在 GitHub 上，任何人都可以阅读。请勿填写姓名、电话号码、电子邮件地址或任何与儿童有关的信息。",
+  "form.privacy": "您发给 VancouverRec 的报告会发布在 GitHub 上，任何人都可以阅读。请勿填写姓名、电话号码、电子邮件地址或任何与儿童有关的信息。",
   "form.what": "哪里有误？（必填）",
   "form.activity": "是哪项活动？",
   "form.contact": "我们如何联系您？（选填）",

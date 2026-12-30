@@ -43,7 +43,7 @@ export function issueFor({ what, activity, contact, page }, reference, origins) 
     const query = /^\d{8}$/.test(day ?? '') ? `?day=${day}` : '';
     lines.push('', `Page: ${url.origin}${url.pathname}${query}`);
   }
-  lines.push('', '---', 'Sent with the form on the site. It is unverified: check the publisher’s own page before changing anything.');
+  lines.push('', '---', 'Sent with the form on VancouverRec. It is unverified: check the publisher’s own page before changing anything.');
   if (reference) lines.push(`${contact ? 'The reporter left contact details' : 'Parts that looked like contact details were removed'}. Reference: \`${reference}\` (kept privately for ${CONTACT_DAYS} days).`);
   return {
     title: `Mistake: ${safeActivity.slice(0, 100) || 'this page'}`,
@@ -103,7 +103,7 @@ export async function handle(request, env) {
       Authorization: `Bearer ${env.GITHUB_TOKEN}`,
       Accept: 'application/vnd.github+json',
       'Content-Type': 'application/json',
-      'User-Agent': 'report-a-mistake-worker',
+      'User-Agent': 'vancouverrec-report',
     },
     body: JSON.stringify(issueFor(report, reference, origins)),
   });

@@ -160,7 +160,7 @@
   "report.where": "Where did you see the correct information?",
   "report.public": "This report is public. Please do not include personal details.",
   "footer.reportForm": "a short form, no account needed. What you write is published; your contact details are not.",
-  "form.privacy": "Your report is published on GitHub, where anyone can read it. Please do not put names, phone numbers, email addresses or anything about a child in it.",
+  "form.privacy": "Your report to VancouverRec is published on GitHub, where anyone can read it. Please do not put names, phone numbers, email addresses or anything about a child in it.",
   "form.what": "What is wrong? (required)",
   "form.activity": "Which activity?",
   "form.contact": "How can we reach you? (optional)",

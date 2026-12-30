@@ -8,11 +8,12 @@ hidden until the two values in step 6 are set.
 
 As of December 30, 2026, **steps 1, 2 and 4 are done**, and their values (with
 step 6's) are in `wrangler.toml` and `data/site.json`. The operator still has to
-do step 3, step 5 and the test in step 7. The Worker is `localrec-report`, at
-`https://localrec-report.ahughesalex.workers.dev`.
+do step 3, step 5 and the test in step 7, and to check that the Turnstile
+widget lists `vancouverrec.ca` before the site moves there. The Worker is `vancouverrec-report`, at
+`https://vancouverrec-report.ahughesalex.workers.dev`.
 
 1. In Cloudflare, add a **Turnstile** widget (Managed mode) for the site's
-   hostname, `alex-hughes.com`. Note its site key and secret key.
+   hostnames, `alex-hughes.com` and `vancouverrec.ca`. Note its site key and secret key.
 2. In GitHub, create the label:
    `gh label create report --description "Sent with the Report a mistake form"`.
 3. Create a **fine-grained personal access token** for this repository only,

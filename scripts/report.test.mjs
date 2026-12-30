@@ -141,3 +141,12 @@ test('every field has a label, and the form shows no email address', () => {
 test('the Worker exports only functions and its handler', () => {
   for (const [name, value] of Object.entries(entry)) assert.ok(name === 'default' || typeof value === 'function', name);
 });
+
+test('the page posts to the Worker wrangler.toml names, which accepts the old and new addresses', () => {
+  const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
+  const config = read('worker/wrangler.toml');
+  const [, name] = config.match(/^name = "(.+)"$/m);
+  assert.ok(new URL(JSON.parse(read('data/site.json')).report.endpoint).hostname.startsWith(`${name}.`));
+  const [, origins] = config.match(/^ALLOWED_ORIGINS = "(.+)"$/m);
+  assert.deepEqual(origins.split(','), ['https://alex-hughes.com', 'https://vancouverrec.ca']);
+});

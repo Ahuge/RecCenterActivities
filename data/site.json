@@ -5,7 +5,7 @@
   "widgetName": "Gym Playtime",
   "homeArea": "north-vancouver",
   "report": {
-    "endpoint": "https://localrec-report.ahughesalex.workers.dev",
+    "endpoint": "https://vancouverrec-report.ahughesalex.workers.dev",
     "turnstileSiteKey": "0x4AAAAAAHJsKqIo3w48caC-"
   },
   "goatcounter": "",
