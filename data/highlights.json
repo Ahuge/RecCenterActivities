@@ -167,7 +167,7 @@
       "activityTypes": [
         "programs"
       ],
-      "blurb": "Both run until Dec 24. Grouse Mountain's Peak of Christmas (elf headquarters, letter to Santa, DIY ornaments) and the Shipyards Christmas Market in Lower Lonsdale make good family outings — go early in the day, before nap time and the crowds.",
+      "blurb": "Both run until Dec 24. Grouse Mountain's Peak of Christmas (elf headquarters, letter to Santa, DIY ornaments) and the Shipyards Christmas Market in Lower Lonsdale are seasonal outings.",
       "tag": "Paid",
       "tagClass": "tag-paid",
       "date": "2026-12-24",
@@ -274,7 +274,7 @@
     {
       "title": "What's closed over the break",
       "source": [],
-      "blurb": "<b>StrongStart:</b> closed Dec 21 – Jan 1 (school winter break), back Mon Jan 4. <b>Thrive:</b> no sessions Dec 22–31 in the published calendar. <b>Libraries:</b> Babytime pauses for the holidays and restarts in January; Baby Social runs at Parkgate Tue Dec 22 and Capilano Wed Jan 6. Daycare note: Blossoms is closed Dec 21 – Jan 5, so these are your weekday fillers.",
+      "blurb": "<b>StrongStart:</b> closed Dec 21 – Jan 1 (school winter break), back Mon Jan 4. <b>Thrive:</b> no sessions Dec 22–31 in the published calendar. <b>Libraries:</b> Babytime pauses for the holidays and restarts in January; Baby Social runs at Parkgate Tue Dec 22 and Capilano Wed Jan 6.",
       "always": true,
       "date": "2026-12-21",
       "dateBox": "<span>Dec</span><b>21–1</b><span>Jan</span>",
@@ -387,7 +387,7 @@
         "programs"
       ],
       "when": "Registered · Free · Tue Jan 12 – Mar 9, 2027, 9:45–10:45 AM · North Vancouver City Library",
-      "body": "The toddler companion to the infants' group above — same Tuesdays, the hour before, so one trip can cover a toddler and a baby if you book both places. Registered via Thrive / Family Services; register in December. <a href=\"https://www.familyservices.bc.ca/find-support/thrive-family-programs/\" target=\"_blank\" rel=\"noopener\">Thrive Family Programs ↗</a>",
+      "body": "The toddler companion to the infants' group above — same Tuesdays, the hour before, so families with a toddler and a baby can book both. Registered via Thrive / Family Services; register in December. <a href=\"https://www.familyservices.bc.ca/find-support/thrive-family-programs/\" target=\"_blank\" rel=\"noopener\">Thrive Family Programs ↗</a>",
       "sourceLabel": "City Library · via Thrive",
       "expiresAfter": "2027-03-09",
       "venueIds": [

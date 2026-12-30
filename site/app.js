@@ -412,7 +412,7 @@ function parseDateStr(s){ const p=s.split("-").map(Number); return new Date(p[0]
 function slugify(t){ return t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,48); }
 
 /* Swims are listed when they at least partially overlap 8:00 AM–5:00 PM
-   (Alex's rule, Dec 8, 2026) — so sessions running past 5 PM are in when
+   (decided Dec 8, 2026) — so sessions running past 5 PM are in when
    part of them falls inside the window. Sessions starting at or after
    5 PM stay out. Karen Magnussen has a weekly pattern plus dated holiday
    swims; Harry Jerome dated sessions are reconciled daily from the NVRC calendar. */
@@ -967,7 +967,7 @@ function renderPlan(){
   const ex=document.getElementById("planExport");
   if(ex) ex.onclick=()=>{
     if(!picks.length){ showPlanStatus(tr('plan.nothingExport')); return; }
-    downloadFile("gym-times-picks.json", JSON.stringify(picks,null,2), "application/json");
+    downloadFile("rec-activities-picks.json", JSON.stringify(picks,null,2), "application/json");
   };
   const im=document.getElementById("planImport"), imFile=document.getElementById("planImportFile");
   if(im && imFile){

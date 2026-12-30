@@ -211,7 +211,7 @@ test('PWA manifest is valid and its icons exist', () => {
   const manifest = JSON.parse(readFileSync(join(root, 'site', 'manifest.webmanifest'), 'utf8'));
   // The names are filled in from data/site.json by the build.
   assert.equal(manifest.name, '__SITE_NAME__');
-  assert.equal(JSON.parse(readFileSync(join(root, 'data', 'site.json'), 'utf8')).name, 'Parent Participation Gym Times');
+  assert.equal(JSON.parse(readFileSync(join(root, 'data', 'site.json'), 'utf8')).name, 'North Vancouver Rec Centre Activities');
   assert.equal(manifest.display, 'standalone');
   assert.equal(manifest.start_url, '/parent-participation-gym-times/');
   assert.equal(manifest.scope, '/parent-participation-gym-times/');

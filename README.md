@@ -1,11 +1,16 @@
-# Parent Participation Gym Times
+# North Vancouver Rec Centre Activities
 
-A page listing North Vancouver parent participation gym times and toddler/baby
-activities, with a calendar, a day-view timeline, age and activity-type filters, and browser-local picks ("Your Plan").
+A community page listing North Vancouver rec centre and community activities for
+seniors, adults, teens, and parents looking for their children, with a calendar, a day-view timeline, age and activity-type filters, and browser-local picks ("Your Plan").
 
 Live site: https://alex-hughes.com/parent-participation-gym-times/
 (also reachable at https://ahuge.github.io/parent-participation-gym-times/,
 which redirects to the custom domain)
+
+The address, the `ppgt-` browser storage keys and the calendar file UIDs keep the
+site's earlier name on purpose: changing them would break links, saved picks and
+already-added calendar entries. `scripts/names.test.mjs` fails if a child's name
+from the page's family-only days appears in a tracked file.
 
 ## Areas, providers and names
 
@@ -394,7 +399,7 @@ Known fetch limits (recorded, not silently skipped):
 
 Standing rules carried over from the original page:
 
-- Family listings at least partially inside 8:00am–5:00pm are shown (Alex's rule, Dec 8, 2026) — a swim running 1–6pm counts because 1–5pm is in the window. This is why the weekend public swims appear. The window is set per audience (`WINDOWS` in `scripts/parsers.mjs`); adult drop-ins have none. Skates, like camps and youth drop-ins, are not limited to it.
+- Family listings at least partially inside 8:00am–5:00pm are shown (decided Dec 8, 2026) — a swim running 1–6pm counts because 1–5pm is in the window. This is why the weekend public swims appear. The window is set per audience (`WINDOWS` in `scripts/parsers.mjs`); adult drop-ins have none. Skates, like camps and youth drop-ins, are not limited to it.
 - Never add NSNH ballet or yoga, Capilano Move With Me, or United Strangers
   while its meetup is paused.
 - Picks are stored per browser (localStorage key `ppgt-picks-v1`). They do
