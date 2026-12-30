@@ -93,6 +93,7 @@
         <button type="button" class="chip" data-age-filter="senior" aria-pressed="false" data-i18n="age.senior"></button>
       </div>
       <p class="today-open"><a class="btn btn-solid" href="#calendar" data-i18n="today.full"></a></p>
+      <p class="today-open"><a class="btn btn-outline hidden" id="todayFollow" href="#following"></a></p>
       <h2 id="todayHeading" tabindex="-1"></h2>
       <p class="filter-hint" id="todaySummary" role="status"></p>
       <div id="todayList"></div>
@@ -233,6 +234,15 @@
         <div id="planStatus" class="plan-status" role="status"></div>
         <div id="sharedPlan" class="shared-plan hidden"></div>
         <div id="planList"></div>
+      </div>
+    </section>
+
+    <section class="section hidden" id="following">
+      <div class="plan-card">
+        <h2 id="followHeading" tabindex="-1" data-i18n="follow.heading"></h2>
+        <p class="plan-blurb" data-i18n="follow.blurb"></p>
+        <div id="followStatus" class="plan-status" role="status"></div>
+        <div id="followBody"></div>
       </div>
     </section>
 

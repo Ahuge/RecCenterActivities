@@ -326,6 +326,15 @@ a.venue-link{display:block;min-height:2.75rem;padding:.75rem 0;text-decoration:u
   .tl-gym{color:var(--text)}
 }
 .plan-card{background:var(--surface);border:2px solid var(--green);border-radius:20px;padding:18px}
+.follow-btn{margin-inline-end:6px}
+.follow-btn[aria-pressed="true"]{border-color:var(--green);color:var(--green-2)}
+#followHeading{font-family:"Fraunces",serif;margin:0}
+#followBody li{line-height:1.6}
+#followBody h3{margin:18px 0 8px;font-size:1rem}
+#followBody summary{padding-block:12px;cursor:pointer;font-weight:700}
+.follow-list{list-style:none;padding:0}
+.follow-list li{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--surface-2);border-radius:14px;padding:11px 13px;margin-bottom:8px}
+.follow-list .ics-btn{flex:0 0 auto;margin:0}
 .plan-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
 .plan-head h2{font-size:1.75rem;font-family:"Fraunces",serif}
 .plan-actions{display:flex;gap:8px;flex-wrap:wrap}
