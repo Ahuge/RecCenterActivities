@@ -181,6 +181,8 @@ says "Age not listed"). Take ages from the source; never guess them.
 - `scripts/filters.mjs` — the day, time, free, drop-in and indoor/outdoor filters.
 - `scripts/picks.mjs` — loads saved and imported picks, including ones saved
   before age ranges. Both are inlined into the page like `rules.mjs`.
+- `scripts/follow.mjs` — followed activities and venues: what changed and what
+  to notify (see "Following"). Inlined into the page and the service worker.
 - `scripts/ics.mjs`, `scripts/share.mjs` — calendar files, share links and the
   printed weekly sheet (see "Take it with you"). Inlined into the page too.
 - `scripts/rules.mjs` — the standing-rule evaluator, shared by the scraper
@@ -333,6 +335,28 @@ and publishes a link (not for a camp whose registration has closed), Pick
 otherwise, and Add to calendar in Your plan. A timeline title opens the same
 activity's full card. Anything unpublished says so. `scripts/card.test.mjs`
 runs the built page on made-up activities and checks each view.
+
+## Following
+
+Visitors can follow an activity (from the Details of its card) or a venue (from
+its venue card). The start view links to what they follow. It works without accounts or a server: what is followed, and the schedule as last
+seen, stay in the browser (`ppgt-follows-v1`).
+
+- On each visit the page compares its schedule with what was last seen and lists
+  what changed for the next 150 days: dates added or no longer listed, new times,
+  cancellations and closures. It also shows the next 7 days.
+- Notifications are off until turned on, and one button turns them off. There is
+  at most one per check for changes, plus an optional weekly summary.
+- They are the browser's own, so they normally arrive when the site is opened. An
+  installed app where Periodic Background Sync exists (Chrome, Edge) also checks
+  `schedule.json` (written by the build) from the service worker, as often as the
+  browser allows.
+- **Not built:** web push and email. Both need a server that stores subscriptions
+  or addresses. The site keeps no accounts for now (see
+  [the decision](docs/decisions/0001-accounts-and-sync.md)).
+
+`scripts/follow.mjs` holds the comparing and the wording of a notification; it
+takes the sender as an argument.
 
 ## Freshness, cancellations and closures
 

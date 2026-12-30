@@ -52,8 +52,9 @@ function venueFieldHtml(label, items, sources, esc) {
   return `<h3>${esc(label)}</h3><ul lang="en" dir="ltr">${items.map((i) => `<li>${esc(i.text ?? i.name)}</li>`).join('')}</ul><p class="venue-src">${tr('venue.sourceLine', { links })}</p>`;
 }
 
-/* With `here` ({ lat, lon }) the cards run nearest first and say how far. */
-export function venuesHtml(data, esc, here = null) {
+/* With `here` ({ lat, lon }) the cards run nearest first and say how far.
+   actionsHtml(venue) is the page's own buttons for a card. */
+export function venuesHtml(data, esc, here = null, actionsHtml = () => '') {
   // A placeholder stands for no one place, so it has no card.
   const cards = sortByDistance(data.venues.filter((v) => !v.placeholder), here, (v) => v.location).map((v) => {
     const status = VENUE_FIELDS.filter((key) => key !== 'other')
@@ -61,7 +62,7 @@ export function venuesHtml(data, esc, here = null) {
       .join(' · ');
     const body = VENUE_FIELDS.map((key) => venueFieldHtml(tr(`venue.${key}`), v[key], data.sources, esc)).join('');
     const far = distanceLabel(v.location, here);
-    return `<details class="venue" id="venue-${esc(v.id)}"><summary><strong><bdi lang="en">${esc(v.name)}</bdi></strong>${far ? `<span class="venue-far">${esc(far)}</span>` : ''}<span>${esc(status)}</span></summary>${venueLocationHtml(v, data.sources, esc)}${body}</details>`;
+    return `<details class="venue" id="venue-${esc(v.id)}"><summary><strong><bdi lang="en">${esc(v.name)}</bdi></strong>${far ? `<span class="venue-far">${esc(far)}</span>` : ''}<span>${esc(status)}</span></summary>${actionsHtml(v)}${venueLocationHtml(v, data.sources, esc)}${body}</details>`;
   }).join('');
   const general = venueFieldHtml(tr('venue.support'), data.general.support, data.sources, esc)
     + venueFieldHtml(tr('venue.generalPrograms'), data.general.programs, data.sources, esc);
