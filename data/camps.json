@@ -1,8 +1,5 @@
 {
-  "registration": {
-    "url": "https://www.nvrc.ca/programs-memberships/register-program",
-    "note": "Winter program registration Registration for our winter programs is on now."
-  },
+  "registration": null,
   "camps": [
     {
       "id": "00461087",

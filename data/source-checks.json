@@ -114,7 +114,7 @@
       "noDates": true
     },
     "nvrc-playtime": {
-      "hash": "343caceba180919851aaf5dcedc8a146d80a79a5eda7eabbe268464bf48a6bd3",
+      "hash": "ab1560fe2de14719e441e63192968fcf221553363345611b3887c374e6a9b73e",
       "status": "ok",
       "lastRead": "2026-12-30"
     },
@@ -124,11 +124,12 @@
       "lastRead": "2026-12-30"
     },
     "nvrc-harry-jerome-swims": {
-      "hash": "6a79532aa512b6e35f84962ac914a6d4b15087e9aac49b9174d3a08600f33092",
+      "hash": "ab1560fe2de14719e441e63192968fcf221553363345611b3887c374e6a9b73e",
       "status": "ok",
       "lastRead": "2026-12-30",
       "lastVerified": "2026-12-30",
-      "through": "2027-01-12"
+      "through": "2027-01-12",
+      "noDates": true
     },
     "sd44-strongstart": {
       "hash": "e1faee0665e700d658096df4d1a1c00f2622163740f1c4e828178ae36397f56c",
@@ -176,7 +177,7 @@
       "lastRead": "2026-12-30"
     },
     "westvan-library": {
-      "hash": "141c7df5262342e98ec6dd2cff3185c17d3d8c16e6b1b0515b331bd4d1181622",
+      "hash": "407dd915acddd6f0f7e25bbf78ed816cbde9e5edeeecf972bc1703ff879f3298",
       "status": "ok",
       "lastRead": "2026-12-30"
     },
@@ -206,7 +207,8 @@
       "hash": null,
       "lastRead": "2026-12-30",
       "lastVerified": "2026-12-30",
-      "through": "2027-01-12"
+      "through": "2027-01-12",
+      "noDates": true
     },
     "capilano-seniors": {
       "status": "ok",
@@ -232,12 +234,12 @@
     },
     "nvrc-accessibility": {
       "status": "ok",
-      "hash": "2b65c5a1156b444df895c9db9bb0f8034390783bdd41a90305d8a75862730ecc",
+      "hash": "ab1560fe2de14719e441e63192968fcf221553363345611b3887c374e6a9b73e",
       "lastRead": "2026-12-30"
     },
     "nvcl-accessibility": {
       "status": "ok",
-      "hash": "d77f40b361da905e6cc6994433956db7312724da81a08a921dfaa4e863019b2e",
+      "hash": "69b730f065f15a7268a1a15bd3cbd520bde2799c6221ec7dcec40949d748f9d1",
       "lastRead": "2026-12-30"
     },
     "nvrc-drop-in-sports": {
@@ -245,7 +247,8 @@
       "lastRead": "2026-12-30",
       "lastVerified": "2026-12-30",
       "through": "2027-01-12",
-      "hash": null
+      "hash": null,
+      "noDates": true
     },
     "cnv-community-events": {
       "status": "ok",
