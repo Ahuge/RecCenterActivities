@@ -112,7 +112,7 @@ let activeSource = "all"; // "all" or one of SOURCE_IDS
 /* Providers (scripts/providers/) and areas (data/site.json), injected by the build. */
 const SOURCE_IDS = /*__PROVIDERS__*/[]; // the providers with a filter chip
 const AREAS = /*__SITE_AREAS__*/[];
-const AREA_KEY = "localrec-area-v1";
+const AREA_KEY = "vancouverrec-area-v1";
 function sourceLabel(id){ return SOURCE_IDS.includes(id) ? tr(`source.${id}`) : ""; }
 // The remembered area; a link's own area wins over it.
 let storedArea = "all";
@@ -150,7 +150,7 @@ function renderAreaFilter(){
 }
 // Day, time, free, drop-in and indoor/outdoor (scripts/filters.mjs).
 let extra = NO_EXTRA_FILTERS;
-const FILTERS_KEY = "localrec-filters-v1";
+const FILTERS_KEY = "vancouverrec-filters-v1";
 const currentFilters = () => ({age:activeAge, type:activeType, adult:withAdultOnly, source:activeSource, ...extra});
 function useFilters({age, type, adult, source, area=storedArea, ...rest}){ activeAge=age; activeType=type; withAdultOnly=adult; activeSource=source; activeArea=area; extra=rest; }
 // Keep the address bar in step, so a reload does not bring back old filters.
@@ -489,7 +489,7 @@ function eventCard(e, o){
 }
 
 /* Picks — saved in this browser only (localStorage, this device) */
-const PICKS_KEY="localrec-picks-v1";
+const PICKS_KEY="vancouverrec-picks-v1";
 let picks=[];
 let planStatusPending = null, planStatusTimer = null;
 function showPlanStatus(msg){
@@ -1453,7 +1453,7 @@ function applyLanguage(){
   applyLanguage();
   document.querySelectorAll('[data-lang-choice]').forEach(b=>{ b.onclick=()=>{
     setLang(b.dataset.langChoice);
-    try{ localStorage.setItem('localrec-lang-v1', lang); }catch(_e){}
+    try{ localStorage.setItem('vancouverrec-lang-v1', lang); }catch(_e){}
     // Keep a shared or reloaded link in the chosen language.
     const url=new URL(location.href);
     if(url.searchParams.has('lang')){ url.searchParams.set('lang', lang); history.replaceState(null,'',url); }
@@ -1485,7 +1485,7 @@ checkFollowing();
   };
   buttons.forEach(b=>{ b.onclick=()=>{
     document.documentElement.setAttribute("data-text-size", b.dataset.textSizeChoice);
-    try{ localStorage.setItem("localrec-text-v1", b.dataset.textSizeChoice); }catch(_e){}
+    try{ localStorage.setItem("vancouverrec-text-v1", b.dataset.textSizeChoice); }catch(_e){}
     show(); renderDayDetail();
   }; });
   show();
@@ -1557,7 +1557,7 @@ if (!document.documentElement.hasAttribute('data-hatch-view') && 'serviceWorker'
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     deferredPrompt = e;
-    if (!localStorage.getItem('localrec-install-dismissed')) showBanner();
+    if (!localStorage.getItem('vancouverrec-install-dismissed')) showBanner();
   });
   window.addEventListener('appinstalled', () => { deferredPrompt = null; hideBanner(); });
   installBtn.addEventListener('click', async () => {
@@ -1571,7 +1571,7 @@ if (!document.documentElement.hasAttribute('data-hatch-view') && 'serviceWorker'
     showBanner();
   });
   dismissBtn.addEventListener('click', () => {
-    localStorage.setItem('localrec-install-dismissed', '1');
+    localStorage.setItem('vancouverrec-install-dismissed', '1');
     hideBanner();
   });
   if (backdrop) backdrop.addEventListener('click', hideBanner);

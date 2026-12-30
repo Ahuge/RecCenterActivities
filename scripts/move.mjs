@@ -3,12 +3,12 @@
 // and into the page left at the old address (stripping the exports), so keep
 // it dependency-free.
 
-// Each is stored as `ppgt-<name>` before the move and `localrec-<name>` after.
+// Each is stored as `ppgt-<name>` before the move and `vancouverrec-<name>` after.
 export const MOVED_KEYS = ['picks-v1', 'filters-v1', 'area-v1', 'lang-v1', 'text-v1', 'install-dismissed', 'follows-v1'];
 export const HANDOFF = '#moved=';
 // What has been taken over, so that a pick removed (or a setting cleared) since
 // the move does not come back from the old copy.
-const TAKEN_KEY = 'localrec-moved-v1';
+const TAKEN_KEY = 'vancouverrec-moved-v1';
 
 const parsed = (json, fallback) => {
   try { return JSON.parse(json) ?? fallback; } catch (_e) { return fallback; }
@@ -23,6 +23,18 @@ export function oldValues(storage) {
   return out;
 }
 
+/* What to carry to another origin: what is saved now, after taking over the
+   earlier keys. If that cannot be written, the earlier values as they are. */
+function savedValues(storage) {
+  try { takeSaved(storage); } catch (_e) { return oldValues(storage); }
+  const out = {};
+  for (const name of MOVED_KEYS) {
+    const value = storage.getItem(`vancouverrec-${name}`);
+    if (value !== null) out[name] = value;
+  }
+  return out;
+}
+
 /* Where the old address sends a visitor: the same query and fragment at the new
    one. Storage belongs to an origin, so when the new address is on another one
    the saved values travel in the fragment, which is never sent to a server. A
@@ -31,7 +43,7 @@ export function forwardAddress(newUrl, { origin, search, hash }, storage) {
   let fragment = hash;
   if (!fragment && new URL(newUrl).origin !== origin) {
     let values = {};
-    try { values = oldValues(storage); } catch (_e) {}
+    try { values = savedValues(storage); } catch (_e) {}
     if (Object.keys(values).length) fragment = HANDOFF + encodeURIComponent(JSON.stringify(values));
   }
   return `${newUrl}${search}${fragment}`;
@@ -57,7 +69,7 @@ export function takeSaved(storage, hash = '') {
       if (typeof value !== 'string') continue;
       if (name === 'picks-v1') takePicks(storage, parsed(value, []), picks);
       else if (!keys.has(name)) {
-        if (storage.getItem(`localrec-${name}`) === null) storage.setItem(`localrec-${name}`, value);
+        if (storage.getItem(`vancouverrec-${name}`) === null) storage.setItem(`vancouverrec-${name}`, value);
         keys.add(name);
       }
     }
@@ -70,7 +82,7 @@ function decodeSafe(text) {
 }
 
 function takePicks(storage, old, taken) {
-  const saved = storage.getItem('localrec-picks-v1');
+  const saved = storage.getItem('vancouverrec-picks-v1');
   const mine = saved === null ? [] : parsed(saved, null);
   // A list that cannot be read is left for the page to report.
   if (!Array.isArray(mine) || !Array.isArray(old)) return;
@@ -79,6 +91,6 @@ function takePicks(storage, old, taken) {
   const fresh = old.filter((p) => typeof p?.id === 'string' && !taken.has(id(p)));
   const added = fresh.filter((p) => !have.has(id(p)));
   // Saved before it is marked as taken, so a failed write is tried again.
-  if (added.length) storage.setItem('localrec-picks-v1', JSON.stringify([...mine, ...added]));
+  if (added.length) storage.setItem('vancouverrec-picks-v1', JSON.stringify([...mine, ...added]));
   for (const p of fresh) taken.add(id(p));
 }

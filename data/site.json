@@ -1,8 +1,9 @@
 {
-  "name": "LocalRec",
+  "name": "VancouverRec",
   "nameAccent": "Rec",
-  "shortName": "LocalRec",
-  "widgetName": "Gym Playtime",
+  "shortName": "VancouverRec",
+  "widgetName": "VancouverRec",
+  "domain": "https://vancouverrec.ca/",
   "url": "https://alex-hughes.com/RecCenterActivities/",
   "oldUrl": "https://alex-hughes.com/parent-participation-gym-times/",
   "homeArea": "north-vancouver",

@@ -2,7 +2,7 @@
 // address sends visitors, bookmarks and installed apps on.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { cpSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test, { after } from 'node:test';
@@ -25,7 +25,7 @@ const storage = (start = {}) => {
   return { map, getItem: (k) => map.get(k) ?? null, setItem: (k, v) => map.set(k, String(v)) };
 };
 const pick = (id) => ({ id, dateStr: '2027-01-05', title: id });
-const ids = (s) => JSON.parse(s.getItem('localrec-picks-v1')).map((p) => p.id);
+const ids = (s) => JSON.parse(s.getItem('vancouverrec-picks-v1')).map((p) => p.id);
 const OLD = { 'ppgt-picks-v1': JSON.stringify([pick('a'), pick('b')]), 'ppgt-lang-v1': 'fa', 'ppgt-text-v1': '150', 'ppgt-filters-v1': '?age=senior', 'ppgt-area-v1': 'west-vancouver', 'ppgt-install-dismissed': '1' };
 
 /* Run the page left at the old address, and say where it goes. */
@@ -53,22 +53,22 @@ test('on the same origin the new page takes over picks and settings, keeping the
   assert.deepEqual(ids(store), ['a', 'b']);
   for (const [key, value] of Object.entries(OLD)) {
     assert.equal(store.getItem(key), value);
-    assert.equal(store.getItem(key.replace('ppgt-', 'localrec-')), value);
+    assert.equal(store.getItem(key.replace('ppgt-', 'vancouverrec-')), value);
   }
 });
 
 test('what was removed or changed after the move does not come back', () => {
   const store = storage(OLD);
   takeSaved(store);
-  store.setItem('localrec-picks-v1', JSON.stringify([pick('b')]));
-  store.map.delete('localrec-area-v1');
-  store.setItem('localrec-lang-v1', 'en');
+  store.setItem('vancouverrec-picks-v1', JSON.stringify([pick('b')]));
+  store.map.delete('vancouverrec-area-v1');
+  store.setItem('vancouverrec-lang-v1', 'en');
   // The old site may still be in use until the redirect is published.
   store.setItem('ppgt-picks-v1', JSON.stringify([pick('a'), pick('b'), pick('c')]));
   takeSaved(store);
   assert.deepEqual(ids(store), ['b', 'c']);
-  assert.equal(store.getItem('localrec-area-v1'), null);
-  assert.equal(store.getItem('localrec-lang-v1'), 'en');
+  assert.equal(store.getItem('vancouverrec-area-v1'), null);
+  assert.equal(store.getItem('vancouverrec-lang-v1'), 'en');
 });
 
 test('picks reach a new address on another origin, once, and join the ones there', () => {
@@ -76,12 +76,12 @@ test('picks reach a new address on another origin, once, and join the ones there
   const sent = forwardAddress(to, { origin: 'https://alex-hughes.com', search: '?widget=1', hash: '' }, storage(OLD));
   assert.ok(sent.startsWith(`${to}?widget=1${HANDOFF}`));
   const hash = sent.slice(sent.indexOf('#'));
-  const store = storage({ 'localrec-picks-v1': JSON.stringify([pick('z')]), 'localrec-lang-v1': 'zh' });
+  const store = storage({ 'vancouverrec-picks-v1': JSON.stringify([pick('z')]), 'vancouverrec-lang-v1': 'zh' });
   assert.equal(openNew(store, hash), true);
   assert.deepEqual(ids(store), ['z', 'a', 'b']);
-  assert.equal(store.getItem('localrec-lang-v1'), 'zh');
-  assert.equal(store.getItem('localrec-text-v1'), '150');
-  store.setItem('localrec-picks-v1', '[]');
+  assert.equal(store.getItem('vancouverrec-lang-v1'), 'zh');
+  assert.equal(store.getItem('vancouverrec-text-v1'), '150');
+  store.setItem('vancouverrec-picks-v1', '[]');
   openNew(store, hash);
   assert.deepEqual(ids(store), []);
 });
@@ -105,9 +105,9 @@ test('a damaged handoff or saved list changes nothing', () => {
     takeSaved(store, hash);
     assert.deepEqual([...store.map], [], hash);
   }
-  const store = storage({ ...OLD, 'localrec-picks-v1': 'broken' });
+  const store = storage({ ...OLD, 'vancouverrec-picks-v1': 'broken' });
   takeSaved(store);
-  assert.equal(store.getItem('localrec-picks-v1'), 'broken');
+  assert.equal(store.getItem('vancouverrec-picks-v1'), 'broken');
 });
 
 test('the old address redirects to the new one, keeping the query and fragment', () => {
@@ -178,4 +178,67 @@ test('the new worker takes over the followed records and the background check', 
   assert.deepEqual([...b.stores.keys()].sort(), ['another-page', FOLLOW_CACHE]);
   assert.deepEqual(Object.fromEntries(b.stores.get(FOLLOW_CACHE)), { 'follows.json': 'newer', 'sent.json': 'sent' });
   assert.deepEqual([...b.registered], [FOLLOW_CACHE]);
+});
+
+const DOMAIN = 'https://vancouverrec.ca/';
+
+test('the redirect build can send both old addresses to the domain, with what is saved now', () => {
+  assert.equal(site.domain, DOMAIN);
+  // What the operator does at the switch: set `url` to the domain and build.
+  const moved = mkdtempSync(join(copy, 'switched-'));
+  for (const dir of ['scripts', 'site', 'data', 'package.json']) cpSync(join(copy, dir), join(moved, dir), { recursive: true });
+  writeFileSync(join(moved, 'data', 'site.json'), `${JSON.stringify({ ...site, url: DOMAIN }, null, 2)}\n`);
+  execFileSync(process.execPath, [join(moved, 'scripts', 'build.mjs')], { stdio: 'ignore' });
+  const pages = [readFileSync(join(moved, 'dist-redirect', 'index.html'), 'utf8'), built('dist/moved.html')];
+  for (const page of pages) {
+    // Saved under the earlier name, then changed on the site under the new one.
+    const old = storage(OLD);
+    takeSaved(old);
+    old.setItem('vancouverrec-picks-v1', JSON.stringify([pick('b'), pick('c')]));
+    old.map.delete('vancouverrec-area-v1');
+    let went = null;
+    vm.runInNewContext(scripts(page)[0], {
+      URL, localStorage: old, navigator: {}, location: { origin: 'https://alex-hughes.com', search: '?age=early', hash: '', replace: (to) => { went = to; } },
+    });
+    assert.ok(went.startsWith(`${DOMAIN}?age=early${HANDOFF}`), went);
+    const there = storage();
+    openNew(there, went.slice(went.indexOf('#')), 'https://alex-hughes.com/');
+    assert.deepEqual(ids(there), ['b', 'c']);
+    assert.equal(there.getItem('vancouverrec-lang-v1'), 'fa');
+    assert.equal(there.getItem('vancouverrec-area-v1'), null);
+  }
+});
+
+test('the domain is the canonical address, with no CNAME before it is bought', () => {
+  assert.ok(built('dist/index.html').includes(`<link rel="canonical" href="${DOMAIN}" />`));
+  assert.ok(!existsSync(join(copy, 'dist', 'CNAME')));
+});
+
+/* The built worker's answer to a visit, given what the network returns. */
+async function visit({ origin = 'https://alex-hughes.com', page, domainName }) {
+  const listeners = {}, put = [];
+  vm.runInNewContext(built('dist/sw.js'), {
+    URL,
+    self: { addEventListener: (name, fn) => { listeners[name] = fn; }, location: { origin } },
+    caches: { open: async () => ({ match: async (k) => (k === './moved.html' ? 'moved page' : undefined), put: async (k) => put.push(k) }) },
+    fetch: async (request) => {
+      if (typeof request !== 'string') return page;
+      if (!domainName) throw new Error('no such domain');
+      return { json: async () => ({ name: domainName }) };
+    },
+  });
+  let answer;
+  listeners.fetch({ request: { method: 'GET', mode: 'navigate', url: `${origin}/RecCenterActivities/` }, respondWith: (p) => { answer = p; } });
+  return { answer: await answer, put };
+}
+
+test('the worker hands over once its address redirects to the live domain', async () => {
+  const redirect = { type: 'opaqueredirect', ok: false };
+  const gone = await visit({ page: redirect, domainName: 'VancouverRec' });
+  assert.equal(gone.answer, 'moved page');
+  assert.deepEqual(gone.put, []);
+  // Not bought, someone else's, or a redirect on the domain itself: left alone.
+  for (const given of [{}, { domainName: 'Another site' }, { domainName: 'VancouverRec', origin: new URL(DOMAIN).origin }]) {
+    assert.equal((await visit({ page: redirect, ...given })).answer, redirect);
+  }
 });

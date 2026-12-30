@@ -8,6 +8,7 @@ export function siteNames(site) {
     __SITE_HEADING__: escapeText(site.name).replace(escapeText(site.nameAccent), (accent) => `<em>${accent}</em>`),
     __SHORT_NAME__: site.shortName,
     __WIDGET_NAME__: site.widgetName,
+    __SITE_DOMAIN__: new URL(site.domain).host,
     __AREA_NAME__: site.areas.find((a) => a.id === site.homeArea).name,
   };
 }

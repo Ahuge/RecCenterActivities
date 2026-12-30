@@ -13,7 +13,7 @@ import { readJsonOrDefault } from './read-json.mjs';
 import { getEventsForDate } from './calendar.mjs';
 import { campEventsOn, teenEventsOn } from './camps.mjs';
 import { noticeApplies } from './freshness.mjs';
-import { redirectFiles } from './redirect.mjs';
+import { movedPage, redirectFiles } from './redirect.mjs';
 import { ruleApplies } from './rules.mjs';
 import { fillNames, siteNames } from './site-names.mjs';
 import { scheduleIndex } from './follow.mjs';
@@ -129,6 +129,7 @@ const englishFor = (key) => {
   return english[key];
 };
 html = html
+  .replace('__SITE_URL__', () => attr(site.domain))
   .replace('<!--__SOURCE_CHIPS__-->', () => sourceChipsHtml(PROVIDERS, english))
   .replace(/<(\w+)\b([^<>]*\bdata-i18n="([^"]+)"[^<>]*)><\/\1>/g, (_, tag, attrs, key) => `<${tag}${attrs}>${englishFor(key)}</${tag}>`)
   .replace(/\bdata-i18n-label="([^"]+)"/g, (m, key) => `${m} aria-label="${attr(englishFor(key))}"`);
@@ -185,7 +186,10 @@ writeFileSync(join(root, 'dist', 'manifest.webmanifest'), fillManifest(manifest)
 // schedule, published beside it (only an installed app with notifications on
 // asks for it).
 const follow = readFileSync(join(root, 'scripts', 'follow.mjs'), 'utf8').replace(/^export /gm, '');
-writeFileSync(join(root, 'dist', 'sw.js'), `${follow}\n${readFileSync(join(root, 'site', 'sw.js'), 'utf8')}`);
+// The worker's way to the new domain, once this address redirects there.
+const moved = safeJsonForScript({ url: site.domain, name: site.name });
+writeFileSync(join(root, 'dist', 'moved.html'), movedPage({ url: site.domain, name: site.name, moveSource: inlined('move.mjs') }));
+writeFileSync(join(root, 'dist', 'sw.js'), `const MOVED_TO = ${moved};\n${follow}\n${readFileSync(join(root, 'site', 'sw.js'), 'utf8')}`);
 writeFileSync(join(root, 'dist', 'schedule.json'), JSON.stringify({ data: updated, ...publishedSchedule(updated) }));
 for (const f of ['icon-192.png', 'icon-512.png']) {
   copyFileSync(join(root, 'site', f), join(root, 'dist', f));

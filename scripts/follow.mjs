@@ -11,9 +11,9 @@
 // venue, occ: [[date, start, end, state, timeLabel]] } } }. A state is what
 // scripts/freshness.mjs words: cancelled, closed, unlisted or ''.
 
-export const FOLLOW_KEY = 'localrec-follows-v1';
+export const FOLLOW_KEY = 'vancouverrec-follows-v1';
 // Also the tag of the periodic background check.
-export const FOLLOW_CACHE = 'localrec-follows';
+export const FOLLOW_CACHE = 'vancouverrec-follows';
 // Both from the site's earlier name. FOLLOW_KEY's old value is moved with the
 // other saved values (scripts/move.mjs).
 const OLD_FOLLOW_CACHE = 'ppgt-follows';
@@ -188,7 +188,7 @@ export function notificationFor(notice, words) {
     .map((c) => `${day(c.date)}${c.start ? ` ${c.start}` : ''} · ${c.title}${c.kind ? `: ${words.kinds[c.kind]}` : ''}`);
   const left = notice.items.length - lines.length;
   if (left > 0) lines.push(words.more.replace('{n}', left));
-  return { title: words[notice.kind], body: lines.join('\n'), tag: `localrec-${notice.kind}` };
+  return { title: words[notice.kind], body: lines.join('\n'), tag: `vancouverrec-${notice.kind}` };
 }
 
 export async function deliver(notices, words, send) {

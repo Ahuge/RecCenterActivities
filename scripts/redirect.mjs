@@ -20,33 +20,43 @@ self.addEventListener('fetch', (event) => {
 });
 `;
 
-/* `moveSource` is scripts/move.mjs without its exports. The manifest keeps the
-   old id, scope and start page, so an installed app stays the same app. */
-export function redirectFiles(site, manifest, moveSource) {
-  const { url, oldUrl } = site;
-  const oldPath = new URL(oldUrl).pathname;
-  const page = `<!doctype html>
+/* A page that sends the visitor on to `url`, carrying what is saved.
+   `moveSource` is scripts/move.mjs without its exports. */
+export function movedPage({ url, name, moveSource, head = '', script = '' }) {
+  return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${attr(site.name)} has moved</title>
-<link rel="canonical" href="${attr(url)}">
-<link rel="manifest" href="${attr(oldPath)}manifest.webmanifest">
+<title>${attr(name)} has moved</title>
+<link rel="canonical" href="${attr(url)}">${head}
 <noscript><meta http-equiv="refresh" content="0; url=${attr(url)}"></noscript>
 <script>
-${moveSource}
-if ('serviceWorker' in navigator) navigator.serviceWorker.register(${JSON.stringify(`${oldPath}sw.js`)}).catch(() => {});
+${moveSource}${script}
 let storage = null;
 try { storage = localStorage; } catch (_e) {}
 location.replace(forwardAddress(${JSON.stringify(url).replace(/</g, '\\u003c')}, location, storage));
 </script>
 </head>
 <body>
-<p>${attr(site.name)} has moved to <a href="${attr(url)}">${attr(url)}</a>.</p>
+<p>${attr(name)} has moved to <a href="${attr(url)}">${attr(url)}</a>.</p>
 </body>
 </html>
 `;
+}
+
+/* The manifest keeps the old id, scope and start page, so an installed app
+   stays the same app. */
+export function redirectFiles(site, manifest, moveSource) {
+  const { url, oldUrl, name } = site;
+  const oldPath = new URL(oldUrl).pathname;
+  const page = movedPage({
+    url,
+    name,
+    moveSource,
+    head: `\n<link rel="manifest" href="${attr(oldPath)}manifest.webmanifest">`,
+    script: `\nif ('serviceWorker' in navigator) navigator.serviceWorker.register(${JSON.stringify(`${oldPath}sw.js`)}).catch(() => {});`,
+  });
   return {
     'index.html': page,
     // Any other address under the old path.
