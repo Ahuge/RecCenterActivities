@@ -82,6 +82,7 @@ const calendarSrc = readFileSync(join(root, 'scripts', 'calendar.mjs'), 'utf8').
 inject('/*__CALENDAR__*/', calendarSrc);
 inject('/*__FRESHNESS__*/', inlined('freshness.mjs'));
 inject('/*__NOW_NEXT__*/', inlined('now-next.mjs'));
+inject('/*__TABS__*/', inlined('tabs.mjs'));
 // Per-source verification dates, plus the names and hand-check dates from the registry.
 const sources = readJsonOrDefault(join(root, 'data', 'sources.json'), {});
 const checks = readJsonOrDefault(join(root, 'data', 'source-checks.json'), {}).byId ?? {};

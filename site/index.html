@@ -16,7 +16,7 @@
 <!-- Take over what was saved under the site's earlier name, before it is read. -->
 <script>/*__MOVE__*/</script>
 <!-- Apply the saved text size before first paint. Not used by the widget. -->
-<script>try{ var t=localStorage.getItem("vancouverrec-text-v1"); if(t && !document.documentElement.hasAttribute("data-hatch-view")) document.documentElement.setAttribute("data-text-size",t); }catch(e){}</script>
+<script>try{ var t=localStorage.getItem("vancouverrec-text-v1"); if(t==="larger"||t==="largest") t="large"; if(t && !document.documentElement.hasAttribute("data-hatch-view")) document.documentElement.setAttribute("data-text-size",t); }catch(e){}</script>
 <!-- Set the language (?lang=fa, or the saved choice) before first paint, so a
      right-to-left page does not flash left-to-right. -->
 <script>try{ var p=new URLSearchParams(location.search).get("lang"); var l=p||localStorage.getItem("vancouverrec-lang-v1"); if(l==="fa"||l==="zh"){ var d=document.documentElement; d.dataset.lang=l; d.lang=l==="zh"?"zh-Hans":l; d.dir=l==="fa"?"rtl":"ltr"; } }catch(e){}</script>
@@ -27,7 +27,7 @@
 
 <!-- APP VIEW -->
 <div id="app-view">
-  <a class="skip-link" id="skipLink" href="#calendar" data-i18n="skip"></a>
+  <a class="skip-link" id="skipLink" href="#main" data-i18n="skip"></a>
   <div class="wrap">
     <div class="install-backdrop hidden" id="installBackdrop"></div>
     <div class="install-banner hidden" id="installBanner" role="region" data-i18n-label="install.label">
@@ -55,52 +55,15 @@
               <span aria-hidden="true" data-i18n="textSize.label"></span>
               <button type="button" class="chip" data-text-size-choice="normal" aria-pressed="true" data-i18n="textSize.normal"></button>
               <button type="button" class="chip" data-text-size-choice="large" aria-pressed="false" data-i18n="textSize.large"></button>
-              <button type="button" class="chip" data-text-size-choice="larger" aria-pressed="false" data-i18n="textSize.larger"></button>
-              <button type="button" class="chip" data-text-size-choice="largest" aria-pressed="false" data-i18n="textSize.largest"></button>
             </div>
             <button type="button" class="chip hidden" id="menuInstall" data-i18n="install.button"></button>
           </div>
         </details>
       </div>
-      <nav class="jump" data-i18n-label="nav.label">
-        <a href="#today" data-i18n="nav.today"></a>
-        <a href="#calendar" data-i18n="nav.calendar"></a>
-        <a href="#my-plan" data-i18n="nav.plan"></a>
-        <a href="#camps" class="jump-more" data-i18n="nav.camps"></a>
-        <a href="#holidays" class="jump-more" data-i18n="nav.holidays"></a>
-        <a href="#signups" class="jump-more" data-i18n="nav.signups"></a>
-        <a href="#fees" class="jump-more" data-i18n="nav.fees"></a>
-        <a href="#venues" class="jump-more" data-i18n="nav.venues"></a>
-        <a href="#sources" class="jump-more" data-i18n="nav.sources"></a>
-      </nav>
       <div class="note hidden" id="mtNotice" role="note"></div>
-
-      <div class="next" id="nextCard">
-        <div class="next-label"><span data-i18n="next.label"></span> <span id="nextWhen" data-i18n="next.loading"></span></div>
-        <div id="nextBody"><p data-i18n="next.checking"></p></div>
-      </div>
     </header>
-
-    <section class="section" id="today" aria-labelledby="todayHeading">
-      <h2 id="todayHeading" tabindex="-1"></h2>
-      <div class="chips" role="group" data-i18n-label="filters.ageLabel">
-        <button type="button" class="chip active" data-age-filter="any" aria-pressed="true" data-i18n="age.any"></button>
-        <button type="button" class="chip" data-age-filter="early" aria-pressed="false" data-i18n="age.early"></button>
-        <button type="button" class="chip" data-age-filter="school" aria-pressed="false" data-i18n="age.school"></button>
-        <button type="button" class="chip" data-age-filter="teen" aria-pressed="false" data-i18n="age.teen"></button>
-        <button type="button" class="chip" data-age-filter="adult" aria-pressed="false" data-i18n="age.adult"></button>
-        <button type="button" class="chip" data-age-filter="senior" aria-pressed="false" data-i18n="age.senior"></button>
-      </div>
-      <div id="todayNear"></div>
-      <p class="sr-only" id="todaySummary" role="status"></p>
-      <p><a class="btn hidden" id="todayFollow" href="#following"></a></p>
-      <div id="todayList"></div>
-      <p><a class="btn" href="#calendar" data-i18n="today.full"></a></p>
-    </section>
-
-    <main id="main">
-    <div class="filters" id="filters">
-      <div class="filters-label" data-i18n="filters.who"></div>
+    <main id="main" tabindex="-1">
+    <div class="audience">
       <div class="chips" id="chips" role="group" data-i18n-label="filters.ageLabel">
         <button type="button" class="chip active" data-age-filter="any" aria-pressed="true" data-i18n="age.any"></button>
         <button type="button" class="chip" data-age-filter="early" aria-pressed="false" data-i18n="age.early"></button>
@@ -108,15 +71,42 @@
         <button type="button" class="chip" data-age-filter="teen" aria-pressed="false" data-i18n="age.teen"></button>
         <button type="button" class="chip" data-age-filter="adult" aria-pressed="false" data-i18n="age.adult"></button>
         <button type="button" class="chip" data-age-filter="senior" aria-pressed="false" data-i18n="age.senior"></button>
-        <button type="button" class="chip" data-adult-filter aria-pressed="false" data-i18n="filters.withAdult"></button>
       </div>
-      <p class="filter-hint" id="filterHint" role="status"></p>
+      <p class="sr-only" id="filterHint" role="status"></p>
+    </div>
+    <div class="tabs" id="tabs" role="tablist" data-i18n-label="nav.label">
+      <button type="button" role="tab" id="tab-today" data-tab="today" aria-controls="panel-today" aria-selected="true" data-i18n="nav.today"></button>
+      <button type="button" role="tab" id="tab-calendar" data-tab="calendar" aria-controls="panel-calendar" aria-selected="false" tabindex="-1" data-i18n="nav.calendar"></button>
+      <button type="button" role="tab" id="tab-my-plan" data-tab="my-plan" aria-controls="panel-my-plan" aria-selected="false" tabindex="-1" data-i18n="nav.plan"></button>
+      <button type="button" role="tab" id="tab-camps" data-tab="camps" aria-controls="panel-camps" aria-selected="false" tabindex="-1" data-i18n="tab.breaks"></button>
+      <button type="button" role="tab" id="tab-signups" data-tab="signups" aria-controls="panel-signups" aria-selected="false" tabindex="-1" data-i18n="nav.signups"></button>
+      <button type="button" role="tab" id="tab-info" data-tab="info" aria-controls="panel-info" aria-selected="false" tabindex="-1" data-i18n="tab.info"></button>
+    </div>
+    <div role="tabpanel" id="panel-today" aria-labelledby="tab-today" tabindex="-1">
+    <section class="section" id="today" aria-labelledby="todayHeading">
+      <h2 id="todayHeading" tabindex="-1"></h2>
+      <div id="todayNear"></div>
+      <p><a class="btn hidden" id="todayFollow" href="#following"></a></p>
+      <div id="todayList"></div>
+      <p><a class="btn" href="#calendar" data-i18n="today.full"></a></p>
+    </section>
+    </div>
+    <div role="tabpanel" id="panel-calendar" aria-labelledby="tab-calendar" tabindex="-1" class="hidden">
+      <div class="next" id="nextCard">
+        <div class="next-label"><span data-i18n="next.label"></span> <span id="nextWhen" data-i18n="next.loading"></span></div>
+        <div id="nextBody"><p data-i18n="next.checking"></p></div>
+      </div>
+      <div id="slot-calendar">
+    <div class="filters" id="filters">
       <div class="filter-bar">
         <button type="button" class="chip" id="moreToggle" aria-expanded="false" aria-controls="moreFilters" data-i18n="filters.more"></button>
         <span id="filterCount" class="filter-count" role="status"></span>
         <button type="button" class="chip hidden" id="clearFilters" data-i18n="filters.clear"></button>
       </div>
       <div id="moreFilters">
+      <div class="chips">
+          <button type="button" class="chip" data-adult-filter aria-pressed="false" data-i18n="filters.withAdult"></button>
+      </div>
       <div class="filters-label" data-i18n="filters.typeHeading"></div>
       <div class="chips" id="typeChips" role="group" data-i18n-label="filters.typeLabel">
         <button type="button" class="chip active" data-type-filter="all" aria-pressed="true" data-i18n="type.all"></button>
@@ -158,7 +148,7 @@
         <p class="filter-hint" id="settingHint"></p>
       </div>
     </div>
-
+      </div>
     <section class="section" id="calendar">
       <div class="section-head">
         <div>
@@ -192,13 +182,17 @@
       <details class="cal-coverage"><summary data-i18n="cal.coverage"></summary><p class="cal-note" data-i18n="cal.note"></p></details>
       <p class="cal-note" id="lastChecked"></p>
     </section>
-
+    </div>
+    <div role="tabpanel" id="panel-my-plan" aria-labelledby="tab-my-plan" tabindex="-1" class="hidden">
     <section class="section" id="my-plan">
       <div class="plan">
         <div class="plan-head">
           <div>
             <h2 id="planHeading" tabindex="-1"><span data-i18n="plan.heading"></span> <span class="plan-count" id="planCount"></span></h2>
           </div>
+        </div>
+        <div id="sharedPlan" class="shared-plan hidden"></div>
+        <div id="planList"></div>
           <div class="plan-actions">
             <button type="button" class="btn-solid" id="planIcs" data-i18n="ics.add"></button>
             <button type="button" class="btn-solid" id="planShare" data-i18n="plan.share"></button>
@@ -208,55 +202,55 @@
             <input type="file" id="planImportFile" accept="application/json,.json" hidden>
             <button type="button" class="btn-outline" id="planClear" data-i18n="plan.clear"></button>
           </div>
-        </div>
         <div id="planStatus" class="plan-status" role="status"></div>
-        <div id="sharedPlan" class="shared-plan hidden"></div>
-        <div id="planList"></div>
       </div>
     </section>
 
     <section class="section hidden" id="following">
       <div class="plan">
         <h2 id="followHeading" tabindex="-1" data-i18n="follow.heading"></h2>
-        <p class="plan-blurb" data-i18n="follow.blurb"></p>
         <div id="followStatus" class="plan-status" role="status"></div>
         <div id="followBody"></div>
       </div>
     </section>
-
+    </div>
+    <div role="tabpanel" id="panel-camps" aria-labelledby="tab-camps" tabindex="-1" class="hidden">
+      <div id="slot-camps"></div>
     <section class="section" id="camps">
       <div class="section-head">
         <div>
           <h2 data-i18n="camps.heading"></h2>
-          <p data-i18n="camps.intro"></p>
         </div>
       </div>
       <div id="campList"></div>
+          <p data-i18n="camps.intro"></p>
     </section>
 
     <section class="section" id="holidays">
       <div class="section-head">
         <div>
           <h2 data-i18n="holidays.heading"></h2>
-          <p data-i18n="holidays.intro"></p>
         </div>
       </div>
       <div class="upcoming" id="holidayList"></div>
+          <p data-i18n="holidays.intro"></p>
       <p class="src" data-i18n="holidays.sources"></p>
     </section>
-
-        <section class="section" id="signups">
+    </div>
+    <div role="tabpanel" id="panel-signups" aria-labelledby="tab-signups" tabindex="-1" class="hidden">
+      <div id="slot-signups"></div>
+    <section class="section" id="signups">
       <div class="section-head">
         <div>
           <h2 data-i18n="signups.heading"></h2>
-          <p data-i18n="signups.intro"></p>
         </div>
       </div>
-      <div class="notice-box hidden" id="signupNotice"></div>
       <div class="prog-grid" id="signupGrid"></div>
+      <div class="notice-box hidden" id="signupNotice"></div>
       <p class="src" data-i18n="signups.note"></p>
     </section>
-
+    </div>
+    <div role="tabpanel" id="panel-info" aria-labelledby="tab-info" tabindex="-1" class="hidden">
 <section class="section" id="fees">
       <div class="section-head"><div><h2 data-i18n="fees.heading"></h2></div></div>
       <div id="feeHelp"></div>
@@ -377,8 +371,8 @@
         <p class="link-row" lang="en" dir="ltr"><a href="https://www.unitedstrangerscoffee.com/events-happenings" target="_blank" rel="noopener">United Strangers — Events &amp; Happenings ↗</a></p>
       </div>
     </section>
-
-</main>
+    </div>
+    </main>
 
 <footer class="footer">
     <aside class="not-official" id="notOfficial" data-i18n-label="notice.label">

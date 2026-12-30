@@ -146,14 +146,23 @@ It should read like a timetable someone keeps by hand, not an app template.
   things are.
 - Settings (language, text size, install) are in the one menu at the top.
 
-## The start view
+## Tabs
 
-A plain visit opens on "Today": choose who it is for (age group), then see what
-is on now and later today in North Vancouver time, with activities whose hours
-need checking listed separately. Only the age choice applies there. The full
-calendar and every other section are one tap away; a shared day (`?day=`) or a
-link to a section (`#calendar`, `#plan=…`, `#venue-…`) opens them directly, and
-`#today` comes back.
+The page shows one view at a time: **Today**, **Calendar**, **Your plan** (with
+Following), **Camps & breaks** (camps and holidays), **Sign-ups** and **Info**
+(fees, venues, sources, privacy). The age choice sits above the tab bar, which
+stays at the top while scrolling. The other filters appear in the views they
+narrow (Calendar, Camps & breaks, Sign-ups).
+
+A plain visit opens on Today: what is on now and later today in North Vancouver
+time, with activities whose hours need checking listed separately. Only the age
+choice applies there. Each tab has its own `#name`; a link to a section
+(`#holidays`, `#venue-…`, `#privacy`) opens the tab that holds it, `#plan=…`
+opens Your plan, and a shared day (`?day=`) opens the calendar.
+`scripts/tabs.mjs` holds that table: add any new section to it.
+
+Nothing above the first activity is a sentence: labels only, with explanations
+below the list or in a button's accessible description.
 
 ## How it updates
 
@@ -266,7 +275,8 @@ says "Age not listed"). Take ages from the source; never guess them.
   day events, timeline layout and sizing, calendar keyboard moves), shared by the page and the tests; the build
   inlines it into `site/app.js` the same way it inlines the rule evaluator.
 - `scripts/now-next.mjs` — splits today's events into on now, later and "check
-  times", and decides whether an address opens on the start view.
+  times".
+- `scripts/tabs.mjs` — which tab an address opens (see "Tabs").
 - `scripts/ages.mjs` — age ranges, the age filter and age labels.
 - `scripts/types.mjs` — the activity-type filter.
 - `scripts/filters.mjs` — the day, time, free, drop-in and indoor/outdoor filters.
@@ -371,8 +381,9 @@ calendars read are listed under `nvrcBooking` in `data/sources.json`.
   opens the same view.
   `#plan=<pick ids>` offers someone's upcoming picks; they are looked up in the
   recipient's schedule and added only when the recipient asks.
-- **Print**: printing the page (button or browser menu) gives the Sunday–Saturday
-  sheet for the selected day's week with the current filters.
+- **Print**: printing prints the open tab. From the calendar (button or browser
+  menu) that is the Sunday–Saturday sheet for the selected day's week with the
+  current filters.
 
 ## Filters
 
@@ -431,7 +442,7 @@ runs the built page on made-up activities and checks each view.
 ## Following
 
 Visitors can follow an activity (from the Details of its card) or a venue (from
-its venue card). The start view links to what they follow. It works without accounts or a server: what is followed, and the schedule as last
+its venue card). Today links to what they follow. It works without accounts or a server: what is followed, and the schedule as last
 seen, stay in the browser (`vancouverrec-follows-v1`).
 
 - On each visit the page compares its schedule with what was last seen and lists
@@ -574,8 +585,9 @@ browser (`vancouverrec-lang-v1`). It is not guessed from the browser's language.
 
 The page aims at WCAG 2.2 AA. Keep these when changing it:
 
-- Font sizes are in `rem`, so the browser setting and the page's **Text size**
-  control (saved as `vancouverrec-text-v1`) reach 200%. Let text wrap; don't fix the
+- Font sizes are in `rem`, so the browser setting reaches 200%; the page's
+  **Text size** control offers Normal and Large (saved as
+  `vancouverrec-text-v1`). Let text wrap; don't fix the
   height of anything that holds it.
 - The calendar is an ARIA grid: one Tab stop, then arrows, Home/End and
   Page Up/Down. The day's list is the full equivalent of the timeline, which

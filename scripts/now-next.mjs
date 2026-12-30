@@ -2,14 +2,6 @@
 // network. Dependency-free, so build.mjs inlines it into the page like
 // calendar.mjs.
 
-/* Whether an address opens on the start view. A shared day (?day=) or a link to
-   a part of the page (#calendar, #plan=…) goes to the full page; #today always
-   comes back to the start. */
-export function isStartView(search, hash) {
-  if (hash === '#today') return true;
-  return !hash && !new URLSearchParams(search).has('day');
-}
-
 /* The date and minute of day in North Vancouver for an instant, whatever time
    zone the visitor's device is set to. */
 export function vancouverClock(instant) {

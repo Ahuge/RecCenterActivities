@@ -14,6 +14,7 @@ const DATA_UPDATED = "__UPDATED__";
 /*__CALENDAR__*/
 /*__FRESHNESS__*/
 /*__NOW_NEXT__*/
+/*__TABS__*/
 /* Per-source check dates (data/source-checks.json) and published closures
    and cancellations (data/notices.json). */
 const SOURCE_STATUS = /*__SOURCE_STATUS__*/{};
@@ -51,7 +52,7 @@ function renderSourceStatus(){
   el.classList.toggle("hidden", !bad);
   // One line until opened, so a long list does not push the calendar away.
   const open = el.querySelector?.("details[open]") ? " open" : "";
-  el.innerHTML = bad ? `<details${open}><summary>${tr('status.heading')}</summary><ul>${bad}</ul></details>` : "";
+  el.innerHTML = bad ? `<details${open}><summary>${tr('status.heading')}</summary><p>${tr('status.advice')}</p><ul>${bad}</ul></details>` : "";
 }
 /* Published accessibility details per venue (data/venues.json). */
 const VENUES = /*__VENUES__*/{ checked: "", sources: {}, general: { support: [], programs: [] }, venues: [] };
@@ -368,12 +369,44 @@ function renderUpNext(){
    A plain visit opens on who it is for, then what is on now and later today
    (scripts/now-next.mjs). Only the age choice applies here: a source, type or
    day filter chosen on the full page has no control on this view. */
-const inStartView = () => document.documentElement.getAttribute('data-view') === 'start';
-function chooseView(){
-  if(isStartView(location.search, location.hash)) document.documentElement.setAttribute('data-view','start');
-  else document.documentElement.removeAttribute('data-view');
+/* ===== TABS =====
+   One view at a time, each with its own #name (scripts/tabs.mjs says which tab
+   an address opens), so links, bookmarks and Back work. */
+let activeTab = 'today';
+function showTab(tab){
+  activeTab=tab;
+  document.documentElement.setAttribute('data-view', tab);
+  for(const name of TABS){
+    const button=document.getElementById(`tab-${name}`);
+    button.setAttribute('aria-selected', String(name===tab));
+    button.tabIndex=name===tab ? 0 : -1;
+    document.getElementById(`panel-${name}`).classList.toggle('hidden', name!==tab);
+  }
+  // One set of filters, moved into whichever view they narrow.
+  const filters=document.getElementById('filters');
+  if(filters) document.getElementById(`slot-${tab}`)?.appendChild?.(filters);
 }
-chooseView();
+showTab(tabFor(location.search, location.hash) ?? 'today');
+// Move to what was asked for: the panel, or the section of it a link names.
+function goTo(tab){
+  const id=location.hash.slice(1);
+  const section=id && !TABS.includes(id) && !id.startsWith('plan=') ? document.getElementById(id) : null;
+  const target=section || document.getElementById(`panel-${tab}`);
+  if(!target.hasAttribute('tabindex')) target.setAttribute('tabindex','-1');
+  target.focus({preventScroll:true});
+  const bar=document.getElementById('tabs');
+  // Anything below the bar must not end up underneath it.
+  document.documentElement.style.scrollPaddingTop=`${bar.offsetHeight||0}px`;
+  // At once: a smooth scroll from the foot of a long view takes seconds.
+  if(section) section.scrollIntoView({block:'start', behavior:'instant'});
+  // Scrolled well down the last view: start the new one at its top.
+  else if(bar.getBoundingClientRect?.().top<=0) target.scrollIntoView({block:'start', behavior:'instant'});
+}
+function openTab(tab){
+  showTab(tab);
+  // The day timeline cannot be measured while it is hidden.
+  if(tab==='calendar') renderDayDetail();
+}
 function renderToday(){
   const list=document.getElementById("todayList"); if(!list) return;
   const clock=vancouverClock(new Date());
@@ -381,8 +414,7 @@ function renderToday(){
   document.getElementById("todayHeading").textContent=tr('today.heading',{date:fmtDate(date,'day')});
   const events=getEventsForDate(date, PAGE_EVENTS_CTX).filter(e=>ageMatches(e, activeAge, false));
   const {now, next, checkTimes}=nowAndNext(events, clock.minutes);
-  setHint("todaySummary", `${now.length}|${next.length}|${checkTimes.length}`, tr('today.summary',{now:now.length, next:next.length, check:checkTimes.length}));
-  const near=document.getElementById("todayNear"), nearHtml=events.length ? nearMeHTML() : "";
+  const near=document.getElementById("todayNear"), nearHtml=events.length ? nearMeHTML('today') : "";
   if(near.dataset.html!==nearHtml){ near.dataset.html=nearHtml; near.innerHTML=nearHtml; }
   const group=(key, items)=>items.length ? `<h3>${tr(key)}</h3><ul class="card-list">${sortByDistance(items, here, e=>venueOf(e)?.location).map(e=>eventCard(e, {context:'today', heading:'h4'})).join("")}</ul>` : "";
   const empty=now.length||next.length ? "" : `<p class="today-empty">${tr(checkTimes.length ? 'today.noneTimed' : 'today.none')}</p>`;
@@ -393,24 +425,43 @@ function renderToday(){
   keepFocus(()=>{ list.innerHTML=html; });
 }
 window.addEventListener('hashchange', ()=>{
-  const was=inStartView();
-  chooseView();
-  if(was===inStartView()) return;
-  if(inStartView()){
-    window.scrollTo(0,0);
-    document.getElementById('todayHeading').focus({preventScroll:true});
-    return;
-  }
-  // The day timeline cannot be measured while it is hidden, and the browser
-  // could not scroll to a hidden target.
-  renderDayDetail();
-  const target=location.hash.length>1 && document.getElementById(location.hash.slice(1));
-  if(!target) return;
-  // The link followed is now hidden: move keyboard focus to where it led.
-  if(!target.hasAttribute('tabindex')) target.setAttribute('tabindex','-1');
-  target.focus({preventScroll:true});
-  target.scrollIntoView({block:'start'});
+  const tab=tabFor(location.search, location.hash);
+  if(!tab) return;
+  const changed=tab!==activeTab;
+  if(changed) openTab(tab);
+  // Also for a section of the view already open, so focus follows the link.
+  if(changed || location.hash.slice(1)!==tab) goTo(tab);
 });
+function chooseTab(tab){
+  if(tab!==activeTab){
+    history.pushState(null, '', `${location.pathname}${location.search}#${tab}`);
+    openTab(tab);
+  }
+  goTo(tab);
+}
+/* A link to a tab is the tab: left to itself, the browser would scroll to the
+   section of the same name, past what sits above it. */
+document.addEventListener('click', (e)=>{
+  if(e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  const name=e.target.closest?.('a[href^="#"]')?.getAttribute('href').slice(1);
+  if(!TABS.includes(name)) return;
+  e.preventDefault();
+  chooseTab(name);
+});
+(function wireTabs(){
+  const buttons=TABS.map(name=>document.getElementById(`tab-${name}`));
+  buttons.forEach((button, i)=>{
+    button.onclick=()=>chooseTab(TABS[i]);
+    // Arrows, Home and End move along the bar; Enter or Space opens the tab.
+    button.onkeydown=(e)=>{
+      const forward=(i+1)%buttons.length, back=(i+buttons.length-1)%buttons.length, rtl=LANGS[lang].dir==="rtl";
+      const to={ArrowRight:rtl?back:forward, ArrowLeft:rtl?forward:back, Home:0, End:buttons.length-1}[e.key];
+      if(to===undefined) return;
+      e.preventDefault();
+      buttons[to].focus();
+    };
+  });
+})();
 document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) renderToday(); });
 
 /* ===== CALENDAR + PICKS (browser-local) ===== */
@@ -653,7 +704,7 @@ function renderSharedPlan(){
     (missing?`<p>${tr('shared.missing',{n:missing})}</p>`:"")+
     `<div class="plan-actions">${found.length?`<button type="button" class="btn-solid" id="sharedAdd">${tr('shared.add')}</button>`:""}<button type="button" class="btn-outline" id="sharedDismiss">${tr('shared.dismiss')}</button></div>`;
   const close=(message)=>{
-    history.replaceState(null, '', `${location.pathname}${location.search}`);
+    history.replaceState(null, '', `${location.pathname}${location.search}#my-plan`);
     renderSharedPlan(); showPlanStatus(message);
     document.getElementById("planHeading")?.focus();
   };
@@ -863,7 +914,7 @@ function renderDayDetail(){
     <p class="day-detail-note">${note}</p>
     ${timeline}
     <h4 class="tl-section-title" id="dayList" tabindex="-1">${tr(here?'list.headingNear':'list.heading',{day:label})}</h4>
-    ${nearMeHTML()}
+    ${nearMeHTML('day')}
     <ul class="card-list">${rowsFor(timed)}</ul>
     ${campList}`;
   fitTimeline();
@@ -1156,7 +1207,7 @@ function renderSignups(){
       fallback: join.source ? { href: join.source, label: tr('join.source'), external: true, translated: true } : null,
     });
   }).join('');
-  section.classList.toggle('hidden', !items.length && !noticeLive);
+  if (!items.length) grid.innerHTML = `<p class="empty">${tr('signups.none')}</p>`;
 }
 
 /* ===== SCHOOL-BREAK CAMPS =====
@@ -1189,9 +1240,9 @@ function renderCamps(){
       });
     }).join("");
     const heading=tr(`camps.break.${b.season}`,{year:b.year, month:fmtDate(b.from,'month')});
-    return `<details class="camp-break" data-break="${b.key}"${open.has(b.key)||(!el.dataset.shown&&i===0)?" open":""}><summary>${tr('camps.summary',{name:escapeHtml(heading), range:escapeHtml(b.range), n:shown.length})}</summary>${b.teens?"":`<p class="src">${tr('camps.noTeens')}</p>`}<ul class="card-list">${rows||`<li class="src">${tr('camps.noMatch')}</li>`}</ul></details>`;
+    return `<details class="camp-break" data-break="${b.key}"${open.has(b.key)||(!el.dataset.shown&&i===0)?" open":""}><summary>${tr('camps.summary',{name:escapeHtml(heading), range:escapeHtml(b.range), n:shown.length})}</summary><ul class="card-list">${rows||`<li class="src">${tr('camps.noMatch')}</li>`}</ul>${b.teens?"":`<p class="src">${tr('camps.noTeens')}</p>`}</details>`;
   }).join("");
-  el.innerHTML=notes+groups;
+  el.innerHTML=groups+notes;
   el.dataset.shown="1";
 }
 function ageFilterMatchList(camps){
@@ -1202,9 +1253,11 @@ function ageFilterMatchList(camps){
    The position is asked for only when the visitor presses the button, and is
    kept in `here` alone: never saved, put in a URL or sent anywhere. */
 let nearMeRequest = 0;
-function nearMeHTML(){
-  const label = tr(here ? 'near.usual' : 'near.sort');
-  return `<div class="near-me"><button type="button" class="chip" data-near-me >${label}</button><span>${tr(`near.${nearMeState}`)}</span></div>`;
+function nearMeHTML(where){
+  const label = tr(here ? 'near.usual' : nearMeState==='asking' ? 'near.locating' : 'near.sort');
+  const note = `near-note-${where}`;
+  const failed = nearMeState==='failed' ? `<span>${tr('near.unavailable')}</span>` : '';
+  return `<div class="near-me"><button type="button" class="chip" data-near-me aria-describedby="${note}">${label}</button>${failed}<span class="sr-only" id="${note}">${tr(`near.${nearMeState}`)}</span></div>`;
 }
 function updateNearMe(state, position){
   nearMeState = state;
@@ -1258,7 +1311,7 @@ function renderVenueList(){
   list.innerHTML = venuesHtml(VENUES, escapeHtml, here, venueFollowHTML);
   for (const id of open) document.getElementById(id).open = true;
   if (card) document.getElementById(card.id).querySelectorAll('summary,a[href],button')[index]?.focus({ preventScroll: true });
-  document.getElementById('venuesNearMe').innerHTML = nearMeHTML();
+  document.getElementById('venuesNearMe').innerHTML = nearMeHTML('venues');
   document.getElementById('venuesChecked').textContent = tr('venues.checked', { date: fmtDate(VENUES.checked) });
 }
 function renderVenues(){
@@ -1483,6 +1536,13 @@ checkFollowing();
 
 /* Text size control, saved in this browser. */
 (function wireTextSize(){
+  // The two larger sizes are gone: whoever chose one keeps Large.
+  try{
+    if(["larger","largest"].includes(localStorage.getItem("vancouverrec-text-v1"))){
+      localStorage.setItem("vancouverrec-text-v1", "large");
+      if(!document.documentElement.hasAttribute('data-hatch-view')) document.documentElement.setAttribute("data-text-size", "large");
+    }
+  }catch(_e){}
   const buttons=[...document.querySelectorAll("[data-text-size-choice]")];
   const show=()=>{
     const current=document.documentElement.getAttribute("data-text-size")||"normal";
@@ -1510,10 +1570,14 @@ if (_sharedPlan) document.getElementById('my-plan')?.scrollIntoView({ block: 'st
 
 // A ?day= deep link opens on that day's calendar and day detail, so jump
 // straight to it instead of landing at the top of the page.
-if (_dayParam) {
+if (_dayParam && activeTab === 'calendar') {
   const dayEl = document.getElementById('dayDetail');
   if (dayEl) dayEl.scrollIntoView({ block: 'start' });
 }
+
+// A tab's own name is also a section's: the browser jumps to that, past the
+// name and the tabs. Start at the top instead.
+if (TABS.includes(location.hash.slice(1))) window.addEventListener('load', () => setTimeout(() => window.scrollTo(0, 0), 0));
 
 // PWA: register the service worker so the page installs and works offline.
 // Registration is relative, so it works under the GitHub Pages sub-path.
@@ -1542,7 +1606,7 @@ if (!document.documentElement.hasAttribute('data-hatch-view') && 'serviceWorker'
   const params = new URLSearchParams(location.search);
   const showBanner = () => banner.classList.remove('hidden');
   const menuInstall = document.getElementById('menuInstall');
-  const behind = () => document.querySelectorAll('#app-view > .skip-link, .wrap > header, .wrap > section, .wrap > aside, .wrap > main, .wrap > footer');
+  const behind = () => document.querySelectorAll('#app-view > .skip-link, .wrap > header, .wrap > .audience, .wrap > .tabs, .wrap > main, .wrap > footer');
   const hideBanner = () => {
     if (banner.classList.contains('install-popup')) {
       banner.setAttribute('role', 'region');
