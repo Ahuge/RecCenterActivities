@@ -1980,24 +1980,6 @@
       "registration": "Advance registration required"
     },
     {
-      "title": "Public Skate — Karen Magnussen",
-      "date": "2026-12-30",
-      "start": "13:45",
-      "end": "15:15",
-      "venue": "Karen Magnussen Community Recreation Centre · Arena",
-      "ages": {
-        "min": 0,
-        "max": null
-      },
-      "adultParticipates": false,
-      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=5bdbbbe8-ec5f-4d48-bb8e-9dab1cb194dc&occurrenceDate=20261230",
-      "kind": "Skating",
-      "type": "skating",
-      "source": "nvrc",
-      "sourceId": "nvrc-skating",
-      "auto": true
-    },
-    {
       "title": "Pickleball 16yrs+ — Harry Jerome",
       "date": "2026-12-30",
       "start": "14:00",
@@ -2293,6 +2275,25 @@
       "source": "other"
     },
     {
+      "title": "$3 Badminton 50yrs+ — Parkgate",
+      "date": "2026-12-31",
+      "start": "10:00",
+      "end": "12:00",
+      "venue": "Parkgate Community Centre · Gymnasium · NVRC lists $3.00",
+      "ages": {
+        "min": 600,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Drop-in sport",
+      "type": "sports",
+      "source": "nvrc",
+      "sourceId": "nvrc-drop-in-sports",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/3-badminton-50yrs-parkgate-thursday-1000am-1200pm",
+      "auto": true,
+      "fees": "$3.00"
+    },
+    {
       "title": "New Years at Noon",
       "date": "2026-12-31",
       "start": "10:00",
@@ -2318,25 +2319,6 @@
         "manual": []
       },
       "source": "community"
-    },
-    {
-      "title": "$3 Badminton 50yrs+ — Parkgate",
-      "date": "2026-12-31",
-      "start": "10:00",
-      "end": "12:00",
-      "venue": "Parkgate Community Centre · Gymnasium · NVRC lists $3.00",
-      "ages": {
-        "min": 600,
-        "max": null
-      },
-      "adultParticipates": false,
-      "kind": "Drop-in sport",
-      "type": "sports",
-      "source": "nvrc",
-      "sourceId": "nvrc-drop-in-sports",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/3-badminton-50yrs-parkgate-thursday-1000am-1200pm",
-      "auto": true,
-      "fees": "$3.00"
     },
     {
       "date": "2026-12-31",
@@ -3164,6 +3146,34 @@
       "fees": "$0.00, $3.00"
     },
     {
+      "date": "2027-01-03",
+      "title": "Extended Holiday Playtime — Ron Andrews",
+      "venue": "Ron Andrews Rec Centre · $2 · Extended Sunday session — replaces the usual 3–5 PM",
+      "start": "10:30",
+      "end": "17:30",
+      "ages": {
+        "min": 0,
+        "max": 71
+      },
+      "adultParticipates": true,
+      "kind": "Gym playtime",
+      "source": "nvrc"
+    },
+    {
+      "date": "2027-01-03",
+      "title": "Lions Gate — Parent Participation Playtime",
+      "venue": "Lions Gate Community Recreation Centre · $2 · Holiday Sunday session",
+      "start": "10:30",
+      "end": "12:30",
+      "ages": {
+        "min": 0,
+        "max": 71
+      },
+      "adultParticipates": true,
+      "kind": "Gym playtime",
+      "source": "nvrc"
+    },
+    {
       "title": "Campfire Storytime",
       "date": "2027-01-03",
       "start": "10:30",
@@ -3192,34 +3202,6 @@
         ]
       },
       "source": "community"
-    },
-    {
-      "date": "2027-01-03",
-      "title": "Extended Holiday Playtime — Ron Andrews",
-      "venue": "Ron Andrews Rec Centre · $2 · Extended Sunday session — replaces the usual 3–5 PM",
-      "start": "10:30",
-      "end": "17:30",
-      "ages": {
-        "min": 0,
-        "max": 71
-      },
-      "adultParticipates": true,
-      "kind": "Gym playtime",
-      "source": "nvrc"
-    },
-    {
-      "date": "2027-01-03",
-      "title": "Lions Gate — Parent Participation Playtime",
-      "venue": "Lions Gate Community Recreation Centre · $2 · Holiday Sunday session",
-      "start": "10:30",
-      "end": "12:30",
-      "ages": {
-        "min": 0,
-        "max": 71
-      },
-      "adultParticipates": true,
-      "kind": "Gym playtime",
-      "source": "nvrc"
     },
     {
       "title": "Badminton 8yrs+ — Delbrook",
@@ -4454,23 +4436,6 @@
       "auto": true
     },
     {
-      "title": "Coffee Mates (City of North Vancouver) — Capilano seniors",
-      "date": "2027-01-06",
-      "start": "13:30",
-      "end": "15:30",
-      "venue": "Various Coffee Shops (City of North Vancouver) · Free (Attendees Purchase Their Own Coffee)",
-      "ages": {
-        "min": 660,
-        "max": null
-      },
-      "adultParticipates": false,
-      "kind": "Social",
-      "source": "seniors",
-      "sourceId": "capilano-seniors",
-      "url": "https://www.capservices.ca/event/coffee-mates-city-of-north-vancouver/2027-01-06/",
-      "auto": true
-    },
-    {
       "title": "Contract Bridge Drop-In — Parkgate seniors",
       "date": "2027-01-06",
       "start": "13:30",
@@ -4485,6 +4450,23 @@
       "source": "seniors",
       "sourceId": "parkgate-seniors",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/contract-bridge-drop-0",
+      "auto": true
+    },
+    {
+      "title": "Coffee Mates (City of North Vancouver) — Capilano seniors",
+      "date": "2027-01-06",
+      "start": "13:30",
+      "end": "15:30",
+      "venue": "Various Coffee Shops (City of North Vancouver) · Free (Attendees Purchase Their Own Coffee)",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "capilano-seniors",
+      "url": "https://www.capservices.ca/event/coffee-mates-city-of-north-vancouver/2027-01-06/",
       "auto": true
     },
     {
@@ -5233,23 +5215,6 @@
       "source": "nvrc"
     },
     {
-      "title": "Backgammon — Capilano seniors",
-      "date": "2027-01-08",
-      "start": "10:00",
-      "end": "12:30",
-      "venue": "Canyon Room (1733 Lions Gate Lane) · By Donation – Drop-ins welcome!",
-      "ages": {
-        "min": 660,
-        "max": null
-      },
-      "adultParticipates": false,
-      "kind": "Social",
-      "source": "seniors",
-      "sourceId": "capilano-seniors",
-      "url": "https://www.capservices.ca/event/backgammon/2027-01-08/",
-      "auto": true
-    },
-    {
       "title": "Open Lounge — Parkgate seniors",
       "date": "2027-01-08",
       "start": "10:00",
@@ -5264,6 +5229,23 @@
       "source": "seniors",
       "sourceId": "parkgate-seniors",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/open-lounge-2",
+      "auto": true
+    },
+    {
+      "title": "Backgammon — Capilano seniors",
+      "date": "2027-01-08",
+      "start": "10:00",
+      "end": "12:30",
+      "venue": "Canyon Room (1733 Lions Gate Lane) · By Donation – Drop-ins welcome!",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "capilano-seniors",
+      "url": "https://www.capservices.ca/event/backgammon/2027-01-08/",
       "auto": true
     },
     {
@@ -5390,23 +5372,6 @@
       "source": "libraries"
     },
     {
-      "title": "Bridge — Capilano seniors",
-      "date": "2027-01-08",
-      "start": "13:00",
-      "end": "15:45",
-      "venue": "Canyon Room (1733 Lions Gate Lane) · By Donation – Drop-ins welcome!",
-      "ages": {
-        "min": 660,
-        "max": null
-      },
-      "adultParticipates": false,
-      "kind": "Social",
-      "source": "seniors",
-      "sourceId": "capilano-seniors",
-      "url": "https://www.capservices.ca/event/bridge/2027-01-08/",
-      "auto": true
-    },
-    {
       "title": "Bridge Drop-In — Parkgate seniors",
       "date": "2027-01-08",
       "start": "13:00",
@@ -5421,6 +5386,23 @@
       "source": "seniors",
       "sourceId": "parkgate-seniors",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/bridge-drop",
+      "auto": true
+    },
+    {
+      "title": "Bridge — Capilano seniors",
+      "date": "2027-01-08",
+      "start": "13:00",
+      "end": "15:45",
+      "venue": "Canyon Room (1733 Lions Gate Lane) · By Donation – Drop-ins welcome!",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "capilano-seniors",
+      "url": "https://www.capservices.ca/event/bridge/2027-01-08/",
       "auto": true
     },
     {
@@ -6600,23 +6582,6 @@
       "fees": "$6.02, $8.19"
     },
     {
-      "title": "English Language Learners (ELL) Class — Capilano seniors",
-      "date": "2027-01-12",
-      "start": "11:00",
-      "end": "12:30",
-      "venue": "Marine Room (1733 Lions Gate Lane) · By Donation",
-      "ages": {
-        "min": 660,
-        "max": null
-      },
-      "adultParticipates": false,
-      "kind": "Social",
-      "source": "seniors",
-      "sourceId": "capilano-seniors",
-      "url": "https://www.capservices.ca/event/english-language-learners-ell-class/2027-01-12/",
-      "auto": true
-    },
-    {
       "title": "Caregiver Support Group — Parkgate seniors",
       "date": "2027-01-12",
       "start": "11:00",
@@ -6631,6 +6596,23 @@
       "source": "seniors",
       "sourceId": "parkgate-seniors",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/caregiver-support-group-0",
+      "auto": true
+    },
+    {
+      "title": "English Language Learners (ELL) Class — Capilano seniors",
+      "date": "2027-01-12",
+      "start": "11:00",
+      "end": "12:30",
+      "venue": "Marine Room (1733 Lions Gate Lane) · By Donation",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "capilano-seniors",
+      "url": "https://www.capservices.ca/event/english-language-learners-ell-class/2027-01-12/",
       "auto": true
     },
     {
@@ -12489,28 +12471,6 @@
       "auto": true
     },
     {
-      "title": "Conversation circles for community connection - Intermediate — City Library",
-      "date": "2027-02-24",
-      "start": "13:00",
-      "end": "14:30",
-      "venue": "In person at Impact North Shore and Online via Impact North Shore Zoom",
-      "ages": {
-        "min": null,
-        "max": null
-      },
-      "adultParticipates": false,
-      "audience": "adult",
-      "kind": "Language practice",
-      "type": "classes",
-      "sourceId": "nvcl-programs",
-      "url": "https://www.nvcl.ca/events/conversation-circles-community-connection-intermediate-26",
-      "auto": true,
-      "venueIds": [
-        "library-offsite"
-      ],
-      "source": "libraries"
-    },
-    {
       "title": "Conversation circles for the workplace – Basic — City Library",
       "date": "2027-02-24",
       "start": "13:00",
@@ -12526,6 +12486,28 @@
       "type": "classes",
       "sourceId": "nvcl-programs",
       "url": "https://www.nvcl.ca/events/conversation-circles-workplace-basic-53",
+      "auto": true,
+      "venueIds": [
+        "library-offsite"
+      ],
+      "source": "libraries"
+    },
+    {
+      "title": "Conversation circles for community connection - Intermediate — City Library",
+      "date": "2027-02-24",
+      "start": "13:00",
+      "end": "14:30",
+      "venue": "In person at Impact North Shore and Online via Impact North Shore Zoom",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Language practice",
+      "type": "classes",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/conversation-circles-community-connection-intermediate-26",
       "auto": true,
       "venueIds": [
         "library-offsite"
