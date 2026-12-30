@@ -173,3 +173,16 @@ test('the start view follows the age choice, and no other filter', () => {
   page.run('activeAge = "teen"; filtersChanged();');
   assert.deepEqual(groups(page), { 'On now': ['zz-teen-fitness'] });
 });
+
+test('the start view lists the nearest first once the visitor shares a position', () => {
+  const page = todayAt('10:30');
+  page.run(`SPECIAL_EVENTS.length = 0; CAMPS.camps.length = 0; SPECIAL_EVENTS.push(...${JSON.stringify([
+    { ...special('zz-delbrook', 'Social', ADULT), venue: 'Delbrook Community Recreation Centre' },
+    { ...special('zz-ron-andrews', 'Social', ADULT), venue: 'Ron Andrews Community Recreation Centre' },
+  ])}); render();`);
+  const order = () => [...page.html('todayList').matchAll(/<bdi lang="en">(zz-[\w-]+)/g)].map((m) => m[1]);
+  assert.deepEqual(order(), ['zz-delbrook', 'zz-ron-andrews']);
+  assert.match(page.html('todayNear'), /data-near-me/);
+  page.run("updateNearMe('on', { lat: 49.3142, lon: -123.001 });");
+  assert.deepEqual(order(), ['zz-ron-andrews', 'zz-delbrook']);
+});

@@ -132,6 +132,20 @@ Schedule sources for West Vancouver and Burnaby rec centres are in
 The page and the other providers need no change. An "About the sources" tab and
 the official-site link in `site/index.html` are hand-written copy to add too.
 
+## Design
+
+It should read like a timetable someone keeps by hand, not an app template.
+
+- One system font stack: no web fonts. Hierarchy comes from size, weight and
+  rules between rows, not boxes, pills or shadows.
+- Ink on paper, and one accent (`--accent`) for state only: today, cancelled,
+  full, out of date. `scripts/a11y.test.mjs` fails on any other colour, a
+  gradient, a shadow or a web font.
+- Schedules are rows: time, activity, place, price, audience.
+- No emoji in the page's own words, no taglines, and labels that say what
+  things are.
+- Settings (language, text size, install) are in the one menu at the top.
+
 ## The start view
 
 A plain visit opens on "Today": choose who it is for (age group), then see what
@@ -405,8 +419,8 @@ plan, camps, holidays and sign-ups. Calendar days show one-line previews, and
 the day's cards sit below the calendar. The widget and the printed week are
 their own small layouts.
 
-A card has the type and audience (icon plus words), title, time, venue, price
-and drop-in or registration, how current it is, one filled primary button and a
+A card is a row: time first, then title, venue, price and drop-in or
+registration, type and audience in words, how current it is, one primary button and a
 **Details** section (price sources, maps, accessibility, add to calendar,
 report). The primary button is Book where the provider asks for registration
 and publishes a link (not for a camp whose registration has closed), Pick
@@ -535,7 +549,7 @@ create the site there, set the code, and leave "individual pageviews" off.
 ## Languages
 
 The page is offered in English, Farsi (right-to-left) and Simplified Chinese,
-chosen with the buttons at the top or `?lang=fa` / `?lang=zh`, and saved in the
+chosen in the Settings menu or with `?lang=fa` / `?lang=zh`, and saved in the
 browser (`vancouverrec-lang-v1`). It is not guessed from the browser's language.
 
 - Wording lives in `site/i18n/en.json`, `fa.json` and `zh.json`. `site/index.html`
@@ -570,8 +584,8 @@ The page aims at WCAG 2.2 AA. Keep these when changing it:
   keyboard focus is not dropped.
 - Buttons and stand-alone links are at least 44px (`2.75rem`) tall; timeline
   titles are the exception (the list below repeats them at full size).
-- White text sits on `--green-fill`, not `--green`. `scripts/a11y.test.mjs`
-  checks the theme colour pairs.
+- Text on the accent uses `--on-accent`. `scripts/a11y.test.mjs` checks the
+  theme colour pairs.
 - axe reports `label-content-name-mismatch` on calendar days on purpose: a
   day's name is its date and counts, not the event previews drawn in the cell.
 

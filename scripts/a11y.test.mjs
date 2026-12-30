@@ -54,10 +54,18 @@ function ratio(a, b) {
 for (const [name, theme] of [['light', light], ['dark', dark]]) {
   test(`${name} theme text colours meet 4.5:1`, () => {
     const pairs = [
-      ...['text', 'muted', 'green-2'].flatMap((fg) => ['bg', 'surface', 'surface-2'].map((bg) => [theme[fg], theme[bg], `${fg} on ${bg}`])),
-      [theme['green-2'], theme['green-light'], 'green-2 on green-light'],
-      ['#FFFFFF', theme['green-fill'], 'white on green-fill'],
+      ...['text', 'muted', 'accent'].flatMap((fg) => ['bg', 'surface', 'surface-2'].map((bg) => [theme[fg], theme[bg], `${fg} on ${bg}`])),
+      [theme.bg, theme.text, 'bg on text (chosen chips and buttons)'],
+      [theme['on-accent'], theme.accent, 'on-accent on accent'],
     ];
     for (const [fg, bg, label] of pairs) assert.ok(ratio(fg, bg) >= 4.5, `${label} is ${ratio(fg, bg).toFixed(2)}:1`);
   });
 }
+
+test('one accent colour and no decoration: no gradients, shadows but for the chosen day, or web fonts', () => {
+  const colours = new Set([...css.slice(0, css.indexOf('#printSheet')).matchAll(/#[0-9A-Fa-f]{3,6}\b/g)].map((m) => m[0]));
+  for (const hex of colours) assert.ok(Object.values(light).includes(hex) || Object.values(dark).includes(hex), `${hex} is not a theme token`);
+  assert.doesNotMatch(css, /gradient|backdrop-filter/);
+  assert.deepEqual(css.match(/box-shadow:[^;}]*/g), ['box-shadow:inset 0 0 0 2px var(--text)']);
+  assert.doesNotMatch(readFileSync(new URL('../site/index.html', import.meta.url), 'utf8'), /fonts\.g/);
+});

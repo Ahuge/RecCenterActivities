@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 import { before, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
-import { audienceOf, cardHtml, typeIcon } from './card.mjs';
+import { audienceOf, cardHtml } from './card.mjs';
 
 const helpers = { esc: (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'), safeUrl: (u) => (/^https?:/.test(u ?? '') ? u : '') };
 const joinWith = (offer) => ({ checked: '2027-01-01', match: [{ title: 'Yoga', offer: 'yoga' }], offers: { yoga: offer } });
@@ -54,10 +54,11 @@ test('audience words come only from what is published', () => {
   assert.equal(audienceOf({ audience: 'adult', ages: { min: null, max: null } }).who, 'Adults');
 });
 
-test('skates, community events and library programs have their own type icons', () => {
-  assert.equal(typeIcon('Skating'), '⛸');
-  assert.equal(typeIcon('Community event'), '🎉');
-  assert.equal(typeIcon('Book club'), '📚');
+test('a card is plain text: no emoji, and the time leads', () => {
+  for (const html of [render(yoga), render(yoga, { compact: true })]) {
+    assert.doesNotMatch(html, /\p{Extended_Pictographic}/u);
+    assert.ok(html.indexOf('card-time') < html.indexOf('card-title'));
+  }
 });
 
 /* The built page, run on fixtures: "today" is Mon Jan 4, 2027. */

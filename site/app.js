@@ -49,7 +49,9 @@ function renderSourceStatus(){
     return f.warn ? `<li><strong>${name}</strong>: ${escapeHtml(f.text)}</li>` : "";
   }).join("");
   el.classList.toggle("hidden", !bad);
-  el.innerHTML = bad ? `<strong>${tr('status.heading')}</strong><ul>${bad}</ul>` : "";
+  // One line until opened, so a long list does not push the calendar away.
+  const open = el.querySelector?.("details[open]") ? " open" : "";
+  el.innerHTML = bad ? `<details${open}><summary>${tr('status.heading')}</summary><ul>${bad}</ul></details>` : "";
 }
 /* Published accessibility details per venue (data/venues.json). */
 const VENUES = /*__VENUES__*/{ checked: "", sources: {}, general: { support: [], programs: [] }, venues: [] };
@@ -104,7 +106,7 @@ let withAdultOnly = false;
 let activeType = "all"; // "all" or one of ACTIVITY_TYPES
 function ageFilterMatch(item){ return ageMatches(item, activeAge, withAdultOnly); }
 function ageHint(){
-  const who = ["any","adult","senior"].includes(activeAge) ? tr(`age.who.${activeAge}`) : tr('age.who.group',{label:tr(`age.${activeAge}`)});
+  const who = activeAge==="any" ? tr('age.all') : ["adult","senior"].includes(activeAge) ? tr(`age.who.${activeAge}`) : tr('age.who.group',{label:tr(`age.${activeAge}`)});
   return tr('age.showing',{who, adult:withAdultOnly ? tr('age.adultOnly') : ""});
 }
 let activeSource = "all"; // "all" or one of SOURCE_IDS
@@ -200,8 +202,9 @@ function applyFiltersToPage(){
     const sv = el.getAttribute("data-source");
     el.classList.toggle("hidden", !(!sv || sv==="always" || sourceMatch(sv)));
   });
-  setHint("filterHint", `${activeAge}|${withAdultOnly}`, ageHint());
-  setHint("sourceHint", activeSource, tr(`hint.${SOURCE_IDS.includes(activeSource) ? activeSource : "all"}`));
+  // Said only when there is something to say.
+  setHint("filterHint", `${activeAge}|${withAdultOnly}`, activeAge==="any" && !withAdultOnly ? "" : ageHint());
+  setHint("sourceHint", activeSource, SOURCE_IDS.includes(activeSource) ? tr(`hint.${activeSource}`) : "");
   renderExtraFilters();
   document.querySelectorAll("[data-type-filter]").forEach(b=>{
     const on=b.getAttribute("data-type-filter")===activeType;
@@ -379,7 +382,9 @@ function renderToday(){
   const events=getEventsForDate(date, PAGE_EVENTS_CTX).filter(e=>ageMatches(e, activeAge, false));
   const {now, next, checkTimes}=nowAndNext(events, clock.minutes);
   setHint("todaySummary", `${now.length}|${next.length}|${checkTimes.length}`, tr('today.summary',{now:now.length, next:next.length, check:checkTimes.length}));
-  const group=(key, items)=>items.length ? `<h3>${tr(key)}</h3><ul class="card-list">${items.map(e=>eventCard(e, {context:'today', heading:'h4'})).join("")}</ul>` : "";
+  const near=document.getElementById("todayNear"), nearHtml=events.length ? nearMeHTML() : "";
+  if(near.dataset.html!==nearHtml){ near.dataset.html=nearHtml; near.innerHTML=nearHtml; }
+  const group=(key, items)=>items.length ? `<h3>${tr(key)}</h3><ul class="card-list">${sortByDistance(items, here, e=>venueOf(e)?.location).map(e=>eventCard(e, {context:'today', heading:'h4'})).join("")}</ul>` : "";
   const empty=now.length||next.length ? "" : `<p class="today-empty">${tr(checkTimes.length ? 'today.noneTimed' : 'today.none')}</p>`;
   const html=empty+group('today.now', now)+group('today.next', next)+group('today.check', checkTimes);
   // Rewritten only when it changes: this runs every minute.
@@ -746,27 +751,17 @@ function renderCalendar(){
     html+=`<div class="cal-slot" role="gridcell" aria-selected="${ds===selectedDateStr}"><button type="button" class="cal-cell ${outside?'outside':''} ${ds===todayStr?'today':''} ${ds===selectedDateStr?'selected':''}" data-cal-date="${ds}" tabindex="${ds===tabStop?0:-1}"${ds===todayStr?' aria-current="date"':''} aria-label="${escapeHtml(label)}">
       <span class="cal-num">${d.getDate()}</span>${pickedCount?`<span class="cal-picked">✓ ${pickedCount}<span class="cal-picked-word"> ${tr('cal.pickedWord')}</span></span>`:""}
       ${camps?`<span class="cal-camps">${tr('cal.camps',{n:camps})}</span>`:""}
-      ${others.slice(0,2).map((e,idx)=>`<span class="cal-ev ${idx===0?'first':''}"><b>${e.start?fmtTime(e.start):''}</b> <span aria-hidden="true">${typeIcon(e.kind)}</span> ${published(e.title.split(" — ")[0])}</span>`).join("")}
+      ${others.slice(0,2).map((e,idx)=>`<span class="cal-ev ${idx===0?'first':''}"><b>${e.start?fmtTime(e.start):''}</b> ${published(e.title.split(" — ")[0])}</span>`).join("")}
       ${more>0?`<span class="cal-more">${tr('cal.more',{n:more})}</span>`:""}
       ${running.length===0?`<span class="cal-ev first">${tr('cal.nothing')}</span>`:""}
       <span class="cal-count">${running.length||"–"}</span>
-      ${off?`<span class="cal-off">⚠ ${off}<span class="cal-off-word"> ${tr('cal.off')}</span></span>`:""}
+      ${off?`<span class="cal-off"><span aria-hidden="true">✕</span> ${off}<span class="cal-off-word"> ${tr('cal.off')}</span></span>`:""}
     </button></div>`;
     if(i%7===6) html+='</div>';
   }
   rows.innerHTML=html;
 }
 function timeToMin(t){ if(!t) return null; const p=t.split(":").map(Number); return p[0]*60+(p[1]||0); }
-function tlKindClass(kind){
-  const k=(kind||"").toLowerCase();
-  if(k.indexOf("gym")>-1) return "tl-gym";
-  if(k.indexOf("pool")>-1) return "tl-pool";
-  if(k.indexOf("baby")>-1) return "tl-baby";
-  if(k.indexOf("thrive")>-1) return "tl-thrive";
-  if(k.indexOf("strongstart")>-1) return "tl-strong";
-  if(k.indexOf("library")>-1||k.indexOf("holiday")>-1) return "tl-lib";
-  return "tl-misc";
-}
 function adaptiveTagHTML(title){
   return isAdaptiveTitle(title) ? `<span class="tag tag-reg">${tr('a11y.adaptive')}</span>` : '';
 }
@@ -788,10 +783,10 @@ function renderDayDetail(){
   const label=fmtDate(d,'day');
   const noticeRows=noticesOn(NOTICES, selectedDateStr).map(n=>`<div class="day-notice"><strong>${escapeHtml(stateLabel(n.type))}:</strong> ${published(n.message)} <a href="${escapeHtml(safeUrl(n.url))}" target="_blank" rel="noopener">${tr('link.source')} ↗</a></div>`).join("");
   const onCount=evs.filter(e=>!e.state).length;
-  const copyBtn=`<button type="button" class="day-link-btn" id="copyDayLink" aria-label="${escapeHtml(tr('day.copy',{day:label}))}"><span aria-hidden="true">🔗</span></button>`;
+  const copyBtn=`<button type="button" class="day-link-btn" id="copyDayLink" aria-label="${escapeHtml(tr('day.copy',{day:label}))}">${tr('day.copyShort')}</button>`;
   if(!evs.length){
     tlWindow=null;
-    el.innerHTML=`<div class="day-detail-head"><div class="day-title"><h3>${label}</h3>${copyBtn}</div><span class="badge">${tr('day.nothingBadge')}</span></div>${noticeRows}<div class="up-item"><div class="up-info"><strong>${tr('day.emptyTitle')}</strong><span>${tr('day.emptyBody')}${currentArea()==="all"?"":` ${tr('day.emptyArea')}`}</span></div></div>`;
+    el.innerHTML=`<div class="day-detail-head"><div class="day-title"><h3>${label}</h3>${copyBtn}</div><span class="badge">${tr('day.nothingBadge')}</span></div>${noticeRows}<p class="empty"><strong>${tr('day.emptyTitle')}</strong> ${tr('day.emptyBody')}${currentArea()==="all"?"":` ${tr('day.emptyArea')}`}</p>`;
     return;
   }
   // Build timed items (every calendar event carries a start/end)
@@ -845,7 +840,7 @@ function renderDayDetail(){
       context:'timeline', compact:true, heading:'h5', pickable:true, picked:isPicked(e.id),
       titleHref:`#card-day-${e.id}`, venueHtml: venueOf(e) && !venueOf(e).placeholder ? published(centreOf(venueOf(e).name)) : undefined, timeHtml:timeHTML(e), timeText:timeText(e), stateHtml:stateHTML(e), fresh:freshnessOf(e),
       extraTags:adaptiveTagHTML(e.title),
-      className:`tl-ev ${tlKindClass(e.kind)} ${dur<45?'short':''} ${e.cols===1?'wide':''}`,
+      className:`tl-ev ${dur<45?'short':''} ${e.cols===1?'wide':''}`,
       attrs:`role="listitem" data-min="${e.sMin-startMin}" data-dur="${dur}" style="inset-inline-start:calc(${leftPct}% + 3px);width:calc(${widthPct}% - 6px)"`,
     });
   }).join("");
@@ -1019,10 +1014,9 @@ function renderPlan(){
     const copyBtn=e.target.closest("#copyDayLink");
     if(copyBtn){
       const ok=await copyText(currentViewLink());
-      const icon=copyBtn.firstElementChild;
-      icon.textContent=ok?"✓":"🔗";
+      copyBtn.textContent=tr(ok ? 'day.copiedShort' : 'day.copyShort');
       announce(tr(ok ? 'day.copied' : 'day.copyFailed'));
-      setTimeout(()=>{ icon.textContent="🔗"; }, 2000);
+      setTimeout(()=>{ copyBtn.textContent=tr('day.copyShort'); }, 2000);
       return;
     }
     const icsBtn=e.target.closest("[data-ics-id]");
@@ -1146,7 +1140,7 @@ function renderSignups(){
   const noticeLive = notice && (!notice.expiresAfter || today <= notice.expiresAfter);
   if (noticeEl) {
     noticeEl.classList.toggle('hidden', !noticeLive);
-    if (noticeLive) noticeEl.innerHTML = `<strong>⏰ ${published(notice.title)}</strong><p lang="en" dir="ltr">${notice.body}</p>`;
+    if (noticeLive) noticeEl.innerHTML = `<strong>${published(notice.title)}</strong><p lang="en" dir="ltr">${notice.body}</p>`;
   }
   const items = (HIGHLIGHTS.signups || []).filter((s) =>
     (!s.expiresAfter || today <= s.expiresAfter) &&
@@ -1175,7 +1169,7 @@ function renderCamps(){
   const summer=unpublishedSummer(CAMPS.camps, today);
   const breaks=campBreaks(CAMPS.camps, today);
   const notes=[
-    `<p class="src"><span class="fresh ${fresh.warn?'fresh-warn':''}">${fresh.warn?'⚠ ':''}${escapeHtml(fresh.text)}</span></p>`,
+    `<p class="src"><span class="fresh ${fresh.warn?'fresh-warn':''}">${escapeHtml(fresh.text)}</span></p>`,
     CAMPS.registration ? `<p><strong>${tr('camps.registration')}</strong> “<bdi lang="en">${escapeHtml(CAMPS.registration.note)}</bdi>” ${extLink(CAMPS.registration.url,tr('camps.registrationLink'))}</p>` : `<p>${tr('camps.registrationUnread')}</p>`,
     summer ? `<p>${tr('camps.summer',{year:summer})}</p>` : "",
     breaks.length ? "" : `<p>${tr('camps.none')}</p>`,
@@ -1190,7 +1184,7 @@ function renderCamps(){
       return eventCard(e, {
         context:'camps', heading:'h3',
         timeHtml:`${escapeHtml(dateRange(c.dates))} · ${tr('camps.days',{n:c.dates.length})} · ${escapeHtml(fmtRange(c))}`,
-        fresh:null, noteHtml: c.status ? `<p class="card-note">${escapeHtml(joinInfo(e, JOIN_DATA)[0].note)}</p>` : "",
+        fresh:null, noteHtml: c.status ? `<p class="card-note${c.status==='open'?'':' card-full'}">${escapeHtml(joinInfo(e, JOIN_DATA)[0].note)}</p>` : "",
         details:`<a class="card-day-link" href="?day=${first.replaceAll('-','')}">${tr('camps.see',{date:escapeHtml(dateRange([first]))})}</a>`,
       });
     }).join("");
@@ -1218,8 +1212,9 @@ function updateNearMe(state, position){
   // Re-rendering replaces the button, so put focus back on its successor.
   // The answer can arrive after the visitor has moved on, so keep any other
   // focus in the day or the venue cards too.
-  const id = document.activeElement?.closest('[data-near-me]')?.closest('#venues, #dayDetail')?.id;
+  const id = document.activeElement?.closest('[data-near-me]')?.closest('#venues, #dayDetail, #today')?.id;
   keepFocus(renderDayDetail);
+  keepFocus(renderToday);
   renderVenueList();
   if (id) document.querySelector(`#${id} [data-near-me]`)?.focus({ preventScroll: true });
   if (state !== 'asking') announce(tr(state === 'off' ? 'near.restored' : `near.${state}`));
@@ -1442,7 +1437,7 @@ function applyLanguage(){
   review.classList.toggle('hidden', !needsReview());
   // Says so while no GoatCounter name is set, so the note is never ahead of the page.
   document.getElementById('statsOff').classList.toggle('hidden', !!STATS_CODE);
-  review.innerHTML=needsReview() ? `<p>${tr('review.notice')}</p><p>${tr('review.english')}</p><p lang="en" dir="ltr">Machine translation, not yet reviewed by a fluent reader.</p>` : '';
+  review.innerHTML=needsReview() ? `<details><summary>${tr('review.short')}</summary><p>${tr('review.notice')}</p><p>${tr('review.english')}</p><p lang="en" dir="ltr">Machine translation, not yet reviewed by a fluent reader.</p></details>` : '';
   // 2026-12-27 was a Sunday: the grid's first column.
   document.getElementById('dayChips').innerHTML=Array.from({length:7},(_,i)=>{ const d=new Date(2026,11,27+i); return `<button type="button" class="chip" data-extra="days" data-value="${i}" aria-pressed="false" aria-label="${fmtDate(d,'weekday')}">${fmtDate(d,'weekdayShort')}</button>`; }).join('');
   document.getElementById('calDow').innerHTML=Array.from({length:7},(_,i)=>{ const d=new Date(2026,11,27+i); return `<span role="columnheader" aria-label="${fmtDate(d,'weekday')}">${fmtDate(d,lang==='fa' ? 'weekdayNarrow' : 'weekdayShort')}</span>`; }).join('');
@@ -1475,6 +1470,16 @@ render();
 renderVenues();
 const _sharedPlan = renderSharedPlan();
 checkFollowing();
+
+/* The settings menu closes on Escape, or a click anywhere else. */
+(function wireMenu(){
+  const menu=document.getElementById("menu"); if(!menu) return;
+  menu.addEventListener("keydown", e=>{
+    if(e.key!=="Escape" || !menu.open) return;
+    menu.open=false; menu.querySelector("summary")?.focus();
+  });
+  document.addEventListener("click", e=>{ if(menu.open && !menu.contains(e.target)) menu.open=false; });
+})();
 
 /* Text size control, saved in this browser. */
 (function wireTextSize(){
@@ -1536,6 +1541,7 @@ if (!document.documentElement.hasAttribute('data-hatch-view') && 'serviceWorker'
   const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
   const params = new URLSearchParams(location.search);
   const showBanner = () => banner.classList.remove('hidden');
+  const menuInstall = document.getElementById('menuInstall');
   const behind = () => document.querySelectorAll('#app-view > .skip-link, .wrap > header, .wrap > section, .wrap > aside, .wrap > main, .wrap > footer');
   const hideBanner = () => {
     if (banner.classList.contains('install-popup')) {
@@ -1554,24 +1560,34 @@ if (!document.documentElement.hasAttribute('data-hatch-view') && 'serviceWorker'
     say(hint, 'install.iosHint');
     say(installBtn, 'install.how');
   }
+  // The menu offers it where it can be done: after the browser's own prompt
+  // is on hand, or on iOS, which only has the Share steps.
+  const offer = (on) => menuInstall?.classList.toggle('hidden', !on);
+  if (isIOS) offer(true);
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     deferredPrompt = e;
-    if (!localStorage.getItem('vancouverrec-install-dismissed')) showBanner();
+    offer(true);
   });
-  window.addEventListener('appinstalled', () => { deferredPrompt = null; hideBanner(); });
+  window.addEventListener('appinstalled', () => { deferredPrompt = null; offer(false); hideBanner(); });
+  menuInstall?.addEventListener('click', () => {
+    if (deferredPrompt) { installBtn.click(); return; }
+    document.getElementById('menu').open = false;
+    showBanner();
+    installBtn.focus();
+  });
   installBtn.addEventListener('click', async () => {
     if (deferredPrompt) {
       deferredPrompt.prompt();
       const { outcome } = await deferredPrompt.userChoice;
       deferredPrompt = null;
+      offer(false);
       if (outcome === 'accepted') hideBanner();
       return;
     }
     showBanner();
   });
   dismissBtn.addEventListener('click', () => {
-    localStorage.setItem('vancouverrec-install-dismissed', '1');
     hideBanner();
   });
   if (backdrop) backdrop.addEventListener('click', hideBanner);
