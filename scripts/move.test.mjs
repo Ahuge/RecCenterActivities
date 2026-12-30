@@ -242,3 +242,12 @@ test('the worker hands over once its address redirects to the live domain', asyn
     assert.equal((await visit({ page: redirect, ...given })).answer, redirect);
   }
 });
+
+test('a changed handover page changes the worker, so installed ones fetch it again', () => {
+  const changed = mkdtempSync(join(copy, 'changed-'));
+  for (const dir of ['scripts', 'site', 'data', 'package.json']) cpSync(join(copy, dir), join(changed, dir), { recursive: true });
+  const move = join(changed, 'scripts', 'move.mjs');
+  writeFileSync(move, readFileSync(move, 'utf8').replace("'follows-v1'];", "'follows-v1', 'another-v1'];"));
+  execFileSync(process.execPath, [join(changed, 'scripts', 'build.mjs')], { stdio: 'ignore' });
+  assert.notEqual(readFileSync(join(changed, 'dist', 'sw.js'), 'utf8'), built('dist/sw.js'));
+});

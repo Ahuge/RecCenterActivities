@@ -34,7 +34,8 @@ redirect="$PWD/dist-redirect"
 old="$(mktemp -d)"
 git clone https://github.com/Ahuge/parent-participation-gym-times "$old"
 cd "$old"
-git checkout --orphan gh-pages && git rm -rfq .
+git switch gh-pages || git checkout --orphan gh-pages   # it exists after the first time
+git rm -rfq .
 cp -a "$redirect"/. . && git add -A && git commit -m "Redirect to the new address"
 git push origin gh-pages
 # Stop the old daily run, which would publish the old site again, then serve the branch.
@@ -81,7 +82,9 @@ From step 3, GitHub redirects `/RecCenterActivities/` without running any page
 there. The service worker already in a visitor's browser catches that redirect,
 checks that the domain serves this site, and opens its copy of `moved.html`,
 which carries what is saved to the domain. A browser that never loaded the site,
-or has dropped its worker, arrives with nothing. Calendar files already added
+or has dropped its worker, arrives with nothing. The worker hands over only
+while the domain's manifest `name` matches the one it was built with, so keep
+the site's name the same after the switch. Calendar files already added
 stay; notifications and installed apps need turning on or installing again on
 the new domain.
 

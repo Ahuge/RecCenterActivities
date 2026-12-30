@@ -4,6 +4,7 @@
 // Writes dist/index.html (the GitHub Pages artifact) and index.html at the
 // repo root (local preview; gitignored). The output is a single self-contained
 // file: CSS and JS are inlined, so it works offline.
+import { createHash } from 'node:crypto';
 import { copyFileSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -187,8 +188,11 @@ writeFileSync(join(root, 'dist', 'manifest.webmanifest'), fillManifest(manifest)
 // asks for it).
 const follow = readFileSync(join(root, 'scripts', 'follow.mjs'), 'utf8').replace(/^export /gm, '');
 // The worker's way to the new domain, once this address redirects there.
-const moved = safeJsonForScript({ url: site.domain, name: site.name });
-writeFileSync(join(root, 'dist', 'moved.html'), movedPage({ url: site.domain, name: site.name, moveSource: inlined('move.mjs') }));
+const movedHtml = movedPage({ url: site.domain, name: site.name, moveSource: inlined('move.mjs') });
+writeFileSync(join(root, 'dist', 'moved.html'), movedHtml);
+// The page's hash changes the worker whenever the page changes, so installed
+// workers fetch it again: after the switch they cannot update any more.
+const moved = safeJsonForScript({ url: site.domain, name: site.name, page: createHash('sha256').update(movedHtml).digest('hex').slice(0, 12) });
 writeFileSync(join(root, 'dist', 'sw.js'), `const MOVED_TO = ${moved};\n${follow}\n${readFileSync(join(root, 'site', 'sw.js'), 'utf8')}`);
 writeFileSync(join(root, 'dist', 'schedule.json'), JSON.stringify({ data: updated, ...publishedSchedule(updated) }));
 for (const f of ['icon-192.png', 'icon-512.png']) {
