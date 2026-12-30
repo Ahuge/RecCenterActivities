@@ -335,7 +335,7 @@ Standing rules carried over from the original page:
 - Picks are stored per browser (localStorage key `ppgt-picks-v1`). They do
   not follow you between devices by themselves, so Your Plan has Share my plan,
   Add to calendar, and Export / Import picks (.json) to move them.
-  Optional accounts are proposed, not decided, in
+  There are no accounts for now (decided Dec 29, 2026; Firebase if they are added later): see
   [`docs/decisions/0001-accounts-and-sync.md`](docs/decisions/0001-accounts-and-sync.md).
 - Widget mode: open the page with `?widget=1` for the small glanceable view.
 

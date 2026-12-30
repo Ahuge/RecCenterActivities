@@ -1,11 +1,30 @@
 # 0001. Accounts to keep preferences across devices
 
-- **Status: proposed. A person decides before any implementation issue is filed.**
+- **Status: decided (deferred), December 29, 2026: no accounts for now.**
 - Issue: #41. Would come before #42 (follow and notify).
 - Researched December 29, 2026. Prices and limits are what each provider
   published that day, before tax. This is not legal advice.
 
-## Recommendation
+## Decision
+
+**No accounts for now.** Export/import, "Share my plan", Add to calendar and
+browser-only follow-and-notify (#42) cover what visitors need today without
+holding personal information.
+
+**If accounts are added later, use Firebase (option C)**, with Google sign-in
+first. Canadian storage is not a requirement. Its free quotas cover this size,
+and its sign-in is built in. Before building, solve its weak spot: email sign-in
+is a link, not a code. Mail scanners can use links up, and on an iPhone a link
+opens the browser rather than the installed app (see "Sign-in options").
+
+**Revisit when** the usage stats (#39) show visitors using picks on more than
+one device, or people ask for sync. The domain move (#38) and the privacy duties
+below still come first.
+
+The rest of this record is the research behind the decision. Its own
+recommendation (Supabase in Canada) assumed Canadian storage was wanted.
+
+## Original recommendation
 
 If accounts are worth about **US$35 a month and the duties of holding personal
 information**, use **Supabase in its Canada (Central) region**, with a **6-digit
@@ -232,12 +251,11 @@ Before the Google button: "Google will know you signed in to this site."
 
 Turning on notifications (#42) needs its own opt-in, separate from this one.
 
-## To decide
+## Decided
 
-1. Accounts now, or stay with export and share links?
-2. If accounts: B at about US$35 a month, or A at about US$5 without Canadian
-   storage?
-3. The new domain (#38), and who answers privacy requests.
+1. Accounts now? **No, not yet.**
+2. If accounts later: **Firebase (C).** Canadian storage is not required.
+3. The new domain (#38) and who answers privacy requests: still open, and needed before any accounts.
 
 ## Not checked
 
