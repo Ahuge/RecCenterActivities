@@ -9,7 +9,7 @@ import { copyFileSync, mkdirSync, readFileSync, renameSync, writeFileSync } from
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { LANGS } from './i18n.mjs';
-import { PROVIDERS, providerFilters, providerStrings, sourceChipsHtml } from './providers/index.mjs';
+import { PROVIDERS, providerFilters, providerStrings, sourceOptionsHtml } from './providers/index.mjs';
 import { readJsonOrDefault } from './read-json.mjs';
 import { getEventsForDate } from './calendar.mjs';
 import { campEventsOn, teenEventsOn } from './camps.mjs';
@@ -133,7 +133,7 @@ const englishFor = (key) => {
 };
 html = html
   .replace('__SITE_URL__', () => attr(site.domain))
-  .replace('<!--__SOURCE_CHIPS__-->', () => sourceChipsHtml(PROVIDERS, english))
+  .replace('<!--__SOURCE_OPTIONS__-->', () => sourceOptionsHtml(PROVIDERS, english))
   .replace(/<(\w+)\b([^<>]*\bdata-i18n="([^"]+)"[^<>]*)><\/\1>/g, (_, tag, attrs, key) => `<${tag}${attrs}>${englishFor(key)}</${tag}>`)
   .replace(/\bdata-i18n-label="([^"]+)"/g, (m, key) => `${m} aria-label="${attr(englishFor(key))}"`);
 

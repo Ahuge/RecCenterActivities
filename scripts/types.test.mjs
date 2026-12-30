@@ -32,8 +32,8 @@ test('every kind in the data is listed, and every card names its types', () => {
 test('the type travels in the link, and old age links still open', () => {
   assert.equal(viewLink('https://x/', { age: 'teen', type: 'swim' }), 'https://x/?age=teen&type=swim');
   const from = (q) => filtersFromQuery(q, ['any', 'early', 'teen'], []);
-  assert.equal(from('?type=swim').type, 'swim');
-  assert.equal(from('?type=nope').type, 'all');
-  assert.equal(from('?age=toddler').age, 'early');
-  assert.equal(from('?age=youth').age, 'any');
+  assert.deepEqual(from('?type=swim,gym').type, ['gym', 'swim']);
+  assert.deepEqual(from('?type=nope').type, []);
+  assert.deepEqual(from('?age=toddler').age, ['early']);
+  assert.deepEqual(from('?age=youth').age, []);
 });

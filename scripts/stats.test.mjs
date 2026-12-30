@@ -35,7 +35,7 @@ const NOW = new Date(2027, 0, 11, 6).getTime();
 const DAY = '2027-01-11';
 
 function loadPage({ script = counting, search = '', nav = {}, href = 'https://example.org/', saved = {} } = {}) {
-  const listeners = [], sent = [], byId = new Map(), queried = new Map(), store = new Map(Object.entries(saved));
+  const listeners = [], sent = [], byId = new Map(), store = new Map(Object.entries(saved));
   const fake = (start = {}) => {
     const attrs = { ...start }, classes = new Set();
     return {
@@ -46,8 +46,6 @@ function loadPage({ script = counting, search = '', nav = {}, href = 'https://ex
       querySelector: () => null, querySelectorAll: () => [],
     };
   };
-  // The static chips the tests click.
-  const chips = { '[data-age-filter]': ['data-age-filter', ['any', 'senior']], '[data-type-filter]': ['data-type-filter', ['all', 'swim']] };
   const url = new URL(search, href);
   class FakeDate extends Date {
     constructor(...args) { super(...(args.length ? args : [NOW])); }
@@ -65,12 +63,8 @@ function loadPage({ script = counting, search = '', nav = {}, href = 'https://ex
     document: {
       documentElement: fake(), activeElement: null, hidden: false, body: fake(), createElement: () => fake(),
       getElementById: (id) => byId.get(id) ?? byId.set(id, fake()).get(id),
-      // "Clear filters" moves focus to the first age chip.
-      querySelector: () => fake(),
-      querySelectorAll: (selector) => {
-        const [attr, values] = chips[selector] ?? [null, []];
-        return queried.get(selector) ?? queried.set(selector, values.map((v) => fake({ [attr]: v }))).get(selector);
-      },
+      querySelector: () => null,
+      querySelectorAll: () => [],
       addEventListener: (type, fn) => { if (type === 'click') listeners.push(fn); },
     },
   });
@@ -81,7 +75,6 @@ function loadPage({ script = counting, search = '', nav = {}, href = 'https://ex
     run: (code) => vm.runInContext(code, context),
     html: (id) => context.document.getElementById(id).innerHTML,
     hidden: (id) => context.document.getElementById(id).classList.contains('hidden'),
-    chip: (selector, i) => context.document.querySelectorAll(selector)[i],
     // A click on an element matching `selector`, through the page's own handlers.
     async click(selector, attrs) {
       const el = fake(attrs);
@@ -114,9 +107,9 @@ test('a page load is counted once, with nothing about the visitor or the address
 
 test('filter changes are counted; repeating or undoing a toggle is not', () => {
   const page = loadPage();
-  page.chip('[data-age-filter]', 1).onclick();
-  page.chip('[data-age-filter]', 1).onclick();
-  page.chip('[data-type-filter]', 1).onclick();
+  page.run("setFilter('age', ['senior'])");
+  page.run("setFilter('age', ['senior'])");
+  page.run("setFilter('type', ['swim'])");
   page.run('extra = { ...extra, free: true, days: [6] }; filtersChanged();');
   page.run('extra = { ...extra, free: false, days: [] }; filtersChanged();');
   page.run('document.getElementById("clearFilters").onclick.call(null)');
@@ -157,7 +150,7 @@ test('nothing is sent with Do Not Track, from a local preview, or with no GoatCo
   for (const options of quiet) {
     const page = loadPage(options);
     page.run(FIXTURES);
-    page.chip('[data-type-filter]', 1).onclick();
+    page.run("setFilter('type', ['swim'])");
     await page.click('[data-pick-id]', { 'data-pick-id': pickId(page) });
     assert.deepEqual(page.sent, [], JSON.stringify(options.nav ?? options.href ?? 'no code'));
   }
@@ -171,9 +164,11 @@ test('the privacy note is linked from the footer and says when counting is off',
 });
 
 test('the event names and count address', () => {
-  const before = { age: 'any', type: 'all', source: 'all', adult: false, ...NO_EXTRA_FILTERS };
-  assert.deepEqual(filterEvents(before, { ...before, adult: true, dropin: true, setting: 'indoor', source: 'nvrc', times: ['morning'] }),
+  const before = { age: [], type: [], source: [], adult: false, ...NO_EXTRA_FILTERS };
+  assert.deepEqual(filterEvents(before, { ...before, adult: true, dropin: true, setting: ['indoor'], source: ['nvrc'], times: ['morning'] }),
     ['filter/source/nvrc', 'filter/setting/indoor', 'filter/adult', 'filter/dropin', 'filter/time/morning']);
+  // Only what is newly ticked counts.
+  assert.deepEqual(filterEvents({ ...before, age: ['early'] }, { ...before, age: ['early', 'teen'] }), ['filter/age/teen']);
   assert.equal(countUrl('x', 'save/gym', true), 'https://x.goatcounter.com/count?p=save%2Fgym&e=true');
   assert.equal(trackingRefused({ doNotTrack: '0' }, {}), false);
   assert.equal(trackingRefused({}, { doNotTrack: '1' }), true);

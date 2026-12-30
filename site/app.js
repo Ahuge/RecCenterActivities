@@ -111,70 +111,61 @@ const JOIN_DATA = /*__JOIN__*/{ offers: {}, match: [], assistance: {} };
 // "Near me" state (see NEAR ME below); declared here for the first render.
 let here = null;
 let nearMeState = 'off'; // off | asking | on | failed
-let activeAge = "any"; // a key of AGE_GROUPS
+// Each filter holds the values chosen; none chosen shows everything.
+let activeAges = []; // keys of AGE_GROUPS
 let withAdultOnly = false;
-let activeType = "all"; // "all" or one of ACTIVITY_TYPES
-function ageFilterMatch(item){ return ageMatches(item, activeAge, withAdultOnly); }
+let activeTypes = []; // of ACTIVITY_TYPES
+function ageFilterMatch(item){ return ageMatches(item, activeAges, withAdultOnly); }
+const ageNames = () => activeAges.map(a=>tr(`age.${a}`)).join(', ');
 function ageHint(){
-  const who = activeAge==="any" ? tr('age.all') : ["adult","senior"].includes(activeAge) ? tr(`age.who.${activeAge}`) : tr('age.who.group',{label:tr(`age.${activeAge}`)});
+  const only = activeAges.length===1 && ["adult","senior"].includes(activeAges[0]) ? activeAges[0] : "";
+  const who = !activeAges.length ? tr('age.all') : only ? tr(`age.who.${only}`) : tr('age.who.group',{label:ageNames()});
   return tr('age.showing',{who, adult:withAdultOnly ? tr('age.adultOnly') : ""});
 }
-let activeSource = "all"; // "all" or one of SOURCE_IDS
+let activeSources = []; // of SOURCE_IDS
 /*__AREAS__*/
 /* Providers (scripts/providers/) and areas (data/site.json), injected by the build. */
 const SOURCE_IDS = /*__PROVIDERS__*/[]; // the providers with a filter chip
 const AREAS = /*__SITE_AREAS__*/[];
 const AREA_KEY = "vancouverrec-area-v1";
 function sourceLabel(id){ return SOURCE_IDS.includes(id) ? tr(`source.${id}`) : ""; }
-// The remembered area; a link's own area wins over it.
-let storedArea = "all";
-try { storedArea = localStorage.getItem(AREA_KEY) || "all"; } catch (_e) {}
-let activeArea = storedArea;
+// The remembered areas; a link's own choice wins over them.
+let storedAreas = [];
+try { storedAreas = (localStorage.getItem(AREA_KEY) || "").split(",").filter(a=>a && a!=="all"); } catch (_e) {}
+let activeAreas = storedAreas;
 // The areas with something still to come; the filter needs two to be worth showing.
 let shownAreas = [];
 // The choice in force: a remembered area with nothing in it shows everything.
-function currentArea(){ return shownAreas.length>1 && shownAreas.some(a=>a.id===activeArea) ? activeArea : "all"; }
-function areaFilterMatch(item){ return areaMatches(item, currentArea(), VENUES.venues); }
-function areaName(){ return shownAreas.find(a=>a.id===currentArea())?.name ?? tr('area.all'); }
+function currentAreas(){ return shownAreas.length>1 ? shownAreas.map(a=>a.id).filter(id=>activeAreas.includes(id)) : []; }
+function areaFilterMatch(item){ return areaMatches(item, currentAreas(), VENUES.venues); }
+function areaNames(){ return currentAreas().map(id=>shownAreas.find(a=>a.id===id).name).join(', '); }
+function optionHTML(filter, value, text){ return `<label class="dd-option"><input type="checkbox" data-filter="${filter}" value="${escapeHtml(String(value))}"><span>${text}</span></label>`; }
 function renderAreaFilter(){
-  const box=document.getElementById("areaFilter"), chips=document.getElementById("areaChips"); if(!box||!chips) return;
+  const box=document.getElementById("areaOptions"); if(!box) return;
   const today=dateStrOf(new Date());
   shownAreas=areasWithActivities(currentActivities({sessions:SESSIONS, swimSessions:SWIM_SESSIONS, specialEvents:SPECIAL_EVENTS, standingRules:STANDING_RULES, holidays:HIGHLIGHTS.holidays, signups:HIGHLIGHTS.signups, camps:CAMPS.camps, teen:CAMPS.teen}, today), VENUES.venues, AREAS);
-  box.classList.toggle("hidden", shownAreas.length<2);
-  // Rebuilt only when the areas change, so a click keeps its focus.
+  // Rebuilt only when the areas change, so a checkbox keeps its focus.
   const key=[lang, ...shownAreas.map(a=>a.id)].join(" ");
-  if(chips.dataset.shown!==key){
-    chips.dataset.shown=key;
-    const chip=(id,text)=>`<button type="button" class="chip" data-area-filter="${escapeHtml(id)}">${text}</button>`;
-    chips.innerHTML=chip("all", tr('area.all'))+shownAreas.map(a=>chip(a.id, published(a.name))).join("");
-    chips.querySelectorAll("button").forEach(b=>{ b.onclick=()=>{
-      if(b.getAttribute("data-area-filter")!==currentArea()) sendCount(`filter/area/${b.getAttribute("data-area-filter")}`);
-      activeArea=storedArea=b.getAttribute("data-area-filter");
-      try { localStorage.setItem(AREA_KEY, activeArea); } catch (_e) {}
-      syncFiltersInUrl(); render();
-    }; });
+  if(box.dataset.shown!==key){
+    box.dataset.shown=key;
+    box.innerHTML=shownAreas.map(a=>optionHTML('area', a.id, published(a.name))).join("");
   }
-  chips.querySelectorAll("button").forEach(b=>{
-    const on=b.getAttribute("data-area-filter")===currentArea();
-    b.classList.toggle("active", on);
-    b.setAttribute("aria-pressed", String(on));
-  });
 }
 // Day, time, free, drop-in and indoor/outdoor (scripts/filters.mjs).
 let extra = NO_EXTRA_FILTERS;
 const FILTERS_KEY = "vancouverrec-filters-v1";
-const currentFilters = () => ({age:activeAge, type:activeType, adult:withAdultOnly, source:activeSource, ...extra});
-function useFilters({age, type, adult, source, area=storedArea, ...rest}){ activeAge=age; activeType=type; withAdultOnly=adult; activeSource=source; activeArea=area; extra=rest; }
+const currentFilters = () => ({age:activeAges, type:activeTypes, adult:withAdultOnly, source:activeSources, ...extra});
+function useFilters({age, type, adult, source, area=storedAreas, ...rest}){ activeAges=age; activeTypes=type; withAdultOnly=adult; activeSources=source; activeAreas=area; extra=rest; }
 // Keep the address bar in step, so a reload does not bring back old filters.
 function syncFiltersInUrl(){
-  const area = activeArea!=="all" ? activeArea : storedArea!=="all" ? "all" : "";
+  const area = activeAreas.length ? activeAreas : storedAreas.length ? "all" : "";
   try { history.replaceState(null, '', withFilters(location.href, {...currentFilters(), area})); } catch (_e) {}
 }
 // The filters as last counted, so only what a visitor changes is sent.
 let countedFilters;
-function filtersChanged(){
+function filtersChanged(quiet){
   const now=currentFilters();
-  filterEvents(countedFilters, now).forEach(name=>{ sendCount(name); });
+  if(!quiet) filterEvents(countedFilters, now).forEach(name=>{ sendCount(name); });
   countedFilters=now;
   try { localStorage.setItem(FILTERS_KEY, new URL(viewLink('http://x/', currentFilters())).search); } catch (_e) {}
   syncFiltersInUrl();
@@ -192,14 +183,12 @@ function filtersChanged(){
 })();
 const extraMatch = (activity) => extraFiltersMatch(activity, extra, JOIN_DATA);
 // Age, type, source and area: cards without a date check the rest their own way.
-const basicMatch = (item) => ageFilterMatch(item) && typeMatches(item, activeType) && sourceMatch(item.source) && areaFilterMatch(item);
+const basicMatch = (item) => ageFilterMatch(item) && typeMatches(item, activeTypes) && sourceMatch(item.source) && areaFilterMatch(item);
 const visible = (e) => basicMatch(e) && extraMatch(e);
 function sourceMatch(source){
-  if(!source) return true;
-  if(activeSource==="all") return true;
+  if(!source || !activeSources.length) return true;
   const list = Array.isArray(source) ? source : String(source).split(/\s+/);
-  if(list.includes("always")) return true;
-  return list.includes(activeSource);
+  return list.includes("always") || list.some(id=>activeSources.includes(id));
 }
 // The hints are live regions, so they are only rewritten when the choice
 // changes; an hourly re-render must not make a screen reader repeat them.
@@ -213,63 +202,168 @@ function applyFiltersToPage(){
     el.classList.toggle("hidden", !(!sv || sv==="always" || sourceMatch(sv)));
   });
   // Said only when there is something to say.
-  setHint("filterHint", `${activeAge}|${withAdultOnly}`, activeAge==="any" && !withAdultOnly ? "" : ageHint());
-  setHint("sourceHint", activeSource, SOURCE_IDS.includes(activeSource) ? tr(`hint.${activeSource}`) : "");
-  renderExtraFilters();
-  document.querySelectorAll("[data-type-filter]").forEach(b=>{
-    const on=b.getAttribute("data-type-filter")===activeType;
-    b.classList.toggle("active", on);
-    b.setAttribute("aria-pressed", String(on));
-  });
-  document.querySelectorAll("[data-source-filter]").forEach(b=>{
-    b.classList.toggle("active", b.getAttribute("data-source-filter")===activeSource);
-    b.setAttribute("aria-pressed", b.getAttribute("data-source-filter")===activeSource ? "true" : "false");
-  });
+  setHint("filterHint", `${activeAges}|${withAdultOnly}`, !activeAges.length && !withAdultOnly ? "" : ageHint());
+  // A source's note says "only" that source, so it shows for a single choice.
+  const only = activeSources.length===1 ? activeSources[0] : "";
+  setHint("sourceHint", only, only ? tr(`hint.${only}`) : "");
+  renderFilterMenus();
   // Up Next card is an NVRC gym session — hide it when the source filter excludes NVRC
   const nc=document.getElementById("nextCard");
-  if(nc) nc.classList.toggle("hidden", !(activeSource==="all"||activeSource==="nvrc"));
+  if(nc) nc.classList.toggle("hidden", !sourceMatch('nvrc'));
 }
 
-// Which of the extra chips are on, and how many filters are on in all.
-function renderExtraFilters(){
-  document.querySelectorAll("[data-extra]").forEach(b=>{
-    const key=b.dataset.extra, value=b.dataset.value;
-    const on = key==="days" ? extra.days.includes(Number(value)) : key==="times" ? extra.times.includes(value) : key==="setting" ? extra.setting===value : extra[key];
-    b.classList.toggle("active", on);
-    b.setAttribute("aria-pressed", String(on));
-  });
+/* ===== FILTER MENUS =====
+   One button per filter, each opening a list of checkboxes: a popover, or a
+   sheet from the bottom on a phone (styles.css). */
+// What each menu sets; "With an adult" sits with the ages.
+const FILTER_MENUS = { age:['age','adult'], type:['type'], source:['source'], area:['area'], days:['days'], times:['times'], cost:['cost'], setting:['setting'] };
+function filterValues(key){
+  if(key==='adult') return withAdultOnly ? ['adult'] : [];
+  if(key==='cost') return ['free','dropin'].filter(k=>extra[k]);
+  if(key==='age') return activeAges;
+  if(key==='type') return activeTypes;
+  if(key==='source') return activeSources;
+  if(key==='area') return currentAreas();
+  return extra[key].map(String);
+}
+// The one way a filter changes, whether from a checkbox, "Select all" or "Clear".
+function setFilter(key, values, quiet){
+  if(key==='age') activeAges=values;
+  else if(key==='type') activeTypes=values;
+  else if(key==='source') activeSources=values;
+  else if(key==='adult') withAdultOnly=values.length>0;
+  else if(key==='cost') extra={...extra, free:values.includes('free'), dropin:values.includes('dropin')};
+  else if(key==='days') extra={...extra, days:values.map(Number).sort()};
+  else if(key==='area'){
+    if(!quiet) values.filter(v=>!currentAreas().includes(v)).forEach(v=>{ sendCount(`filter/area/${v}`); });
+    activeAreas=storedAreas=values;
+    try { localStorage.setItem(AREA_KEY, values.join(",") || "all"); } catch (_e) {}
+  } else extra={...extra, [key]:values};
+  filtersChanged(quiet);
+}
+// The words on a menu's button for one chosen value.
+function filterValueName(key, value){
+  if(key==='age') return tr(`age.short.${value}`);
+  if(key==='adult') return tr('filters.withAdult');
+  if(key==='type') return tr(`type.${value}`);
+  if(key==='source') return sourceLabel(value);
+  if(key==='area') return published(shownAreas.find(a=>a.id===value)?.name ?? value);
+  if(key==='days') return fmtDate(new Date(2026,11,27+Number(value)),'weekdayShort');
+  return tr(`filters.${value}`);
+}
+// Which boxes are ticked, what each button says, and how many filters are on.
+function renderFilterMenus(){
+  document.querySelectorAll("[data-filter]").forEach(box=>{ box.checked=filterValues(box.dataset.filter).includes(box.value); });
   const stated=statedSettings(JOIN_DATA);
-  document.querySelectorAll('[data-extra="setting"]').forEach(b=>{ b.classList.toggle("hidden", !stated.includes(b.dataset.value)); });
+  document.querySelectorAll('[data-filter="setting"]').forEach(box=>{ box.closest('.dd-option')?.classList.toggle("hidden", !stated.includes(box.value)); });
   document.getElementById("settingHint").innerHTML=tr(stated.includes("outdoor") ? 'filters.settingHint' : 'filters.noOutdoor');
-  const n=activeFilterCount({...currentFilters(), area:currentArea()});
+  for(const [menu, keys] of Object.entries(FILTER_MENUS)){
+    const picks=keys.flatMap(key=>filterValues(key).map(v=>filterValueName(key, v)));
+    const name=tr(`dd.${menu}`);
+    const label=document.getElementById(`dd-label-${menu}`);
+    label.innerHTML=!picks.length ? name : picks.length===1 ? tr('dd.one',{name, value:picks[0]}) : `${name} · ${picks.length}`;
+    const box=document.querySelector(`[data-dd="${menu}"]`); if(!box) continue;
+    box.classList.toggle("has-value", picks.length>0);
+    box.classList.toggle("hidden", menu==='area' && shownAreas.length<2);
+    const clear=box.querySelector('[data-dd-clear]');
+    clear.classList.toggle("hidden", !picks.length);
+    clear.setAttribute('aria-label', tr('dd.clear',{name}));
+  }
+  const n=activeFilterCount({...currentFilters(), area:currentAreas()});
   setHint("filterCount", String(n), n ? tr('filters.count',{n}) : "");
   document.getElementById("clearFilters").classList.toggle("hidden", !n);
 }
-document.querySelectorAll("[data-type-filter]").forEach(b=>{ b.onclick=()=>{ activeType=b.getAttribute("data-type-filter"); filtersChanged(); }; });
-(function wireExtraFilters(){
-  const toggled=(list, value)=>list.includes(value) ? list.filter(v=>v!==value) : [...list, value].sort();
-  document.querySelectorAll("#moreFilters").forEach(panel=>{ panel.addEventListener("click", e=>{
-    const b=e.target.closest("[data-extra]"); if(!b) return;
-    const key=b.dataset.extra, value=key==="days" ? Number(b.dataset.value) : b.dataset.value;
-    extra={...extra, [key]: key==="days" || key==="times" ? toggled(extra[key], value) : key==="setting" ? (extra.setting===value ? "" : value) : !extra[key]};
-    filtersChanged();
-  }); });
-  // On a phone the extra filters sit behind this button (styles.css).
+(function wireFilterMenus(){
+  const bar=document.getElementById("filters"); if(!bar) return;
+  const openMenu=()=>bar.querySelector?.('.dd.open');
+  const toggle=(dd, open)=>{
+    dd.classList.toggle('open', open);
+    dd.querySelector('.dd-btn').setAttribute('aria-expanded', String(open));
+    if(!open) return;
+    // Open towards the other side where the page ends first.
+    const pop=dd.querySelector('.dd-pop');
+    pop.classList.remove('flip');
+    const r=pop.getBoundingClientRect();
+    if(r.right>document.documentElement.clientWidth || r.left<0) pop.classList.add('flip');
+    dd.querySelector('.dd-option:not(.hidden) input')?.focus({preventScroll:true});
+  };
+  const close=(refocus)=>{
+    const dd=openMenu(); if(!dd) return;
+    toggle(dd, false);
+    if(refocus) dd.querySelector('.dd-btn').focus();
+  };
+  const keysOf=(menu)=>FILTER_MENUS[menu];
+  const clearMenu=(menu)=>{ keysOf(menu).forEach(key=>{ if(filterValues(key).length) setFilter(key, []); }); };
+  bar.addEventListener('change', e=>{
+    const box=e.target.closest('[data-filter]'); if(!box) return;
+    const key=box.dataset.filter;
+    setFilter(key, [...bar.querySelectorAll(`[data-filter="${key}"]`)].filter(b=>b.checked).map(b=>b.value));
+  });
+  bar.addEventListener('click', e=>{
+    const t=e.target;
+    const trigger=t.closest('.dd-btn[id^="dd-"]');
+    if(trigger){
+      const dd=trigger.closest('.dd'), open=!dd.classList.contains('open');
+      close(false); toggle(dd, open); return;
+    }
+    if(t.closest('[data-dd-close]')){ close(true); return; }
+    const all=t.closest('[data-dd-all]');
+    if(all){
+      // Every option on show (a search narrows them); "With an adult" is not one.
+      const key=keysOf(all.dataset.ddAll)[0];
+      const values=[...all.closest('.dd').querySelectorAll(`[data-filter="${key}"]`)]
+        .filter(b=>b.checked || !b.closest('.dd-option').classList.contains('hidden')).map(b=>b.value);
+      // Choosing everything says nothing about what people look for: not counted.
+      setFilter(key, values, true); return;
+    }
+    const none=t.closest('[data-dd-none]');
+    if(none){ clearMenu(none.dataset.ddNone); return; }
+    const clear=t.closest('[data-dd-clear]');
+    if(clear){
+      const dd=clear.closest('.dd'), name=dd.querySelector('.dd-btn');
+      clearMenu(clear.dataset.ddClear);
+      close(false);
+      // A menu behind "More filters" goes away with its last choice.
+      (name.offsetParent ? name : document.getElementById('moreToggle')).focus();
+    }
+  });
+  bar.addEventListener('keydown', e=>{
+    if(e.key!=='Escape' || !openMenu()) return;
+    e.preventDefault(); e.stopPropagation();
+    close(true);
+  });
+  // Tabbing or clicking elsewhere closes the list.
+  bar.addEventListener('focusout', e=>{
+    const dd=openMenu();
+    if(dd && e.relatedTarget && !dd.contains(e.relatedTarget)) toggle(dd, false);
+  });
+  document.addEventListener('click', e=>{ const dd=openMenu(); if(dd && !dd.contains(e.target)) toggle(dd, false); });
+  document.getElementById("sourceSearch")?.addEventListener('input', e=>{
+    const wanted=e.target.value.trim().toLowerCase();
+    let found=0;
+    document.querySelectorAll('#sourceOptions .dd-option').forEach(option=>{
+      const match=option.textContent.toLowerCase().includes(wanted);
+      option.classList.toggle('hidden', !match);
+      if(match) found++;
+    });
+    document.getElementById('sourceNone').classList.toggle('hidden', found>0);
+  });
+  // The less used menus sit behind this button until they hold a choice.
   const more=document.getElementById("moreToggle");
   more.onclick=()=>{
     const open=document.getElementById("moreFilters").classList.toggle("open");
     more.setAttribute("aria-expanded", String(open));
   };
   document.getElementById("clearFilters").onclick=()=>{
-    useFilters({age:"any", type:"all", adult:false, source:"all", area:"all", ...NO_EXTRA_FILTERS});
-    storedArea="all";
+    useFilters({age:[], type:[], adult:false, source:[], area:[], ...NO_EXTRA_FILTERS});
+    storedAreas=[];
     try { localStorage.removeItem(AREA_KEY); } catch (_e) {}
     // One "cleared" count, not one per filter going back to "all".
     countedFilters=currentFilters();
     sendCount('filter/clear');
     filtersChanged();
     // The button has just gone: keep keyboard focus in the filters.
-    (more.offsetParent ? more : document.querySelector('#chips [data-age-filter="any"]')).focus();
+    document.getElementById('dd-age').focus();
     announce(tr('filters.cleared'));
   };
 })();
@@ -356,23 +450,6 @@ function renderUpNext(){
   const wList=document.getElementById("wList");
   wList.innerHTML = upcomingFiltered.slice(1,3).map(s=>`<div><span>${fmtDate(s.date,'weekdayShort')} • ${published(s.centre)}</span><span>${fmtTime(s.start)}</span></div>`).join("");
 
-  // Chips (static in HTML) — wire clicks once
-  document.querySelectorAll("[data-age-filter]").forEach(b=>{
-    if(!b.dataset.wired){ b.dataset.wired="1"; b.onclick=()=>{activeAge=b.getAttribute("data-age-filter"); filtersChanged();}; }
-    b.classList.toggle("active", b.getAttribute("data-age-filter")===activeAge);
-    b.setAttribute("aria-pressed", b.getAttribute("data-age-filter")===activeAge ? "true" : "false");
-  });
-  document.querySelectorAll("[data-adult-filter]").forEach(b=>{
-    if(!b.dataset.wired){ b.dataset.wired="1"; b.onclick=()=>{withAdultOnly=!withAdultOnly; filtersChanged();}; }
-    b.classList.toggle("active", withAdultOnly);
-    b.setAttribute("aria-pressed", withAdultOnly ? "true" : "false");
-  });
-  document.querySelectorAll("[data-source-filter]").forEach(b=>{
-    if(!b.dataset.wired){ b.dataset.wired="1"; b.onclick=()=>{activeSource=b.getAttribute("data-source-filter"); filtersChanged();}; }
-    b.classList.toggle("active", b.getAttribute("data-source-filter")===activeSource);
-    b.setAttribute("aria-pressed", b.getAttribute("data-source-filter")===activeSource ? "true" : "false");
-  });
-
 }
 /* ===== TODAY: THE START VIEW =====
    A plain visit opens on who it is for, then what is on now and later today
@@ -391,9 +468,6 @@ function showTab(tab){
     button.tabIndex=name===tab ? 0 : -1;
     document.getElementById(`panel-${name}`).classList.toggle('hidden', name!==tab);
   }
-  // One set of filters, moved into whichever view they narrow.
-  const filters=document.getElementById('filters');
-  if(filters) document.getElementById(`slot-${tab}`)?.appendChild?.(filters);
 }
 showTab(tabFor(location.search, location.hash) ?? 'today');
 // Move to what was asked for: the panel, or the section of it a link names.
@@ -421,7 +495,7 @@ function renderToday(){
   const clock=vancouverClock(new Date());
   const date=parseDateStr(clock.dateStr);
   document.getElementById("todayHeading").textContent=tr('today.heading',{date:fmtDate(date,'day')});
-  const events=getEventsForDate(date, PAGE_EVENTS_CTX).filter(e=>ageMatches(e, activeAge, false));
+  const events=getEventsForDate(date, PAGE_EVENTS_CTX).filter(e=>ageMatches(e, activeAges, false));
   const {now, next, checkTimes}=nowAndNext(events, clock.minutes);
   const near=document.getElementById("todayNear"), nearHtml=events.length ? nearMeHTML('today') : "";
   if(near.dataset.html!==nearHtml){ near.dataset.html=nearHtml; near.innerHTML=nearHtml; }
@@ -603,7 +677,7 @@ function keepFocus(update){
 /* ===== TAKE IT WITH YOU: calendar files, share links, the printed week ===== */
 const pageBase = () => `${location.origin}${location.pathname}`;
 function currentViewLink(){
-  return viewLink(pageBase(), {day:selectedDateStr, ...currentFilters(), area:shownAreas.length>1 ? currentArea() : undefined});
+  return viewLink(pageBase(), {day:selectedDateStr, ...currentFilters(), area:shownAreas.length<2 ? undefined : currentAreas().length ? currentAreas() : 'all'});
 }
 function downloadFile(name, content, type){
   const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([content],{type})); a.download=name;
@@ -646,7 +720,7 @@ function extraFilterNames(){
     ...extra.times.map(t=>tr(`filters.${t}`)),
     extra.free ? tr('filters.free') : "",
     extra.dropin ? tr('filters.dropin') : "",
-    extra.setting ? tr(`filters.${extra.setting}`) : "",
+    ...extra.setting.map(v=>tr(`filters.${v}`)),
   ].filter(Boolean);
 }
 function longDay(ds){ return fmtDate(ds,'day'); }
@@ -686,7 +760,7 @@ function renderPrintSheet(){
   });
   el.innerHTML=weekSheetHtml({
     title: tr('print.title',{from:longDay(week[0]), to:longDay(week[6]), year:week[6].slice(0,4)}),
-    filters: [...(activeType==="all"?[]:[tr(`type.${activeType}`)]), tr('print.filters',{age:tr(`age.${activeAge}`), adult:withAdultOnly?tr('print.adultOnly'):"", source:activeSource==="all"?tr('source.all'):sourceLabel(activeSource)})+(currentArea()==="all"?"":tr('print.area',{area:areaName()})), ...extraFilterNames()].join(" · "),
+    filters: [...activeTypes.map(t=>tr(`type.${t}`)), tr('print.filters',{age:ageNames() || tr('age.any'), adult:withAdultOnly?tr('print.adultOnly'):"", source:activeSources.map(sourceLabel).join(', ') || tr('source.all')})+(currentAreas().length?tr('print.area',{area:areaNames()}):""), ...extraFilterNames()].join(" · "),
     days,
     prices,
     footer: [
@@ -846,7 +920,7 @@ function renderDayDetail(){
   const copyBtn=`<button type="button" class="day-link-btn" id="copyDayLink" aria-label="${escapeHtml(tr('day.copy',{day:label}))}">${tr('day.copyShort')}</button>`;
   if(!evs.length){
     tlWindow=null;
-    el.innerHTML=`<div class="day-detail-head"><div class="day-title"><h3>${label}</h3>${copyBtn}</div><span class="badge">${tr('day.nothingBadge')}</span></div>${noticeRows}<p class="empty"><strong>${tr('day.emptyTitle')}</strong> ${tr('day.emptyBody')}${currentArea()==="all"?"":` ${tr('day.emptyArea')}`}</p>`;
+    el.innerHTML=`<div class="day-detail-head"><div class="day-title"><h3>${label}</h3>${copyBtn}</div><span class="badge">${tr('day.nothingBadge')}</span></div>${noticeRows}<p class="empty"><strong>${tr('day.emptyTitle')}</strong> ${tr('day.emptyBody')}${currentAreas().length?` ${tr('day.emptyArea')}`:""}</p>`;
     return;
   }
   // Build timed items (every calendar event carries a start/end)
@@ -1585,7 +1659,7 @@ function applyLanguage(){
   document.getElementById('statsOff').classList.toggle('hidden', !!STATS_CODE);
   review.innerHTML=needsReview() ? `<details><summary>${tr('review.short')}</summary><p>${tr('review.notice')}</p><p>${tr('review.english')}</p><p lang="en" dir="ltr">Machine translation, not yet reviewed by a fluent reader.</p></details>` : '';
   // 2026-12-27 was a Sunday: the grid's first column.
-  document.getElementById('dayChips').innerHTML=Array.from({length:7},(_,i)=>{ const d=new Date(2026,11,27+i); return `<button type="button" class="chip" data-extra="days" data-value="${i}" aria-pressed="false" aria-label="${fmtDate(d,'weekday')}">${fmtDate(d,'weekdayShort')}</button>`; }).join('');
+  document.getElementById('dayOptions').innerHTML=Array.from({length:7},(_,i)=>optionHTML('days', i, fmtDate(new Date(2026,11,27+i),'weekday'))).join('');
   document.getElementById('calDow').innerHTML=Array.from({length:7},(_,i)=>{ const d=new Date(2026,11,27+i); return `<span role="columnheader" aria-label="${fmtDate(d,'weekday')}">${fmtDate(d,lang==='fa' ? 'weekdayNarrow' : 'weekdayShort')}</span>`; }).join('');
   document.getElementById('lastChecked').textContent=/^\d{4}-\d{2}-\d{2}$/.test(DATA_UPDATED) ? tr('last.checked',{date:fmtDate(DATA_UPDATED)}) : '';
 }

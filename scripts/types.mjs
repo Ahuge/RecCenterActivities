@@ -45,6 +45,8 @@ export function typesOf(activity) {
   return [KIND_TYPES[activity.kind] ?? 'programs'];
 }
 
+/* `type` is one type or a list of them; none at all matches everything. */
 export function typeMatches(activity, type) {
-  return !ACTIVITY_TYPES.includes(type) || typesOf(activity).includes(type);
+  const wanted = [type].flat().filter((t) => ACTIVITY_TYPES.includes(t));
+  return !wanted.length || typesOf(activity).some((t) => wanted.includes(t));
 }

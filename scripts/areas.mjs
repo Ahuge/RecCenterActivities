@@ -15,9 +15,10 @@ export function areasFor(activity, venues) {
 
 /* Like ages, an unknown area never rules an activity out. */
 export function areaMatches(activity, area, venues) {
-  if (area === 'all') return true;
+  const wanted = [area].flat().filter((a) => a !== 'all');
+  if (!wanted.length) return true;
   const areas = areasFor(activity, venues);
-  return !areas.length || areas.includes(area);
+  return !areas.length || areas.some((a) => wanted.includes(a));
 }
 
 /* Everything that can still happen on or after `today`, in the shape

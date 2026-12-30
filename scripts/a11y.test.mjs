@@ -62,10 +62,10 @@ for (const [name, theme] of [['light', light], ['dark', dark]]) {
   });
 }
 
-test('one accent colour and no decoration: no gradients, shadows but for the chosen day, or web fonts', () => {
+test('one accent colour and no decoration: no gradients, web fonts, or shadows but under a popover (and the chosen day’s ring)', () => {
   const colours = new Set([...css.slice(0, css.indexOf('#printSheet')).matchAll(/#[0-9A-Fa-f]{3,6}\b/g)].map((m) => m[0]));
   for (const hex of colours) assert.ok(Object.values(light).includes(hex) || Object.values(dark).includes(hex), `${hex} is not a theme token`);
   assert.doesNotMatch(css, /gradient|backdrop-filter/);
-  assert.deepEqual(css.match(/box-shadow:[^;}]*/g), ['box-shadow:inset 0 0 0 2px var(--text)']);
+  assert.deepEqual(css.match(/box-shadow:[^;}]*/g), ['box-shadow:0 8px 24px rgb(0 0 0 / .12)', 'box-shadow:inset 0 0 0 2px var(--text)']);
   assert.doesNotMatch(readFileSync(new URL('../site/index.html', import.meta.url), 'utf8'), /fonts\.g/);
 });

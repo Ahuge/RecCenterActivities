@@ -9,12 +9,16 @@ const AGES = ['any', 'early'], SOURCES = ['nvrc'];
 test('a view link carries the day and filters, and reads back the same', () => {
   const link = viewLink(BASE, { day: '2027-01-05', age: 'early', type: 'swim', adult: true, source: 'nvrc' });
   assert.equal(link, `${BASE}?day=20270105&age=early&type=swim&adult=1&source=nvrc`);
-  assert.deepEqual(filtersFromQuery(new URL(link).search, AGES, SOURCES), { ...NO_EXTRA_FILTERS, age: 'early', type: 'swim', adult: true, source: 'nvrc' });
+  assert.deepEqual(filtersFromQuery(new URL(link).search, AGES, SOURCES), { ...NO_EXTRA_FILTERS, age: ['early'], type: ['swim'], adult: true, source: ['nvrc'] });
+  // Several of one filter travel under the same name.
+  const many = viewLink(BASE, { age: ['early', 'teen'], source: ['nvrc', 'sd44'] });
+  assert.match(many, /\?age=early,teen&source=nvrc,sd44$/);
+  assert.deepEqual(filtersFromQuery(new URL(many).search, AGES, SOURCES).source, ['nvrc', 'sd44'].filter((s) => SOURCES.includes(s)));
   assert.equal(viewLink(BASE, {}), BASE);
 });
 
 test('unknown filters in a link show everything', () => {
-  assert.deepEqual(filtersFromQuery('?age=__proto__&source=<x>&adult=yes', AGES, SOURCES), { ...NO_EXTRA_FILTERS, age: 'any', type: 'all', adult: false, source: 'all' });
+  assert.deepEqual(filtersFromQuery('?age=__proto__&source=<x>&adult=yes', AGES, SOURCES), { ...NO_EXTRA_FILTERS, age: [], type: [], adult: false, source: [] });
 });
 
 test('a plan link holds pick ids in the fragment and reads back', () => {

@@ -9,7 +9,7 @@ import { joinOfferIds, priceOn } from './join.mjs';
 
 export const TIMES = ['morning', 'afternoon', 'evening'];
 export const SETTINGS = ['indoor', 'outdoor'];
-export const NO_EXTRA_FILTERS = { days: [], times: [], free: false, dropin: false, setting: '' };
+export const NO_EXTRA_FILTERS = { days: [], times: [], free: false, dropin: false, setting: [] };
 
 // By the published start: before noon, noon to 5 pm, 5 pm or later.
 export function timeOfDay(start) {
@@ -76,10 +76,14 @@ export function extraFiltersMatch(activity, filters, join) {
   if (times.length && !times.includes(timeOfDay(activity.start))) return false;
   if (free && !isFree(activity, join)) return false;
   if (dropin && !isDropIn(activity, join)) return false;
-  return !setting || settingOf(activity, join) === setting;
+  return !setting?.length || [setting].flat().includes(settingOf(activity, join));
 }
 
-/* How many filters are on: each kind counts once, however many days or times. */
-export function activeFilterCount({ age = 'any', type = 'all', adult = false, source = 'all', area = 'all', days = [], times = [], free = false, dropin = false, setting = '' }) {
-  return [age !== 'any', type !== 'all', adult, source !== 'all', area !== 'all', days.length, times.length, free, dropin, setting].filter(Boolean).length;
+/* What is chosen for one filter: a value or a list; "any", "all" and empty
+   all mean nothing is. */
+export const chosen = (value) => [value ?? []].flat().filter((v) => v !== '' && v !== 'any' && v !== 'all');
+
+/* How many filters are on: each kind counts once, however many values. */
+export function activeFilterCount({ age, type, adult = false, source, area, days, times, free = false, dropin = false, setting }) {
+  return [...[age, type, source, area, days, times, setting].map((v) => chosen(v).length), adult, free, dropin].filter(Boolean).length;
 }

@@ -8,8 +8,8 @@
 <link rel="apple-touch-icon" href="icon-192.png" />
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="canonical" href="__SITE_URL__" />
-<meta name="theme-color" content="#FCFCFA" media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0A0A0A" media="(prefers-color-scheme: dark)" />
 <title data-i18n="page.title"></title>
 <!-- Widget mode: open the page with ?widget=1 for the small glanceable view. -->
 <script>try{ if(new URLSearchParams(location.search).get("widget")==="1"){ document.documentElement.setAttribute("data-hatch-view","widget"); } }catch(e){}</script>
@@ -63,15 +63,159 @@
       <div class="note hidden" id="mtNotice" role="note"></div>
     </header>
     <main id="main" tabindex="-1">
-    <div class="audience">
-      <div class="chips" id="chips" role="group" data-i18n-label="filters.ageLabel">
-        <button type="button" class="chip active" data-age-filter="any" aria-pressed="true" data-i18n="age.any"></button>
-        <button type="button" class="chip" data-age-filter="early" aria-pressed="false" data-i18n="age.early"></button>
-        <button type="button" class="chip" data-age-filter="school" aria-pressed="false" data-i18n="age.school"></button>
-        <button type="button" class="chip" data-age-filter="teen" aria-pressed="false" data-i18n="age.teen"></button>
-        <button type="button" class="chip" data-age-filter="adult" aria-pressed="false" data-i18n="age.adult"></button>
-        <button type="button" class="chip" data-age-filter="senior" aria-pressed="false" data-i18n="age.senior"></button>
+    <div class="audience filters" id="filters" role="group" data-i18n-label="filters.barLabel">
+      <div class="filter-bar">
+        <div class="dd" data-dd="age">
+          <button type="button" class="dd-btn" id="dd-age" aria-expanded="false" aria-controls="pop-age"><span class="dd-label" id="dd-label-age"></span></button>
+          <button type="button" class="dd-clear hidden" data-dd-clear="age">×</button>
+          <div class="dd-scrim" data-dd-close></div>
+          <div class="dd-pop" id="pop-age" tabindex="-1">
+            <p class="dd-heading" id="ddh-age" data-i18n="dd.age"></p>
+            <div class="dd-list" role="group" aria-labelledby="ddh-age">
+              <label class="dd-option"><input type="checkbox" data-filter="age" value="early"><span data-i18n="age.early"></span></label>
+              <label class="dd-option"><input type="checkbox" data-filter="age" value="school"><span data-i18n="age.school"></span></label>
+              <label class="dd-option"><input type="checkbox" data-filter="age" value="teen"><span data-i18n="age.teen"></span></label>
+              <label class="dd-option"><input type="checkbox" data-filter="age" value="adult"><span data-i18n="age.adult"></span></label>
+              <label class="dd-option"><input type="checkbox" data-filter="age" value="senior"><span data-i18n="age.senior"></span></label>
+              <hr>
+              <label class="dd-option"><input type="checkbox" data-filter="adult" value="adult"><span data-i18n="filters.withAdult"></span></label>
+            </div>
+            <div class="dd-foot">
+              <button type="button" data-dd-all="age" data-i18n="dd.selectAll"></button>
+              <button type="button" data-dd-none="age" data-i18n="dd.none"></button>
+              <button type="button" class="dd-done" data-dd-close data-i18n="dd.done"></button>
+            </div>
+          </div>
+        </div>
+        <div class="dd filter-narrow" data-dd="type">
+          <button type="button" class="dd-btn" id="dd-type" aria-expanded="false" aria-controls="pop-type"><span class="dd-label" id="dd-label-type"></span></button>
+          <button type="button" class="dd-clear hidden" data-dd-clear="type">×</button>
+          <div class="dd-scrim" data-dd-close></div>
+          <div class="dd-pop" id="pop-type" tabindex="-1">
+            <p class="dd-heading" id="ddh-type" data-i18n="dd.type"></p>
+            <div class="dd-list" role="group" aria-labelledby="ddh-type">
+              <label class="dd-option"><input type="checkbox" data-filter="type" value="gym"><span data-i18n="type.gym"></span></label>
+              <label class="dd-option"><input type="checkbox" data-filter="type" value="swim"><span data-i18n="type.swim"></span></label>
+              <label class="dd-option"><input type="checkbox" data-filter="type" value="fitness"><span data-i18n="type.fitness"></span></label>
+              <label class="dd-option"><input type="checkbox" data-filter="type" value="programs"><span data-i18n="type.programs"></span></label>
+            </div>
+            <div class="dd-foot">
+              <button type="button" data-dd-all="type" data-i18n="dd.selectAll"></button>
+              <button type="button" data-dd-none="type" data-i18n="dd.none"></button>
+              <button type="button" class="dd-done" data-dd-close data-i18n="dd.done"></button>
+            </div>
+          </div>
+        </div>
+        <div class="dd filter-narrow" data-dd="source">
+          <button type="button" class="dd-btn" id="dd-source" aria-expanded="false" aria-controls="pop-source"><span class="dd-label" id="dd-label-source"></span></button>
+          <button type="button" class="dd-clear hidden" data-dd-clear="source">×</button>
+          <div class="dd-scrim" data-dd-close></div>
+          <div class="dd-pop" id="pop-source" tabindex="-1">
+            <p class="dd-heading" id="ddh-source" data-i18n="dd.source"></p>
+            <input type="search" class="dd-search" id="sourceSearch" data-i18n-label="dd.search" autocomplete="off">
+            <div class="dd-list" role="group" aria-labelledby="ddh-source" id="sourceOptions">
+            <!--__SOURCE_OPTIONS__-->
+            </div>
+            <p class="dd-hint hidden" id="sourceNone" data-i18n="dd.noMatch"></p>
+            <p class="dd-hint" id="sourceHint" role="status"></p>
+            <div class="dd-foot">
+              <button type="button" data-dd-all="source" data-i18n="dd.selectAll"></button>
+              <button type="button" data-dd-none="source" data-i18n="dd.none"></button>
+              <button type="button" class="dd-done" data-dd-close data-i18n="dd.done"></button>
+            </div>
+          </div>
+        </div>
+        <div id="moreFilters" class="filter-narrow">
+        <div class="dd filter-narrow" data-dd="area">
+          <button type="button" class="dd-btn" id="dd-area" aria-expanded="false" aria-controls="pop-area"><span class="dd-label" id="dd-label-area"></span></button>
+          <button type="button" class="dd-clear hidden" data-dd-clear="area">×</button>
+          <div class="dd-scrim" data-dd-close></div>
+          <div class="dd-pop" id="pop-area" tabindex="-1">
+            <p class="dd-heading" id="ddh-area" data-i18n="dd.area"></p>
+            <div class="dd-list" role="group" aria-labelledby="ddh-area" id="areaOptions">
+            </div>
+            <div class="dd-foot">
+              <button type="button" data-dd-all="area" data-i18n="dd.selectAll"></button>
+              <button type="button" data-dd-none="area" data-i18n="dd.none"></button>
+              <button type="button" class="dd-done" data-dd-close data-i18n="dd.done"></button>
+            </div>
+          </div>
+        </div>
+        <div class="dd filter-narrow" data-dd="days">
+          <button type="button" class="dd-btn" id="dd-days" aria-expanded="false" aria-controls="pop-days"><span class="dd-label" id="dd-label-days"></span></button>
+          <button type="button" class="dd-clear hidden" data-dd-clear="days">×</button>
+          <div class="dd-scrim" data-dd-close></div>
+          <div class="dd-pop" id="pop-days" tabindex="-1">
+            <p class="dd-heading" id="ddh-days" data-i18n="dd.days"></p>
+            <div class="dd-list" role="group" aria-labelledby="ddh-days" id="dayOptions">
+            </div>
+            <div class="dd-foot">
+              <button type="button" data-dd-all="days" data-i18n="dd.selectAll"></button>
+              <button type="button" data-dd-none="days" data-i18n="dd.none"></button>
+              <button type="button" class="dd-done" data-dd-close data-i18n="dd.done"></button>
+            </div>
+          </div>
+        </div>
+        <div class="dd filter-narrow" data-dd="times">
+          <button type="button" class="dd-btn" id="dd-times" aria-expanded="false" aria-controls="pop-times"><span class="dd-label" id="dd-label-times"></span></button>
+          <button type="button" class="dd-clear hidden" data-dd-clear="times">×</button>
+          <div class="dd-scrim" data-dd-close></div>
+          <div class="dd-pop" id="pop-times" tabindex="-1">
+            <p class="dd-heading" id="ddh-times" data-i18n="dd.times"></p>
+            <div class="dd-list" role="group" aria-labelledby="ddh-times">
+              <label class="dd-option"><input type="checkbox" data-filter="times" value="morning"><span data-i18n="filters.morning"></span></label>
+              <label class="dd-option"><input type="checkbox" data-filter="times" value="afternoon"><span data-i18n="filters.afternoon"></span></label>
+              <label class="dd-option"><input type="checkbox" data-filter="times" value="evening"><span data-i18n="filters.evening"></span></label>
+            </div>
+            <p class="dd-hint" data-i18n="filters.timeHint"></p>
+            <div class="dd-foot">
+              <button type="button" data-dd-all="times" data-i18n="dd.selectAll"></button>
+              <button type="button" data-dd-none="times" data-i18n="dd.none"></button>
+              <button type="button" class="dd-done" data-dd-close data-i18n="dd.done"></button>
+            </div>
+          </div>
+        </div>
+        <div class="dd filter-narrow" data-dd="cost">
+          <button type="button" class="dd-btn" id="dd-cost" aria-expanded="false" aria-controls="pop-cost"><span class="dd-label" id="dd-label-cost"></span></button>
+          <button type="button" class="dd-clear hidden" data-dd-clear="cost">×</button>
+          <div class="dd-scrim" data-dd-close></div>
+          <div class="dd-pop" id="pop-cost" tabindex="-1">
+            <p class="dd-heading" id="ddh-cost" data-i18n="dd.cost"></p>
+            <div class="dd-list" role="group" aria-labelledby="ddh-cost">
+              <label class="dd-option"><input type="checkbox" data-filter="cost" value="free"><span data-i18n="filters.free"></span></label>
+              <label class="dd-option"><input type="checkbox" data-filter="cost" value="dropin"><span data-i18n="filters.dropin"></span></label>
+            </div>
+            <p class="dd-hint" data-i18n="filters.costHint"></p>
+            <div class="dd-foot">
+              <button type="button" data-dd-all="cost" data-i18n="dd.selectAll"></button>
+              <button type="button" data-dd-none="cost" data-i18n="dd.none"></button>
+              <button type="button" class="dd-done" data-dd-close data-i18n="dd.done"></button>
+            </div>
+          </div>
+        </div>
+        <div class="dd filter-narrow" data-dd="setting">
+          <button type="button" class="dd-btn" id="dd-setting" aria-expanded="false" aria-controls="pop-setting"><span class="dd-label" id="dd-label-setting"></span></button>
+          <button type="button" class="dd-clear hidden" data-dd-clear="setting">×</button>
+          <div class="dd-scrim" data-dd-close></div>
+          <div class="dd-pop" id="pop-setting" tabindex="-1">
+            <p class="dd-heading" id="ddh-setting" data-i18n="dd.setting"></p>
+            <div class="dd-list" role="group" aria-labelledby="ddh-setting">
+              <label class="dd-option"><input type="checkbox" data-filter="setting" value="indoor"><span data-i18n="filters.indoor"></span></label>
+              <label class="dd-option"><input type="checkbox" data-filter="setting" value="outdoor"><span data-i18n="filters.outdoor"></span></label>
+            </div>
+            <p class="dd-hint" id="settingHint"></p>
+            <div class="dd-foot">
+              <button type="button" data-dd-all="setting" data-i18n="dd.selectAll"></button>
+              <button type="button" data-dd-none="setting" data-i18n="dd.none"></button>
+              <button type="button" class="dd-done" data-dd-close data-i18n="dd.done"></button>
+            </div>
+          </div>
+        </div>
+        </div>
+        <button type="button" class="dd-btn filter-narrow" id="moreToggle" aria-expanded="false" aria-controls="moreFilters" data-i18n="filters.more"></button>
+        <button type="button" class="dd-link filter-narrow hidden" id="clearFilters" data-i18n="filters.clear"></button>
       </div>
+      <span id="filterCount" class="sr-only" role="status"></span>
       <p class="sr-only" id="filterHint" role="status"></p>
     </div>
     <div class="tabs" id="tabs" role="tablist" data-i18n-label="nav.label">
@@ -95,59 +239,6 @@
       <div class="next" id="nextCard">
         <div class="next-label"><span data-i18n="next.label"></span> <span id="nextWhen" data-i18n="next.loading"></span></div>
         <div id="nextBody"><p data-i18n="next.checking"></p></div>
-      </div>
-      <div id="slot-calendar">
-    <div class="filters" id="filters">
-      <div class="filter-bar">
-        <button type="button" class="chip" id="moreToggle" aria-expanded="false" aria-controls="moreFilters" data-i18n="filters.more"></button>
-        <span id="filterCount" class="filter-count" role="status"></span>
-        <button type="button" class="chip hidden" id="clearFilters" data-i18n="filters.clear"></button>
-      </div>
-      <div id="moreFilters">
-      <div class="chips">
-          <button type="button" class="chip" data-adult-filter aria-pressed="false" data-i18n="filters.withAdult"></button>
-      </div>
-      <div class="filters-label" data-i18n="filters.typeHeading"></div>
-      <div class="chips" id="typeChips" role="group" data-i18n-label="filters.typeLabel">
-        <button type="button" class="chip active" data-type-filter="all" aria-pressed="true" data-i18n="type.all"></button>
-        <button type="button" class="chip" data-type-filter="gym" aria-pressed="false" data-i18n="type.gym"></button>
-        <button type="button" class="chip" data-type-filter="swim" aria-pressed="false" data-i18n="type.swim"></button>
-        <button type="button" class="chip" data-type-filter="fitness" aria-pressed="false" data-i18n="type.fitness"></button>
-        <button type="button" class="chip" data-type-filter="programs" aria-pressed="false" data-i18n="type.programs"></button>
-      </div>
-      <div class="filters-label" data-i18n="filters.sourceHeading"></div>
-      <div class="chips" id="sourceChips" role="group" data-i18n-label="filters.sourceLabel">
-        <button type="button" class="chip active" data-source-filter="all" aria-pressed="true" data-i18n="source.all"></button>
-        <!--__SOURCE_CHIPS__-->
-      </div>
-      <p class="filter-hint" id="sourceHint" role="status"></p>
-      <div class="hidden" id="areaFilter">
-        <div class="filters-label" data-i18n="filters.areaHeading"></div>
-        <div class="chips" id="areaChips" role="group" data-i18n-label="filters.areaLabel"></div>
-      </div>
-        <div class="filters-label" data-i18n="filters.days"></div>
-        <div class="chips" id="dayChips" role="group" data-i18n-label="filters.days"></div>
-        <div class="filters-label" data-i18n="filters.time"></div>
-        <div class="chips" role="group" data-i18n-label="filters.time">
-          <button type="button" class="chip" data-extra="times" data-value="morning" aria-pressed="false" data-i18n="filters.morning"></button>
-          <button type="button" class="chip" data-extra="times" data-value="afternoon" aria-pressed="false" data-i18n="filters.afternoon"></button>
-          <button type="button" class="chip" data-extra="times" data-value="evening" aria-pressed="false" data-i18n="filters.evening"></button>
-        </div>
-        <p class="filter-hint" data-i18n="filters.timeHint"></p>
-        <div class="filters-label" data-i18n="filters.cost"></div>
-        <div class="chips" role="group" data-i18n-label="filters.cost">
-          <button type="button" class="chip" data-extra="free" aria-pressed="false" data-i18n="filters.free"></button>
-          <button type="button" class="chip" data-extra="dropin" aria-pressed="false" data-i18n="filters.dropin"></button>
-        </div>
-        <p class="filter-hint" data-i18n="filters.costHint"></p>
-        <div class="filters-label" data-i18n="filters.setting"></div>
-        <div class="chips" role="group" data-i18n-label="filters.setting">
-          <button type="button" class="chip" data-extra="setting" data-value="indoor" aria-pressed="false" data-i18n="filters.indoor"></button>
-          <button type="button" class="chip" data-extra="setting" data-value="outdoor" aria-pressed="false" data-i18n="filters.outdoor"></button>
-        </div>
-        <p class="filter-hint" id="settingHint"></p>
-      </div>
-    </div>
       </div>
     <section class="section" id="calendar">
       <div class="section-head">
@@ -215,7 +306,6 @@
     </section>
     </div>
     <div role="tabpanel" id="panel-camps" aria-labelledby="tab-camps" tabindex="-1" class="hidden">
-      <div id="slot-camps"></div>
     <section class="section" id="camps">
       <div class="section-head">
         <div>
@@ -238,7 +328,6 @@
     </section>
     </div>
     <div role="tabpanel" id="panel-signups" aria-labelledby="tab-signups" tabindex="-1" class="hidden">
-      <div id="slot-signups"></div>
     <section class="section" id="signups">
       <div class="section-head">
         <div>

@@ -112,7 +112,7 @@ Schedule sources for West Vancouver and Burnaby rec centres are in
 
 1. Write `scripts/providers/<id>.mjs` and list it in
    `scripts/providers/index.mjs`. It exports `id`, `check(ctx)` and, for a
-   filter chip, English `label`, `chip` and `hint` (to translate them, add
+   filter checkbox, English `label`, `chip` and `hint` (to translate them, add
    `source.<id>`, `source.<id>Chip` and `hint.<id>` to `site/i18n/`, then set
    `filter: true` in place of the three). The interface is described at the top
    of `scripts/providers/runtime.mjs`; `scripts/providers.test.mjs` has a
@@ -137,10 +137,12 @@ the official-site link in `site/index.html` are hand-written copy to add too.
 It should read like a timetable someone keeps by hand, not an app template.
 
 - One system font stack: no web fonts. Hierarchy comes from size, weight and
-  rules between rows, not boxes, pills or shadows.
+  rules between rows, not boxes or pills. Buttons have 8px corners, popovers
+  10px, and only a popover has a shadow.
 - Ink on paper, and one accent (`--accent`) for state only: today, cancelled,
-  full, out of date. `scripts/a11y.test.mjs` fails on any other colour, a
-  gradient, a shadow or a web font.
+  full, out of date, and what is in use (the open tab, a filter with a choice).
+  Greys are neutral. `scripts/a11y.test.mjs` fails on any other colour, a
+  gradient, another shadow or a web font.
 - Schedules are rows: time, activity, place, price, audience.
 - No emoji in the page's own words, no taglines, and labels that say what
   things are.
@@ -150,9 +152,9 @@ It should read like a timetable someone keeps by hand, not an app template.
 
 The page shows one view at a time: **Today**, **Calendar**, **Your plan** (with
 Following), **Camps & breaks** (camps and holidays), **Sign-ups** and **Info**
-(fees, venues, sources, privacy). The age choice sits above the tab bar, which
-stays at the top while scrolling. The other filters appear in the views they
-narrow (Calendar, Camps & breaks, Sign-ups).
+(fees, venues, sources, privacy). The filter row sits above the tab bar, which
+stays at the top while scrolling. Age is always in it; the other filters join it
+in the views they narrow (Calendar, Camps & breaks, Sign-ups).
 
 A plain visit opens on Today: what is on now and later today in North Vancouver
 time, with activities whose hours need checking listed separately. Only the age
@@ -388,6 +390,13 @@ calendars read are listed under `nvrcBooking` in `data/sources.json`.
 
 ## Filters
 
+Each filter is a button that opens a list of checkboxes (a sheet from the bottom
+on a phone), so several values can be chosen: any one of them is enough, and
+different filters narrow each other. In a link they are comma lists under one
+name (`?age=early,school&source=nvrc,sd44`). Age (with "With an adult taking
+part", `adult=1`), Activity and Source are always there; Area, Day, Time, Cost
+and Indoor or outdoor are behind "More filters" until they hold a choice.
+
 **Age** (`?age=early|school|teen|adult|senior`): 0–5, 6–12, 13–18, 19–64, 65+.
 The last three are NVRC's
 [fee bands](https://www.nvrc.ca/programs-memberships/fitness-memberships-fees);
@@ -404,7 +413,7 @@ everything else is programs. A new `kind` must be added there, and a
 `data/highlights.json` card names its own `activityTypes`. Your plan and the
 venue cards are not filtered.
 
-Age, type, source and area, plus (behind "More filters" on a phone) day of week, time of
+The rest are day of week, time of
 day, free, drop-in only and indoor/outdoor: `?days=0,6&time=morning,evening&free=1&dropin=1&setting=indoor`
 (`days` counts from Sunday = 0). The last choice is saved in the browser
 (`vancouverrec-filters-v1`, the area under `vancouverrec-area-v1`); a link that names any filter
@@ -419,7 +428,7 @@ what is published:
 - **Drop-in only**: no booking ahead. Programs that ask for a form on the first
   visit count.
 - **Indoor/outdoor**: only offers with a `setting` in `data/join.json`, quoted
-  from the provider and entered by hand. The Outdoor chip appears once one says so.
+  from the provider and entered by hand. The Outdoor box appears once one says so.
 
 Cards without a date or start time are hidden by the day or time filter.
 

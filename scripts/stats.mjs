@@ -20,11 +20,12 @@ export function countUrl(code, path, event) {
 }
 
 /* The events for a change of filters: each value newly chosen. Switching a
-   toggle off is not counted. The area has its own chip handler. */
+   value off is not counted. The area is counted where it is chosen. */
 export function filterEvents(before, after) {
   const events = [];
   for (const key of ['age', 'type', 'source', 'setting']) {
-    if (after[key] !== before[key] && after[key]) events.push(`filter/${key}/${after[key]}`);
+    const had = [before[key] ?? []].flat();
+    for (const v of [after[key] ?? []].flat()) if (v && v !== 'any' && v !== 'all' && !had.includes(v)) events.push(`filter/${key}/${v}`);
   }
   for (const key of ['adult', 'free', 'dropin']) {
     if (after[key] && !before[key]) events.push(`filter/${key}`);
