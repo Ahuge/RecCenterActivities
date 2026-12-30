@@ -431,5 +431,14 @@
   "privacy.counted": "2c54e23e",
   "privacy.how": "5591a17f",
   "privacy.dnt": "7c634ea1",
-  "privacy.others": "acf9f0ef"
+  "privacy.others": "acf9f0ef",
+  "nav.today": "5397d8be",
+  "today.full": "aa64eb43",
+  "today.heading": "19c6f834",
+  "today.summary": "c90962a1",
+  "today.now": "7542f3d8",
+  "today.next": "2015f867",
+  "today.check": "c21da35c",
+  "today.none": "af0013c3",
+  "today.noneTimed": "476bcdd9"
 }

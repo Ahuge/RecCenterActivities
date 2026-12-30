@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { getEventsForDate } from './calendar.mjs';
-import { nowAndNext, vancouverClock } from './now-next.mjs';
+import { isStartView, nowAndNext, vancouverClock } from './now-next.mjs';
 import { ruleApplies } from './rules.mjs';
 
 const events = [
@@ -80,4 +80,13 @@ test('cancelled, closed and unlisted events are never on now or next', () => {
   for (const minutes of [9 * 60, 10 * 60 + 30]) {
     assert.deepEqual(nowAndNext(events, minutes), { now: [], next: [], checkTimes: [] });
   }
+});
+
+test('a plain visit opens on the start view; a day or section link does not', () => {
+  assert.equal(isStartView('', ''), true);
+  assert.equal(isStartView('?age=senior&lang=fa', ''), true);
+  assert.equal(isStartView('?day=20261230', ''), false);
+  assert.equal(isStartView('', '#calendar'), false);
+  assert.equal(isStartView('', '#plan=abc'), false);
+  assert.equal(isStartView('?day=20261230', '#today'), true);
 });

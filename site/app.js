@@ -13,6 +13,7 @@ const DATA_UPDATED = "__UPDATED__";
 /*__I18N__*/
 /*__CALENDAR__*/
 /*__FRESHNESS__*/
+/*__NOW_NEXT__*/
 /* Per-source check dates (data/source-checks.json) and published closures
    and cancellations (data/notices.json). */
 const SOURCE_STATUS = /*__SOURCE_STATUS__*/{};
@@ -254,7 +255,7 @@ document.querySelectorAll("[data-type-filter]").forEach(b=>{ b.onclick=()=>{ act
     sendCount('filter/clear');
     filtersChanged();
     // The button has just gone: keep keyboard focus in the filters.
-    (more.offsetParent ? more : document.querySelector('[data-age-filter="any"]')).focus();
+    (more.offsetParent ? more : document.querySelector('#chips [data-age-filter="any"]')).focus();
     announce(tr('filters.cleared'));
   };
 })();
@@ -359,6 +360,49 @@ function renderUpNext(){
   });
 
 }
+/* ===== TODAY: THE START VIEW =====
+   A plain visit opens on who it is for, then what is on now and later today
+   (scripts/now-next.mjs). Only the age choice applies here: a source, type or
+   day filter chosen on the full page has no control on this view. */
+const inStartView = () => document.documentElement.getAttribute('data-view') === 'start';
+function chooseView(){
+  if(isStartView(location.search, location.hash)) document.documentElement.setAttribute('data-view','start');
+  else document.documentElement.removeAttribute('data-view');
+}
+chooseView();
+function renderToday(){
+  const list=document.getElementById("todayList"); if(!list) return;
+  const clock=vancouverClock(new Date());
+  const date=parseDateStr(clock.dateStr);
+  document.getElementById("todayHeading").textContent=tr('today.heading',{date:fmtDate(date,'day')});
+  const events=getEventsForDate(date, PAGE_EVENTS_CTX).filter(e=>ageMatches(e, activeAge, false));
+  const {now, next, checkTimes}=nowAndNext(events, clock.minutes);
+  setHint("todaySummary", `${now.length}|${next.length}|${checkTimes.length}`, tr('today.summary',{now:now.length, next:next.length, check:checkTimes.length}));
+  const group=(key, items)=>items.length ? `<h3>${tr(key)}</h3><ul class="card-list">${items.map(e=>eventCard(e, {context:'today', heading:'h4'})).join("")}</ul>` : "";
+  const empty=now.length||next.length ? "" : `<p class="today-empty">${tr(checkTimes.length ? 'today.noneTimed' : 'today.none')}</p>`;
+  const html=empty+group('today.now', now)+group('today.next', next)+group('today.check', checkTimes);
+  // Rewritten only when it changes: this runs every minute.
+  if(list.dataset.html===html) return;
+  list.dataset.html=html;
+  keepFocus(()=>{ list.innerHTML=html; });
+}
+window.addEventListener('hashchange', ()=>{
+  const was=inStartView();
+  chooseView();
+  if(was===inStartView()) return;
+  if(inStartView()){
+    window.scrollTo(0,0);
+    document.getElementById('todayHeading').focus({preventScroll:true});
+    return;
+  }
+  // The day timeline cannot be measured while it is hidden, and the browser
+  // could not scroll to a hidden target.
+  renderDayDetail();
+  const target=location.hash.length>1 && document.getElementById(location.hash.slice(1));
+  if(target) target.scrollIntoView({block:'start'});
+});
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) renderToday(); });
+
 /* ===== CALENDAR + PICKS (browser-local) ===== */
 function parseDateStr(s){ const p=s.split("-").map(Number); return new Date(p[0],p[1]-1,p[2]); }
 function slugify(t){ return t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,48); }
@@ -467,7 +511,7 @@ function announce(msg){ const el=document.getElementById("announce"); if(el) el.
    focus to the top of the page. Note what had focus, then put it back. */
 function keepFocus(update){
   const a=document.activeElement;
-  const box=a?.closest("#calRows,#dayDetail,#planList,#campList,#holidayList,#signupGrid,#nextBody");
+  const box=a?.closest("#todayList,#calRows,#dayDetail,#planList,#campList,#holidayList,#signupGrid,#nextBody");
   if(!box){ update(); return; }
   const attr=["data-cal-date","data-pick-id","data-remove-id","id","aria-label","href"].find(n=>a.getAttribute(n));
   const selector=attr ? `[${attr}="${CSS.escape(a.getAttribute(attr))}"]` : "a[href],button";
@@ -1044,6 +1088,7 @@ function render(){
   renderAreaFilter();
   applyFiltersToPage();
   renderUpNext();
+  renderToday();
   renderCalendar();
   renderDayDetail();
   renderPlan();
@@ -1329,7 +1374,7 @@ if (!document.documentElement.hasAttribute('data-hatch-view') && 'serviceWorker'
   const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
   const params = new URLSearchParams(location.search);
   const showBanner = () => banner.classList.remove('hidden');
-  const behind = () => document.querySelectorAll('#app-view > .skip-link, .wrap > header, .wrap > aside, .wrap > main, .wrap > footer');
+  const behind = () => document.querySelectorAll('#app-view > .skip-link, .wrap > header, .wrap > section, .wrap > aside, .wrap > main, .wrap > footer');
   const hideBanner = () => {
     if (banner.classList.contains('install-popup')) {
       banner.setAttribute('role', 'region');
@@ -1395,6 +1440,7 @@ setInterval(() => {
     return;
   }
   renderUpNext();
+  renderToday();
   moveNowLine(now);
 }, 60000);
 

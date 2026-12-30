@@ -9,6 +9,7 @@ import { join } from 'node:path';
 import test, { after } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
+import { vancouverClock } from './now-next.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const copy = mkdtempSync(join(tmpdir(), 'page-'));
@@ -20,7 +21,7 @@ const script = [...readFileSync(join(copy, 'dist', 'index.html'), 'utf8').matchA
 // Monday, January 11, 2027, early morning.
 const NOW = new Date(2027, 0, 11, 6).getTime();
 
-function loadPage(search, saved = {}) {
+function loadPage(search, saved = {}, now = NOW) {
   const fake = () => {
     const attrs = {}, classes = new Set();
     return {
@@ -34,8 +35,8 @@ function loadPage(search, saved = {}) {
   const byId = new Map(), store = new Map(Object.entries(saved));
   const url = new URL(`https://example.org/${search}`);
   class FakeDate extends Date {
-    constructor(...args) { super(...(args.length ? args : [NOW])); }
-    static now() { return NOW; }
+    constructor(...args) { super(...(args.length ? args : [now])); }
+    static now() { return now; }
   }
   const context = vm.createContext({
     Date: FakeDate, URL, URLSearchParams, Intl, console,
@@ -134,4 +135,41 @@ test('the choice is remembered in this browser', () => {
   assert.equal(again.run('activeAge + " " + activeType'), 'school swim');
   // A link that names a filter replaces the saved one.
   assert.equal(loadPage('?type=gym', Object.fromEntries(first.store)).run('activeAge + " " + activeType'), 'any gym');
+});
+
+// The start view reads North Vancouver's clock. Time zone data differs between
+// Node versions on the winter offset, so take whichever one reads as `time`.
+const vancouver = (time) => ['-07:00', '-08:00'].map((offset) => Date.parse(`${DAY}T${time}:00${offset}`))
+  .find((instant) => vancouverClock(new Date(instant)).minutes === Number(time.slice(0, 2)) * 60 + Number(time.slice(3)));
+const todayAt = (time, search = '') => {
+  const page = loadPage(search, {}, vancouver(time));
+  page.run(FIXTURES);
+  return page;
+};
+const groups = (page) => {
+  const out = {};
+  for (const part of page.html('todayList').split('<h3>').slice(1)) out[part.slice(0, part.indexOf('</h3>'))] = ALL.filter((t) => part.includes(t));
+  return out;
+};
+const TIMED = [...ACTIVITIES.map((a) => a[0]), 'zz-school-camp'];
+
+test('the start view moves activities from later today to on now to gone', () => {
+  assert.deepEqual(groups(todayAt('08:00')), { 'Later today': TIMED });
+  assert.deepEqual(groups(todayAt('09:30')), { 'On now': ['zz-school-camp'], 'Later today': TIMED.slice(0, -1) });
+  assert.deepEqual(groups(todayAt('10:30')), { 'On now': TIMED });
+  assert.deepEqual(groups(todayAt('11:00')), { 'On now': ['zz-school-camp'] });
+});
+
+test('the start view says when nothing is left today', () => {
+  const page = todayAt('15:00');
+  assert.deepEqual(groups(page), {});
+  assert.match(page.html('todayList'), /Nothing left today/);
+});
+
+test('the start view follows the age choice, and no other filter', () => {
+  assert.deepEqual(groups(todayAt('10:30', '?age=senior')), { 'On now': ['zz-senior-programs'] });
+  assert.deepEqual(groups(todayAt('10:30', '?type=swim&source=sd44')), { 'On now': TIMED });
+  const page = todayAt('10:30');
+  page.run('activeAge = "teen"; filtersChanged();');
+  assert.deepEqual(groups(page), { 'On now': ['zz-teen-fitness'] });
 });
