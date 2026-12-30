@@ -462,5 +462,14 @@
   "privacy.counted": "为了了解大家在找什么，本页面使用 GoatCounter 统计：页面加载次数（完整页面或小组件）、选择了哪些筛选条件，以及哪些活动类型（体育馆、游泳、健身、课程活动）被收藏、添加到日历或打开预订。计数不会说明是哪一项活动，也绝不包含您的计划、您的位置或您输入的任何内容。",
   "privacy.how": "不使用 Cookie，不为统计在您的设备上存储任何内容，也不跨网站跟踪。我们只能看到总数。与任何网络请求一样，GoatCounter 会收到您的 IP 地址和浏览器信息。它表示不会存储 IP 地址，并会汇总浏览器、操作系统和国家/地区等信息。",
   "privacy.dnt": "如果您的浏览器发送 Do Not Track 或 Global Privacy Control 信号，则不会进行任何统计。",
-  "privacy.others": "您的计划和筛选选择保存在您的浏览器中。页面字体来自 Google Fonts，网站由 GitHub Pages 提供；与任何网站一样，两者都会收到您的 IP 地址。"
+  "privacy.others": "您的计划和筛选选择保存在您的浏览器中。页面字体来自 Google Fonts，网站由 GitHub Pages 提供；与任何网站一样，两者都会收到您的 IP 地址。",
+  "nav.today": "今天",
+  "today.full": "查看完整日历和其他内容",
+  "today.heading": "今天，{date}",
+  "today.summary": "正在进行：{now}。今天稍后：{next}。请核对时间：{check}。",
+  "today.now": "正在进行",
+  "today.next": "今天稍后",
+  "today.check": "请核对时间",
+  "today.none": "今天没有符合此选择的后续活动。完整日历可查看之后的日期。",
+  "today.noneTimed": "现在和今天稍后没有起止时间明确的活动。请核对下面的时间。"
 }

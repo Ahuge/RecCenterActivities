@@ -339,6 +339,15 @@ a.venue-link{display:block;min-height:2.75rem;padding:.75rem 0;text-decoration:u
 @media(max-width:560px){.up-item{flex-wrap:wrap}.pick-btn{margin-inline-start:auto}}
 
 /* WIDGET */
+/* The start view (today) and the full page are never shown together. */
+html:not([data-view="start"]) #today{display:none}
+html[data-view="start"] :is(main, .hero .eyebrow, .hero .lede, .hero .jump, .hero .next-card){display:none}
+#today{margin-top:18px}
+#today h2{font-family:"Fraunces",serif;font-weight:800;font-size:1.5625rem;line-height:1.15;margin-top:18px}
+#today h3{margin:18px 0 10px}
+.today-open{margin-top:12px}
+.today-empty{font-weight:700;margin:12px 0}
+
 #widget-view{display:none}
 html[data-hatch-view="widget"] #app-view{display:none}
 html[data-hatch-view="widget"] #widget-view{display:block}
