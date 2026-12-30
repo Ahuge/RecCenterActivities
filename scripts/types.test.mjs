@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { filtersFromQuery, viewLink } from './share.mjs';
-import { ACTIVITY_TYPES, KIND_TYPES, typeMatches, typesOf } from './types.mjs';
+import { ACTIVITY_TYPES, colourOf, COLOURS, KIND_TYPES, typeMatches, typesOf } from './types.mjs';
 
 const read = (f) => JSON.parse(readFileSync(new URL(`../data/${f}`, import.meta.url), 'utf8'));
 
@@ -32,8 +32,17 @@ test('every kind in the data is listed, and every card names its types', () => {
 test('the type travels in the link, and old age links still open', () => {
   assert.equal(viewLink('https://x/', { age: 'teen', type: 'swim' }), 'https://x/?age=teen&type=swim');
   const from = (q) => filtersFromQuery(q, ['any', 'early', 'teen'], []);
-  assert.equal(from('?type=swim').type, 'swim');
-  assert.equal(from('?type=nope').type, 'all');
-  assert.equal(from('?age=toddler').age, 'early');
-  assert.equal(from('?age=youth').age, 'any');
+  assert.deepEqual(from('?type=swim,gym').type, ['gym', 'swim']);
+  assert.deepEqual(from('?type=nope').type, []);
+  assert.deepEqual(from('?age=toddler').age, ['early']);
+  assert.deepEqual(from('?age=youth').age, []);
+});
+
+test('every activity gets one of the colours, finer than the filter types', () => {
+  const of = (kind, source = 'nvrc') => colourOf({ kind, source, title: 'x' });
+  assert.deepEqual(['Pool swim', 'Skating', 'Gym playtime', 'Drop-in sport', 'Day camp', 'Community event', 'Class'].map((k) => of(k)), ['swim', 'skate', 'gym', 'sports', 'camp', 'community', 'program']);
+  assert.equal(of('Baby', 'libraries'), 'library');
+  // A sign-up card has no kind, and may have several sources.
+  assert.equal(colourOf({ activityTypes: ['programs'], source: ['libraries', 'thrive'] }), 'library');
+  for (const kind of Object.keys(KIND_TYPES)) assert.ok(COLOURS.includes(of(kind)), kind);
 });

@@ -7,21 +7,23 @@
 import { formatAges } from './ages.mjs';
 import { tr } from './i18n.mjs';
 import { joinInfo } from './join.mjs';
-import { typesOf } from './types.mjs';
+import { colourOf, typesOf } from './types.mjs';
 
-// The timeline's blocks have room for a price only this short. Full cards
-// always show the whole published price.
+// A row has room for a price only this long; Details has the publisher's own.
 const SHORT_PRICE = 20;
 
-// An icon per kind of activity, matched against the published kind. The kind
-// is always written next to it, so the icon carries nothing on its own.
-const TYPE_ICONS = [
-  [/camp/i, '⛺'], [/teen/i, '🎮'], [/gym/i, '🤸'], [/pool|swim/i, '🏊'], [/skat/i, '⛸'], [/sport/i, '🏓'], [/baby/i, '👶'],
-  [/community/i, '🎉'], [/language|talk/i, '💬'], [/tech/i, '💻'], [/film/i, '🎬'], [/class/i, '✏️'], [/library|book/i, '📚'], [/club/i, '👥'],
-  [/strongstart/i, '🎒'], [/thrive/i, '🌱'], [/playgroup|family/i, '🧸'],
-  [/holiday/i, '🎄'], [/art/i, '🎨'], [/social/i, '☕'], [/outing/i, '🚌'], [/sign-up/i, '📝'],
-];
-export const typeIcon = (kind) => TYPE_ICONS.find(([re]) => re.test(kind ?? ''))?.[1] ?? '📌';
+/* A long price note cut to what a row can hold, using only what it says: "Free",
+   the amount, or the range of amounts. '' when it names none. Returns HTML. */
+export function shortPrice(price, esc) {
+  const published = (v) => `<bdi lang="en">${esc(v)}</bdi>`;
+  if (price.length <= SHORT_PRICE) return published(price);
+  if (price.startsWith('Free (')) return published('Free');
+  if (price.startsWith('Sources disagree')) return tr('card.priceDisagree');
+  if (price.startsWith('Varies')) return tr('card.priceVaries');
+  const amounts = [...new Set(price.match(/\$\d+(\.\d\d)?/g) ?? [])].sort((a, b) => Number(a.slice(1)) - Number(b.slice(1)));
+  if (!amounts.length) return '';
+  return published(amounts.length > 1 ? `${amounts[0]}–${amounts.at(-1)}` : amounts[0]);
+}
 
 /* Who it is for: the published age range, with a short word where the data
    says one (an adult takes part, a seniors' source, an 18-and-under or
@@ -30,26 +32,24 @@ export function audienceOf(activity) {
   const band = activity.grades || formatAges(activity.ages);
   const { min = null, max = null } = activity.ages ?? {};
   const sources = [activity.source ?? []].flat();
-  let who = '', icon = '👥';
-  if (activity.adultParticipates) [who, icon] = ['card.withAdult', '👪'];
-  else if (sources.includes('seniors')) [who, icon] = ['card.seniors', '🧓'];
-  else if (activity.grades || (max !== null && max <= 227)) [who, icon] = ['card.children', '🧒'];
-  else if (activity.audience === 'adult' ? min === null && max === null : min !== null && min >= 228) [who, icon] = ['card.adults', '🧑'];
-  return band || who ? { icon, who: who ? tr(who) : '', band, published: !!activity.grades } : null;
+  let who = '';
+  if (activity.adultParticipates) who = 'card.withAdult';
+  else if (sources.includes('seniors')) who = 'card.seniors';
+  else if (activity.grades || (max !== null && max <= 227)) who = 'card.children';
+  else if (activity.audience === 'adult' ? min === null && max === null : min !== null && min >= 228) who = 'card.adults';
+  return band || who ? { who: who ? tr(who) : '', band, published: !!activity.grades } : null;
 }
 
-const icon = (i) => `<span class="card-icon" aria-hidden="true">${i}</span>`;
-
-// The price and drop-in-or-register line. `short` is the timeline's version.
-function priceLine(info, esc, short) {
+// The price and drop-in-or-register line.
+function priceLine(info, esc) {
   if (!info.length) return '';
   if (info.length > 1) return tr('card.joinInDetails');
   const [{ price, type, way }] = info;
   const own = [tr('join.notPublished'), tr('join.notChecked')].includes(price);
-  const value = own ? esc(price) : `<bdi lang="en">${esc(price)}</bdi>`;
   const how = way ? esc(type) : tr('join.how', { value: esc(type) });
-  if (short) return price.length <= SHORT_PRICE && !own ? `${value} · ${how}` : how;
-  return `${tr('join.price', { value })} · ${how}`;
+  // A published price speaks for itself; a missing one needs its label.
+  const value = own ? tr('join.price', { value: esc(price) }) : shortPrice(price, esc);
+  return [value, how].filter(Boolean).join(' · ');
 }
 
 const registers = (info) => info.length === 1 && (info[0].way === 'registration' || info[0].way === 'either');
@@ -112,38 +112,42 @@ export function cardHtml(activity, o, h) {
   const band = audience && (audience.published ? `<bdi lang="en">${esc(audience.band)}</bdi>` : esc(audience.band));
   const who = audience ? [audience.who, band].filter(Boolean).join(' · ') : '';
   const venue = o.venueHtml ?? (activity.venue ? `<bdi lang="en">${esc(activity.venue)}</bdi>` : tr('card.noVenue'));
-  const price = priceLine(info, esc, o.compact);
+  const price = priceLine(info, esc);
   const heading = o.heading ?? 'h3';
-  const line = (cls, mark, html) => (html ? `<p class="card-line ${cls}">${icon(mark)}<span>${html}</span></p>` : '');
-  const classes = ['card', o.compact && 'card-compact', activity.state && 'card-off', o.picked && 'picked', o.className].filter(Boolean).join(' ');
+  const line = (cls, html) => (html ? `<p class="${cls}">${html}</p>` : '');
+  const classes = ['card', `t-${colourOf(activity)}`, o.compact && 'card-compact', activity.state && 'card-off', o.picked && 'picked', o.className].filter(Boolean).join(' ');
   const actions = actionsHtml(activity, info, o, h);
-  const type = o.typeLabel ? `<span class="card-tag">${icon(typeIcon(activity.kind))}${o.typeLabel}</span>` : '';
 
   if (o.compact) {
     return `<div class="${classes}" ${o.attrs ?? ''}><div class="card-main">
-      <p class="card-time">${o.stateHtml ?? ''}${o.fresh?.warn ? '⚠ ' : ''}${icon(typeIcon(activity.kind))}${o.timeHtml || tr('card.noTime')}</p>
+      <p class="card-time">${o.stateHtml ?? ''}${o.timeHtml || tr('card.noTime')}</p>
       <${heading} class="card-title">${title}</${heading}>
       ${o.extraTags ?? ''}
       <p class="card-venue">${o.typeLabel ? `${o.typeLabel} · ` : ''}${venue}</p>
-      <p class="card-meta">${[audience ? `${icon(audience.icon)}${audience.who ? `<span class="sr-only">${audience.who} </span>` : ''}${band}` : '', price].filter(Boolean).join(' · ')}</p>
+      <p class="card-meta">${[audience ? `${audience.who ? `<span class="sr-only">${audience.who} </span>` : ''}${band}` : '', price].filter(Boolean).join(' · ')}</p>
     </div>${actions}</div>`;
   }
 
+  // A row read like a timetable: when, then what, where, how much and for whom.
   const tags = [
-    type,
-    who ? `<span class="card-tag card-audience">${icon(audience.icon)}${who}</span>` : '',
+    o.typeLabel ? `<span class="card-tag">${o.typeLabel}</span>` : '',
+    who ? `<span class="card-tag card-audience">${who}</span>` : '',
     o.extraTags ?? '',
   ].join('');
   const summary = tr('card.detailsLabel', { title: activity.title, time: o.timeText ?? '' });
   return `<${tag} class="${classes}" id="${esc(anchor)}" ${o.attrs ?? ''}>
-    <p class="card-tags">${tags}</p>
+    <p class="card-time">${o.timeHtml || tr('card.noTime')}</p>
+    <div class="card-body">
     <${heading} class="card-title">${o.stateHtml ?? ''}${title}</${heading}>
-    ${line('card-time', '🕒', o.timeHtml || tr('card.noTime'))}
-    ${line('card-venue', '📍', `${venue}${o.far ? ` · ${esc(o.far)}` : ''}`)}
-    ${line('card-price', '🎟', price)}
+    ${line('card-venue', `${venue}${o.far ? ` · ${esc(o.far)}` : ''}`)}
+    ${line('card-price', price)}
+    <p class="card-tags">${tags}</p>
     ${o.noteHtml ?? ''}
-    ${o.fresh ? `<p class="fresh ${o.fresh.warn ? 'fresh-warn' : ''}">${o.fresh.warn ? '⚠ ' : ''}${esc(o.fresh.text)}</p>` : ''}
+    ${o.fresh ? `<p class="fresh ${o.fresh.warn ? 'fresh-warn' : ''}">${esc(o.fresh.text)}</p>` : ''}
+    <div class="card-foot">
     ${actions ? `<div class="card-actions">${actions}</div>` : ''}
     ${o.details ? `<details class="card-more" data-card="${esc(anchor)}"${o.open ? ' open' : ''}><summary aria-label="${esc(summary)}">${tr('card.details')}</summary>${o.details}</details>` : ''}
+    </div>
+    </div>
   </${tag}>`;
 }

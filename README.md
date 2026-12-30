@@ -112,7 +112,7 @@ Schedule sources for West Vancouver and Burnaby rec centres are in
 
 1. Write `scripts/providers/<id>.mjs` and list it in
    `scripts/providers/index.mjs`. It exports `id`, `check(ctx)` and, for a
-   filter chip, English `label`, `chip` and `hint` (to translate them, add
+   filter checkbox, English `label`, `chip` and `hint` (to translate them, add
    `source.<id>`, `source.<id>Chip` and `hint.<id>` to `site/i18n/`, then set
    `filter: true` in place of the three). The interface is described at the top
    of `scripts/providers/runtime.mjs`; `scripts/providers.test.mjs` has a
@@ -132,14 +132,46 @@ Schedule sources for West Vancouver and Burnaby rec centres are in
 The page and the other providers need no change. An "About the sources" tab and
 the official-site link in `site/index.html` are hand-written copy to add too.
 
-## The start view
+## Design
 
-A plain visit opens on "Today": choose who it is for (age group), then see what
-is on now and later today in North Vancouver time, with activities whose hours
-need checking listed separately. Only the age choice applies there. The full
-calendar and every other section are one tap away; a shared day (`?day=`) or a
-link to a section (`#calendar`, `#plan=…`, `#venue-…`) opens them directly, and
-`#today` comes back.
+It should read like a timetable someone keeps by hand, not an app template.
+
+- One system font stack: no web fonts. Hierarchy comes from size, weight and
+  rules between rows, not boxes or pills. Buttons have 8px corners, popovers
+  10px, and only a popover has a shadow.
+- Harbour blue (`--brand`, and `--band` behind the name) is the site's colour:
+  header, links, activity titles, the Pick button, the open tab, a filter in
+  use. `--tint`, a pale shade of it, marks day headings and the chosen day.
+- Red (`--warn`) is for warnings only: cancelled, not confirmed, full, out of
+  date.
+- Each activity row starts with a bar in its kind's colour (`--type-*`,
+  `colourOf` in `scripts/types.mjs`); the calendar and the Activity filter use
+  the same colours. The words beside them always say the same.
+- `scripts/a11y.test.mjs` checks contrast, and fails on a colour outside these
+  tokens, a gradient, another shadow or a web font.
+- Schedules are rows: time, activity, place, price, audience. A long published
+  price is cut to its amount (`shortPrice`); Details has it in full.
+- No emoji in the page's own words, no taglines, and labels that say what
+  things are.
+- Settings (language, text size, install) are in the one menu at the top.
+
+## Tabs
+
+The page shows one view at a time: **Today**, **Calendar**, **Your plan** (with
+Following), **Camps & breaks** (camps and holidays), **Sign-ups** and **Info**
+(fees, venues, sources, privacy). The filter row sits above the tab bar, which
+stays at the top while scrolling. Age is always in it; the other filters join it
+in the views they narrow (Calendar, Camps & breaks, Sign-ups).
+
+A plain visit opens on Today: what is on now and later today in North Vancouver
+time, with activities whose hours need checking listed separately. Only the Age
+menu applies there ("With an adult" included). Each tab has its own `#name`; a link to a section
+(`#holidays`, `#venue-…`, `#privacy`) opens the tab that holds it, `#plan=…`
+opens Your plan, and a shared day (`?day=`) opens the calendar.
+`scripts/tabs.mjs` holds that table: add any new section to it.
+
+Nothing above the first activity is a sentence: labels only, with explanations
+below the list or in a button's accessible description.
 
 ## How it updates
 
@@ -252,7 +284,8 @@ says "Age not listed"). Take ages from the source; never guess them.
   day events, timeline layout and sizing, calendar keyboard moves), shared by the page and the tests; the build
   inlines it into `site/app.js` the same way it inlines the rule evaluator.
 - `scripts/now-next.mjs` — splits today's events into on now, later and "check
-  times", and decides whether an address opens on the start view.
+  times".
+- `scripts/tabs.mjs` — which tab an address opens (see "Tabs").
 - `scripts/ages.mjs` — age ranges, the age filter and age labels.
 - `scripts/types.mjs` — the activity-type filter.
 - `scripts/filters.mjs` — the day, time, free, drop-in and indoor/outdoor filters.
@@ -358,10 +391,18 @@ calendars read are listed under `nvrcBooking` in `data/sources.json`.
   opens the same view.
   `#plan=<pick ids>` offers someone's upcoming picks; they are looked up in the
   recipient's schedule and added only when the recipient asks.
-- **Print**: printing the page (button or browser menu) gives the Sunday–Saturday
-  sheet for the selected day's week with the current filters.
+- **Print**: printing prints the open tab. From the calendar (button or browser
+  menu) that is the Sunday–Saturday sheet for the selected day's week with the
+  current filters.
 
 ## Filters
+
+Each filter is a button that opens a list of checkboxes (a sheet from the bottom
+on a phone), so several values can be chosen: any one of them is enough, and
+different filters narrow each other. In a link they are comma lists under one
+name (`?age=early,school&source=nvrc,sd44`). Age (with "With an adult taking
+part", `adult=1`), Activity and Source are always there; Area, Day, Time, Cost
+and Indoor or outdoor are behind "More filters" until they hold a choice.
 
 **Age** (`?age=early|school|teen|adult|senior`): 0–5, 6–12, 13–18, 19–64, 65+.
 The last three are NVRC's
@@ -379,7 +420,7 @@ everything else is programs. A new `kind` must be added there, and a
 `data/highlights.json` card names its own `activityTypes`. Your plan and the
 venue cards are not filtered.
 
-Age, type, source and area, plus (behind "More filters" on a phone) day of week, time of
+The rest are day of week, time of
 day, free, drop-in only and indoor/outdoor: `?days=0,6&time=morning,evening&free=1&dropin=1&setting=indoor`
 (`days` counts from Sunday = 0). The last choice is saved in the browser
 (`vancouverrec-filters-v1`, the area under `vancouverrec-area-v1`); a link that names any filter
@@ -394,7 +435,7 @@ what is published:
 - **Drop-in only**: no booking ahead. Programs that ask for a form on the first
   visit count.
 - **Indoor/outdoor**: only offers with a `setting` in `data/join.json`, quoted
-  from the provider and entered by hand. The Outdoor chip appears once one says so.
+  from the provider and entered by hand. The Outdoor box appears once one says so.
 
 Cards without a date or start time are hidden by the day or time filter.
 
@@ -406,8 +447,8 @@ plan, camps, holidays and sign-ups. Calendar days show one-line previews, and
 the day's cards sit below the calendar. The widget and the printed week are
 their own small layouts.
 
-A card has the type and audience (icon plus words), title, time, venue, price
-and drop-in or registration, how current it is, one filled primary button and a
+A card is a row: time first, then title, venue, price and drop-in or
+registration, type and audience in words, how current it is, one primary button and a
 **Details** section (price sources, maps, accessibility, add to calendar,
 report). The primary button is Book where the provider asks for registration
 and publishes a link (not for a camp whose registration has closed), Pick
@@ -418,7 +459,7 @@ runs the built page on made-up activities and checks each view.
 ## Following
 
 Visitors can follow an activity (from the Details of its card) or a venue (from
-its venue card). The start view links to what they follow. It works without accounts or a server: what is followed, and the schedule as last
+its venue card). Today links to what they follow. It works without accounts or a server: what is followed, and the schedule as last
 seen, stay in the browser (`vancouverrec-follows-v1`).
 
 - On each visit the page compares its schedule with what was last seen and lists
@@ -547,7 +588,7 @@ create the site there, set the code, and leave "individual pageviews" off.
 ## Languages
 
 The page is offered in English, Farsi (right-to-left) and Simplified Chinese,
-chosen with the buttons at the top or `?lang=fa` / `?lang=zh`, and saved in the
+chosen in the Settings menu or with `?lang=fa` / `?lang=zh`, and saved in the
 browser (`vancouverrec-lang-v1`). It is not guessed from the browser's language.
 
 - Wording lives in `site/i18n/en.json`, `fa.json` and `zh.json`. `site/index.html`
@@ -572,8 +613,9 @@ browser (`vancouverrec-lang-v1`). It is not guessed from the browser's language.
 
 The page aims at WCAG 2.2 AA. Keep these when changing it:
 
-- Font sizes are in `rem`, so the browser setting and the page's **Text size**
-  control (saved as `vancouverrec-text-v1`) reach 200%. Let text wrap; don't fix the
+- Font sizes are in `rem`, so the browser setting reaches 200%; the page's
+  **Text size** control offers Normal and Large (saved as
+  `vancouverrec-text-v1`). Let text wrap; don't fix the
   height of anything that holds it.
 - The calendar is an ARIA grid: one Tab stop, then arrows, Home/End and
   Page Up/Down. The day's list is the full equivalent of the timeline, which
@@ -582,8 +624,8 @@ The page aims at WCAG 2.2 AA. Keep these when changing it:
   keyboard focus is not dropped.
 - Buttons and stand-alone links are at least 44px (`2.75rem`) tall; timeline
   titles are the exception (the list below repeats them at full size).
-- White text sits on `--green-fill`, not `--green`. `scripts/a11y.test.mjs`
-  checks the theme colour pairs.
+- Text on the accent uses `--on-accent`. `scripts/a11y.test.mjs` checks the
+  theme colour pairs.
 - axe reports `label-content-name-mismatch` on calendar days on purpose: a
   day's name is its date and counts, not the event previews drawn in the cell.
 

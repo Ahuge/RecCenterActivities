@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { calendarKeyTarget, fitHourPx } from './calendar.mjs';
+import { COLOURS } from './types.mjs';
 
 test('arrow keys move by a day or a week, across months and years', () => {
   assert.equal(calendarKeyTarget('2026-12-31', 'ArrowRight'), '2027-01-01');
@@ -54,10 +55,29 @@ function ratio(a, b) {
 for (const [name, theme] of [['light', light], ['dark', dark]]) {
   test(`${name} theme text colours meet 4.5:1`, () => {
     const pairs = [
-      ...['text', 'muted', 'green-2'].flatMap((fg) => ['bg', 'surface', 'surface-2'].map((bg) => [theme[fg], theme[bg], `${fg} on ${bg}`])),
-      [theme['green-2'], theme['green-light'], 'green-2 on green-light'],
-      ['#FFFFFF', theme['green-fill'], 'white on green-fill'],
+      ...['text', 'muted', 'brand', 'warn'].flatMap((fg) => ['bg', 'surface', 'surface-2', 'tint'].map((bg) => [theme[fg], theme[bg], `${fg} on ${bg}`])),
+      [theme.bg, theme.text, 'bg on text (chosen chips and buttons)'],
+      [theme['on-brand'], theme.brand, 'on-brand on brand'],
+      [theme['on-band'], theme.band, 'on-band on band'],
+      [theme['on-warn'], theme.warn, 'on-warn on warn'],
     ];
     for (const [fg, bg, label] of pairs) assert.ok(ratio(fg, bg) >= 4.5, `${label} is ${ratio(fg, bg).toFixed(2)}:1`);
   });
 }
+
+for (const [name, theme] of [['light', light], ['dark', dark]]) {
+  // The bars and dots are graphics, not text: WCAG asks 3:1 of them.
+  test(`${name} theme activity colours meet 3:1`, () => {
+    for (const kind of COLOURS) {
+      for (const bg of ['bg', 'surface', 'tint']) assert.ok(ratio(theme[`type-${kind}`], theme[bg]) >= 3, `${kind} on ${bg} is ${ratio(theme[`type-${kind}`], theme[bg]).toFixed(2)}:1`);
+    }
+  });
+}
+
+test('only theme colours and no decoration: no gradients, web fonts, or shadows but under a popover (and the chosen day’s ring)', () => {
+  const colours = new Set([...css.slice(0, css.indexOf('#printSheet')).matchAll(/#[0-9A-Fa-f]{3,6}\b/g)].map((m) => m[0]));
+  for (const hex of colours) assert.ok(Object.values(light).includes(hex) || Object.values(dark).includes(hex), `${hex} is not a theme token`);
+  assert.doesNotMatch(css, /gradient|backdrop-filter/);
+  assert.deepEqual(css.match(/box-shadow:[^;}]*/g), ['box-shadow:0 8px 24px rgb(0 0 0 / .12)', 'box-shadow:inset 0 0 0 2px var(--brand)']);
+  assert.doesNotMatch(readFileSync(new URL('../site/index.html', import.meta.url), 'utf8'), /fonts\.g/);
+});

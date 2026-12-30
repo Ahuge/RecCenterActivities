@@ -8,28 +8,47 @@
 <link rel="apple-touch-icon" href="icon-192.png" />
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="canonical" href="__SITE_URL__" />
-<meta name="theme-color" content="#14532D" />
+<meta name="theme-color" content="#0E4A73" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0A3555" media="(prefers-color-scheme: dark)" />
 <title data-i18n="page.title"></title>
 <!-- Widget mode: open the page with ?widget=1 for the small glanceable view. -->
 <script>try{ if(new URLSearchParams(location.search).get("widget")==="1"){ document.documentElement.setAttribute("data-hatch-view","widget"); } }catch(e){}</script>
 <!-- Take over what was saved under the site's earlier name, before it is read. -->
 <script>/*__MOVE__*/</script>
 <!-- Apply the saved text size before first paint. Not used by the widget. -->
-<script>try{ var t=localStorage.getItem("vancouverrec-text-v1"); if(t && !document.documentElement.hasAttribute("data-hatch-view")) document.documentElement.setAttribute("data-text-size",t); }catch(e){}</script>
+<script>try{ var t=localStorage.getItem("vancouverrec-text-v1"); if(t==="larger"||t==="largest") t="large"; if(t && !document.documentElement.hasAttribute("data-hatch-view")) document.documentElement.setAttribute("data-text-size",t); }catch(e){}</script>
 <!-- Set the language (?lang=fa, or the saved choice) before first paint, so a
      right-to-left page does not flash left-to-right. -->
 <script>try{ var p=new URLSearchParams(location.search).get("lang"); var l=p||localStorage.getItem("vancouverrec-lang-v1"); if(l==="fa"||l==="zh"){ var d=document.documentElement; d.dataset.lang=l; d.lang=l==="zh"?"zh-Hans":l; d.dir=l==="fa"?"rtl":"ltr"; } }catch(e){}</script>
 <!-- DATA_UPDATED: __UPDATED__ -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
 <!-- APP VIEW -->
 <div id="app-view">
-  <a class="skip-link" id="skipLink" href="#calendar" data-i18n="skip"></a>
+  <a class="skip-link" id="skipLink" href="#main" data-i18n="skip"></a>
+  <header class="hero">
+    <div class="topbar">
+      <h1 data-i18n="hero.title"></h1>
+      <details class="menu" id="menu">
+        <summary><span data-i18n="menu.label"></span> <span class="menu-langs"><span lang="fa" dir="rtl">فا</span> <span lang="zh-Hans">中文</span></span></summary>
+        <div class="menu-panel">
+          <div class="lang-switch" role="group" data-i18n-label="lang.label">
+            <button type="button" class="chip" data-lang-choice="en" lang="en" aria-pressed="true">English</button>
+            <button type="button" class="chip" data-lang-choice="fa" lang="fa" dir="rtl" aria-pressed="false">فارسی</button>
+            <button type="button" class="chip" data-lang-choice="zh" lang="zh-Hans" aria-pressed="false">简体中文</button>
+          </div>
+          <div class="text-size" role="group" data-i18n-label="textSize.label">
+            <span aria-hidden="true" data-i18n="textSize.label"></span>
+            <button type="button" class="chip" data-text-size-choice="normal" aria-pressed="true" data-i18n="textSize.normal"></button>
+            <button type="button" class="chip" data-text-size-choice="large" aria-pressed="false" data-i18n="textSize.large"></button>
+          </div>
+          <button type="button" class="chip hidden" id="menuInstall" data-i18n="install.button"></button>
+        </div>
+      </details>
+    </div>
+  </header>
   <div class="wrap">
     <div class="install-backdrop hidden" id="installBackdrop"></div>
     <div class="install-banner hidden" id="installBanner" role="region" data-i18n-label="install.label">
@@ -42,152 +61,191 @@
         <button type="button" class="btn-outline" id="installDismiss" data-i18n="install.dismiss"></button>
       </div>
     </div>
-    <header class="hero">
-      <div class="lang-switch" role="group" data-i18n-label="lang.label">
-        <button type="button" class="chip" data-lang-choice="en" lang="en" aria-pressed="true">English</button>
-        <button type="button" class="chip" data-lang-choice="fa" lang="fa" dir="rtl" aria-pressed="false">فارسی</button>
-        <button type="button" class="chip" data-lang-choice="zh" lang="zh-Hans" aria-pressed="false">简体中文</button>
-      </div>
-      <div class="note-card hidden" id="mtNotice" role="note"></div>
-      <div class="text-size" role="group" data-i18n-label="textSize.label">
-        <span aria-hidden="true" data-i18n="textSize.label"></span>
-        <button type="button" class="chip" data-text-size-choice="normal" aria-pressed="true" data-i18n="textSize.normal"></button>
-        <button type="button" class="chip" data-text-size-choice="large" aria-pressed="false" data-i18n="textSize.large"></button>
-        <button type="button" class="chip" data-text-size-choice="larger" aria-pressed="false" data-i18n="textSize.larger"></button>
-        <button type="button" class="chip" data-text-size-choice="largest" aria-pressed="false" data-i18n="textSize.largest"></button>
-      </div>
-      <div class="eyebrow">
-        <span class="pill green"><span aria-hidden="true">●</span> <span data-i18n="hero.pillArea"></span></span>
-        <span class="pill" data-i18n="hero.pillPrice"></span>
-        <span class="pill" data-i18n="hero.pillType"></span>
-      </div>
-      <h1 data-i18n="hero.title"></h1>
-      <p class="lede" data-i18n="hero.lede"></p>
-      <nav class="jump" data-i18n-label="nav.label">
-        <a href="#today" data-i18n="nav.today"></a>
-        <a href="#calendar" class="hot" data-i18n="nav.calendar"></a>
-        <a href="#my-plan" data-i18n="nav.plan"></a>
-        <a href="#camps" data-i18n="nav.camps"></a>
-        <a href="#holidays" data-i18n="nav.holidays"></a>
-        <a href="#signups" data-i18n="nav.signups"></a>
-        <a href="#fees" data-i18n="nav.fees"></a>
-        <a href="#venues" data-i18n="nav.venues"></a>
-        <a href="#sources" data-i18n="nav.sources"></a>
-      </nav>
-
-      <div class="next-card" id="nextCard">
-        <div class="next-label"><span data-i18n="next.label"></span><span id="nextWhen" data-i18n="next.loading"></span></div>
-        <div id="nextBody"><p data-i18n="next.checking"></p></div>
-        <div class="next-cta">
-          <a href="#calendar" class="btn btn-white" data-i18n="next.open"></a>
-          <a href="#signups" class="btn btn-ghost" data-i18n="nav.signups"></a>
-        </div>
-      </div>
-    </header>
-
-    <section class="section" id="today" aria-labelledby="todayHeading">
-      <div class="filters-label" data-i18n="filters.who"></div>
-      <div class="chips" role="group" data-i18n-label="filters.ageLabel">
-        <button type="button" class="chip active" data-age-filter="any" aria-pressed="true" data-i18n="age.any"></button>
-        <button type="button" class="chip" data-age-filter="early" aria-pressed="false" data-i18n="age.early"></button>
-        <button type="button" class="chip" data-age-filter="school" aria-pressed="false" data-i18n="age.school"></button>
-        <button type="button" class="chip" data-age-filter="teen" aria-pressed="false" data-i18n="age.teen"></button>
-        <button type="button" class="chip" data-age-filter="adult" aria-pressed="false" data-i18n="age.adult"></button>
-        <button type="button" class="chip" data-age-filter="senior" aria-pressed="false" data-i18n="age.senior"></button>
-      </div>
-      <p class="today-open"><a class="btn btn-solid" href="#calendar" data-i18n="today.full"></a></p>
-      <p class="today-open"><a class="btn btn-outline hidden" id="todayFollow" href="#following"></a></p>
-      <h2 id="todayHeading" tabindex="-1"></h2>
-      <p class="filter-hint" id="todaySummary" role="status"></p>
-      <div id="todayList"></div>
-    </section>
-
-    <aside class="note-card not-official" id="notOfficial" data-i18n-label="notice.label">
-      <strong data-i18n="notice.title"></strong>
-      <p data-i18n="notice.body"></p>
-      <p class="link-row" lang="en" dir="ltr"><a href="https://www.nvrc.ca" target="_blank" rel="noopener">NVRC</a> ·
-          <a href="https://www.sd44.ca/programs--services/early-learning/strongstart/" target="_blank" rel="noopener">SD44 StrongStart</a> ·
-          <a href="https://www.familyservices.bc.ca/find-support/thrive-family-program-calendar/" target="_blank" rel="noopener">Thrive</a> ·
-          <a href="https://parkgatesociety.ca/family/mother-goose/" target="_blank" rel="noopener">Parkgate Society</a> ·
-          <a href="https://www.nvdpl.ca" target="_blank" rel="noopener">North Vancouver District Public Library</a> ·
-          <a href="https://www.nvcl.ca" target="_blank" rel="noopener">North Vancouver City Library</a> ·
-          <a href="https://westvanlibrary.ca" target="_blank" rel="noopener">West Vancouver Memorial Library</a> ·
-          <a href="https://www.nsnh.bc.ca/family-programs/" target="_blank" rel="noopener">North Shore Neighbourhood House</a> ·
-          <a href="https://www.capservices.ca/programs-services/family-and-children/" target="_blank" rel="noopener">Capilano Community Services</a> ·
-          <a href="https://silverharbourcentre.com/" target="_blank" rel="noopener">Silver Harbour Centre</a> ·
-          <a href="https://www.cnv.org/Calendar-of-Events" target="_blank" rel="noopener">City of North Vancouver</a> ·
-          <a href="https://www.dnv.org/events" target="_blank" rel="noopener">District of North Vancouver</a> ·
-          <a href="https://www.unitedstrangerscoffee.com/events-happenings" target="_blank" rel="noopener">United Strangers</a></p>
-    </aside>
-
-    <main id="main">
-    <div class="filters" id="filters">
-      <div class="filters-label" data-i18n="filters.who"></div>
-      <div class="chips" id="chips" role="group" data-i18n-label="filters.ageLabel">
-        <button type="button" class="chip active" data-age-filter="any" aria-pressed="true" data-i18n="age.any"></button>
-        <button type="button" class="chip" data-age-filter="early" aria-pressed="false" data-i18n="age.early"></button>
-        <button type="button" class="chip" data-age-filter="school" aria-pressed="false" data-i18n="age.school"></button>
-        <button type="button" class="chip" data-age-filter="teen" aria-pressed="false" data-i18n="age.teen"></button>
-        <button type="button" class="chip" data-age-filter="adult" aria-pressed="false" data-i18n="age.adult"></button>
-        <button type="button" class="chip" data-age-filter="senior" aria-pressed="false" data-i18n="age.senior"></button>
-        <button type="button" class="chip" data-adult-filter aria-pressed="false" data-i18n="filters.withAdult"></button>
-      </div>
-      <p class="filter-hint" id="filterHint" role="status"></p>
-      <div class="filters-label" data-i18n="filters.typeHeading"></div>
-      <div class="chips" id="typeChips" role="group" data-i18n-label="filters.typeLabel">
-        <button type="button" class="chip active" data-type-filter="all" aria-pressed="true" data-i18n="type.all"></button>
-        <button type="button" class="chip" data-type-filter="gym" aria-pressed="false" data-i18n="type.gym"></button>
-        <button type="button" class="chip" data-type-filter="swim" aria-pressed="false" data-i18n="type.swim"></button>
-        <button type="button" class="chip" data-type-filter="fitness" aria-pressed="false" data-i18n="type.fitness"></button>
-        <button type="button" class="chip" data-type-filter="programs" aria-pressed="false" data-i18n="type.programs"></button>
-      </div>
-      <div class="filters-label" data-i18n="filters.sourceHeading"></div>
-      <div class="chips" id="sourceChips" role="group" data-i18n-label="filters.sourceLabel">
-        <button type="button" class="chip active" data-source-filter="all" aria-pressed="true" data-i18n="source.all"></button>
-        <!--__SOURCE_CHIPS__-->
-      </div>
-      <p class="filter-hint" id="sourceHint" role="status"></p>
-      <div class="hidden" id="areaFilter">
-        <div class="filters-label" data-i18n="filters.areaHeading"></div>
-        <div class="chips" id="areaChips" role="group" data-i18n-label="filters.areaLabel"></div>
-      </div>
+      <div class="note hidden" id="mtNotice" role="note"></div>
+    <main id="main" tabindex="-1">
+    <div class="audience filters" id="filters" role="group" data-i18n-label="filters.barLabel">
       <div class="filter-bar">
-        <button type="button" class="chip" id="moreToggle" aria-expanded="false" aria-controls="moreFilters" data-i18n="filters.more"></button>
-        <span id="filterCount" class="filter-count" role="status"></span>
-        <button type="button" class="chip hidden" id="clearFilters" data-i18n="filters.clear"></button>
+        <div class="dd" data-dd="age">
+          <button type="button" class="dd-btn" id="dd-age" aria-expanded="false" aria-controls="pop-age"><span class="dd-label" id="dd-label-age"></span></button>
+          <button type="button" class="dd-clear hidden" data-dd-clear="age">×</button>
+          <div class="dd-scrim" data-dd-close></div>
+          <div class="dd-pop" id="pop-age" tabindex="-1">
+            <p class="dd-heading" id="ddh-age" data-i18n="dd.age"></p>
+            <div class="dd-list" role="group" aria-labelledby="ddh-age">
+              <label class="dd-option"><input type="checkbox" data-filter="age" value="early"><span data-i18n="age.early"></span></label>
+              <label class="dd-option"><input type="checkbox" data-filter="age" value="school"><span data-i18n="age.school"></span></label>
+              <label class="dd-option"><input type="checkbox" data-filter="age" value="teen"><span data-i18n="age.teen"></span></label>
+              <label class="dd-option"><input type="checkbox" data-filter="age" value="adult"><span data-i18n="age.adult"></span></label>
+              <label class="dd-option"><input type="checkbox" data-filter="age" value="senior"><span data-i18n="age.senior"></span></label>
+              <hr>
+              <label class="dd-option"><input type="checkbox" data-filter="adult" value="adult"><span data-i18n="filters.withAdult"></span></label>
+            </div>
+            <div class="dd-foot">
+              <button type="button" data-dd-all="age" data-i18n="dd.selectAll"></button>
+              <button type="button" data-dd-none="age" data-i18n="dd.none"></button>
+              <button type="button" class="dd-done" data-dd-close data-i18n="dd.done"></button>
+            </div>
+          </div>
+        </div>
+        <div class="dd filter-narrow" data-dd="type">
+          <button type="button" class="dd-btn" id="dd-type" aria-expanded="false" aria-controls="pop-type"><span class="dd-label" id="dd-label-type"></span></button>
+          <button type="button" class="dd-clear hidden" data-dd-clear="type">×</button>
+          <div class="dd-scrim" data-dd-close></div>
+          <div class="dd-pop" id="pop-type" tabindex="-1">
+            <p class="dd-heading" id="ddh-type" data-i18n="dd.type"></p>
+            <div class="dd-list" role="group" aria-labelledby="ddh-type">
+              <label class="dd-option"><input type="checkbox" data-filter="type" value="gym"><span data-i18n="type.gym"></span><span class="swatches" aria-hidden="true"><i class="t-gym"></i></span></label>
+              <label class="dd-option"><input type="checkbox" data-filter="type" value="swim"><span data-i18n="type.swim"></span><span class="swatches" aria-hidden="true"><i class="t-swim"></i></span></label>
+              <label class="dd-option"><input type="checkbox" data-filter="type" value="fitness"><span data-i18n="type.fitness"></span><span class="swatches" aria-hidden="true"><i class="t-sports"></i><i class="t-skate"></i></span></label>
+              <label class="dd-option"><input type="checkbox" data-filter="type" value="programs"><span data-i18n="type.programs"></span><span class="swatches" aria-hidden="true"><i class="t-program"></i><i class="t-library"></i><i class="t-camp"></i><i class="t-community"></i></span></label>
+            </div>
+            <p class="dd-hint type-key"><span><i class="t-swim" aria-hidden="true"></i><span data-i18n="key.swim"></span></span><span><i class="t-skate" aria-hidden="true"></i><span data-i18n="key.skate"></span></span><span><i class="t-gym" aria-hidden="true"></i><span data-i18n="key.gym"></span></span><span><i class="t-sports" aria-hidden="true"></i><span data-i18n="key.sports"></span></span><span><i class="t-library" aria-hidden="true"></i><span data-i18n="key.library"></span></span><span><i class="t-camp" aria-hidden="true"></i><span data-i18n="key.camp"></span></span><span><i class="t-community" aria-hidden="true"></i><span data-i18n="key.community"></span></span><span><i class="t-program" aria-hidden="true"></i><span data-i18n="key.program"></span></span></p>
+            <div class="dd-foot">
+              <button type="button" data-dd-all="type" data-i18n="dd.selectAll"></button>
+              <button type="button" data-dd-none="type" data-i18n="dd.none"></button>
+              <button type="button" class="dd-done" data-dd-close data-i18n="dd.done"></button>
+            </div>
+          </div>
+        </div>
+        <div class="dd filter-narrow" data-dd="source">
+          <button type="button" class="dd-btn" id="dd-source" aria-expanded="false" aria-controls="pop-source"><span class="dd-label" id="dd-label-source"></span></button>
+          <button type="button" class="dd-clear hidden" data-dd-clear="source">×</button>
+          <div class="dd-scrim" data-dd-close></div>
+          <div class="dd-pop" id="pop-source" tabindex="-1">
+            <p class="dd-heading" id="ddh-source" data-i18n="dd.source"></p>
+            <input type="search" class="dd-search" id="sourceSearch" data-i18n-label="dd.search" autocomplete="off">
+            <div class="dd-list" role="group" aria-labelledby="ddh-source" id="sourceOptions">
+            <!--__SOURCE_OPTIONS__-->
+            </div>
+            <p class="dd-hint hidden" id="sourceNone" data-i18n="dd.noMatch"></p>
+            <p class="dd-hint" id="sourceHint" role="status"></p>
+            <div class="dd-foot">
+              <button type="button" data-dd-all="source" data-i18n="dd.selectAll"></button>
+              <button type="button" data-dd-none="source" data-i18n="dd.none"></button>
+              <button type="button" class="dd-done" data-dd-close data-i18n="dd.done"></button>
+            </div>
+          </div>
+        </div>
+        <div id="moreFilters" class="filter-narrow">
+        <div class="dd filter-narrow" data-dd="area">
+          <button type="button" class="dd-btn" id="dd-area" aria-expanded="false" aria-controls="pop-area"><span class="dd-label" id="dd-label-area"></span></button>
+          <button type="button" class="dd-clear hidden" data-dd-clear="area">×</button>
+          <div class="dd-scrim" data-dd-close></div>
+          <div class="dd-pop" id="pop-area" tabindex="-1">
+            <p class="dd-heading" id="ddh-area" data-i18n="dd.area"></p>
+            <div class="dd-list" role="group" aria-labelledby="ddh-area" id="areaOptions">
+            </div>
+            <div class="dd-foot">
+              <button type="button" data-dd-all="area" data-i18n="dd.selectAll"></button>
+              <button type="button" data-dd-none="area" data-i18n="dd.none"></button>
+              <button type="button" class="dd-done" data-dd-close data-i18n="dd.done"></button>
+            </div>
+          </div>
+        </div>
+        <div class="dd filter-narrow" data-dd="days">
+          <button type="button" class="dd-btn" id="dd-days" aria-expanded="false" aria-controls="pop-days"><span class="dd-label" id="dd-label-days"></span></button>
+          <button type="button" class="dd-clear hidden" data-dd-clear="days">×</button>
+          <div class="dd-scrim" data-dd-close></div>
+          <div class="dd-pop" id="pop-days" tabindex="-1">
+            <p class="dd-heading" id="ddh-days" data-i18n="dd.days"></p>
+            <div class="dd-list" role="group" aria-labelledby="ddh-days" id="dayOptions">
+            </div>
+            <div class="dd-foot">
+              <button type="button" data-dd-all="days" data-i18n="dd.selectAll"></button>
+              <button type="button" data-dd-none="days" data-i18n="dd.none"></button>
+              <button type="button" class="dd-done" data-dd-close data-i18n="dd.done"></button>
+            </div>
+          </div>
+        </div>
+        <div class="dd filter-narrow" data-dd="times">
+          <button type="button" class="dd-btn" id="dd-times" aria-expanded="false" aria-controls="pop-times"><span class="dd-label" id="dd-label-times"></span></button>
+          <button type="button" class="dd-clear hidden" data-dd-clear="times">×</button>
+          <div class="dd-scrim" data-dd-close></div>
+          <div class="dd-pop" id="pop-times" tabindex="-1">
+            <p class="dd-heading" id="ddh-times" data-i18n="dd.times"></p>
+            <div class="dd-list" role="group" aria-labelledby="ddh-times">
+              <label class="dd-option"><input type="checkbox" data-filter="times" value="morning"><span data-i18n="filters.morning"></span></label>
+              <label class="dd-option"><input type="checkbox" data-filter="times" value="afternoon"><span data-i18n="filters.afternoon"></span></label>
+              <label class="dd-option"><input type="checkbox" data-filter="times" value="evening"><span data-i18n="filters.evening"></span></label>
+            </div>
+            <p class="dd-hint" data-i18n="filters.timeHint"></p>
+            <div class="dd-foot">
+              <button type="button" data-dd-all="times" data-i18n="dd.selectAll"></button>
+              <button type="button" data-dd-none="times" data-i18n="dd.none"></button>
+              <button type="button" class="dd-done" data-dd-close data-i18n="dd.done"></button>
+            </div>
+          </div>
+        </div>
+        <div class="dd filter-narrow" data-dd="cost">
+          <button type="button" class="dd-btn" id="dd-cost" aria-expanded="false" aria-controls="pop-cost"><span class="dd-label" id="dd-label-cost"></span></button>
+          <button type="button" class="dd-clear hidden" data-dd-clear="cost">×</button>
+          <div class="dd-scrim" data-dd-close></div>
+          <div class="dd-pop" id="pop-cost" tabindex="-1">
+            <p class="dd-heading" id="ddh-cost" data-i18n="dd.cost"></p>
+            <div class="dd-list" role="group" aria-labelledby="ddh-cost">
+              <label class="dd-option"><input type="checkbox" data-filter="cost" value="free"><span data-i18n="filters.free"></span></label>
+              <label class="dd-option"><input type="checkbox" data-filter="cost" value="dropin"><span data-i18n="filters.dropin"></span></label>
+            </div>
+            <p class="dd-hint" data-i18n="filters.costHint"></p>
+            <div class="dd-foot">
+              <button type="button" data-dd-all="cost" data-i18n="dd.selectAll"></button>
+              <button type="button" data-dd-none="cost" data-i18n="dd.none"></button>
+              <button type="button" class="dd-done" data-dd-close data-i18n="dd.done"></button>
+            </div>
+          </div>
+        </div>
+        <div class="dd filter-narrow" data-dd="setting">
+          <button type="button" class="dd-btn" id="dd-setting" aria-expanded="false" aria-controls="pop-setting"><span class="dd-label" id="dd-label-setting"></span></button>
+          <button type="button" class="dd-clear hidden" data-dd-clear="setting">×</button>
+          <div class="dd-scrim" data-dd-close></div>
+          <div class="dd-pop" id="pop-setting" tabindex="-1">
+            <p class="dd-heading" id="ddh-setting" data-i18n="dd.setting"></p>
+            <div class="dd-list" role="group" aria-labelledby="ddh-setting">
+              <label class="dd-option"><input type="checkbox" data-filter="setting" value="indoor"><span data-i18n="filters.indoor"></span></label>
+              <label class="dd-option"><input type="checkbox" data-filter="setting" value="outdoor"><span data-i18n="filters.outdoor"></span></label>
+            </div>
+            <p class="dd-hint" id="settingHint"></p>
+            <div class="dd-foot">
+              <button type="button" data-dd-all="setting" data-i18n="dd.selectAll"></button>
+              <button type="button" data-dd-none="setting" data-i18n="dd.none"></button>
+              <button type="button" class="dd-done" data-dd-close data-i18n="dd.done"></button>
+            </div>
+          </div>
+        </div>
+        </div>
+        <button type="button" class="dd-btn filter-narrow" id="moreToggle" aria-expanded="false" aria-controls="moreFilters" data-i18n="filters.more"></button>
+        <button type="button" class="dd-link filter-narrow hidden" id="clearFilters" data-i18n="filters.clear"></button>
       </div>
-      <div id="moreFilters">
-        <div class="filters-label" data-i18n="filters.days"></div>
-        <div class="chips" id="dayChips" role="group" data-i18n-label="filters.days"></div>
-        <div class="filters-label" data-i18n="filters.time"></div>
-        <div class="chips" role="group" data-i18n-label="filters.time">
-          <button type="button" class="chip" data-extra="times" data-value="morning" aria-pressed="false" data-i18n="filters.morning"></button>
-          <button type="button" class="chip" data-extra="times" data-value="afternoon" aria-pressed="false" data-i18n="filters.afternoon"></button>
-          <button type="button" class="chip" data-extra="times" data-value="evening" aria-pressed="false" data-i18n="filters.evening"></button>
-        </div>
-        <p class="filter-hint" data-i18n="filters.timeHint"></p>
-        <div class="filters-label" data-i18n="filters.cost"></div>
-        <div class="chips" role="group" data-i18n-label="filters.cost">
-          <button type="button" class="chip" data-extra="free" aria-pressed="false" data-i18n="filters.free"></button>
-          <button type="button" class="chip" data-extra="dropin" aria-pressed="false" data-i18n="filters.dropin"></button>
-        </div>
-        <p class="filter-hint" data-i18n="filters.costHint"></p>
-        <div class="filters-label" data-i18n="filters.setting"></div>
-        <div class="chips" role="group" data-i18n-label="filters.setting">
-          <button type="button" class="chip" data-extra="setting" data-value="indoor" aria-pressed="false" data-i18n="filters.indoor"></button>
-          <button type="button" class="chip" data-extra="setting" data-value="outdoor" aria-pressed="false" data-i18n="filters.outdoor"></button>
-        </div>
-        <p class="filter-hint" id="settingHint"></p>
-      </div>
+      <span id="filterCount" class="sr-only" role="status"></span>
+      <p class="sr-only" id="filterHint" role="status"></p>
     </div>
-
+    <div class="tabs" id="tabs" role="tablist" data-i18n-label="nav.label">
+      <button type="button" role="tab" id="tab-today" data-tab="today" aria-controls="panel-today" aria-selected="true" data-i18n="nav.today"></button>
+      <button type="button" role="tab" id="tab-calendar" data-tab="calendar" aria-controls="panel-calendar" aria-selected="false" tabindex="-1" data-i18n="nav.calendar"></button>
+      <button type="button" role="tab" id="tab-my-plan" data-tab="my-plan" aria-controls="panel-my-plan" aria-selected="false" tabindex="-1" data-i18n="nav.plan"></button>
+      <button type="button" role="tab" id="tab-camps" data-tab="camps" aria-controls="panel-camps" aria-selected="false" tabindex="-1" data-i18n="tab.breaks"></button>
+      <button type="button" role="tab" id="tab-signups" data-tab="signups" aria-controls="panel-signups" aria-selected="false" tabindex="-1" data-i18n="nav.signups"></button>
+      <button type="button" role="tab" id="tab-info" data-tab="info" aria-controls="panel-info" aria-selected="false" tabindex="-1" data-i18n="tab.info"></button>
+    </div>
+    <div role="tabpanel" id="panel-today" aria-labelledby="tab-today" tabindex="-1">
+    <section class="section" id="today" aria-labelledby="todayHeading">
+      <h2 id="todayHeading" tabindex="-1"></h2>
+      <div id="todayNear"></div>
+      <p><a class="btn hidden" id="todayFollow" href="#following"></a></p>
+      <div id="todayList"></div>
+      <p><a class="btn" href="#calendar" data-i18n="today.full"></a></p>
+    </section>
+    </div>
+    <div role="tabpanel" id="panel-calendar" aria-labelledby="tab-calendar" tabindex="-1" class="hidden">
+      <div class="next" id="nextCard">
+        <div class="next-label"><span data-i18n="next.label"></span> <span id="nextWhen" data-i18n="next.loading"></span></div>
+        <div id="nextBody"><p data-i18n="next.checking"></p></div>
+      </div>
     <section class="section" id="calendar">
       <div class="section-head">
         <div>
           <h2 data-i18n="cal.heading"></h2>
-          <p data-i18n="cal.intro"></p>
         </div>
-        <span class="badge" data-i18n="cal.badge"></span>
       </div>
       <div class="source-status hidden" id="sourceStatus"></div>
       <div class="cal-wrap">
@@ -213,17 +271,20 @@
         <p data-i18n="take.note"></p>
       </div>
       <div class="day-detail" id="dayDetail"></div>
-      <p class="cal-note" data-i18n="cal.note"></p>
-      <p class="cal-note"><span id="lastChecked"></span> <span data-i18n="cal.verifiedNote"></span></p>
+      <details class="cal-coverage"><summary data-i18n="cal.coverage"></summary><p class="cal-note" data-i18n="cal.note"></p></details>
+      <p class="cal-note" id="lastChecked"></p>
     </section>
-
+    </div>
+    <div role="tabpanel" id="panel-my-plan" aria-labelledby="tab-my-plan" tabindex="-1" class="hidden">
     <section class="section" id="my-plan">
-      <div class="plan-card">
+      <div class="plan">
         <div class="plan-head">
           <div>
             <h2 id="planHeading" tabindex="-1"><span data-i18n="plan.heading"></span> <span class="plan-count" id="planCount"></span></h2>
-            <p class="plan-blurb" data-i18n="plan.blurb"></p>
           </div>
+        </div>
+        <div id="sharedPlan" class="shared-plan hidden"></div>
+        <div id="planList"></div>
           <div class="plan-actions">
             <button type="button" class="btn-solid" id="planIcs" data-i18n="ics.add"></button>
             <button type="button" class="btn-solid" id="planShare" data-i18n="plan.share"></button>
@@ -233,57 +294,53 @@
             <input type="file" id="planImportFile" accept="application/json,.json" hidden>
             <button type="button" class="btn-outline" id="planClear" data-i18n="plan.clear"></button>
           </div>
-        </div>
         <div id="planStatus" class="plan-status" role="status"></div>
-        <div id="sharedPlan" class="shared-plan hidden"></div>
-        <div id="planList"></div>
       </div>
     </section>
 
     <section class="section hidden" id="following">
-      <div class="plan-card">
+      <div class="plan">
         <h2 id="followHeading" tabindex="-1" data-i18n="follow.heading"></h2>
-        <p class="plan-blurb" data-i18n="follow.blurb"></p>
         <div id="followStatus" class="plan-status" role="status"></div>
         <div id="followBody"></div>
       </div>
     </section>
-
+    </div>
+    <div role="tabpanel" id="panel-camps" aria-labelledby="tab-camps" tabindex="-1" class="hidden">
     <section class="section" id="camps">
       <div class="section-head">
         <div>
           <h2 data-i18n="camps.heading"></h2>
-          <p data-i18n="camps.intro"></p>
         </div>
       </div>
       <div id="campList"></div>
+          <p data-i18n="camps.intro"></p>
     </section>
 
     <section class="section" id="holidays">
       <div class="section-head">
         <div>
           <h2 data-i18n="holidays.heading"></h2>
-          <p data-i18n="holidays.intro"></p>
         </div>
-        <span class="badge" data-i18n="holidays.badge"></span>
       </div>
       <div class="upcoming" id="holidayList"></div>
+          <p data-i18n="holidays.intro"></p>
       <p class="src" data-i18n="holidays.sources"></p>
     </section>
-
-        <section class="section" id="signups">
+    </div>
+    <div role="tabpanel" id="panel-signups" aria-labelledby="tab-signups" tabindex="-1" class="hidden">
+    <section class="section" id="signups">
       <div class="section-head">
         <div>
           <h2 data-i18n="signups.heading"></h2>
-          <p data-i18n="signups.intro"></p>
         </div>
-        <span class="badge" data-i18n="signups.badge"></span>
       </div>
-      <div class="notice-box hidden" id="signupNotice"></div>
       <div class="prog-grid" id="signupGrid"></div>
+      <div class="notice-box hidden" id="signupNotice"></div>
       <p class="src" data-i18n="signups.note"></p>
     </section>
-
+    </div>
+    <div role="tabpanel" id="panel-info" aria-labelledby="tab-info" tabindex="-1" class="hidden">
 <section class="section" id="fees">
       <div class="section-head"><div><h2 data-i18n="fees.heading"></h2></div></div>
       <div id="feeHelp"></div>
@@ -405,16 +462,33 @@
         <p class="link-row" lang="en" dir="ltr"><a href="https://www.unitedstrangerscoffee.com/events-happenings" target="_blank" rel="noopener">United Strangers — Events &amp; Happenings ↗</a></p>
       </div>
     </section>
-
-</main>
+    </div>
+    </main>
 
 <footer class="footer">
+    <aside class="not-official" id="notOfficial" data-i18n-label="notice.label">
+      <strong data-i18n="notice.title"></strong>
+      <p data-i18n="notice.body"></p>
+      <p class="link-row" lang="en" dir="ltr"><a href="https://www.nvrc.ca" target="_blank" rel="noopener">NVRC</a> ·
+          <a href="https://www.sd44.ca/programs--services/early-learning/strongstart/" target="_blank" rel="noopener">SD44 StrongStart</a> ·
+          <a href="https://www.familyservices.bc.ca/find-support/thrive-family-program-calendar/" target="_blank" rel="noopener">Thrive</a> ·
+          <a href="https://parkgatesociety.ca/family/mother-goose/" target="_blank" rel="noopener">Parkgate Society</a> ·
+          <a href="https://www.nvdpl.ca" target="_blank" rel="noopener">North Vancouver District Public Library</a> ·
+          <a href="https://www.nvcl.ca" target="_blank" rel="noopener">North Vancouver City Library</a> ·
+          <a href="https://westvanlibrary.ca" target="_blank" rel="noopener">West Vancouver Memorial Library</a> ·
+          <a href="https://www.nsnh.bc.ca/family-programs/" target="_blank" rel="noopener">North Shore Neighbourhood House</a> ·
+          <a href="https://www.capservices.ca/programs-services/family-and-children/" target="_blank" rel="noopener">Capilano Community Services</a> ·
+          <a href="https://silverharbourcentre.com/" target="_blank" rel="noopener">Silver Harbour Centre</a> ·
+          <a href="https://www.cnv.org/Calendar-of-Events" target="_blank" rel="noopener">City of North Vancouver</a> ·
+          <a href="https://www.dnv.org/events" target="_blank" rel="noopener">District of North Vancouver</a> ·
+          <a href="https://www.unitedstrangerscoffee.com/events-happenings" target="_blank" rel="noopener">United Strangers</a></p>
+    </aside>
       <p data-i18n="footer.goodToKnow"></p>
       <p id="reportFormRow" hidden><button type="button" class="ics-btn" id="reportOpen" aria-haspopup="dialog" data-i18n="report.link"></button> — <span data-i18n="footer.reportForm"></span></p>
       <p><a id="reportPage" href="https://github.com/Ahuge/RecCenterActivities/issues/new?title=Mistake%3A+this+page" target="_blank" rel="noopener" data-i18n="report.link"></a> — <span data-i18n="footer.report"></span></p>
       <p><a id="suggestLink" href="https://github.com/Ahuge/RecCenterActivities/issues/new?template=suggestion.yml" target="_blank" rel="noopener" data-i18n="suggest.link"></a> — <span data-i18n="footer.suggest"></span></p>
       <p><a href="#privacy" data-i18n="privacy.link"></a></p>
-      <p class="src-contact"><strong lang="en">NVRC</strong><br><a href="tel:6049877529" dir="ltr">604-987-7529</a><br><span lang="en">North Vancouver Recreation &amp; Culture</span></p>
+      <p class="src-contact"><a href="tel:6049877529"><bdi lang="en">NVRC</bdi> <bdi dir="ltr">604-987-7529</bdi></a></p>
       <p class="credit" data-i18n="footer.madeBy"></p>
       <p class="credit" data-i18n="footer.notAffiliated"></p>
     </footer>

@@ -45,6 +45,28 @@ export function typesOf(activity) {
   return [KIND_TYPES[activity.kind] ?? 'programs'];
 }
 
+/* `type` is one type or a list of them; none at all matches everything. */
 export function typeMatches(activity, type) {
-  return !ACTIVITY_TYPES.includes(type) || typesOf(activity).includes(type);
+  const wanted = [type].flat().filter((t) => ACTIVITY_TYPES.includes(t));
+  return !wanted.length || typesOf(activity).some((t) => wanted.includes(t));
+}
+
+// The colours activities are marked with: finer than the filter's four types.
+export const COLOURS = ['swim', 'skate', 'gym', 'sports', 'library', 'camp', 'community', 'program'];
+const LIBRARY_KINDS = ['Library', 'Library program', 'Book club'];
+const COMMUNITY_KINDS = ['Community event', 'Family event', 'Holiday', 'Holiday event', 'Film screening', 'Outing'];
+
+/* The one colour an activity is marked with. The words on its row say the same
+   thing, so the colour is never the only sign. */
+export function colourOf(activity) {
+  const { kind } = activity;
+  const sources = [activity.source ?? []].flat();
+  if (kind === 'Day camp') return 'camp';
+  if (kind === 'Skating') return 'skate';
+  const [type] = typesOf(activity);
+  if (type === 'swim' || type === 'gym') return type;
+  if (type === 'fitness') return 'sports';
+  if (sources.includes('libraries') || LIBRARY_KINDS.includes(kind)) return 'library';
+  if (sources.includes('community') || COMMUNITY_KINDS.includes(kind)) return 'community';
+  return 'program';
 }

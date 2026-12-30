@@ -113,3 +113,20 @@ test('Farsi is right-to-left and its arrow keys follow the grid', () => {
   assert.equal(calendarKeyTarget('2026-12-29', 'ArrowLeft', true), '2026-12-30');
   assert.equal(calendarKeyTarget('2026-12-29', 'ArrowRight', true), '2026-12-28');
 });
+
+test('the interface wording has no emoji', () => {
+  // Arrows and ticks are text symbols, not pictures.
+  for (const code of ['en', ...others]) {
+    for (const [key, value] of Object.entries(json(code))) {
+      if (key !== '_meta') assert.doesNotMatch(forms(value).join(' ').replace(/[↗↓✓✕]/g, ''), /\p{Extended_Pictographic}/u, `${code} ${key}`);
+    }
+  }
+});
+
+test('the copy-day-link name starts with the words on its button', () => {
+  // WCAG 2.5.3: voice control users say what they see.
+  for (const code of ['en', ...others]) {
+    const words = json(code);
+    assert.ok(words['day.copy'].startsWith(words['day.copyShort']), code);
+  }
+});
