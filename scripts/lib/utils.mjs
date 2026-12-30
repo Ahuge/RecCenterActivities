@@ -6,7 +6,7 @@ import { isDisallowed, parseRobots } from './robots.mjs';
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // Names the site and links to its repo, so a host can find out who is asking.
-export const AGENT_TOKEN = 'ParentParticipationGymTimes';
+export const AGENT_TOKEN = 'NorthVanRecActivities';
 export const USER_AGENT = `${AGENT_TOKEN}/1.0 (+https://github.com/Ahuge/RecCenterActivities)`;
 
 const MAX_PER_HOST = 4;
