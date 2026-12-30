@@ -277,6 +277,7 @@
         <p data-i18n="privacy.how"></p>
         <p data-i18n="privacy.dnt"></p>
         <p data-i18n="privacy.others"></p>
+        <p data-i18n="privacy.report"></p>
         <p class="link-row" lang="en" dir="ltr"><a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener">GoatCounter privacy policy ↗</a></p>
       </div>
     </section>
@@ -393,6 +394,7 @@
           <a href="https://www.unitedstrangerscoffee.com/events-happenings" target="_blank" rel="noopener">United Strangers</a></p>
     </aside>
       <p data-i18n="footer.goodToKnow"></p>
+      <p id="reportFormRow" hidden><button type="button" class="ics-btn" id="reportOpen" aria-haspopup="dialog" data-i18n="report.link"></button> — <span data-i18n="footer.reportForm"></span></p>
       <p><a id="reportPage" href="https://github.com/Ahuge/RecCenterActivities/issues/new?title=Mistake%3A+this+page" target="_blank" rel="noopener" data-i18n="report.link"></a> — <span data-i18n="footer.report"></span></p>
       <p><a id="suggestLink" href="https://github.com/Ahuge/RecCenterActivities/issues/new?template=suggestion.yml" target="_blank" rel="noopener" data-i18n="suggest.link"></a> — <span data-i18n="footer.suggest"></span></p>
       <p><a href="#privacy" data-i18n="privacy.link"></a></p>
@@ -403,6 +405,37 @@
   </div>
   <div class="sr-only" id="announce" role="status"></div>
 </div>
+
+<!-- REPORT A MISTAKE without an account. Opened only when data/site.json
+     names an endpoint (worker/README.md). -->
+<dialog id="reportDialog" class="report-dialog" aria-labelledby="reportHeading">
+  <h2 id="reportHeading" data-i18n="report.link"></h2>
+  <form id="reportForm" novalidate>
+    <p id="reportPrivacy" data-i18n="form.privacy"></p>
+    <label for="reportWhat" data-i18n="form.what"></label>
+    <textarea id="reportWhat" name="what" rows="5" maxlength="2000" required aria-describedby="reportPrivacy"></textarea>
+    <label for="reportActivity" data-i18n="form.activity"></label>
+    <input id="reportActivity" name="activity" type="text" maxlength="200" autocomplete="off">
+    <label for="reportContact" data-i18n="form.contact"></label>
+    <input id="reportContact" name="contact" type="text" maxlength="200" autocomplete="email" aria-describedby="reportContactHint">
+    <p id="reportContactHint" class="report-hint" data-i18n="form.contactHint"></p>
+    <!-- Honeypot: hidden from people, filled in by simple bots. -->
+    <div class="report-trap" aria-hidden="true"><input name="website" type="text" tabindex="-1" autocomplete="off"></div>
+    <p class="report-hint" data-i18n="form.spamCheck"></p>
+    <div id="reportTurnstile"></div>
+    <p id="reportError" class="report-error" role="alert"></p>
+    <div class="report-actions">
+      <button type="submit" class="ics-btn" id="reportSend" data-i18n="form.send"></button>
+      <button type="button" class="ics-btn" data-report-close data-i18n="form.close"></button>
+    </div>
+    <p><a id="reportGithub" href="https://github.com/Ahuge/RecCenterActivities/issues/new?title=Mistake%3A+this+page" target="_blank" rel="noopener" data-i18n="form.github"></a></p>
+  </form>
+  <div id="reportDone" hidden>
+    <p id="reportThanks" tabindex="-1" data-i18n="form.thanks"></p>
+    <button type="button" class="ics-btn" data-report-close data-i18n="form.close"></button>
+  </div>
+  <div class="sr-only" id="reportStatus" role="status"></div>
+</dialog>
 
 <!-- PRINTED WEEKLY SHEET (only shown on paper) -->
 <div id="printSheet"></div>

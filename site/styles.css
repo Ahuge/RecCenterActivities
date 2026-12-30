@@ -312,6 +312,20 @@ html[data-text-size]:not([data-text-size="normal"]) .cal-cell{align-items:center
   html{ scroll-behavior:auto }
 }
 
+/* The report form */
+.report-dialog{box-sizing:border-box;width:min(34rem,calc(100% - 1rem));max-height:calc(100dvh - 1rem);overflow:auto;padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);overflow-wrap:anywhere}
+.report-dialog::backdrop{background:var(--text);opacity:.5}
+.report-dialog h2{margin-top:0}
+.report-dialog label{display:block;font-weight:700;margin-top:12px}
+.report-dialog input[type=text],.report-dialog textarea{box-sizing:border-box;width:100%;min-height:2.75rem;margin-top:4px;padding:8px 10px;border:1px solid var(--muted);border-radius:8px;background:var(--surface);color:var(--text);font:inherit;font-size:1rem}
+.report-dialog a{display:inline-flex;align-items:center;min-height:2.75rem;color:inherit}
+.report-hint{font-size:.8125rem;margin:4px 0}
+.report-error{font-weight:700;color:var(--text)}
+.report-error:not(:empty){border:2px solid var(--accent);border-radius:8px;padding:8px 10px}
+.report-actions{display:flex;flex-wrap:wrap;gap:8px}
+.report-trap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+button.report-link{padding:0;border:0;background:none;color:inherit;font:inherit;font-size:.8125rem;text-decoration:underline;cursor:pointer;text-align:start}
+
 /* Languages */
 /* English from providers inside a right-to-left page lines up with the rest. */
 [dir="rtl"] [lang="en"][dir="ltr"]{text-align:right}

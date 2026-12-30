@@ -304,6 +304,7 @@ says "Age not listed"). Take ages from the source; never guess them.
 - `scripts/freshness.mjs` — verified / stale / blocked states, closure and
   cancellation matching, and the "Report a mistake" link (a prefilled public
   GitHub issue, so no email address is published).
+- `worker/` — the report form's endpoint (see "Reporting without an account").
 - `scripts/read-json.mjs` — JSON reads that fail loudly on corrupt files
   (only a missing file falls back to a default).
 - `data/standing-rules.json` — the standing weekly rules (StrongStart,
@@ -491,6 +492,17 @@ in the Thrive and Harry Jerome calendars. Closures and cancellations published
 elsewhere go in `data/notices.json`, with the source URL; a facility closure
 uses `match.centres`. Each standing rule names its source in `sourceId`.
 
+## Reporting without an account
+
+"Report a mistake" can open a short form (what is wrong, which activity, an
+optional contact) that posts to a Cloudflare Worker, `worker/report.mjs`. The
+Worker checks a honeypot and Turnstile, then opens a public issue labelled
+`report`; contact details are kept privately, never in the issue. The GitHub
+link stays in the form and the footer. The form is off until `report.endpoint`
+and `report.turnstileSiteKey` are set in `data/site.json`: setup is in
+[`worker/README.md`](worker/README.md). While it is off, the report links open
+the prefilled GitHub issue.
+
 ## Suggestions
 
 The footer's "Suggest an activity or source" link opens a GitHub issue form
@@ -606,7 +618,7 @@ The page aims at WCAG 2.2 AA. Keep these when changing it:
 ```sh
 npm test                 # tests (node --test scripts/*.test.mjs)
 npm run validate         # data integrity checks for data/*.json
-npm run lint             # Biome lint for scripts/ and site/app.js
+npm run lint             # Biome lint for scripts/, worker/ and site/app.js
 node scripts/scrape.mjs   # fetch sources, update data/*.json (quiet days: no diff)
 node scripts/scrape.mjs --dry-run  # report what would change, write nothing
 node scripts/build.mjs     # rebuild dist/index.html (+ index.html for preview)

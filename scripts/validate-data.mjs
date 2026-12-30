@@ -40,6 +40,10 @@ function checkSite(root, err) {
   try { site = JSON.parse(readFileSync(join(root, 'data', 'site.json'), 'utf8')); }
   catch (e) { err('data/site.json', `unreadable: ${e.message}`); return new Set(); }
   for (const f of ['name', 'nameAccent', 'shortName', 'widgetName']) if (!site[f]) err('data/site.json', `missing ${f}`);
+  // The report form (worker/README.md): both values, or neither to leave it off.
+  const { endpoint = '', turnstileSiteKey = '' } = site.report ?? {};
+  if (!endpoint !== !turnstileSiteKey) err('data/site.json report', 'set both endpoint and turnstileSiteKey, or neither');
+  if (endpoint && !String(endpoint).startsWith('https://')) err('data/site.json report', 'endpoint must be an https:// address');
   // Empty or absent turns usage counting off; it becomes a host name.
   if (!/^([a-z0-9][a-z0-9-]*)?$/.test(site.goatcounter ?? '')) err('data/site.json', 'goatcounter must be the site code alone, as in <code>.goatcounter.com');
   const ids = new Set((site.areas ?? []).map((a) => a.id));

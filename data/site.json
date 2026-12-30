@@ -7,6 +7,10 @@
   "url": "https://alex-hughes.com/RecCenterActivities/",
   "oldUrl": "https://alex-hughes.com/parent-participation-gym-times/",
   "homeArea": "north-vancouver",
+  "report": {
+    "endpoint": "https://vancouverrec-report.ahughesalex.workers.dev",
+    "turnstileSiteKey": "0x4AAAAAAHJsKqIo3w48caC-"
+  },
   "goatcounter": "",
   "areas": [
     {
