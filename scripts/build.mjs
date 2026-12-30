@@ -95,6 +95,7 @@ const venues = readJsonOrDefault(join(root, 'data', 'venues.json'), null);
 if (!venues) throw new Error('data/venues.json is missing');
 inject('/*__VENUES__*/{ checked: "", sources: {}, general: { support: [], programs: [] }, venues: [] }', safeJsonForScript(venues));
 inject('/*__SITE_AREAS__*/[]', safeJsonForScript(site.areas));
+inject('/*__STATS_CODE__*/""', safeJsonForScript(site.goatcounter ?? ''));
 inject('/*__PROVIDERS__*/[]', safeJsonForScript(providerFilters(PROVIDERS).map((pr) => pr.id)));
 const venuesSrc = ['nearby.mjs', 'venues.mjs'].map(inlined).join('\n');
 inject('/*__VENUES_LIB__*/', venuesSrc);
@@ -104,7 +105,7 @@ inject('/*__CAMPS__*/{ registration: null, camps: [], teen: [] }', safeJsonForSc
 inject('/*__CAMPS_LIB__*/', inlined('camps.mjs'));
 inject('/*__CARD_LIB__*/', inlined('card.mjs'));
 // Age filtering, saved-pick loading, calendar files and share links, shared with the tests the same way.
-for (const [token, file] of [['/*__AGES__*/', 'ages.mjs'], ['/*__PICKS__*/', 'picks.mjs'], ['/*__FILTERS__*/', 'filters.mjs'], ['/*__TYPES__*/', 'types.mjs'], ['/*__ICS__*/', 'ics.mjs'], ['/*__SHARE__*/', 'share.mjs'], ['/*__AREAS__*/', 'areas.mjs']]) {
+for (const [token, file] of [['/*__AGES__*/', 'ages.mjs'], ['/*__PICKS__*/', 'picks.mjs'], ['/*__FILTERS__*/', 'filters.mjs'], ['/*__TYPES__*/', 'types.mjs'], ['/*__ICS__*/', 'ics.mjs'], ['/*__SHARE__*/', 'share.mjs'], ['/*__STATS__*/', 'stats.mjs'], ['/*__AREAS__*/', 'areas.mjs']]) {
   inject(token, inlined(file));
 }
 const ruleExceptions = readJsonOrDefault(join(root, 'data', 'rule-exceptions.json'), {});

@@ -393,6 +393,26 @@ Standing rules carried over from the original page:
   [`docs/decisions/0001-accounts-and-sync.md`](docs/decisions/0001-accounts-and-sync.md).
 - Widget mode: open the page with `?widget=1` for the small glanceable view.
 
+## Usage counts
+
+Cookieless totals through [GoatCounter](https://www.goatcounter.com/), to learn
+which audiences and filters people use. **Off until `goatcounter` in
+`data/site.json` holds the site's code** (the `<code>` in
+`<code>.goatcounter.com`; free for reasonable public use). To switch it on,
+create the site there, set the code, and leave "individual pageviews" off.
+
+- Counted: page loads (`/`, `/widget`), `filter/...` (age, type, source, area,
+  day, time, adult, free, drop-in, setting, clear), and by activity type
+  `save/`, `calendar/` and `book/` (names in `scripts/stats.mjs`). Importing a
+  picks file and adding the whole plan to a calendar are not counted.
+- GoatCounter's "Sessions" setting is on by default: a visitor's repeat of the
+  same event within 8 hours then counts once. Leave it on to count visits.
+- Never sent: titles, venues, picks, location, the page address or referrer.
+  Nothing is sent with Do Not Track or Global Privacy Control, or from
+  `localhost` or a file.
+- The note on the page (`privacy.*` in `site/i18n/`) lists what is counted.
+  Change it when the counting changes.
+
 ## Languages
 
 The page is offered in English, Farsi (right-to-left) and Simplified Chinese,

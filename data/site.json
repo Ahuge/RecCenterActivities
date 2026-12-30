@@ -4,6 +4,7 @@
   "shortName": "Gym Times",
   "widgetName": "Parent Gym",
   "homeArea": "north-vancouver",
+  "goatcounter": "",
   "areas": [
     {
       "id": "north-vancouver",

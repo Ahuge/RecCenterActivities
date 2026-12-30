@@ -79,6 +79,19 @@ const CAMPS = /*__CAMPS__*/{ registration: null, camps: [], teen: [] };
 /*__FILTERS__*/
 /*__TYPES__*/
 /*__SHARE__*/
+/*__STATS__*/
+/* ===== USAGE COUNTS =====
+   Cookieless totals (scripts/stats.mjs). Nothing is sent without a GoatCounter
+   name in data/site.json, from a local preview, or when the browser asks not
+   to be tracked. No cookies or referrer go with a count. */
+const STATS_CODE = /*__STATS_CODE__*/"";
+const countingOn = () => !!STATS_CODE && location.protocol.startsWith('http') && !["localhost","127.0.0.1","[::1]"].includes(location.hostname) && !trackingRefused(navigator, window);
+function sendCount(path, event=true){
+  if(!countingOn()) return;
+  // A count that fails (offline, blocked) must never disturb the page.
+  try { fetch(countUrl(STATS_CODE, path, event), {mode:'no-cors', credentials:'omit', referrerPolicy:'no-referrer', cache:'no-store', keepalive:true}).catch(()=>{}); } catch (_e) {}
+}
+const countActivity = (action, activity) => activityEvents(action, activity).forEach(name=>{ sendCount(name); });
 /* How to join: price, drop-in or registration, booking (data/join.json). */
 const JOIN_DATA = /*__JOIN__*/{ offers: {}, match: [], assistance: {} };
 // "Near me" state (see NEAR ME below); declared here for the first render.
@@ -121,6 +134,7 @@ function renderAreaFilter(){
     const chip=(id,text)=>`<button type="button" class="chip" data-area-filter="${escapeHtml(id)}">${text}</button>`;
     chips.innerHTML=chip("all", tr('area.all'))+shownAreas.map(a=>chip(a.id, published(a.name))).join("");
     chips.querySelectorAll("button").forEach(b=>{ b.onclick=()=>{
+      if(b.getAttribute("data-area-filter")!==currentArea()) sendCount(`filter/area/${b.getAttribute("data-area-filter")}`);
       activeArea=storedArea=b.getAttribute("data-area-filter");
       try { localStorage.setItem(AREA_KEY, activeArea); } catch (_e) {}
       syncFiltersInUrl(); render();
@@ -142,7 +156,12 @@ function syncFiltersInUrl(){
   const area = activeArea!=="all" ? activeArea : storedArea!=="all" ? "all" : "";
   try { history.replaceState(null, '', withFilters(location.href, {...currentFilters(), area})); } catch (_e) {}
 }
+// The filters as last counted, so only what a visitor changes is sent.
+let countedFilters;
 function filtersChanged(){
+  const now=currentFilters();
+  filterEvents(countedFilters, now).forEach(name=>{ sendCount(name); });
+  countedFilters=now;
   try { localStorage.setItem(FILTERS_KEY, new URL(viewLink('http://x/', currentFilters())).search); } catch (_e) {}
   syncFiltersInUrl();
   render();
@@ -154,6 +173,8 @@ function filtersChanged(){
   try { if(!document.documentElement.hasAttribute('data-hatch-view')) saved = localStorage.getItem(FILTERS_KEY) ?? ""; } catch (_e) {}
   useFilters(filtersFromQuery(startingQuery(location.search, saved), Object.keys(AGE_GROUPS), SOURCE_IDS, AREAS.map(a=>a.id), statedSettings(JOIN_DATA)));
   if(saved) syncFiltersInUrl();
+  countedFilters = currentFilters();
+  sendCount(document.documentElement.hasAttribute('data-hatch-view') ? '/widget' : '/', false);
 })();
 const extraMatch = (activity) => extraFiltersMatch(activity, extra, JOIN_DATA);
 // Age, type, source and area: cards without a date check the rest their own way.
@@ -228,6 +249,9 @@ document.querySelectorAll("[data-type-filter]").forEach(b=>{ b.onclick=()=>{ act
     useFilters({age:"any", type:"all", adult:false, source:"all", area:"all", ...NO_EXTRA_FILTERS});
     storedArea="all";
     try { localStorage.removeItem(AREA_KEY); } catch (_e) {}
+    // One "cleared" count, not one per filter going back to "all".
+    countedFilters=currentFilters();
+    sendCount('filter/clear');
     filtersChanged();
     // The button has just gone: keep keyboard focus in the filters.
     (more.offsetParent ? more : document.querySelector('[data-age-filter="any"]')).focus();
@@ -361,11 +385,11 @@ function registerEvent(ev){
 }
 /*__RULES_EVAL__*/
 /*__JOIN_EVAL__*/
-function extLink(url, label){
+function extLink(url, label, attrs=""){
   const safe=safeUrl(url);
-  return safe?`<a href="${escapeHtml(safe)}" target="_blank" rel="noopener">${escapeHtml(label)}</a>`:"";
+  return safe?`<a href="${escapeHtml(safe)}" target="_blank" rel="noopener"${attrs}>${escapeHtml(label)}</a>`:"";
 }
-function bookingLink(b){ const link=extLink(b.url, b.label); return b.translated ? link : `<bdi lang="en">${link}</bdi>`; }
+function bookingLink(b, attrs){ const link=extLink(b.url, b.label, attrs); return b.translated ? link : `<bdi lang="en">${link}</bdi>`; }
 function joinHTML(activity){
   const info=joinInfo(activity, JOIN_DATA);
   return info.map(i=>{
@@ -373,7 +397,7 @@ function joinHTML(activity){
     return `<div class="join">${info.length>1?`<b>${published(i.name)}</b>`:""}
       <div>${tr('join.price',{value:[tr('join.notPublished'),tr('join.notChecked')].includes(i.price)?escapeHtml(i.price):published(i.price)})}</div>
       <div>${tr('join.how',{value:escapeHtml(i.type)})}${i.note?`. ${i.noteTranslated?escapeHtml(i.note):published(i.note)}`:""}</div>
-      <div>${tr('join.booking',{value:i.booking?bookingLink(i.booking):escapeHtml(i.bookingMissing)})}</div>
+      <div>${tr('join.booking',{value:i.booking?bookingLink(i.booking, i.way==='registration'||i.way==='either' ? ` data-book="${typesOf(activity).join(' ')}"` : ""):escapeHtml(i.bookingMissing)})}</div>
       ${i.provenance?`<div>${escapeHtml(i.provenance)}</div>`:""}
       <div class="join-links">${[extLink(i.source,tr('join.source')), extLink(i.also,tr('join.secondSource')), help?extLink(help.url,tr('join.feeHelp')):""].filter(Boolean).join(" · ")}</div></div>`;
   }).join("");
@@ -434,7 +458,7 @@ function togglePick(id){
   const title=EVENT_REGISTRY[id]?.title || tr('plan.activity');
   announce(tr(isPicked(id) ? 'plan.removed' : 'plan.added', {title}));
   if(isPicked(id)){ picks=picks.filter(p=>p.id!==id); }
-  else { const ev=EVENT_REGISTRY[id]; if(!ev) return; picks.push(upgradePick(ev)); }
+  else { const ev=EVENT_REGISTRY[id]; if(!ev) return; picks.push(upgradePick(ev)); countActivity('save', ev); }
   picks.sort(byDayAndTime);
   savePicks(); render();
 }
@@ -582,6 +606,7 @@ function renderSharedPlan(){
   if(add) add.onclick=()=>{
     const fresh=found.filter(e=>!isPicked(e.id));
     picks.push(...fresh.map(e=>upgradePick(e)));
+    fresh.forEach(e=>{ countActivity('save', e); });
     picks.sort(byDayAndTime);
     savePicks(); render();
     close(fresh.length ? tr('shared.added',{n:fresh.length}) : tr('shared.already'));
@@ -938,6 +963,8 @@ function renderPlan(){
       more?.querySelector("summary").focus({preventScroll:true});
       return;
     }
+    const bookLink=e.target.closest("[data-book]");
+    if(bookLink){ bookLink.getAttribute("data-book").split(" ").forEach(type=>{ sendCount(`book/${type}`); }); return; }
     const copyBtn=e.target.closest("#copyDayLink");
     if(copyBtn){
       const ok=await copyText(currentViewLink());
@@ -950,7 +977,7 @@ function renderPlan(){
     const icsBtn=e.target.closest("[data-ics-id]");
     if(icsBtn){
       const ev=EVENT_REGISTRY[icsBtn.getAttribute("data-ics-id")];
-      if(ev){ downloadIcs(`${slugify(ev.title)}-${ev.dateStr}.ics`, [ev]); announce(tr('ics.downloaded',{title:ev.title})); }
+      if(ev){ countActivity('calendar', ev); downloadIcs(`${slugify(ev.title)}-${ev.dateStr}.ics`, [ev]); announce(tr('ics.downloaded',{title:ev.title})); }
       return;
     }
     const cell=e.target.closest("[data-cal-date]");
@@ -1043,7 +1070,7 @@ function renderHolidays(){
   if (!items.length) { section.classList.add('hidden'); list.innerHTML = ''; return; }
   section.classList.remove('hidden');
   list.innerHTML = items.map((h) => {
-    const activity = { id: `holiday-${h.date}-${slugify(h.title)}`, title: h.title, kind: 'Holiday', dateStr: h.date, venueIds: h.venueIds, ...(!h.always && { ages: h.ages, adultParticipates: h.adultParticipates, source: h.source }) };
+    const activity = { id: `holiday-${h.date}-${slugify(h.title)}`, title: h.title, kind: 'Holiday', activityTypes: h.activityTypes, dateStr: h.date, venueIds: h.venueIds, ...(!h.always && { ages: h.ages, adultParticipates: h.adultParticipates, source: h.source }) };
     const tag = h.tag ? `<span class="tag ${escapeHtml(h.tagClass || 'tag-free')}">${published(h.tag)}</span>` : '';
     const date = h.dateBox ? `<span class="card-datebox" lang="en">${h.dateBox}</span>` : escapeHtml(fmtDate(h.date, 'day'));
     return activityCard(activity, {
@@ -1073,7 +1100,7 @@ function renderSignups(){
     basicMatch(s) && extraMatch({title:s.title, priceDate:today}));
   grid.innerHTML = items.map((s) => {
     const label = s.sourceLabel ? published(s.sourceLabel) : escapeHtml(s.source.map(sourceLabel).filter(Boolean).join(' · '));
-    const activity = { id: `signup-${slugify(s.title)}`, title: s.title, kind: 'Sign-up', dateStr: today, venueIds: s.venueIds, ages: s.ages, adultParticipates: s.adultParticipates, source: s.source };
+    const activity = { id: `signup-${slugify(s.title)}`, title: s.title, kind: 'Sign-up', activityTypes: s.activityTypes, dateStr: today, venueIds: s.venueIds, ages: s.ages, adultParticipates: s.adultParticipates, source: s.source };
     const [join] = joinInfo(activity, JOIN_DATA);
     return activityCard(activity, {
       context: 'highlight', tag: 'article', heading: 'h3', typeLabel: tr('card.signup'), timeHtml: published(s.when), timeText: s.when,
@@ -1209,6 +1236,8 @@ function applyLanguage(){
   document.querySelectorAll('[data-lang-choice]').forEach(b=>{ const on=b.dataset.langChoice===lang; b.classList.toggle('active',on); b.setAttribute('aria-pressed',String(on)); });
   const review=document.getElementById('mtNotice');
   review.classList.toggle('hidden', !needsReview());
+  // Says so while no GoatCounter name is set, so the note is never ahead of the page.
+  document.getElementById('statsOff').classList.toggle('hidden', !!STATS_CODE);
   review.innerHTML=needsReview() ? `<p>${tr('review.notice')}</p><p>${tr('review.english')}</p><p lang="en" dir="ltr">Machine translation, not yet reviewed by a fluent reader.</p>` : '';
   // 2026-12-27 was a Sunday: the grid's first column.
   document.getElementById('dayChips').innerHTML=Array.from({length:7},(_,i)=>{ const d=new Date(2026,11,27+i); return `<button type="button" class="chip" data-extra="days" data-value="${i}" aria-pressed="false" aria-label="${fmtDate(d,'weekday')}">${fmtDate(d,'weekdayShort')}</button>`; }).join('');

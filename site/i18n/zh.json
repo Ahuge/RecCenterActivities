@@ -455,5 +455,12 @@
   "panel.community.title": "社区活动",
   "panel.community.0": "主办方登记在 City of North Vancouver 社区日历上的活动。只有当活动介绍注明免费时，才标为免费。许多条目没有提供价格或年龄。持续超过一周的项目（如展览）未收录。",
   "panel.community.1": "<a href=\"https://www.cnv.org/Calendar-of-Events\" target=\"_blank\" rel=\"noopener\">City of North Vancouver 日历 ↗</a>",
-  "panel.community.2": "<strong>此处未收录：</strong> District of North Vancouver 没有发布日历订阅源。<a href=\"https://www.dnv.org/events\" target=\"_blank\" rel=\"noopener\">District 活动 ↗</a>"
+  "panel.community.2": "<strong>此处未收录：</strong> District of North Vancouver 没有发布日历订阅源。<a href=\"https://www.dnv.org/events\" target=\"_blank\" rel=\"noopener\">District 活动 ↗</a>",
+  "privacy.link": "隐私：本页面统计哪些内容",
+  "privacy.heading": "隐私",
+  "privacy.off": "统计功能尚未启用，因此不会发送任何计数。",
+  "privacy.counted": "为了了解大家在找什么，本页面使用 GoatCounter 统计：页面加载次数（完整页面或小组件）、选择了哪些筛选条件，以及哪些活动类型（体育馆、游泳、健身、课程活动）被收藏、添加到日历或打开预订。计数不会说明是哪一项活动，也绝不包含您的计划、您的位置或您输入的任何内容。",
+  "privacy.how": "不使用 Cookie，不为统计在您的设备上存储任何内容，也不跨网站跟踪。我们只能看到总数。与任何网络请求一样，GoatCounter 会收到您的 IP 地址和浏览器信息。它表示不会存储 IP 地址，并会汇总浏览器、操作系统和国家/地区等信息。",
+  "privacy.dnt": "如果您的浏览器发送 Do Not Track 或 Global Privacy Control 信号，则不会进行任何统计。",
+  "privacy.others": "您的计划和筛选选择保存在您的浏览器中。页面字体来自 Google Fonts，网站由 GitHub Pages 提供；与任何网站一样，两者都会收到您的 IP 地址。"
 }
