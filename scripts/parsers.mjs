@@ -1,4 +1,4 @@
-// Pure parsers for the gym-times scraper, kept free of I/O so they can be
+// Pure parsers for the activities scraper, kept free of I/O so they can be
 // tested (scripts/scrape.test.mjs). Every function that resolves a
 // month/day to a year takes `today` (a Date) explicitly.
 import { CANCELLED_RE } from './freshness.mjs';
@@ -143,7 +143,7 @@ export function parseNsnh(plain) {
 }
 
 // The hours an activity must at least partly fall in to be listed, by who it is
-// for; null means any time. Alex's 8:00am-5:00pm rule (Dec 8, 2026) is for
+// for; null means any time. The 8:00am-5:00pm rule (Dec 8, 2026) is for
 // family listings. Adult drop-ins are often evenings, so they have no window.
 export const WINDOWS = { family: { from: '08:00', to: '17:00' }, adult: null };
 export function overlapsWindow({ start, end }, audience = 'family') {
@@ -155,7 +155,7 @@ export function overlapsWindow({ start, end }, audience = 'family') {
 // FullCalendar events in the drupalSettings JSON (calendar_options is a
 // JSON string inside it). Each event title is HTML carrying the program
 // name, location, and facility. Returns the public-swim sessions that at
-// least partially overlap 8:00am-5:00pm (Alex's Dec 8, 2026 rule), plus
+// least partially overlap 8:00am-5:00pm (the Dec 8, 2026 rule), plus
 // the calendar's coverage end so the scraper only reconciles dates the
 // calendar actually lists and keeps later hand-verified sessions.
 // The events in an NVRC drop-in calendar page (FullCalendar options inside
