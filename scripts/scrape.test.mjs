@@ -8,8 +8,7 @@ import { existsSync, mkdtempSync, writeFileSync, rmSync, readFileSync } from 'no
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { yearFor, stripHtml, parsePerfectMindRows, parseThrive, parseCapilano, parseNsnh, parseNvcl, parseHarryJeromeSwims, to24, nextMonthName, vancouverDateString } from './parsers.mjs';
-import { mapWithConcurrency, sleep } from './lib/utils.mjs';
+import { yearFor, stripHtml, parsePerfectMindRows, parseThrive, parseCapilano, parseNsnh, parseHarryJeromeSwims, to24, nextMonthName, vancouverDateString } from './parsers.mjs';
 import { ruleApplies } from './rules.mjs';
 import { readJsonOrDefault } from './read-json.mjs';
 
@@ -85,13 +84,6 @@ test('parseNsnh finds month/day mentions', () => {
   assert.deepEqual(parseNsnh('Family Playgroup Drop In. January 5th. Sessions December 8 and December 10.'), ['January 5', 'December 8', 'December 10']);
 });
 
-test('parseNvcl finds dated mentions and rolls January forward', () => {
-  assert.deepEqual(
-    parseNvcl('Fri, December 11 Baby Storytime. Mon, January 11 Baby Storytime.', TODAY),
-    ['2026-12-11', '2027-01-11'],
-  );
-});
-
 test('to24 converts 12-hour times and returns null when unparseable', () => {
   assert.equal(to24('09:30 AM'), '09:30');
   assert.equal(to24('3:30 PM'), '15:30');
@@ -131,21 +123,6 @@ test('readJsonOrDefault falls back only when the file is missing', () => {
   }
 });
 
-test('mapWithConcurrency keeps results in input order', async () => {
-  const out = await mapWithConcurrency([1, 2, 3, 4, 5], 2, async (n) => {
-    await sleep(5 * (6 - n));
-    return n * 2;
-  });
-  assert.deepEqual(out, [2, 4, 6, 8, 10]);
-});
-
-test('mapWithConcurrency rejects when a job fails', async () => {
-  await assert.rejects(() => mapWithConcurrency([1, 2], 2, async (n) => {
-    if (n === 2) throw new Error('boom');
-    return n;
-  }), /boom/);
-});
-
 test('ruleApplies follows the real standing rules', () => {
   const rules = JSON.parse(readFileSync(new URL('../data/standing-rules.json', import.meta.url), 'utf8')).rules;
   const byId = Object.fromEntries(rules.map((r) => [r.id, r]));
@@ -177,6 +154,17 @@ test('ruleApplies follows the real standing rules', () => {
   assert.equal(ruleApplies(byId.strongStart, '2026-12-18'), true);
   assert.equal(ruleApplies(byId.strongStart, '2026-12-21'), false);
   assert.equal(ruleApplies(byId.strongStart, '2026-12-19'), false);
+  // And over spring break, Mar 15-29 (SD44 2026/27 school calendar).
+  assert.equal(ruleApplies(byId.strongStart, '2027-03-12'), true);
+  assert.equal(ruleApplies(byId.strongStart, '2027-03-15'), false);
+  assert.equal(ruleApplies(byId.strongStart, '2027-03-29'), false);
+  assert.equal(ruleApplies(byId.strongStart, '2027-03-30'), true);
+  // District Pro-D days and statutory holidays, each beside a school day that stays.
+  for (const ds of ['2027-02-12', '2027-02-15', '2027-04-26', '2027-05-24']) assert.equal(ruleApplies(byId.strongStart, ds), false, ds);
+  for (const ds of ['2027-02-11', '2027-02-16', '2027-04-27', '2027-05-25']) assert.equal(ruleApplies(byId.strongStart, ds), true, ds);
+  // Nothing after the last day of school, Jun 29 (2027/28 is only proposed).
+  assert.equal(ruleApplies(byId.strongStart, '2027-06-29'), true);
+  for (const ds of ['2027-06-30', '2027-07-05', '2027-09-07']) assert.equal(ruleApplies(byId.strongStart, ds), false, ds);
 });
 
 test('parseHarryJeromeSwims reads NVRC calendar events and applies the time rule', () => {
@@ -221,7 +209,9 @@ test('parseHarryJeromeSwims reads NVRC calendar events and applies the time rule
 
 test('PWA manifest is valid and its icons exist', () => {
   const manifest = JSON.parse(readFileSync(join(root, 'site', 'manifest.webmanifest'), 'utf8'));
-  assert.equal(manifest.name, 'Parent Participation Gym Times');
+  // The names are filled in from data/site.json by the build.
+  assert.equal(manifest.name, '__SITE_NAME__');
+  assert.equal(JSON.parse(readFileSync(join(root, 'data', 'site.json'), 'utf8')).name, 'Parent Participation Gym Times');
   assert.equal(manifest.display, 'standalone');
   assert.equal(manifest.start_url, '/parent-participation-gym-times/');
   assert.equal(manifest.scope, '/parent-participation-gym-times/');

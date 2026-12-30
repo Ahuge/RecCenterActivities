@@ -1,11 +1,54 @@
 # Parent Participation Gym Times
 
 A page listing North Vancouver parent participation gym times and toddler/baby
-activities, with a calendar, a day-view timeline, an age filter, and browser-local picks ("Your Plan").
+activities, with a calendar, a day-view timeline, age and activity-type filters, and browser-local picks ("Your Plan").
 
 Live site: https://alex-hughes.com/parent-participation-gym-times/
 (also reachable at https://ahuge.github.io/parent-participation-gym-times/,
 which redirects to the custom domain)
+
+## Areas, providers and names
+
+The page covers the areas in `data/site.json`, which is also the one place for
+the site's name and the home area's name; the build fills them into the English
+catalogue (`site/i18n/en.json`, as `__SITE_NAME__` and the like) and the PWA
+manifest. Farsi and Chinese hold their own translated names, and the translation
+stamps flag them when `data/site.json` changes (organisation names such as
+"North Vancouver City Library" stay as written). Every venue in `data/venues.json` has an `area` and a `provider`,
+and every activity has a venue: matched from its venue text, or named in
+`venueIds` (sign-up and holiday items). `npm run validate` fails otherwise. A
+`placeholder` venue (seniors' outings with no one place) has no card.
+
+The **area filter** shows only while more than one area has something still to
+come. It is remembered in the browser (`ppgt-area-v1`) and travels in links as
+`?area=`. Today West Vancouver's only listing is a library Mother Goose sign-up (the library's
+site returns 403, so its adult programs are not read).
+Schedule sources for West Vancouver and Burnaby rec centres are in
+[`docs/area-sources.md`](docs/area-sources.md).
+
+### Adding a provider or area
+
+1. Write `scripts/providers/<id>.mjs` and list it in
+   `scripts/providers/index.mjs`. It exports `id`, `check(ctx)` and, for a
+   filter chip, English `label`, `chip` and `hint` (to translate them, add
+   `source.<id>`, `source.<id>Chip` and `hint.<id>` to `site/i18n/`, then set
+   `filter: true` in place of the three). The interface is described at the top
+   of `scripts/providers/runtime.mjs`; `scripts/providers.test.mjs` has a
+   complete made-up example.
+2. Add its venues to `data/venues.json` (and a new area to `data/site.json`).
+   The venue validator only accepts North Shore coordinates; widen that check in
+   `scripts/validate-data.mjs` for Burnaby.
+3. Add the pages it reads to `pages` in `data/sources.json` with
+   `"provider": "<id>"`, and each new host to `docs/source-terms.md`.
+4. It publishes dated activities with `ctx.upsertActivity`, and weekly ones as
+   standing rules with `"source": "<id>"`. For price and booking details, add
+   offers to `data/join.json` (and a parser to `scripts/join-parsers.mjs`).
+5. A page parser that reads dates sets `check.reconciled` when it does, and its
+   name goes in `DATE_PARSERS` in `scripts/providers/runtime.mjs`, so the source
+   is flagged when it reads nothing.
+
+The page and the other providers need no change. An "About the sources" tab and
+the official-site link in `site/index.html` are hand-written copy to add too.
 
 ## How it updates
 
@@ -17,7 +60,7 @@ morning at 8:00am Pacific and:
    (`node scripts/validate-data.mjs`): sessions and sources must match, dates
    and times must be valid, and every data file must be 2-space pretty-printed.
 2. Runs `node scripts/scrape.mjs`, which
-   - fetches the 20 wired NVRC sessions (up to 4 at a time) and reconciles
+   - runs every provider in `scripts/providers/`. NVRC's fetches the 20 wired NVRC sessions and reconciles
      the weekly session dates they list against `data/events.json`
      (adding/removing `skip` dates and updating `only` dates). A class gets
      a new PerfectMind ID each term, so `data/sources.json` can list several
@@ -25,18 +68,28 @@ morning at 8:00am Pacific and:
      is a course with a new ID every week, so it is read from ScoutMySpot's
      JSON-LD instead. Fetches retry twice on network errors and HTTP
      429/5xx; 403/404 and blocks are final.
-   - parses Thrive, Capilano, NSNH and NVCL structurally: dated events are
+   - is polite about *how* it fetches: each host's `robots.txt` is read once
+     per run and its `Crawl-delay` honoured (Parkgate asks for 10 s), with at
+     most 4 requests in flight per host and other hosts in parallel. A
+     `Retry-After` on 429/503 is waited out, and the User-Agent links to this repo. `Disallow` is
+     logged, not obeyed. A host asking for a wait over 60 s (either way) gets
+     no more requests that run: see [`docs/source-terms.md`](docs/source-terms.md).
+   - the other providers parse Thrive, Capilano, NSNH and NVCL structurally: dated events are
      merged into `data/events.json`, and dates a standing weekly rule would
      show but the live calendar does not list become rule exceptions in
      `data/rule-exceptions.json`, which the page applies at render.
      (First catch, Dec 7, 2026: the Thrive calendar has no Learning
      Together at Maplewood on Thu Dec 10 or Thu Dec 17, and no Baby Basics
      on Dec 17, even though the standing rules said otherwise.)
+   - refreshes price, drop-in or registration and booking links in
+     `data/join.json` (see "How to join" below).
    - fetches every other source page, hashes its visible text, and records
      changes in the run log. It never invents event dates from a page it
      cannot parse.
    - Only rewrites a data file when its content actually changed, so a
-     quiet day produces no git diff. The per-run log
+     quiet day produces no git diff to the schedule data. The exception is
+     `data/source-checks.json`, which records when each source was last read
+     and verified, so it changes (and is committed) daily. The per-run log
      (`data/scraped.json`) and the last-checked stamp
      (`data/last-checked.json`) are never committed.
 3. Runs `node scripts/build.mjs`, which injects `data/events.json`,
@@ -83,22 +136,53 @@ says "Age not listed"). Take ages from the source; never guess them.
   page (network-first, so daily scrape updates still land), and installable
   icons. The build copies them into `dist/` next to `index.html`; the
   workflow already uploads `dist/` only, so no workflow change was needed.
+- `site/i18n/`, `scripts/i18n.mjs` — translations and date/time formats (see
+  "Languages").
 - `scripts/scrape.mjs` — the daily runner: fetches sources, writes data.
   Importing it runs nothing; only `main()` fetches and writes, behind an
   entrypoint guard.
-- `scripts/lib/utils.mjs` — generic helpers: bounded-concurrency fetching,
-  retries, and the fetch-with-block-detection used by the scraper.
+- `scripts/providers/` — one module per provider (its fetching and parsing) and
+  the interface between them and the runner.
+- `scripts/areas.mjs` — which area each activity is in, and whether to show the
+  area filter. Inlined into the page.
+- `data/site.json` — site name and areas (`scripts/site-names.mjs` fills them in).
+- `scripts/lib/utils.mjs` — the scraper's fetcher: per-host limits and crawl
+  delays, retries, `Retry-After`, and block detection.
+- `scripts/lib/robots.mjs` — pure `robots.txt` parsing.
+- `scripts/library.mjs` — pure parsers for the City Library's adult programs.
+- `scripts/seniors.mjs` — pure parsers for the seniors' sources (NVRC drop-in
+  calendar, program pages, iCal feed) and the reconciling of their dated sessions.
+- `scripts/skating.mjs` — NVRC arena skates (see "Skating").
+- `scripts/sports.mjs` — NVRC drop-in sports (see "Drop-in sports"); the
+  fetcher is passed in.
 - `scripts/parsers.mjs` — pure, I/O-free parsers and helpers (importable by
   the tests without network or filesystem side effects).
 - `scripts/calendar.mjs` — the page's calendar logic (session end dates,
-  day events, timeline layout), shared by the page and the tests; the build
+  day events, timeline layout and sizing, calendar keyboard moves), shared by the page and the tests; the build
   inlines it into `site/app.js` the same way it inlines the rule evaluator.
 - `scripts/ages.mjs` — age ranges, the age filter and age labels.
+- `scripts/types.mjs` — the activity-type filter.
+- `scripts/filters.mjs` — the day, time, free, drop-in and indoor/outdoor filters.
 - `scripts/picks.mjs` — loads saved and imported picks, including ones saved
   before age ranges. Both are inlined into the page like `rules.mjs`.
+- `scripts/ics.mjs`, `scripts/share.mjs` — calendar files, share links and the
+  printed weekly sheet (see "Take it with you"). Inlined into the page too.
 - `scripts/rules.mjs` — the standing-rule evaluator, shared by the scraper
   and inlined into the page by the build.
+- `scripts/card.mjs` — the one activity card (see "Activity cards"), inlined
+  into the page too.
+- `scripts/join.mjs` — turns an activity into its price, drop-in or
+  registration and booking link, shared by the page and the tests.
+- `scripts/join-parsers.mjs`, `scripts/join-refresh.mjs` — the daily refresh of
+  `data/join.json`.
+- `scripts/nvrc-youth.mjs` — reads NVRC day camps and youth centre drop-ins
+  from the JSON endpoints behind NVRC's booking pages, and the registration
+  dates section of nvrc.ca. `scripts/camps.mjs` (inlined into the page) turns
+  them into calendar events and date ranges. See "Camps and teen drop-ins".
 - `scripts/validate-data.mjs` — data integrity checks; also run by the build.
+- `scripts/freshness.mjs` — verified / stale / blocked states, closure and
+  cancellation matching, and the "Report a mistake" link (a prefilled public
+  GitHub issue, so no email address is published).
 - `scripts/read-json.mjs` — JSON reads that fail loudly on corrupt files
   (only a missing file falls back to a default).
 - `data/standing-rules.json` — the standing weekly rules (StrongStart,
@@ -107,11 +191,171 @@ says "Age not listed"). Take ages from the source; never guess them.
   programs per venue, quoted from the source with a link. Edited by hand; an
   empty list renders as "Unknown", never as absent. When a re-check changes
   it, update `checked`. The scraper only watches the NVRC and City Library
-  accessibility pages for changes.
+  accessibility pages for changes. Each venue also has a `location`
+  (`address`, `lat`, `lon`, `source`), or `null` with a `locationNote` when it
+  has no single published address. Take the address from the venue's source and
+  the coordinates from the
+  [BC Address Geocoder](https://www2.gov.bc.ca/gov/content/data/geographic-data-services/location-services/geocoder);
+  never guess either. The scraper does not watch addresses.
+- `scripts/nearby.mjs` — map and transit links and the optional sort by
+  distance, inlined like `venues.mjs`. The visitor's position is asked for only
+  on a button press, held in memory, and never saved, sent or put in a URL.
 - `scripts/venues.mjs` — matches events to venues and renders the venue
   cards, shared by the tests and inlined into the page by the build.
 - `data/highlights.json` — the seasonal holiday list and sign-up cards,
   with `expiresAfter` dates so stale items hide themselves.
+
+## How to join (price, registration, booking)
+
+`data/join.json` holds what each provider publishes: `offers` (price, type,
+booking link, source page) and `match` (which offer an activity title gets;
+first match wins). `npm run validate` warns about titles with no offer. Fee
+assistance programs are under `assistance` (hand-entered).
+
+The daily scrape refreshes it. `scripts/join-parsers.mjs` has one parser per
+offer id, reading `read` (or else `source`); `scripts/join-refresh.mjs` applies
+the result. City Library Baby Storytime has no lasting page, so its address is
+the library calendar and the refresh reads the next sitting listed there. Parsers return only what they found, and put amounts into fixed
+sentences.
+
+- `manual`: fields the last scrape did not read (no parser, unfamiliar wording,
+  or a PDF). The recorded value is kept and the page says it was not read
+  automatically, with the date in `checked` (the offer's, else the file's).
+  When you re-verify one by hand, update the value and that date.
+- `unreadable`: why the last fetch failed. Values are kept.
+- `null` shows as "not published". Fields in `unchecked` show as "not checked":
+  the source could not give them at all.
+- `classPages`: the NVRC class page per weekly session, with the last date it
+  listed. Later dates link NVRC's general booking page.
+
+## Camps and teen drop-ins
+
+`data/camps.json` is written by the daily scrape; don't edit it. The booking
+calendars read are listed under `nvrcBooking` in `data/sources.json`.
+
+- A camp is one registered program with the dates NVRC lists for it. It is
+  shown with its date range, picked as a whole, and listed below the timeline
+  in the day view rather than drawn on it. Calendar cells show a camp count.
+- Add to calendar writes one entry per camp day still to come. The printed
+  week counts camps per day instead of listing them.
+- Youth centres publish school grades, not ages. The grades are stored as
+  written and match only the "6–12" and "13–18" age filters.
+- A list that cannot be read in full keeps its last version and is flagged.
+  A list that comes back empty while the last one still has future dates is
+  treated the same way.
+- Registration opening dates are quoted from nvrc.ca; the booking listings
+  give none. A break with nothing listed says it is not published.
+- Partner youth centres (Parkgate Society, North Shore Neighbourhood House,
+  Capilano, Lynn Valley Services) are not read.
+
+## Take it with you
+
+- **Add to calendar (.ics)**: per activity, or all upcoming picks. Times are
+  written in UTC using BC's rules (UTC-7 all year since March 8, 2026), not the
+  device's time zone data. Activities without one published start and end
+  (`timeLabel` rules) become all-day entries with the published wording.
+  Cancelled, closed, unlisted and past picks are left out. A file is a
+  snapshot: it does not update.
+- **Share links**: `?day=&age=&type=&adult=1&source=&area=` plus the filters below
+  opens the same view.
+  `#plan=<pick ids>` offers someone's upcoming picks; they are looked up in the
+  recipient's schedule and added only when the recipient asks.
+- **Print**: printing the page (button or browser menu) gives the Sunday–Saturday
+  sheet for the selected day's week with the current filters.
+
+## Filters
+
+**Age** (`?age=early|school|teen|adult|senior`): 0–5, 6–12, 13–18, 19–64, 65+.
+The last three are NVRC's
+[fee bands](https://www.nvrc.ca/programs-memberships/fitness-memberships-fees);
+NVRC's "Child" is 3–12, split here at 6 so babies are included. An activity shows
+under every group its range overlaps, and one with no published age under all of
+them (seniors' and adult library programs: adults and seniors only). Youth centre
+grades show under 6–12 and 13–18. Old `under1`, `toddler` and `preschool` links
+open as 0–5; `youth` (6–18) opens everything.
+
+**Activity type** (`?type=gym|swim|fitness|programs`): `scripts/types.mjs` maps
+each `kind` to one. Gym and playtime includes family playgroups, StrongStart and
+youth centre gymnasium drop-ins; fitness and sports is drop-in sports and skating;
+everything else is programs. A new `kind` must be added there, and a
+`data/highlights.json` card names its own `activityTypes`. Your plan and the
+venue cards are not filtered.
+
+Age, type, source and area, plus (behind "More filters" on a phone) day of week, time of
+day, free, drop-in only and indoor/outdoor: `?days=0,6&time=morning,evening&free=1&dropin=1&setting=indoor`
+(`days` counts from Sunday = 0). The last choice is saved in the browser
+(`ppgt-filters-v1`, the area under `ppgt-area-v1`); a link that names any filter
+replaces it, and the widget ignores it (all but the area). `scripts/filters.mjs` holds the rules. An activity passes only on
+what is published:
+
+- **Time**: by start time (before noon, noon to 5 pm, 5 pm or later).
+- **Free**: the `data/join.json` price is "Free" (or, for camps and youth
+  centre drop-ins, the `data/camps.json` price is "No fee"). Where it "varies by program",
+  the activity's own line must say free and need no membership. "By donation",
+  "pay what you can", disagreeing sources and unpublished prices are not free.
+- **Drop-in only**: no booking ahead. Programs that ask for a form on the first
+  visit count.
+- **Indoor/outdoor**: only offers with a `setting` in `data/join.json`, quoted
+  from the provider and entered by hand. The Outdoor chip appears once one says so.
+
+Cards without a date or start time are hidden by the day or time filter.
+
+## Activity cards
+
+Every place that lists an activity renders `cardHtml` (`scripts/card.mjs`): Up
+next, the day timeline (its compact form), the day list, Your plan, a shared
+plan, camps, holidays and sign-ups. Calendar days show one-line previews, and
+the day's cards sit below the calendar. The widget and the printed week are
+their own small layouts.
+
+A card has the type and audience (icon plus words), title, time, venue, price
+and drop-in or registration, how current it is, one filled primary button and a
+**Details** section (price sources, maps, accessibility, add to calendar,
+report). The primary button is Book where the provider asks for registration
+and publishes a link (not for a camp whose registration has closed), Pick
+otherwise, and Add to calendar in Your plan. A timeline title opens the same
+activity's full card. Anything unpublished says so. `scripts/card.test.mjs`
+runs the built page on made-up activities and checks each view.
+
+## Freshness, cancellations and closures
+
+Each activity in a day's list and in Your plan shows how current it is:
+
+- **Verified** — the scraper matched its dates against the source
+  (`lastVerified` in `data/source-checks.json`).
+- **Entered by hand** — the source page is only read and watched for changes.
+  A hand-check date comes from `handVerified` in `data/sources.json`; only set
+  it when someone really checked the page that day.
+- **Flagged** — the source blocked us or could not be read, lists no dates, or
+  has not been checked for more than 3 days.
+
+A date parser that reads nothing (or fails) counts as "lists no dates", even
+though the page itself loaded: every activity from that source is flagged,
+hand-entered ones too, and the scrape log names it. The NSNH and NVDPL parsers
+only watch for new schedules, so they never flag. Since Dec 29, 2026 the Thrive
+calendar page prints the calendar plugin's shortcode (`[MEC id="11361"]`)
+instead of any events, so Thrive is flagged until the publisher restores it.
+Baby Storytime is read from the City Library's calendar, not from a storytime
+page: each sitting has its own address, which later redirects to the calendar.
+An nvcl.ca event address that does that counts as not read.
+
+A usual session that the source stops listing is shown as "Not listed by
+source" instead of disappearing. This covers the weekly gym times and standing
+rules; dated Harry Jerome swims and Capilano drop-ins that a calendar drops are
+still removed from the data. "Cancelled" comes from cancellation wording
+in the Thrive and Harry Jerome calendars. Closures and cancellations published
+elsewhere go in `data/notices.json`, with the source URL; a facility closure
+uses `match.centres`. Each standing rule names its source in `sourceId`.
+
+## Suggestions
+
+The footer's "Suggest an activity or source" link opens a GitHub issue form
+(`.github/ISSUE_TEMPLATE/suggestion.yml`): what, where, link and who it is for.
+It files a public issue labelled `suggestion`, so no email address is involved.
+The label must exist in the repository, or GitHub drops it silently. Visitors
+need a free GitHub account, which is also the spam protection, and the form is
+in English only. GitHub offers the form once it is on `main`. Suggestions are
+unverified: check the publisher's own page before adding anything.
 
 ## Sources
 
@@ -119,10 +363,11 @@ See `data/sources.json` for the full registry. Each source's
 terms of use and robots rules, and which of them restrict automated collection,
 are in [`docs/source-terms.md`](docs/source-terms.md). The page says it is not
 affiliated with any of them. The page covers NVRC Parent
-Participation Playtime and Karen Magnussen and Harry Jerome swims, SD44 StrongStart, Thrive,
+Participation Playtime, Karen Magnussen and Harry Jerome swims, arena skates, SD44 StrongStart, Thrive,
 Parkgate Society, NVDPL / NVCL / West Vancouver library programs, North Shore
-Neighbourhood House, Capilano Community Services, and United Strangers
-(currently paused).
+Neighbourhood House, Capilano Community Services, United Strangers
+(currently paused), NVRC drop-in sports, seniors' programs (Silver Harbour, Parkgate, Capilano)
+and City of North Vancouver community events.
 
 Known fetch limits (recorded, not silently skipped):
 
@@ -138,13 +383,78 @@ Known fetch limits (recorded, not silently skipped):
 
 Standing rules carried over from the original page:
 
-- Anything at least partially inside 8:00am–5:00pm is shown (Alex's rule, Dec 8, 2026) — a swim running 1–6pm counts because 1–5pm is in the window. This is why the weekend public swims appear.
+- Family listings at least partially inside 8:00am–5:00pm are shown (Alex's rule, Dec 8, 2026) — a swim running 1–6pm counts because 1–5pm is in the window. This is why the weekend public swims appear. The window is set per audience (`WINDOWS` in `scripts/parsers.mjs`); adult drop-ins have none. Skates, like camps and youth drop-ins, are not limited to it.
 - Never add NSNH ballet or yoga, Capilano Move With Me, or United Strangers
   while its meetup is paused.
 - Picks are stored per browser (localStorage key `ppgt-picks-v1`). They do
-  not follow you between links or devices, so the page has Export picks
-  (.json) and Import picks buttons in Your Plan to move them.
+  not follow you between devices by themselves, so Your Plan has Share my plan,
+  Add to calendar, and Export / Import picks (.json) to move them.
+  There are no accounts for now (decided Dec 29, 2026; Firebase if they are added later): see
+  [`docs/decisions/0001-accounts-and-sync.md`](docs/decisions/0001-accounts-and-sync.md).
 - Widget mode: open the page with `?widget=1` for the small glanceable view.
+
+## Usage counts
+
+Cookieless totals through [GoatCounter](https://www.goatcounter.com/), to learn
+which audiences and filters people use. **Off until `goatcounter` in
+`data/site.json` holds the site's code** (the `<code>` in
+`<code>.goatcounter.com`; free for reasonable public use). To switch it on,
+create the site there, set the code, and leave "individual pageviews" off.
+
+- Counted: page loads (`/`, `/widget`), `filter/...` (age, type, source, area,
+  day, time, adult, free, drop-in, setting, clear), and by activity type
+  `save/`, `calendar/` and `book/` (names in `scripts/stats.mjs`). Importing a
+  picks file and adding the whole plan to a calendar are not counted.
+- GoatCounter's "Sessions" setting is on by default: a visitor's repeat of the
+  same event within 8 hours then counts once. Leave it on to count visits.
+- Never sent: titles, venues, picks, location, the page address or referrer.
+  Nothing is sent with Do Not Track or Global Privacy Control, or from
+  `localhost` or a file.
+- The note on the page (`privacy.*` in `site/i18n/`) lists what is counted.
+  Change it when the counting changes.
+
+## Languages
+
+The page is offered in English, Farsi (right-to-left) and Simplified Chinese,
+chosen with the buttons at the top or `?lang=fa` / `?lang=zh`, and saved in the
+browser (`ppgt-lang-v1`). It is not guessed from the browser's language.
+
+- Wording lives in `site/i18n/en.json`, `fa.json` and `zh.json`. `site/index.html`
+  holds only `data-i18n="key"` / `data-i18n-label="key"` (the build fills in
+  English); scripts use `tr('key')` from `scripts/i18n.mjs`. Never write
+  visible text straight into the page or a script.
+- What providers publish (activity names, venues, prices, notes, notices,
+  quoted accessibility details, `data/highlights.json`) is not translated. Wrap
+  it in `published()` or mark it `lang="en"`.
+- **Changing English:** update `fa.json` and `zh.json` to match, then run
+  `node scripts/i18n-stamp.mjs`. The tests fail on a missing key, a changed
+  English string that was not re-stamped, or a lost number, price or link.
+- **Review:** both translations are machine-made. While a file's `_meta.status`
+  is `machine-needs-review` the page says so. After a fluent reader has checked
+  one, set `status` to `reviewed` and `reviewedBy` to who did. Set it back if
+  you then change its wording.
+- Use logical CSS (`margin-inline-start`, `inset-inline-start`, `text-align:start`),
+  not left/right, so right-to-left keeps working.
+- The install name in `site/manifest.webmanifest` stays English.
+
+## Accessibility
+
+The page aims at WCAG 2.2 AA. Keep these when changing it:
+
+- Font sizes are in `rem`, so the browser setting and the page's **Text size**
+  control (saved as `ppgt-text-v1`) reach 200%. Let text wrap; don't fix the
+  height of anything that holds it.
+- The calendar is an ARIA grid: one Tab stop, then arrows, Home/End and
+  Page Up/Down. The day's list is the full equivalent of the timeline, which
+  is left out at 150% text and above.
+- Anything that re-renders goes through `keepFocus` in `site/app.js`, so
+  keyboard focus is not dropped.
+- Buttons and stand-alone links are at least 44px (`2.75rem`) tall; timeline
+  titles are the exception (the list below repeats them at full size).
+- White text sits on `--green-fill`, not `--green`. `scripts/a11y.test.mjs`
+  checks the theme colour pairs.
+- axe reports `label-content-name-mismatch` on calendar days on purpose: a
+  day's name is its date and counts, not the event previews drawn in the cell.
 
 ## Running it locally
 
@@ -165,6 +475,74 @@ data. Dates are computed in America/Vancouver (the scraper runs on UTC
 runners), PDFs are hashed from their raw bytes, and event fields are
 HTML-escaped at render with `javascript:` URLs rejected, so a malicious pick
 file cannot inject markup.
+
+## Skating
+
+NVRC's "Skate Schedules" booking calendar (under `nvrcBooking` in
+`data/sources.json`) is read daily into `specialEvents` with `"type": "skating"`
+and `"sourceId": "nvrc-skating"`. It covers Harry Jerome, Karen Magnussen and
+Canlan Ice Sports North Shore, further ahead than nvrc.ca's drop-in calendar,
+which leaves out Canlan. The skate type is NVRC's name for the session. The age
+is the listing's restriction, else the one in the name; "no age restriction" is
+the "0+" its program pages print. The listing's "No fee" means no booking fee,
+not free: prices come from `data/join.json` (day-visit rates, or $2 where the
+name says so). A list that cannot be read keeps the last one. Skates show at any
+hour; the daytime rule below does not apply to them. No 55+ skate was listed on
+December 29, 2026. Stick and puck, hockey and figure skating (the Ice Arena
+calendar) are not read.
+
+## Drop-in sports
+
+NVRC's Sports drop-in schedule, for all centres, is read daily into
+`specialEvents` with `"type": "sports"`, `"kind": "Drop-in sport"` and
+`"sourceId": "nvrc-drop-in-sports"`. Ages and fees come from each session's own
+program page (the age in the title only if the page states none). A page that
+asks for booking ahead, or points to a registration note, says so on the
+session, which keeps it out of the "Drop-in only" filter. A session
+already recorded keeps all of this, so only new ones cost a request. Every listed fee
+is shown, because the page does not say who pays which. Sessions open to adults
+are kept at any hour; child-only ones keep the daytime window. The Open Gym
+schedule is not included.
+
+## Community events
+
+The City of North Vancouver's Community Events calendar (a Trumba JSON feed) is
+read daily into `specialEvents` with `"source": "community"`
+(`scripts/community.mjs`). Each carries its own `offer`. It is free only when
+the description says so and nothing in it limits that; a price is otherwise
+recorded only as "Pay what you can", "By donation" or "Included with admission",
+and ages only from an "Audience:" or "Recommended for ages" line. All-day events
+show as "All day"; runs longer than 7 days and online events are left out. The
+District of North Vancouver has no feed, so its event pages are only watched.
+Feeds and terms are in [`docs/source-terms.md`](docs/source-terms.md).
+
+## Seniors' programs
+
+Parkgate seniors and Capilano seniors are parsed daily into dated
+`specialEvents` (`"source": "seniors"`); past dates are pruned and exercise
+classes are left out. Silver Harbour is typed in by hand as `sh-*` rules in
+`data/standing-rules.json` from its newsletter. When a new newsletter is posted
+the scrape reports that its programs page changed: update those rules and
+`handVerified` in `data/sources.json`. What was found at each centre is in
+[`docs/source-terms.md`](docs/source-terms.md).
+
+## Libraries' adult programs
+
+`scripts/library.mjs` reads the City Library's calendar daily (90 days ahead)
+and each program's page. A program is listed when its event types include an
+adult-interest one and none for children, teens or tweens. Ages are set only
+from wording that states them ("seniors (55+)", "16+"); most programs state
+none. These carry `"audience": "adult"`, so the child age filters leave them
+out, and a `type` (`talks`, `clubs`, `tech-help`, `classes` or `programs`). The
+page's activity-type filter goes by `kind`, so all of them are programs.
+
+NVDPL's Books to Talk About dates are typed into `data/events.json`
+(`"sourceId": "nvdpl-book-clubs"`) from the schedule PDF linked on its
+[book clubs page](https://www.nvdpl.ca/book-clubs). No end time or age is
+published. When the scrape reports a new PDF, update those entries,
+`handVerified` in `data/sources.json` and `BOOK_CLUB_PDF` in
+`scripts/providers/libraries.mjs`. NVDPL's event pages and the West Vancouver
+library return HTTP 403, so their other adult programs are not read.
 
 ## Adding a new NVRC session
 

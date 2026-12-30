@@ -4,11 +4,15 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { joinOfferIds } from './join.mjs';
+import { overlapsWindow } from './parsers.mjs';
+import { PROVIDERS } from './providers/index.mjs';
+import { ACTIVITY_TYPES } from './types.mjs';
 import { VENUE_FIELDS, venueFor } from './venues.mjs';
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
-const KNOWN_SOURCES = new Set(['nvrc', 'sd44', 'thrive', 'parkgate', 'libraries', 'nsnh', 'capilano', 'other']);
+const KNOWN_SOURCES = new Set(PROVIDERS.map((p) => p.id));
 
 function isRealDate(s) {
   if (!DATE_RE.test(s)) return false;
@@ -17,10 +21,37 @@ function isRealDate(s) {
   return dt.getFullYear() === y && dt.getMonth() === m - 1 && dt.getDate() === d;
 }
 
+// A venue's address and coordinates, or null with a note saying why not. The
+// bounds catch swapped or mistyped coordinates (North Shore only).
+function checkLocation(where, venue, sources, err) {
+  const at = venue.location;
+  if (at === null) {
+    if (!venue.locationNote) err(where, 'a null location needs a locationNote');
+    return;
+  }
+  if (!at?.address) err(where, 'location needs an address (or null with a locationNote)');
+  if (!(at?.lat > 49.2 && at.lat < 49.5 && at.lon > -123.4 && at.lon < -122.8)) err(where, 'location lat/lon is not on the North Shore');
+  if (!sources?.[at?.source]) err(where, `unknown location source ${JSON.stringify(at?.source)}`);
+}
+
+// The site name and the areas (data/site.json). Returns the area ids.
+function checkSite(root, err) {
+  let site;
+  try { site = JSON.parse(readFileSync(join(root, 'data', 'site.json'), 'utf8')); }
+  catch (e) { err('data/site.json', `unreadable: ${e.message}`); return new Set(); }
+  for (const f of ['name', 'nameAccent', 'shortName', 'widgetName']) if (!site[f]) err('data/site.json', `missing ${f}`);
+  // Empty or absent turns usage counting off; it becomes a host name.
+  if (!/^([a-z0-9][a-z0-9-]*)?$/.test(site.goatcounter ?? '')) err('data/site.json', 'goatcounter must be the site code alone, as in <code>.goatcounter.com');
+  const ids = new Set((site.areas ?? []).map((a) => a.id));
+  for (const a of site.areas ?? []) if (!a.id || !a.name) err('data/site.json areas', 'each area needs an id and a name');
+  if (!ids.has(site.homeArea)) err('data/site.json', `homeArea ${JSON.stringify(site.homeArea)} is not one of the areas`);
+  return ids;
+}
+
 // Venue accessibility (data/venues.json): every published item needs a source
-// link. An event at an unlisted venue only warns, because the scraper can add
-// one and a failed build would stop the daily update.
-function checkVenues(root, events, rules, err, warn) {
+// link. Every venue has an area and a provider, and every activity a venue (the
+// scraper refuses to add one that does not, so a daily run cannot break this).
+function checkVenues(root, events, rules, highlights, areas, err) {
   let data;
   try { data = JSON.parse(readFileSync(join(root, 'data', 'venues.json'), 'utf8')); }
   catch (e) { err('data/venues.json', `unreadable: ${e.message}`); return; }
@@ -43,7 +74,10 @@ function checkVenues(root, events, rules, err, warn) {
     if (!v.id || !v.name || !Array.isArray(v.match) || !v.match.length) err(where, 'missing id/name/match');
     if (ids.has(v.id)) err(where, `duplicate id ${v.id}`);
     ids.add(v.id);
-    for (const { key } of VENUE_FIELDS) checkItems(`${where} ${key}`, v[key]);
+    checkLocation(where, v, data.sources, err);
+    if (!areas.has(v.area)) err(where, `unknown area ${JSON.stringify(v.area)}`);
+    if (!KNOWN_SOURCES.has(v.provider)) err(where, `unknown provider ${JSON.stringify(v.provider)}`);
+    for (const key of VENUE_FIELDS) checkItems(`${where} ${key}`, v[key]);
   }
   if (hasBadShape(data)) return;
   const listed = [
@@ -52,8 +86,17 @@ function checkVenues(root, events, rules, err, warn) {
     ...(events.specialEvents ?? []),
     ...rules,
   ];
-  const unmatched = new Set(listed.filter((e) => !venueFor(e, data.venues)).map((e) => e.venue));
-  for (const venue of unmatched) warn('data/venues.json', `no venue entry for ${JSON.stringify(venue)}`);
+  const items = [...(highlights?.holidays ?? []).filter((h) => !h.always), ...(highlights?.signups ?? [])];
+  for (const item of [...listed, ...items]) {
+    for (const id of item.venueIds ?? []) if (!ids.has(id)) err('data/venues.json', `"${item.title}" names unknown venue ${JSON.stringify(id)}`);
+  }
+  // Day camps and teen drop-ins need a venue too (validateData checks their shape).
+  try {
+    const { camps = [], teen = [] } = JSON.parse(readFileSync(join(root, 'data', 'camps.json'), 'utf8'));
+    listed.push(...camps, ...teen);
+  } catch {}
+  const unmatched = new Set([...listed, ...items].filter((e) => !venueFor(e, data.venues)).map((e) => e.venue ?? e.title));
+  for (const venue of unmatched) err('data/venues.json', `no venue entry for ${JSON.stringify(venue)}`);
 }
 
 const hasBadShape = (data) => !Array.isArray(data.venues) || data.venues.some((v) => !Array.isArray(v.match));
@@ -124,7 +167,7 @@ export function validateData(root) {
     for (const range of s.skipRanges ?? []) {
       if (!isRealDate(range.from) || !isRealDate(range.to) || range.from > range.to) err(where, `bad skipRange ${JSON.stringify(range)}`);
     }
-    if (TIME_RE.test(s.start ?? '') && TIME_RE.test(s.end ?? '') && !(s.start < '17:00' && s.end > '08:00')) {
+    if (TIME_RE.test(s.start ?? '') && TIME_RE.test(s.end ?? '') && !overlapsWindow(s)) {
       err(where, 'swim does not overlap the 8:00am-5:00pm window');
     }
   }
@@ -134,9 +177,11 @@ export function validateData(root) {
     checkTime(where, e.start, e.end);
     if (!KNOWN_SOURCES.has(e.source)) err(where, `unknown source ${JSON.stringify(e.source)}`);
     checkAges(where, e);
+    if (e.url !== undefined && !/^https:\/\//.test(e.url)) err(where, 'url must be https');
   }
   for (const [id, ex] of Object.entries(exceptions)) {
     checkDates(`data/rule-exceptions.json ${id}`, ex.off);
+    checkDates(`data/rule-exceptions.json ${id}`, ex.cancelled);
     if (typeof ex.coverage !== 'string') err(`data/rule-exceptions.json ${id}`, 'missing coverage string');
   }
 
@@ -168,6 +213,33 @@ export function validateData(root) {
     if (!ruleIds.has(id)) err(`data/rule-exceptions.json ${id}`, 'no matching standing rule');
   }
 
+  // Verification dates and published closures (scripts/freshness.mjs).
+  const pageIds = new Set((sources.pages ?? []).map((p) => p.id));
+  for (const r of rules) {
+    if (!pageIds.has(r.sourceId)) err(`data/standing-rules.json ${r.id}`, `unknown sourceId ${JSON.stringify(r.sourceId)}`);
+  }
+  for (const p of sources.pages ?? []) checkDates(`data/sources.json ${p.id}`, p.handVerified ? [p.handVerified] : []);
+  try {
+    const { byId } = JSON.parse(readFileSync(join(root, 'data', 'source-checks.json'), 'utf8'));
+    for (const [id, c] of Object.entries(byId ?? {})) checkDates(`data/source-checks.json ${id}`, [c.lastRead, c.lastVerified, c.through].filter(Boolean));
+  } catch (e) { if (e.code !== 'ENOENT') err('data/source-checks.json', `unreadable: ${e.message}`); }
+  try {
+    const { notices } = JSON.parse(readFileSync(join(root, 'data', 'notices.json'), 'utf8'));
+    for (const [i, n] of notices.entries()) {
+      const where = `data/notices.json notices[${i}]`;
+      if (!['closed', 'cancelled'].includes(n.type)) err(where, 'type must be closed or cancelled');
+      if (!isRealDate(n.from) || !isRealDate(n.to) || n.from > n.to) err(where, 'bad from/to');
+      if (!n.message || !/^https:\/\//.test(n.url ?? '')) err(where, 'needs a message and the https source url');
+      if (!Object.keys(n.match ?? {}).length) err(where, 'needs a match');
+      for (const id of n.match?.ruleIds ?? []) if (!ruleIds.has(id)) err(where, `unknown rule ${id}`);
+    }
+  } catch (e) { if (e.code !== 'ENOENT') err('data/notices.json', `unreadable: ${e.message}`); }
+
+  // The activity-type filter reads this on cards, which have no kind.
+  const checkTypes = (where, { activityTypes: types }) => {
+    if (!(Array.isArray(types) && types.length && types.every((t) => ACTIVITY_TYPES.includes(t)))) err(where, `activityTypes must list some of ${ACTIVITY_TYPES.join(', ')}`);
+  };
+
   // Highlights: holiday items and sign-up cards.
   let highlights = null;
   try { highlights = JSON.parse(readFileSync(join(root, 'data', 'highlights.json'), 'utf8')); }
@@ -180,6 +252,7 @@ export function validateData(root) {
       if (!isRealDate(h.date)) err(where, `bad date ${h.date}`);
       if (h.expiresAfter && !isRealDate(h.expiresAfter)) err(where, `bad expiresAfter ${h.expiresAfter}`);
       if (!h.always) checkAges(where, h);
+      if (!h.always) checkTypes(where, h);
       if (!h.always && (!Array.isArray(h.source) || h.source.some((s) => !KNOWN_SOURCES.has(s)))) err(where, 'unknown source');
     }
     for (const [i, s] of (highlights.signups ?? []).entries()) {
@@ -190,10 +263,38 @@ export function validateData(root) {
       if (s.expiresAfter && !isRealDate(s.expiresAfter)) err(where, `bad expiresAfter ${s.expiresAfter}`);
       checkAges(where, s);
       if (!Array.isArray(s.source) || s.source.some((x) => !KNOWN_SOURCES.has(x))) err(where, 'unknown source');
+      checkTypes(where, s);
     }
   }
 
-  checkVenues(root, events, rules, err, warn);
+  checkVenues(root, events, rules, highlights, checkSite(root, err), err);
+  for (const p of sources.pages ?? []) if (!KNOWN_SOURCES.has(p.provider)) err(`data/sources.json ${p.id}`, `unknown provider ${JSON.stringify(p.provider)}`);
+
+  // Day camps and teen drop-ins (data/camps.json, written by the scraper).
+  try {
+    const { camps, teen } = JSON.parse(readFileSync(join(root, 'data', 'camps.json'), 'utf8'));
+    const ids = new Set();
+    const checkItem = (where, item) => {
+      if (!item.title || !item.venue) err(where, 'missing title or venue');
+      checkTime(where, item.start ?? '', item.end ?? '');
+      checkAges(where, { ages: item.ages, adultParticipates: false });
+      if (!/^https:\/\//.test(item.url ?? '')) err(where, 'url must be https');
+    };
+    for (const [i, c] of camps.entries()) {
+      const where = `data/camps.json camps[${i}] (${c.title ?? '?'})`;
+      checkItem(where, c);
+      if (!c.id || ids.has(c.id)) err(where, `missing or duplicate id ${c.id}`);
+      ids.add(c.id);
+      if (!c.dates?.length) err(where, 'needs dates');
+      else if (c.dates.join() !== [...c.dates].sort().join()) err(where, 'dates must be in order');
+      checkDates(where, c.dates);
+    }
+    for (const [i, s] of teen.entries()) {
+      const where = `data/camps.json teen[${i}] (${s.title ?? '?'})`;
+      checkItem(where, s);
+      checkDates(where, [s.date]);
+    }
+  } catch (e) { err('data/camps.json', `unreadable: ${e.message}`); }
 
   // Warnings, not errors: sessions without a source page fall back to momiga.
   // gymUrls is keyed "centre|day|start".
@@ -201,7 +302,37 @@ export function validateData(root) {
     if (!events.gymUrls?.[`${s.centre}|${s.day}|${s.start}`]) warn(`data/events.json sessions (${s.centre} day ${s.day} ${s.start})`, 'no entry in gymUrls; page falls back to momiga.com');
   }
   for (const e of events.specialEvents ?? []) {
-    if (!events.specialUrls?.[e.title]) warn(`data/events.json specialEvents (${e.title} ${e.date})`, 'no entry in specialUrls; event renders without a source link');
+    if (!e.url && !events.specialUrls?.[e.title]) warn(`data/events.json specialEvents (${e.title} ${e.date})`, 'no entry in specialUrls; event renders without a source link');
+  }
+
+  // A title join.json does not cover renders as "not checked". A warning,
+  // not an error: the daily scrape must not stop on a new event title.
+  let joinData = null;
+  try { joinData = JSON.parse(readFileSync(join(root, 'data', 'join.json'), 'utf8')); }
+  catch (e) { err('data/join.json', `unreadable: ${e.message}`); }
+  if (joinData) {
+    const fields = ['price', 'type', 'booking'];
+    for (const [id, o] of Object.entries(joinData.offers ?? {})) {
+      const where = `data/join.json offers.${id}`;
+      for (const f of fields) if (!(f in o)) err(where, `missing ${f}`);
+      for (const f of [...(o.manual ?? []), ...(o.unchecked ?? [])]) if (!fields.includes(f)) err(where, `unknown field ${f}`);
+      if (o.booking && !/^https:\/\//.test(o.booking.url)) err(where, 'booking url must be https');
+      if (o.checked && !isRealDate(o.checked)) err(where, `bad checked date ${o.checked}`);
+    }
+    if (!isRealDate(joinData.checked)) err('data/join.json', `bad checked date ${joinData.checked}`);
+    for (const [key, p] of Object.entries(joinData.classPages ?? {})) {
+      if (!isRealDate(p.through)) err(`data/join.json classPages ${key}`, `bad through date ${p.through}`);
+    }
+    const titles = new Set([
+      ...(events.sessions ?? []).map((s) => `${s.centre} — ${s.label}`),
+      ...(events.swimSessions ?? []).map((s) => `${s.centre} Pool — ${s.label}`),
+      // Some events carry their own offer.
+      ...[...(events.specialEvents ?? []).filter((e) => !e.offer), ...rules, ...(highlights?.signups ?? [])].map((e) => e.title),
+      ...(highlights?.holidays ?? []).filter((h) => !h.always).map((h) => h.title),
+    ]);
+    for (const title of titles) {
+      if (!joinOfferIds(title, joinData).length) warn('data/join.json', `no offer for "${title}"; page says price and booking are not checked`);
+    }
   }
 
   // Every data/*.json file must be 2-space pretty-printed (keeps diffs readable).

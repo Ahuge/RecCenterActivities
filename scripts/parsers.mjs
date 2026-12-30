@@ -1,6 +1,8 @@
 // Pure parsers for the gym-times scraper, kept free of I/O so they can be
 // tested (scripts/scrape.test.mjs). Every function that resolves a
 // month/day to a year takes `today` (a Date) explicitly.
+import { CANCELLED_RE } from './freshness.mjs';
+
 export const MONTHS = { January: 0, February: 1, March: 2, April: 3, May: 4, June: 5, July: 6, August: 7, September: 8, October: 9, November: 10, December: 11 };
 
 export const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -84,20 +86,24 @@ export function parseThrive(plain, today) {
     blocks.push({ date: ds, body, empty: /^\s*No Events/.test(body) });
   }
   const programs = { pancakes: [], learningTogether: [], babyBasics: [] };
+  const cancelled = { pancakes: [], learningTogether: [], babyBasics: [] };
   for (const b of blocks) {
     if (b.empty) continue;
     const entries = [...b.body.matchAll(/(\d{1,2}:\d{2}\s*[ap]m)\s*-\s*(\d{1,2}:\d{2}\s*[ap]m)\s+([^0-9]+?)(?=\d{1,2}:\d{2}\s*[ap]m|$)/gi)]
       .map((e) => ({ start: e[1].trim(), title: e[3].trim() }));
     for (const { start, title } of entries) {
-      if (/Pancakes/.test(title)) programs.pancakes.push(b.date);
-      else if (/Learning Together Through Play/.test(title) && /Maplewood/.test(title) && /Morning/.test(title)) programs.learningTogether.push(b.date);
+      // An entry published as cancelled is not a session that runs.
+      const into = CANCELLED_RE.test(title) ? cancelled : programs;
+      if (/Pancakes/.test(title)) into.pancakes.push(b.date);
+      else if (/Learning Together Through Play/.test(title) && /Maplewood/.test(title) && /Morning/.test(title)) into.learningTogether.push(b.date);
       // Baby Basics runs twice some Thursdays (morning + afternoon); the
       // page's standing entry is the 1:00-2:30 afternoon session.
-      else if (/Baby Basics/.test(title) && /Maplewood/.test(title) && (/Afternoon/.test(title) || /^1:00 pm/.test(start))) programs.babyBasics.push(b.date);
+      else if (/Baby Basics/.test(title) && /Maplewood/.test(title) && (/Afternoon/.test(title) || /^1:00 pm/.test(start))) into.babyBasics.push(b.date);
     }
   }
   for (const k of Object.keys(programs)) programs[k] = [...new Set(programs[k])].sort();
-  return { blocks, programs };
+  for (const k of Object.keys(cancelled)) cancelled[k] = [...new Set(cancelled[k])].sort();
+  return { blocks, programs, cancelled };
 }
 
 // Capilano: the Tribe calendar lists "December 7 @ 10:30 am - 12:00 pm" then
@@ -136,18 +142,13 @@ export function parseNsnh(plain) {
   return found;
 }
 
-// NVCL: best effort — the calendar is a JS app, so look for dated
-// "Baby Storytime" mentions in whatever text the page returns.
-export function parseNvcl(plain, today) {
-  const out = [];
-  const re = /(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun),?\s+(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2})/g;
-  let match = re.exec(plain);
-  while (match) {
-    const year = yearFor(today, match[1], Number(match[2]));
-    out.push(`${year}-${String(MONTHS[match[1]] + 1).padStart(2, '0')}-${String(Number(match[2])).padStart(2, '0')}`);
-    match = re.exec(plain);
-  }
-  return [...new Set(out)].sort();
+// The hours an activity must at least partly fall in to be listed, by who it is
+// for; null means any time. Alex's 8:00am-5:00pm rule (Dec 8, 2026) is for
+// family listings. Adult drop-ins are often evenings, so they have no window.
+export const WINDOWS = { family: { from: '08:00', to: '17:00' }, adult: null };
+export function overlapsWindow({ start, end }, audience = 'family') {
+  const window = WINDOWS[audience];
+  return !window || (start < window.to && end > window.from);
 }
 
 // Harry Jerome public swims: NVRC's drop-in calendar page embeds its
@@ -157,17 +158,22 @@ export function parseNvcl(plain, today) {
 // least partially overlap 8:00am-5:00pm (Alex's Dec 8, 2026 rule), plus
 // the calendar's coverage end so the scraper only reconciles dates the
 // calendar actually lists and keeps later hand-verified sessions.
-export function parseHarryJeromeSwims(html) {
+// The events in an NVRC drop-in calendar page (FullCalendar options inside
+// drupalSettings), or [] when the page has none.
+export function nvrcCalendarEvents(html) {
   const m = html.match(/data-drupal-selector="drupal-settings-json">([\s\S]*?)<\/script>/);
-  if (!m) return { sessions: [], coverageEnd: null };
-  let events;
+  if (!m) return [];
   try {
     const settings = JSON.parse(m[1]);
     const options = JSON.parse(settings.fullCalendarView?.[0]?.calendar_options ?? '{}');
-    events = options.events ?? [];
+    return options.events ?? [];
   } catch {
-    return { sessions: [], coverageEnd: null };
+    return [];
   }
+}
+
+export function parseHarryJeromeSwims(html) {
+  const events = nvrcCalendarEvents(html);
   const sessions = [];
   let coverageEnd = null;
   for (const e of events) {
@@ -183,7 +189,7 @@ export function parseHarryJeromeSwims(html) {
     const start = String(e.start).slice(11, 16);
     const end = String(e.end ?? '').slice(11, 16);
     if (!/^\d{2}:\d{2}$/.test(start) || !/^\d{2}:\d{2}$/.test(end)) continue;
-    if (!(start < '17:00' && end > '08:00')) continue;
+    if (!overlapsWindow({ start, end })) continue;
     const facility = e.title.match(/event-facility">([^<]+)</)?.[1]?.trim() ?? null;
     sessions.push({
       date,
@@ -192,8 +198,14 @@ export function parseHarryJeromeSwims(html) {
       label,
       facility,
       url: e.url ? new URL(e.url, 'https://www.nvrc.ca').href : null,
+      ...(CANCELLED_RE.test(e.title) && { cancelled: true }),
     });
   }
   sessions.sort((a, b) => a.date.localeCompare(b.date) || a.start.localeCompare(b.start));
   return { sessions, coverageEnd };
+}
+
+// Order of data/events.json specialEvents. An all-day event has no start.
+export function byDateAndStart(a, b) {
+  return a.date.localeCompare(b.date) || (a.start ?? '').localeCompare(b.start ?? '');
 }

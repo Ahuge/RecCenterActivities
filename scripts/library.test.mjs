@@ -1,0 +1,124 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+import { ageMatches } from './ages.mjs';
+import { getEventsForDate } from './calendar.mjs';
+import { isAdultProgram, isChildCard, libraryKind, parseNvclCalendar, parseNvclEvent, publishedAges, toLibraryEvent } from './library.mjs';
+import { PROVIDERS } from './providers/index.mjs';
+import { runProviders } from './providers/runtime.mjs';
+import { ruleApplies } from './rules.mjs';
+import { venueFor } from './venues.mjs';
+
+const fixture = (name) => readFileSync(new URL(`./fixtures/nvcl-${name}.html`, import.meta.url), 'utf8');
+const data = (name) => JSON.parse(readFileSync(new URL(`../data/${name}.json`, import.meta.url), 'utf8'));
+const calendar = parseNvclCalendar(fixture('calendar'));
+const card = (start) => calendar.events.find((e) => e.title.startsWith(start));
+
+test('reads the dated cards of the City Library calendar', () => {
+  assert.equal(calendar.lastPage, 1);
+  const { url, ...english } = card('English Corner (in person)');
+  assert.match(url, /^https:\/\/www\.nvcl\.ca\/events\/english-corner-person/);
+  assert.deepEqual(english, { title: 'English Corner (in person) —January 2027', date: '2027-01-05', start: '19:00', end: '20:30', room: 'Third floor program room', label: 'Immigrants and newcomers' });
+  assert.equal(isChildCard(card('Tween Advisory Group')), true);
+  assert.equal(isChildCard(card('Silent writing group')), false);
+});
+
+test('dates cards under special-hours and "today" headings', () => {
+  // The id of this heading carries the day's special hours.
+  assert.equal(card('Open door community hub').date, '2026-12-30');
+  const today = '<main><h2 id="today"><span>Today:</span> Tuesday, December 29, 2026</h2><div class="eventinstance-card"><a href="/events/x" class="link-black">X</a><span class="text-grey">Tue, Dec 29 | 1:00 pm to 2:00 pm</span></div></main>';
+  assert.equal(parseNvclCalendar(today).events[0].date, '2026-12-29');
+});
+
+test('takes ages only from wording that states them', () => {
+  const ages = (name) => publishedAges(parseNvclEvent(fixture(name)).description);
+  assert.deepEqual(ages('learn-to-knit'), { min: 192, max: null });
+  assert.deepEqual(ages('seniors-circle'), { min: 660, max: null });
+  assert.deepEqual(ages('english-corner'), { min: null, max: null });
+  assert.deepEqual(ages('adult-book-club'), { min: null, max: null });
+  assert.deepEqual(publishedAges('Room for 20+ people, see page 55 and up'), { min: null, max: null });
+});
+
+test('children’s and teens’ programs are not adult programs', () => {
+  assert.equal(isAdultProgram(parseNvclEvent(fixture('english-corner'))), true);
+  assert.equal(isAdultProgram({ types: [144, 5] }), false);
+  assert.equal(isAdultProgram({ types: [145] }), false);
+  assert.equal(isAdultProgram({ types: [] }), false);
+});
+
+test('names the kind and type of talks, clubs, tech help and classes', () => {
+  const type = (title, description) => libraryKind(title, description).type;
+  assert.equal(type('Adult book club: The Stone Angel'), 'clubs');
+  assert.equal(type('Drop-in technology help'), 'tech-help');
+  assert.equal(type('Indigenous short films screening'), 'talks');
+  assert.equal(type('Seniors’ gathering: Tax basics'), 'talks');
+  assert.equal(type('English Corner (virtual)'), 'classes');
+  assert.equal(type('AI for school and learning', 'In this class, we’ll discuss'), 'classes');
+  assert.equal(type('Open door community hub'), 'programs');
+});
+
+test('a program with no published age is listed for adults, not for children', () => {
+  const event = toLibraryEvent(card('English Corner (in person)'), parseNvclEvent(fixture('english-corner')), 'nvcl-programs');
+  assert.deepEqual(event.ages, { min: null, max: null });
+  assert.equal(ageMatches(event, 'adult'), true);
+  assert.equal(ageMatches(event, 'any'), true);
+  for (const group of ['early', 'school', 'teen']) assert.equal(ageMatches(event, group), false, group);
+});
+
+// The provider against saved pages: every calendar card's page is one of them.
+async function scrape(events, calendarHtml = fixture('calendar')) {
+  const pages = { 'English Corner': 'english-corner', 'Silent writing': 'adult-book-club', 'Open door': 'english-corner' };
+  const byUrl = new Map(calendar.events.map((e) => [e.url, pages[Object.keys(pages).find((k) => e.title.startsWith(k))]]));
+  const sources = { pages: data('sources').pages.filter((p) => p.id === 'nvcl-programs') };
+  const fetch = async (url) => {
+    const body = url === sources.pages[0].url ? calendarHtml : url.endsWith('?page=1') ? '<main></main>' : byUrl.get(url) && fixture(byUrl.get(url));
+    if (!body) throw new Error(`unexpected ${url}`);
+    return { text: body, contentType: 'text/html' };
+  };
+  return runProviders(PROVIDERS.filter((p) => p.id === 'libraries'), {
+    sources, events, exceptions: {}, standingRules: [], venues: data('venues').venues,
+    today: new Date(2026, 11, 29), todayStr: '2026-12-29', previousChecks: {}, fetch,
+  });
+}
+
+test('the scrape publishes adult programs and leaves other library entries alone', async () => {
+  const bookClub = { title: 'A hand-entered one', venue: 'Lynn Valley Library', date: '2027-01-12', source: 'libraries', sourceId: 'nvdpl-book-clubs' };
+  const events = { specialEvents: [bookClub] };
+  const { checks } = await scrape(events);
+  assert.equal(checks[0].reconciled, true, JSON.stringify(checks[0]));
+  assert.deepEqual(events.specialEvents.map((e) => e.title).filter((t) => t.startsWith('Tween')), []);
+  assert.equal(events.specialEvents.length, 4);
+  assert.deepEqual(events.specialEvents.find((e) => e.sourceId === 'nvdpl-book-clubs'), bookClub);
+});
+
+test('a program held elsewhere is not placed at the library by its title', async () => {
+  const events = { specialEvents: [] };
+  const html = fixture('calendar').replaceAll('Third floor program room', 'In person at Impact North Shore');
+  await scrape(events, html);
+  const offsite = events.specialEvents.filter((e) => e.venue.startsWith('In person at Impact North Shore'));
+  assert.ok(offsite.length);
+  for (const e of offsite) assert.equal(venueFor(e, data('venues').venues).id, 'library-offsite', e.title);
+});
+
+test('adult programs from two library systems appear under the adult filter', async () => {
+  // As typed into events.json from NVDPL's schedule: no end time, no age.
+  const nvdpl = {
+    title: 'Books to Talk About: The Serviceberry — NVDPL', date: '2027-01-13', start: '19:00', unclearTimes: true, timeLabel: 'Starts 7:00 PM',
+    venue: 'Lynn Valley Library · Drop-ins welcome', ages: { min: null, max: null }, adultParticipates: false, audience: 'adult',
+    kind: 'Book club', type: 'clubs', source: 'libraries', sourceId: 'nvdpl-book-clubs',
+  };
+  const events = { specialEvents: [nvdpl] };
+  await scrape(events);
+  const under = (group) => events.specialEvents.flatMap((ev) => {
+    const [y, m, d] = ev.date.split('-').map(Number);
+    return getEventsForDate(new Date(y, m - 1, d), {
+      sessions: [], swimSessions: [], standingRules: [], specialEvents: [ev],
+      specialUrls: {}, gymUrls: {}, ruleExceptions: {}, ruleApplies, register: (e) => e,
+    });
+  }).filter((e) => ageMatches(e, group));
+  const adult = under('adult');
+  assert.ok(adult.some((e) => e.title.endsWith('— City Library')));
+  const club = adult.find((e) => e.title === nvdpl.title);
+  assert.deepEqual([club.start, club.end, club.timeLabel, club.type], ['19:00', undefined, 'Starts 7:00 PM', 'clubs']);
+  assert.deepEqual(under('early'), []);
+});

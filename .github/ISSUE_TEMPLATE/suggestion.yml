@@ -1,0 +1,48 @@
+name: Suggest an activity or source
+description: An activity, or a place that lists activities, that the site should include.
+title: "Suggestion: "
+labels: ["suggestion"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping. **This suggestion is public.** Please do not include your email address, phone number or other personal details, or anything about a child.
+  - type: textarea
+    id: what
+    attributes:
+      label: What is the activity or source?
+      description: For example, the name of a drop-in, class, group or calendar.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where is it?
+      description: The centre, venue or neighbourhood.
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link
+      description: A web page where the organiser publishes it. Leave empty if you don't know of one.
+  - type: dropdown
+    id: who
+    attributes:
+      label: Who is it for?
+      description: Choose all that apply.
+      multiple: true
+      options:
+        - Babies and toddlers
+        - Children
+        - Teens
+        - Adults
+        - Seniors
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else?
+      description: Days, times, ages or price, if you know them, and where you saw them.

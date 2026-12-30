@@ -44,6 +44,42 @@
     "monova": {
       "title": "MONOVA: plan your visit",
       "url": "https://monova.ca/visit/"
+    },
+    "nvrc-locations": {
+      "title": "NVRC locations and hours",
+      "url": "https://www.nvrc.ca/facilities-fields/locations-hours"
+    },
+    "nvcl-home": {
+      "title": "North Vancouver City Library website",
+      "url": "https://www.nvcl.ca/"
+    },
+    "nvdpl-locations": {
+      "title": "District Public Library locations",
+      "url": "https://www.nvdpl.ca/locations"
+    },
+    "nsnh-contact": {
+      "title": "North Shore Neighbourhood House contact page",
+      "url": "https://www.nsnh.bc.ca/contact/"
+    },
+    "fsns-contact": {
+      "title": "Family Services of the North Shore contact page",
+      "url": "https://www.familyservices.bc.ca/contact/"
+    },
+    "fsns-calendar": {
+      "title": "Thrive program calendar (map link)",
+      "url": "https://www.familyservices.bc.ca/find-support/thrive-family-program-calendar/"
+    },
+    "westvan-sofi": {
+      "title": "West Vancouver Memorial Library's 2022 financial information filing (Province of BC)",
+      "url": "https://www2.gov.bc.ca/assets/gov/residents/sports-and-recreation/arts-culture/public-libraries/public-library-sofi-files/sofi-2022/sofi_-_west_vancouver_-_2022_-_final.pdf"
+    },
+    "silver-harbour-newsletter": {
+      "title": "Silver Harbour January 2027 newsletter",
+      "url": "https://silverharbourcentre.com/january-2027-newsletter/"
+    },
+    "nvrc-skate-calendar": {
+      "title": "NVRC online booking: Skate Schedules",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4BookingPages/Classes?calendarId=9290cb7e-d450-4972-b327-b89aa12b2a69&widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&embed=False"
     }
   },
   "general": {
@@ -72,6 +108,8 @@
     {
       "id": "delbrook",
       "name": "Delbrook Community Recreation Centre",
+      "area": "north-vancouver",
+      "provider": "nvrc",
       "match": [
         "Delbrook"
       ],
@@ -138,11 +176,19 @@
           "name": "Swim Adapted Lessons 3-12yrs",
           "source": "loc-delbrook"
         }
-      ]
+      ],
+      "location": {
+        "address": "851 West Queens Rd, North Vancouver, BC",
+        "lat": 49.3361479,
+        "lon": -123.0921453,
+        "source": "nvrc-locations"
+      }
     },
     {
       "id": "harry-jerome",
       "name": "Harry Jerome Community Recreation Centre",
+      "area": "north-vancouver",
+      "provider": "nvrc",
       "match": [
         "Harry Jerome"
       ],
@@ -188,11 +234,19 @@
           "name": "Accessible Public Swim",
           "source": "nvrc-accessible-swim"
         }
-      ]
+      ],
+      "location": {
+        "address": "130 East 23rd Street, North Vancouver, BC",
+        "lat": 49.3309419,
+        "lon": -123.0704593,
+        "source": "nvrc-locations"
+      }
     },
     {
       "id": "john-braithwaite",
       "name": "John Braithwaite Community Centre",
+      "area": "north-vancouver",
+      "provider": "nvrc",
       "match": [
         "John Braithwaite"
       ],
@@ -225,11 +279,19 @@
           "source": "nvrc-chart"
         }
       ],
-      "programs": []
+      "programs": [],
+      "location": {
+        "address": "145 West 1st Street, North Vancouver, BC",
+        "lat": 49.3122812,
+        "lon": -123.0804957,
+        "source": "nvrc-locations"
+      }
     },
     {
       "id": "karen-magnussen",
       "name": "Karen Magnussen Community Recreation Centre",
+      "area": "north-vancouver",
+      "provider": "nvrc",
       "match": [
         "Karen Magnussen"
       ],
@@ -288,11 +350,38 @@
           "name": "Skate Adapted School Age",
           "source": "loc-karen-magnussen"
         }
-      ]
+      ],
+      "location": {
+        "address": "2300 Kirkstone Road, North Vancouver, BC",
+        "lat": 49.330593,
+        "lon": -123.0457305,
+        "source": "nvrc-locations"
+      }
+    },
+    {
+      "id": "canlan-north-shore",
+      "name": "Canlan Ice Sports North Shore",
+      "area": "north-vancouver",
+      "provider": "nvrc",
+      "match": [
+        "Canlan"
+      ],
+      "access": [],
+      "changeRooms": [],
+      "other": [],
+      "programs": [],
+      "location": {
+        "address": "2411 Mount Seymour Parkway, North Vancouver, BC",
+        "lat": 49.3136065,
+        "lon": -123.0032428,
+        "source": "nvrc-skate-calendar"
+      }
     },
     {
       "id": "lions-gate",
       "name": "Lions Gate Community Recreation Centre",
+      "area": "north-vancouver",
+      "provider": "nvrc",
       "match": [
         "Lions Gate"
       ],
@@ -317,11 +406,19 @@
           "source": "nvrc-chart"
         }
       ],
-      "programs": []
+      "programs": [],
+      "location": {
+        "address": "1733 Lions Gate Lane, North Vancouver, BC",
+        "lat": 49.3267446,
+        "lon": -123.1217346,
+        "source": "nvrc-locations"
+      }
     },
     {
       "id": "lynn-creek",
       "name": "Lynn Creek Community Recreation Centre",
+      "area": "north-vancouver",
+      "provider": "nvrc",
       "match": [
         "Lynn Creek"
       ],
@@ -366,11 +463,19 @@
           "source": "nvrc-chart"
         }
       ],
-      "programs": []
+      "programs": [],
+      "location": {
+        "address": "1491 Hunter Street, North Vancouver, BC",
+        "lat": 49.3103486,
+        "lon": -123.0330351,
+        "source": "nvrc-locations"
+      }
     },
     {
       "id": "parkgate-centre",
       "name": "Parkgate Community Centre",
+      "area": "north-vancouver",
+      "provider": "parkgate",
       "match": [
         "Parkgate"
       ],
@@ -395,11 +500,19 @@
           "source": "nvrc-chart"
         }
       ],
-      "programs": []
+      "programs": [],
+      "location": {
+        "address": "3625 Banff Court, North Vancouver, BC",
+        "lat": 49.3180705,
+        "lon": -122.9704923,
+        "source": "nvrc-locations"
+      }
     },
     {
       "id": "ron-andrews",
       "name": "Ron Andrews Community Recreation Centre",
+      "area": "north-vancouver",
+      "provider": "nvrc",
       "match": [
         "Ron Andrews"
       ],
@@ -429,11 +542,19 @@
           "name": "Swim Adapted Lessons 12-18yrs",
           "source": "loc-ron-andrews"
         }
-      ]
+      ],
+      "location": {
+        "address": "931 Lytton Street, North Vancouver, BC",
+        "lat": 49.3141731,
+        "lon": -123.0009368,
+        "source": "nvrc-locations"
+      }
     },
     {
       "id": "lynn-valley-centre",
       "name": "Lynn Valley Community Recreation Centre",
+      "area": "north-vancouver",
+      "provider": "nvrc",
       "match": [
         "Lynn Valley Community",
         "Lynn Valley"
@@ -441,11 +562,19 @@
       "access": [],
       "changeRooms": [],
       "other": [],
-      "programs": []
+      "programs": [],
+      "location": {
+        "address": "3590 Mountain Highway, North Vancouver, BC",
+        "lat": 49.3412265,
+        "lon": -123.0377034,
+        "source": "nvrc-locations"
+      }
     },
     {
       "id": "city-library",
       "name": "North Vancouver City Library",
+      "area": "north-vancouver",
+      "provider": "libraries",
       "match": [
         "City Library"
       ],
@@ -491,11 +620,19 @@
           "name": "On Sundays from 9 a.m. to 4 p.m., the 1st-floor program room is set up as a sensory-friendly space, with low lighting, a white-noise machine and sensory-friendly tools and furniture for individuals who need a low-stimulation space to self-regulate. Please book the space at any staff desk or by calling 604-998-3450.",
           "source": "nvcl"
         }
-      ]
+      ],
+      "location": {
+        "address": "120 14th Street West, North Vancouver, BC",
+        "lat": 49.3210892,
+        "lon": -123.0734757,
+        "source": "nvcl-home"
+      }
     },
     {
       "id": "capilano-library",
       "name": "Capilano Library",
+      "area": "north-vancouver",
+      "provider": "libraries",
       "match": [
         "Capilano Library"
       ],
@@ -519,11 +656,19 @@
           "source": "nvdpl"
         }
       ],
-      "programs": []
+      "programs": [],
+      "location": {
+        "address": "3045 Highland Blvd, North Vancouver, BC",
+        "lat": 49.3374403,
+        "lon": -123.1030446,
+        "source": "nvdpl-locations"
+      }
     },
     {
       "id": "lynn-valley-library",
       "name": "Lynn Valley Library",
+      "area": "north-vancouver",
+      "provider": "libraries",
       "match": [
         "Lynn Valley Library"
       ],
@@ -547,11 +692,19 @@
           "source": "nvdpl"
         }
       ],
-      "programs": []
+      "programs": [],
+      "location": {
+        "address": "1277 Lynn Valley Road, North Vancouver, BC",
+        "lat": 49.3364164,
+        "lon": -123.0386716,
+        "source": "nvdpl-locations"
+      }
     },
     {
       "id": "parkgate-library",
       "name": "Parkgate Library",
+      "area": "north-vancouver",
+      "provider": "libraries",
       "match": [
         "Parkgate Library"
       ],
@@ -575,11 +728,38 @@
           "source": "nvdpl"
         }
       ],
-      "programs": []
+      "programs": [],
+      "location": {
+        "address": "3675 Banff Court, North Vancouver, BC",
+        "lat": 49.318027,
+        "lon": -122.9699036,
+        "source": "nvdpl-locations"
+      }
+    },
+    {
+      "id": "west-vancouver-library",
+      "name": "West Vancouver Memorial Library",
+      "area": "west-vancouver",
+      "provider": "libraries",
+      "match": [
+        "West Vancouver Memorial Library"
+      ],
+      "access": [],
+      "changeRooms": [],
+      "other": [],
+      "programs": [],
+      "location": {
+        "address": "1950 Marine Drive, West Vancouver, BC",
+        "lat": 49.3289802,
+        "lon": -123.1661132,
+        "source": "westvan-sofi"
+      }
     },
     {
       "id": "monova",
       "name": "MONOVA: Museum of North Vancouver",
+      "area": "north-vancouver",
+      "provider": "other",
       "match": [
         "MONOVA"
       ],
@@ -596,11 +776,19 @@
           "source": "monova"
         }
       ],
-      "programs": []
+      "programs": [],
+      "location": {
+        "address": "115 West Esplanade, North Vancouver, BC",
+        "lat": 49.3111002,
+        "lon": -123.0807902,
+        "source": "monova"
+      }
     },
     {
       "id": "thrive-maplewood",
       "name": "Thrive Maplewood, 399 Seymour River Place",
+      "area": "north-vancouver",
+      "provider": "thrive",
       "match": [
         "Thrive Maplewood",
         "399 Seymour River Place",
@@ -609,55 +797,87 @@
       "access": [],
       "changeRooms": [],
       "other": [],
-      "programs": []
+      "programs": [],
+      "location": {
+        "address": "399 Seymour River Place, North Vancouver, BC",
+        "lat": 49.3082576,
+        "lon": -123.0185921,
+        "source": "fsns-calendar"
+      }
     },
     {
       "id": "thrive-hub",
       "name": "Thrive Community Hub, 943 Marine Dr",
+      "area": "north-vancouver",
+      "provider": "thrive",
       "match": [
         "Thrive Community Hub"
       ],
       "access": [],
       "changeRooms": [],
       "other": [],
-      "programs": []
+      "programs": [],
+      "location": {
+        "address": "943 Marine Drive, North Vancouver, BC",
+        "lat": 49.3214885,
+        "lon": -123.1003144,
+        "source": "fsns-contact"
+      }
     },
     {
       "id": "nsnh",
       "name": "North Shore Neighbourhood House, 225 East 2nd St",
+      "area": "north-vancouver",
+      "provider": "nsnh",
       "match": [
         "North Shore Neighbourhood House"
       ],
       "access": [],
       "changeRooms": [],
       "other": [],
-      "programs": []
+      "programs": [],
+      "location": {
+        "address": "225 East 2nd Street, North Vancouver, BC",
+        "lat": 49.3105888,
+        "lon": -123.0748677,
+        "source": "nsnh-contact"
+      }
     },
     {
       "id": "seylynn-playgroup",
       "name": "Lynnmour / Seylynn Playgroup",
+      "area": "north-vancouver",
+      "provider": "parkgate",
       "match": [
         "Lynnmour / Seylynn"
       ],
       "access": [],
       "changeRooms": [],
       "other": [],
-      "programs": []
+      "programs": [],
+      "location": null,
+      "locationNote": "We found no published address in the Parkgate program guide; ask Parkgate Society."
     },
     {
       "id": "strongstart",
       "name": "StrongStart school centres (SD44)",
+      "area": "north-vancouver",
+      "provider": "sd44",
       "match": [
         "StrongStart"
       ],
       "access": [],
       "changeRooms": [],
       "other": [],
-      "programs": []
+      "programs": [],
+      "location": null,
+      "locationNote": "Held at several schools, so there is no single address. See the SD44 StrongStart page for the centres."
     },
     {
       "id": "grouse-shipyards",
       "name": "Grouse Mountain and the Shipyards",
+      "area": "north-vancouver",
+      "provider": "other",
       "match": [
         "Grouse Mountain",
         "Shipyards"
@@ -665,7 +885,97 @@
       "access": [],
       "changeRooms": [],
       "other": [],
-      "programs": []
+      "programs": [],
+      "location": null,
+      "locationNote": "This covers two separate places, so there is no single address."
+    },
+    {
+      "id": "silver-harbour",
+      "name": "Silver Harbour Centre",
+      "area": "north-vancouver",
+      "provider": "seniors",
+      "match": [
+        "Silver Harbour"
+      ],
+      "access": [],
+      "changeRooms": [],
+      "other": [],
+      "programs": [],
+      "location": {
+        "address": "2325 St Georges Ave, North Vancouver, BC",
+        "lat": 49.3309419,
+        "lon": -123.0704593,
+        "source": "silver-harbour-newsletter"
+      }
+    },
+    {
+      "id": "seniors-offsite",
+      "name": "Seniors’ outings and other places",
+      "area": "north-vancouver",
+      "provider": "seniors",
+      "match": [
+        "Various Coffee Shops"
+      ],
+      "access": [],
+      "changeRooms": [],
+      "other": [],
+      "programs": [],
+      "location": null,
+      "locationNote": "These are outings or places that change. See the activity’s own listing.",
+      "placeholder": true
+    },
+    {
+      "id": "community-offsite",
+      "name": "Community event places",
+      "area": "north-vancouver",
+      "provider": "community",
+      "match": [
+        "Community event places"
+      ],
+      "access": [],
+      "changeRooms": [],
+      "other": [],
+      "programs": [],
+      "location": null,
+      "locationNote": "Community events are held in many places. See the event’s own listing.",
+      "placeholder": true
+    },
+    {
+      "id": "library-online",
+      "name": "Online library programs",
+      "area": "north-vancouver",
+      "provider": "libraries",
+      "match": [
+        "Online library programs"
+      ],
+      "access": [],
+      "changeRooms": [],
+      "other": [],
+      "programs": [],
+      "location": null,
+      "locationNote": "Held online. See the program’s own listing.",
+      "placeholder": true
+    },
+    {
+      "id": "library-offsite",
+      "name": "Library programs elsewhere",
+      "area": "north-vancouver",
+      "provider": "libraries",
+      "match": [
+        "Library programs elsewhere"
+      ],
+      "access": [],
+      "changeRooms": [],
+      "other": [],
+      "programs": [],
+      "location": null,
+      "locationNote": "Held at places that change. See the program’s own listing.",
+      "placeholder": true
     }
-  ]
+  ],
+  "coordinates": {
+    "title": "BC Address Geocoder",
+    "url": "https://www2.gov.bc.ca/gov/content/data/geographic-data-services/location-services/geocoder",
+    "attribution": "Contains information licensed under the Open Government Licence – British Columbia."
+  }
 }

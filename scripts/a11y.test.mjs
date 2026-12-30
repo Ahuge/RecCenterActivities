@@ -1,0 +1,63 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+import { calendarKeyTarget, fitHourPx } from './calendar.mjs';
+
+test('arrow keys move by a day or a week, across months and years', () => {
+  assert.equal(calendarKeyTarget('2026-12-31', 'ArrowRight'), '2027-01-01');
+  assert.equal(calendarKeyTarget('2027-01-01', 'ArrowLeft'), '2026-12-31');
+  assert.equal(calendarKeyTarget('2026-12-29', 'ArrowDown'), '2027-01-05');
+  assert.equal(calendarKeyTarget('2027-01-05', 'ArrowUp'), '2026-12-29');
+});
+
+test('Home and End go to the start and end of the Sunday-first week', () => {
+  assert.equal(calendarKeyTarget('2026-12-29', 'Home'), '2026-12-27');
+  assert.equal(calendarKeyTarget('2026-12-29', 'End'), '2027-01-02');
+});
+
+test('Page Up and Page Down change month without spilling into the next', () => {
+  assert.equal(calendarKeyTarget('2027-01-31', 'PageDown'), '2027-02-28');
+  assert.equal(calendarKeyTarget('2027-03-31', 'PageUp'), '2027-02-28');
+  assert.equal(calendarKeyTarget('2026-12-15', 'PageDown'), '2027-01-15');
+});
+
+test('other keys are left to the browser', () => {
+  for (const key of ['Tab', 'Enter', ' ', 'a']) assert.equal(calendarKeyTarget('2026-12-29', key), null);
+});
+
+test('the timeline grows until the tightest block fits, up to a limit', () => {
+  assert.equal(fitHourPx([{ height: 40, minutes: 60 }], 60, 240), 60);
+  assert.equal(fitHourPx([{ height: 96, minutes: 30 }, { height: 40, minutes: 60 }], 60, 240), 200);
+  assert.equal(fitHourPx([{ height: 500, minutes: 30 }], 60, 240), 240);
+  assert.equal(fitHourPx([], 60, 240), 60);
+});
+
+/* Contrast of the theme colour pairs, read from the stylesheet so a palette
+   change that drops below WCAG AA (4.5:1 for text) fails here. */
+const css = readFileSync(new URL('../site/styles.css', import.meta.url), 'utf8');
+const tokens = (block) => Object.fromEntries([...block.matchAll(/--([\w-]+):\s*(#[0-9A-Fa-f]{6})/g)].map((m) => [m[1], m[2]]));
+const light = tokens(css.match(/:root\{([^}]*)\}/)[1]);
+const dark = { ...light, ...tokens(css.match(/prefers-color-scheme: dark\)\{\s*:root\{([^}]*)\}/)[1]) };
+
+function ratio(a, b) {
+  const lum = (hex) => {
+    const [r, g, bl] = [1, 3, 5].map((i) => {
+      const c = Number.parseInt(hex.slice(i, i + 2), 16) / 255;
+      return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * bl;
+  };
+  const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+for (const [name, theme] of [['light', light], ['dark', dark]]) {
+  test(`${name} theme text colours meet 4.5:1`, () => {
+    const pairs = [
+      ...['text', 'muted', 'green-2'].flatMap((fg) => ['bg', 'surface', 'surface-2'].map((bg) => [theme[fg], theme[bg], `${fg} on ${bg}`])),
+      [theme['green-2'], theme['green-light'], 'green-2 on green-light'],
+      ['#FFFFFF', theme['green-fill'], 'white on green-fill'],
+    ];
+    for (const [fg, bg, label] of pairs) assert.ok(ratio(fg, bg) >= 4.5, `${label} is ${ratio(fg, bg).toFixed(2)}:1`);
+  });
+}
