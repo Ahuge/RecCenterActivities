@@ -1,12 +1,14 @@
-// Generic helpers shared by the scraper and its tests. No project data
-// lives here, and nothing in this module touches the filesystem —
-// createFetcher is the only thing that does I/O, over the network.
+// Generic helpers shared by the scraper and its tests. The only file read is
+// data/site.json, for the site's name in the User-Agent; createFetcher does the
+// rest of the I/O, over the network.
+import { readFileSync } from 'node:fs';
 import { isDisallowed, parseRobots } from './robots.mjs';
 
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // Names the site and links to its repo, so a host can find out who is asking.
-export const AGENT_TOKEN = 'NorthVanRecActivities';
+const site = JSON.parse(readFileSync(new URL('../../data/site.json', import.meta.url), 'utf8'));
+export const AGENT_TOKEN = site.shortName.replace(/\W/g, '');
 export const USER_AGENT = `${AGENT_TOKEN}/1.0 (+https://github.com/Ahuge/RecCenterActivities)`;
 
 const MAX_PER_HOST = 4;

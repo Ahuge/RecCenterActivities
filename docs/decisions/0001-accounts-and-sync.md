@@ -42,7 +42,7 @@ Accounts stay optional either way: the whole page keeps working signed out.
 
 *Update, Dec 30, 2026 (#38): the site moved to
 `alex-hughes.com/RecCenterActivities/`. That is still a path on a shared origin,
-so point 1 stands unless a subdomain is chosen.*
+so point 1 stands until it gets a domain or subdomain.*
 
 1. **Give the site its own domain or subdomain (#38).** It is served at
    `alex-hughes.com/parent-participation-gym-times/`. Browsers isolate storage

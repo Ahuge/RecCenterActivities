@@ -94,7 +94,7 @@ before(() => {
   });
   const byId = {};
   const getElementById = (id) => { byId[id] ??= element(); return byId[id]; };
-  const stored = { 'rec-picks-v1': JSON.stringify([{ id: PICK, dateStr: DAY, title: 'Fixture Party', venue: 'Delbrook' }]) };
+  const stored = { 'localrec-picks-v1': JSON.stringify([{ id: PICK, dateStr: DAY, title: 'Fixture Party', venue: 'Delbrook' }]) };
   class FixedDate extends Date {
     constructor(...args) { super(...(args.length ? args : [2027, 0, 4, 8, 0])); }
   }

@@ -24,7 +24,7 @@ const storage = (start = {}) => {
   return { map, getItem: (k) => map.get(k) ?? null, setItem: (k, v) => map.set(k, String(v)) };
 };
 const pick = (id) => ({ id, dateStr: '2027-01-05', title: id });
-const ids = (s) => JSON.parse(s.getItem('rec-picks-v1')).map((p) => p.id);
+const ids = (s) => JSON.parse(s.getItem('localrec-picks-v1')).map((p) => p.id);
 const OLD = { 'ppgt-picks-v1': JSON.stringify([pick('a'), pick('b')]), 'ppgt-lang-v1': 'fa', 'ppgt-text-v1': '150', 'ppgt-filters-v1': '?age=senior', 'ppgt-area-v1': 'west-vancouver', 'ppgt-install-dismissed': '1' };
 
 /* Run the page left at the old address, and say where it goes. */
@@ -52,22 +52,22 @@ test('on the same origin the new page takes over picks and settings, keeping the
   assert.deepEqual(ids(store), ['a', 'b']);
   for (const [key, value] of Object.entries(OLD)) {
     assert.equal(store.getItem(key), value);
-    assert.equal(store.getItem(key.replace('ppgt-', 'rec-')), value);
+    assert.equal(store.getItem(key.replace('ppgt-', 'localrec-')), value);
   }
 });
 
 test('what was removed or changed after the move does not come back', () => {
   const store = storage(OLD);
   takeSaved(store);
-  store.setItem('rec-picks-v1', JSON.stringify([pick('b')]));
-  store.map.delete('rec-area-v1');
-  store.setItem('rec-lang-v1', 'en');
+  store.setItem('localrec-picks-v1', JSON.stringify([pick('b')]));
+  store.map.delete('localrec-area-v1');
+  store.setItem('localrec-lang-v1', 'en');
   // The old site may still be in use until the redirect is published.
   store.setItem('ppgt-picks-v1', JSON.stringify([pick('a'), pick('b'), pick('c')]));
   takeSaved(store);
   assert.deepEqual(ids(store), ['b', 'c']);
-  assert.equal(store.getItem('rec-area-v1'), null);
-  assert.equal(store.getItem('rec-lang-v1'), 'en');
+  assert.equal(store.getItem('localrec-area-v1'), null);
+  assert.equal(store.getItem('localrec-lang-v1'), 'en');
 });
 
 test('picks reach a new address on another origin, once, and join the ones there', () => {
@@ -75,12 +75,12 @@ test('picks reach a new address on another origin, once, and join the ones there
   const sent = forwardAddress(to, { origin: 'https://alex-hughes.com', search: '?widget=1', hash: '' }, storage(OLD));
   assert.ok(sent.startsWith(`${to}?widget=1${HANDOFF}`));
   const hash = sent.slice(sent.indexOf('#'));
-  const store = storage({ 'rec-picks-v1': JSON.stringify([pick('z')]), 'rec-lang-v1': 'zh' });
+  const store = storage({ 'localrec-picks-v1': JSON.stringify([pick('z')]), 'localrec-lang-v1': 'zh' });
   assert.equal(openNew(store, hash), true);
   assert.deepEqual(ids(store), ['z', 'a', 'b']);
-  assert.equal(store.getItem('rec-lang-v1'), 'zh');
-  assert.equal(store.getItem('rec-text-v1'), '150');
-  store.setItem('rec-picks-v1', '[]');
+  assert.equal(store.getItem('localrec-lang-v1'), 'zh');
+  assert.equal(store.getItem('localrec-text-v1'), '150');
+  store.setItem('localrec-picks-v1', '[]');
   openNew(store, hash);
   assert.deepEqual(ids(store), []);
 });
@@ -104,9 +104,9 @@ test('a damaged handoff or saved list changes nothing', () => {
     takeSaved(store, hash);
     assert.deepEqual([...store.map], [], hash);
   }
-  const store = storage({ ...OLD, 'rec-picks-v1': 'broken' });
+  const store = storage({ ...OLD, 'localrec-picks-v1': 'broken' });
   takeSaved(store);
-  assert.equal(store.getItem('rec-picks-v1'), 'broken');
+  assert.equal(store.getItem('localrec-picks-v1'), 'broken');
 });
 
 test('the old address redirects to the new one, keeping the query and fragment', () => {

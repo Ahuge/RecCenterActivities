@@ -1,4 +1,4 @@
-// Daily scraper for North Vancouver Rec Centre Activities. Each provider fetches and
+// Daily scraper for the site. Each provider fetches and
 // parses its own sources (scripts/providers/); this file runs them and writes
 // the data files.
 // Usage: node scripts/scrape.mjs

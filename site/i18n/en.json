@@ -121,6 +121,7 @@
   "footer.report": "opens a public report on GitHub (free account needed). Please leave out personal details.",
   "suggest.link": "Suggest an activity or source",
   "footer.suggest": "opens a short public form in English on GitHub (free account needed). Please leave out personal details.",
+  "footer.madeBy": "Made by <a href=\"https://github.com/Ahuge\" target=\"_blank\" rel=\"noopener\">Alex Hughes</a>",
   "widget.label": "__WIDGET_NAME__ • Up Next",
   "widget.foot": "$2 • Ages 0–5 • NVRC • Unofficial site",
   "widget.noMatch": "No gym times match these filters",

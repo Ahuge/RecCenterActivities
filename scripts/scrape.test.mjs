@@ -211,7 +211,7 @@ test('PWA manifest is valid and its icons exist', () => {
   const manifest = JSON.parse(readFileSync(join(root, 'site', 'manifest.webmanifest'), 'utf8'));
   // The names are filled in from data/site.json by the build.
   assert.equal(manifest.name, '__SITE_NAME__');
-  assert.equal(JSON.parse(readFileSync(join(root, 'data', 'site.json'), 'utf8')).name, 'North Vancouver Rec Centre Activities');
+  assert.equal(JSON.parse(readFileSync(join(root, 'data', 'site.json'), 'utf8')).name, 'LocalRec');
   assert.equal(manifest.display, 'standalone');
   // Relative, so the app works at whatever path the site is published.
   assert.equal(manifest.start_url, './');
@@ -220,7 +220,7 @@ test('PWA manifest is valid and its icons exist', () => {
   for (const icon of manifest.icons) {
     assert.ok(existsSync(join(root, 'site', icon.src)), `missing icon ${icon.src}`);
   }
-  assert.ok(readFileSync(join(root, 'site', 'sw.js'), 'utf8').includes("const CACHE = 'rec-v1'"));
+  assert.ok(readFileSync(join(root, 'site', 'sw.js'), 'utf8').includes("const CACHE = 'localrec-v1'"));
   assert.ok(readFileSync(join(root, 'site', 'index.html'), 'utf8').includes('manifest.webmanifest'));
 });
 

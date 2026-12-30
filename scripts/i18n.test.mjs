@@ -9,8 +9,9 @@ import { PROVIDERS, providerFilters } from './providers/index.mjs';
 import { fillNames } from './site-names.mjs';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
-const json = (code) => JSON.parse(read(`site/i18n/${code}.json`));
-const en = fillNames(json('en'), JSON.parse(read('data/site.json')));
+const site = JSON.parse(read('data/site.json'));
+const json = (code) => fillNames(JSON.parse(read(`site/i18n/${code}.json`)), site);
+const en = json('en');
 const others = Object.keys(LANGS).filter((code) => code !== 'en');
 for (const code of others) addDictionary(code, json(code));
 afterEach(() => setLang('en'));

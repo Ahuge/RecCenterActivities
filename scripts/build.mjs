@@ -49,7 +49,7 @@ const i18nSrc = readFileSync(join(root, 'scripts', 'i18n.mjs'), 'utf8')
   .replace(/^import EN .*$/m, () => `const EN = ${safeJsonForScript(english)};`)
   .replace(/^export /gm, '');
 const otherLangs = Object.keys(LANGS).filter((code) => code !== 'en')
-  .map((code) => `addDictionary('${code}', ${safeJsonForScript(dictionary(code))});`);
+  .map((code) => `addDictionary('${code}', ${safeJsonForScript(fillNames(dictionary(code), site))});`);
 inject('/*__I18N__*/', [i18nSrc, ...otherLangs].join('\n'));
 // The other shared modules get tr() and friends from the block above.
 const inlined = (file) => readFileSync(join(root, 'scripts', file), 'utf8').replace(/^import .*\n/gm, '').replace(/^export /gm, '');

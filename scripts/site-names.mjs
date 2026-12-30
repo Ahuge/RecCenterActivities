@@ -1,6 +1,6 @@
-// The site and area names live in data/site.json. The English catalogue names
-// them with tokens, filled in here; the other languages hold their own
-// translated wording, which the translation stamps tie to the filled English.
+// The site and area names live in data/site.json. The catalogues name them with
+// tokens, filled in here. The site's name is in Latin script in every language;
+// area names are translated, and the translation stamps tie those to the English.
 export function siteNames(site) {
   const escapeText = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   return {

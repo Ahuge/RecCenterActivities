@@ -1,7 +1,7 @@
 {
-  "name": "North Vancouver Rec Centre Activities",
-  "nameAccent": "Activities",
-  "shortName": "Rec Activities",
+  "name": "LocalRec",
+  "nameAccent": "Rec",
+  "shortName": "LocalRec",
   "widgetName": "Gym Playtime",
   "url": "https://alex-hughes.com/RecCenterActivities/",
   "oldUrl": "https://alex-hughes.com/parent-participation-gym-times/",

@@ -187,6 +187,8 @@ a.venue-link{display:block;min-height:2.75rem;padding:.75rem 0;text-decoration:u
 .footer{margin-top:36px;padding:18px;border-radius:18px;background:var(--surface);border:1px solid var(--line);display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
 .footer p{margin:0;font-size:0.84375rem;color:var(--muted);line-height:1.6;max-width:560px}
 .footer strong{color:var(--text)}
+.footer .credit{flex-basis:100%;max-width:none;font-size:0.75rem}
+.credit a{color:inherit}
 .filter-hint{font-size:0.84375rem;color:var(--muted);font-weight:600;margin-top:8px;line-height:1.5}
 .filter-hint a{font-weight:800;text-decoration:underline;text-underline-offset:2px}
 /* Status banner for plan import/save feedback (replaces alert()). */

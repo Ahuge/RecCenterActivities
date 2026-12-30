@@ -3,7 +3,7 @@
 // cache: the page, manifest and icons are cached on install, and the page is
 // re-fetched in the background on each visit so daily scrape updates still
 // land. Bump CACHE when the cached files change shape.
-const CACHE = 'rec-v1';
+const CACHE = 'localrec-v1';
 const PRECACHE = ['./', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
@@ -16,7 +16,7 @@ self.addEventListener('activate', (event) => {
     // Other pages on this address share the cache storage: delete only our own,
     // including the cache from the site's earlier name.
     caches.keys().then((keys) => Promise.all(keys
-      .filter((k) => k !== CACHE && (k.startsWith('rec-') || k === 'gym-times-v1'))
+      .filter((k) => k !== CACHE && (k.startsWith('localrec-') || k === 'gym-times-v1'))
       .map((k) => caches.delete(k)))),
   );
   self.clients.claim();

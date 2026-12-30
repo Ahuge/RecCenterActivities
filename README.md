@@ -1,4 +1,4 @@
-# North Vancouver Rec Centre Activities
+# LocalRec
 
 A community page listing North Vancouver rec centre and community activities for
 seniors, adults, teens, and parents looking for their children, with a calendar, a day-view timeline, age and activity-type filters, and browser-local picks ("Your Plan").
@@ -44,7 +44,7 @@ gh api -X POST repos/Ahuge/parent-participation-gym-times/pages/builds
 Keep that repository and its Pages site: deleting either breaks old links. If
 `url` changes, build and publish these files again.
 
-Saved picks and settings move from the `ppgt-` browser keys to `rec-` ones
+Saved picks and settings move from the `ppgt-` browser keys to `localrec-` ones
 (`scripts/move.mjs`). The old keys are left in place, and each pick or setting is
 taken over once. If `url` is on another origin (a subdomain), the redirect page
 sends them in the address fragment, which browsers do not send to a server.
@@ -59,8 +59,9 @@ from the new address removes that.
 
 The page covers the areas in `data/site.json`, which is also the one place for
 the site's name and the home area's name; the build fills them into the English
-catalogue (`site/i18n/en.json`, as `__SITE_NAME__` and the like) and the PWA
-manifest. Farsi and Chinese hold their own translated names, and the translation
+catalogues (`site/i18n/*.json`, as `__SITE_NAME__` and the like) and the PWA
+manifest. The site's name stays in Latin script in every language. Farsi and
+Chinese hold their own translated area names, and the translation
 stamps flag them when `data/site.json` changes (organisation names such as
 "North Vancouver City Library" stay as written). Every venue in `data/venues.json` has an `area` and a `provider`,
 and every activity has a venue: matched from its venue text, or named in
@@ -68,7 +69,7 @@ and every activity has a venue: matched from its venue text, or named in
 `placeholder` venue (seniors' outings with no one place) has no card.
 
 The **area filter** shows only while more than one area has something still to
-come. It is remembered in the browser (`rec-area-v1`) and travels in links as
+come. It is remembered in the browser (`localrec-area-v1`) and travels in links as
 `?area=`. Today West Vancouver's only listing is a library Mother Goose sign-up (the library's
 site returns 403, so its adult programs are not read).
 Schedule sources for West Vancouver and Burnaby rec centres are in
@@ -345,7 +346,7 @@ venue cards are not filtered.
 Age, type, source and area, plus (behind "More filters" on a phone) day of week, time of
 day, free, drop-in only and indoor/outdoor: `?days=0,6&time=morning,evening&free=1&dropin=1&setting=indoor`
 (`days` counts from Sunday = 0). The last choice is saved in the browser
-(`rec-filters-v1`, the area under `rec-area-v1`); a link that names any filter
+(`localrec-filters-v1`, the area under `localrec-area-v1`); a link that names any filter
 replaces it, and the widget ignores it (all but the area). `scripts/filters.mjs` holds the rules. An activity passes only on
 what is published:
 
@@ -447,7 +448,7 @@ Standing rules carried over from the original page:
 - Family listings at least partially inside 8:00am–5:00pm are shown (decided Dec 8, 2026) — a swim running 1–6pm counts because 1–5pm is in the window. This is why the weekend public swims appear. The window is set per audience (`WINDOWS` in `scripts/parsers.mjs`); adult drop-ins have none. Skates, like camps and youth drop-ins, are not limited to it.
 - Never add NSNH ballet or yoga, Capilano Move With Me, or United Strangers
   while its meetup is paused.
-- Picks are stored per browser (localStorage key `rec-picks-v1`). They do
+- Picks are stored per browser (localStorage key `localrec-picks-v1`). They do
   not follow you between devices by themselves, so Your Plan has Share my plan,
   Add to calendar, and Export / Import picks (.json) to move them.
   There are no accounts for now (decided Dec 29, 2026; Firebase if they are added later): see
@@ -478,7 +479,7 @@ create the site there, set the code, and leave "individual pageviews" off.
 
 The page is offered in English, Farsi (right-to-left) and Simplified Chinese,
 chosen with the buttons at the top or `?lang=fa` / `?lang=zh`, and saved in the
-browser (`rec-lang-v1`). It is not guessed from the browser's language.
+browser (`localrec-lang-v1`). It is not guessed from the browser's language.
 
 - Wording lives in `site/i18n/en.json`, `fa.json` and `zh.json`. `site/index.html`
   holds only `data-i18n="key"` / `data-i18n-label="key"` (the build fills in
@@ -503,7 +504,7 @@ browser (`rec-lang-v1`). It is not guessed from the browser's language.
 The page aims at WCAG 2.2 AA. Keep these when changing it:
 
 - Font sizes are in `rem`, so the browser setting and the page's **Text size**
-  control (saved as `rec-text-v1`) reach 200%. Let text wrap; don't fix the
+  control (saved as `localrec-text-v1`) reach 200%. Let text wrap; don't fix the
   height of anything that holds it.
 - The calendar is an ARIA grid: one Tab stop, then arrows, Home/End and
   Page Up/Down. The day's list is the full equivalent of the timeline, which

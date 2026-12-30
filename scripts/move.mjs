@@ -8,7 +8,7 @@ export const MOVED_KEYS = ['picks-v1', 'filters-v1', 'area-v1', 'lang-v1', 'text
 export const HANDOFF = '#moved=';
 // What has been taken over, so that a pick removed (or a setting cleared) since
 // the move does not come back from the old copy.
-const TAKEN_KEY = 'rec-moved-v1';
+const TAKEN_KEY = 'localrec-moved-v1';
 
 const parsed = (json, fallback) => {
   try { return JSON.parse(json) ?? fallback; } catch (_e) { return fallback; }
@@ -57,7 +57,7 @@ export function takeSaved(storage, hash = '') {
       if (typeof value !== 'string') continue;
       if (name === 'picks-v1') takePicks(storage, parsed(value, []), picks);
       else if (!keys.has(name)) {
-        if (storage.getItem(`rec-${name}`) === null) storage.setItem(`rec-${name}`, value);
+        if (storage.getItem(`localrec-${name}`) === null) storage.setItem(`localrec-${name}`, value);
         keys.add(name);
       }
     }
@@ -70,7 +70,7 @@ function decodeSafe(text) {
 }
 
 function takePicks(storage, old, taken) {
-  const saved = storage.getItem('rec-picks-v1');
+  const saved = storage.getItem('localrec-picks-v1');
   const mine = saved === null ? [] : parsed(saved, null);
   // A list that cannot be read is left for the page to report.
   if (!Array.isArray(mine) || !Array.isArray(old)) return;
@@ -79,6 +79,6 @@ function takePicks(storage, old, taken) {
   const fresh = old.filter((p) => typeof p?.id === 'string' && !taken.has(id(p)));
   const added = fresh.filter((p) => !have.has(id(p)));
   // Saved before it is marked as taken, so a failed write is tried again.
-  if (added.length) storage.setItem('rec-picks-v1', JSON.stringify([...mine, ...added]));
+  if (added.length) storage.setItem('localrec-picks-v1', JSON.stringify([...mine, ...added]));
   for (const p of fresh) taken.add(id(p));
 }
