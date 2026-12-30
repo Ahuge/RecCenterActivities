@@ -17,10 +17,7 @@ const DATA_UPDATED = "__UPDATED__";
    and cancellations (data/notices.json). */
 const SOURCE_STATUS = /*__SOURCE_STATUS__*/{};
 const NOTICES = /*__NOTICES__*/[];
-function freshnessHTML(ev){
-  const f=freshness(ev, SOURCE_STATUS, dateStrOf(new Date()));
-  return `<span class="fresh ${f.warn?'fresh-warn':''}">${f.warn?'⚠ ':''}${escapeHtml(f.text)}</span>`;
-}
+function freshnessOf(ev){ return freshness(ev, SOURCE_STATUS, dateStrOf(new Date())); }
 function stateHTML(ev){ return ev.state ? `<span class="state-tag">${escapeHtml(stateLabel(ev.state))}</span>` : ""; }
 /* Words published by a provider: English, whatever the page's language. */
 function published(s){ return `<bdi lang="en">${escapeHtml(s)}</bdi>`; }
@@ -89,11 +86,6 @@ let nearMeState = 'off'; // off | asking | on | failed
 let activeAge = "any"; // a key of AGE_GROUPS
 let withAdultOnly = false;
 function ageFilterMatch(item){ return ageMatches(item, activeAge, withAdultOnly); }
-function ageTagHTML(item){
-  const label = item.grades || formatAges(item.ages);
-  if(!label) return "";
-  return `<span class="age-tag">${item.grades ? published(label) : escapeHtml(label)}${item.adultParticipates ? ` · ${tr('age.withAdultTag')}` : ""}</span>`;
-}
 function ageHint(){
   const who = activeAge==="any" ? tr('age.who.any') : activeAge==="adult" ? tr('age.who.adult') : tr('age.who.group',{label:tr(`age.${activeAge}`)});
   return tr('age.showing',{who, adult:withAdultOnly ? tr('age.adultOnly') : ""});
@@ -279,6 +271,18 @@ function relativeLabel(item, now){
   return fmtDate(item.date,'weekday');
 }
 
+// The next gym session as the same card as everywhere else. Rewritten only
+// when it changes: this runs every minute, and must not take focus away.
+function renderNextCard(next){
+  const body=document.getElementById("nextBody");
+  const event=getEventsForDate(next.date, PAGE_EVENTS_CTX).find(e=>e.sourceId===`nvrc-${next.centre}-${next.day}-${next.start}`);
+  const now=new Date();
+  document.getElementById("nextWhen").textContent = next.isToday ? tr(next.startDt<=now ? 'next.badgeNow' : 'next.badgeToday') : next.isTomorrow ? tr('next.badgeTomorrow') : fmtDate(next.date,'weekdayShort').toUpperCase();
+  const html = event ? eventCard(event, {context:'next', tag:'article', heading:'h2', timeHtml:`${relativeLabel(next, now)} · ${escapeHtml(fmtDate(next.date,'dayShort'))} · ${timeHTML(event)}`}) : "";
+  if(body.dataset.html===html) return;
+  body.dataset.html=html;
+  keepFocus(()=>{ body.innerHTML=html; });
+}
 function renderUpNext(){
   const now=new Date();
   const upcomingAll=getUpcoming(7,false);
@@ -289,13 +293,7 @@ function renderUpNext(){
   if(!upcomingFiltered.length) document.getElementById("nextCard").classList.add("hidden");
   const next = upcomingFiltered[0] || upcomingAll[0];
   if(next){
-    document.getElementById("nextCentre").textContent = next.centre;
-    document.getElementById("nextCentre").lang = "en";
-    document.getElementById("nextTime").textContent = `${relativeLabel(next, now)} • ${fmtDate(next.date,'dayShort')} • ${fmtRange(next)}`;
-    const nf = freshness({sourceId:`nvrc-${next.centre}-${next.day}-${next.start}`, auto:true, dateStr:dateStrOf(next.date)}, SOURCE_STATUS, dateStrOf(now));
-    document.getElementById("nextFresh").textContent = `${nf.warn?'⚠ ':''}${nf.text}`;
-    document.getElementById("nextWhen").textContent = next.isToday ? tr(next.startDt<=now ? 'next.badgeNow' : 'next.badgeToday') : next.isTomorrow ? tr('next.badgeTomorrow') : fmtDate(next.date,'weekdayShort').toUpperCase();
-    document.getElementById("nextJoin").innerHTML = joinHTML({title:`${next.centre} — ${next.label}`, dateStr:dateStrOf(next.date), start:next.start});
+    renderNextCard(next);
     // widget
     document.getElementById("wCentre").textContent = next.centre;
     document.getElementById("wTime").textContent = `${fmtDate(next.date,'weekdayShort')} ${fmtRange(next)}`;
@@ -371,6 +369,38 @@ function renderFeeHelp(){
   el.innerHTML=Object.values(JOIN_DATA.assistance).map(a=>`<p lang="en" dir="ltr">${extLink(a.url,a.name)} — ${escapeHtml(a.about)}</p>`).join("")+
     `<p class="src">${tr('fees.note')}</p>`;
 }
+/*__CARD_LIB__*/
+/* Every activity on the page is one card (scripts/card.mjs); this adds what
+   only the page knows. The details a visitor opened stay open across renders. */
+const openCards=new Set();
+document.addEventListener("toggle", e=>{
+  const key=e.target.dataset?.card; if(!key) return;
+  if(e.target.open) openCards.add(key); else openCards.delete(key);
+}, true);
+const activityCard = (activity, o) => cardHtml(activity, {
+  join: JOIN_DATA, open: openCards.has(`card-${o.context}-${activity.id}`),
+  typeLabel: activity.kind ? kindLabel(activity.kind) : "", ...o,
+}, {esc: escapeHtml, safeUrl});
+function venueNames(ids){
+  const names=(ids ?? []).map(id=>VENUES.venues.find(v=>v.id===id)?.name).filter(Boolean);
+  return names.length ? published(names.join(", ")) : undefined;
+}
+const venueOf = e => venueFor(e, VENUES.venues);
+// The card for an event from the calendar, with everything known about it.
+function eventCard(e, o){
+  const fresh=freshnessOf(e), v=venueOf(e);
+  const ics=e.state||o.context==='plan' ? "" : `<button type="button" class="ics-btn" data-ics-id="${escapeHtml(e.id)}" aria-label="${escapeHtml(tr('ics.label',{title:e.title, time:timeText(e)}))}">${tr('ics.add')}</button>`;
+  const dayOf=e.dayCount>1?` · ${tr('camps.dayOf',{day:e.dayNumber, total:e.dayCount})}`:"";
+  const source=sourceLabel(e.source)?`<span class="source-tag">${sourceLabel(e.source)}</span>`:"";
+  return activityCard(e, {
+    timeHtml: timeHTML(e)+dayOf, timeText: timeText(e), url: e.url, pickable: true, picked: isPicked(e.id),
+    stateHtml: stateHTML(e), fresh, far: distanceLabel(v?.location, here),
+    extraTags: adaptiveTagHTML(e.title)+source,
+    ...o,
+    details: `${joinHTML(e)}${goLinksHTML(e)}${venueLinkHTML(e)}${ics}${reportHTML(e)}${o.details ?? ""}`,
+  });
+}
+
 /* Picks — saved in this browser only (localStorage, this device) */
 const PICKS_KEY="ppgt-picks-v1";
 let picks=[];
@@ -399,7 +429,7 @@ function announce(msg){ const el=document.getElementById("announce"); if(el) el.
    focus to the top of the page. Note what had focus, then put it back. */
 function keepFocus(update){
   const a=document.activeElement;
-  const box=a?.closest("#calRows,#dayDetail,#planList,#campList,#holidayList,#signupGrid");
+  const box=a?.closest("#calRows,#dayDetail,#planList,#campList,#holidayList,#signupGrid,#nextBody");
   if(!box){ update(); return; }
   const attr=["data-cal-date","data-pick-id","data-remove-id","id","aria-label","href"].find(n=>a.getAttribute(n));
   const selector=attr ? `[${attr}="${CSS.escape(a.getAttribute(attr))}"]` : "a[href],button";
@@ -525,7 +555,7 @@ function renderSharedPlan(){
   const found=wanted.map(w=>getEventsForDate(parseDateStr(w.dateStr), PAGE_EVENTS_CTX).find(e=>e.id===w.id)).filter(e=>e && (e.dates?.at(-1) ?? e.dateStr)>=today);
   const missing=wanted.length-found.length;
   el.innerHTML=`<h3 id="sharedHeading" tabindex="-1">${tr('shared.heading')}</h3>`+
-    (found.length?`<ul>${found.map(e=>`<li>${escapeHtml(longDay(e.dateStr))}: ${published(e.title)}, ${timeHTML(e)} ${stateHTML(e)}</li>`).join("")}</ul>`:"")+
+    (found.length?`<ul class="card-list">${found.map(e=>eventCard(e, {context:'shared', heading:'h4', picked:false, timeHtml:`${escapeHtml(longDay(e.dateStr))} · ${timeHTML(e)}`})).join("")}</ul>`:"")+
     (missing?`<p>${tr('shared.missing',{n:missing})}</p>`:"")+
     `<div class="plan-actions">${found.length?`<button type="button" class="btn-solid" id="sharedAdd">${tr('shared.add')}</button>`:""}<button type="button" class="btn-outline" id="sharedDismiss">${tr('shared.dismiss')}</button></div>`;
   const close=(message)=>{
@@ -626,7 +656,7 @@ function renderCalendar(){
     html+=`<div class="cal-slot" role="gridcell" aria-selected="${ds===selectedDateStr}"><button type="button" class="cal-cell ${outside?'outside':''} ${ds===todayStr?'today':''} ${ds===selectedDateStr?'selected':''}" data-cal-date="${ds}" tabindex="${ds===tabStop?0:-1}"${ds===todayStr?' aria-current="date"':''} aria-label="${escapeHtml(label)}">
       <span class="cal-num">${d.getDate()}</span>${pickedCount?`<span class="cal-picked">✓ ${pickedCount}<span class="cal-picked-word"> ${tr('cal.pickedWord')}</span></span>`:""}
       ${camps?`<span class="cal-camps">${tr('cal.camps',{n:camps})}</span>`:""}
-      ${others.slice(0,2).map((e,idx)=>`<span class="cal-ev ${idx===0?'first':''}"><b>${e.start?fmtTime(e.start):''}</b> ${published(e.title.split(" — ")[0])}</span>`).join("")}
+      ${others.slice(0,2).map((e,idx)=>`<span class="cal-ev ${idx===0?'first':''}"><b>${e.start?fmtTime(e.start):''}</b> <span aria-hidden="true">${typeIcon(e.kind)}</span> ${published(e.title.split(" — ")[0])}</span>`).join("")}
       ${more>0?`<span class="cal-more">${tr('cal.more',{n:more})}</span>`:""}
       ${running.length===0?`<span class="cal-ev first">${tr('cal.nothing')}</span>`:""}
       <span class="cal-count">${running.length||"–"}</span>
@@ -718,25 +748,16 @@ function renderDayDetail(){
     }
   }
 
-  const pickButton=(e, text)=>{
-    const picked=isPicked(e.id);
-    return `<button type="button" class="pick-btn ${picked?'picked':''}" data-pick-id="${escapeHtml(e.id)}" aria-pressed="${picked}" aria-label="${escapeHtml(tr(picked?'pick.pickedLabel':'pick.label',{title:e.title, time:timeText(e)}))}">${picked?text:tr('pick.add')}</button>`;
-  };
   const blocks=laid.map(e=>{
     const dur=e.eMin-e.sMin;
     const widthPct=100/e.cols, leftPct=e.col*widthPct;
-    const showVenue = dur>=75 && e.cols<=2;
-    const safe = safeUrl(e.url);
-    const warn=freshness(e, SOURCE_STATUS, dateStrOf(now)).warn;
-    return `<div role="listitem" class="tl-ev ${tlKindClass(e.kind)} ${e.state?'tl-off':''} ${isPicked(e.id)?'picked':''} ${dur<45?'short':''} ${e.cols===1?'wide':''}" data-min="${e.sMin-startMin}" data-dur="${dur}" style="inset-inline-start:calc(${leftPct}% + 3px);width:calc(${widthPct}% - 6px)">
-      <div class="tl-ev-main">
-        <span class="tl-ev-time">${stateHTML(e)}${warn?'⚠ ':''}${timeHTML(e)}</span>
-        ${safe?`<a class="tl-ev-title" href="${escapeHtml(safe)}" target="_blank" rel="noopener" title="${escapeHtml(tr('tl.openTitle'))}">${published(e.title)} ↗</a>`:`<span class="tl-ev-title">${published(e.title)}</span>`}
-        ${adaptiveTagHTML(e.title)}
-        ${showVenue?`<span class="tl-ev-venue">${kindLabel(e.kind)} • ${published(e.venue)}</span>`:`<span class="tl-ev-venue">${kindLabel(e.kind)}</span>`}
-      </div>
-      ${e.state&&!isPicked(e.id)?'':pickButton(e,'✓')}
-    </div>`;
+    return activityCard(e, {
+      context:'timeline', compact:true, heading:'h5', pickable:true, picked:isPicked(e.id),
+      titleHref:`#card-day-${e.id}`, venueHtml: venueOf(e) && !venueOf(e).placeholder ? published(centreOf(venueOf(e).name)) : undefined, timeHtml:timeHTML(e), timeText:timeText(e), stateHtml:stateHTML(e), fresh:freshnessOf(e),
+      extraTags:adaptiveTagHTML(e.title),
+      className:`tl-ev ${tlKindClass(e.kind)} ${dur<45?'short':''} ${e.cols===1?'wide':''}`,
+      attrs:`role="listitem" data-min="${e.sMin-startMin}" data-dur="${dur}" style="inset-inline-start:calc(${leftPct}% + 3px);width:calc(${widthPct}% - 6px)"`,
+    });
   }).join("");
   const timeline=showTimeline && items.length
     ? `<a class="tl-skip" href="#dayList">${tr('tl.skip')}</a>
@@ -745,13 +766,10 @@ function renderDayDetail(){
   const note=tr(showTimeline ? 'tl.note' : 'tl.noteList');
   // Same items again as a plain list under the timeline: by time, or nearest
   // venue first (then by time) once the visitor has shared their location.
-  const rowsFor=list=>sortByDistance(list, here, e=>venueFor(e, VENUES.venues)?.location).map(e=>{
-    const safe = safeUrl(e.url);
-    return `<li class="ev-item ${e.state?'ev-off':''} ${isPicked(e.id)?'picked':''}"><div class="up-info"><strong>${safe?`<a href="${escapeHtml(safe)}" target="_blank" rel="noopener">${published(e.title)}</a>`:published(e.title)} ${ageTagHTML(e)} ${adaptiveTagHTML(e.title)} ${stateHTML(e)}</strong><span>${kindLabel(e.kind)}${sourceLabel(e.source)?` • ${sourceLabel(e.source)}`:""} • ${timeHTML(e)}${e.dayCount>1?` • ${tr('camps.dayOf',{day:e.dayNumber, total:e.dayCount})}`:""} • ${published(e.venue)}</span>${freshnessHTML(e)}${goLinksHTML(e)}${venueLinkHTML(e)}${joinHTML(e)}${e.state?'':`<button type="button" class="ics-btn" data-ics-id="${escapeHtml(e.id)}" aria-label="${escapeHtml(tr('ics.label',{title:e.title, time:timeText(e)}))}">${tr('ics.add')}</button>`}${reportHTML(e)}</div>${e.state&&!isPicked(e.id)?'':pickButton(e,tr('pick.picked'))}</li>`;
-  }).join("");
+  const rowsFor=list=>sortByDistance(list, here, e=>venueOf(e)?.location).map(e=>eventCard(e, {context:'day', heading:'h5'})).join("");
   const campList=campEvs.length?`<h4 class="tl-section-title">${tr('camps.dayHeading')}</h4>
     <p class="day-detail-note">${tr('camps.dayNote')}</p>
-    <ul class="ev-list">${rowsFor(campEvs)}</ul>`:"";
+    <ul class="card-list">${rowsFor(campEvs)}</ul>`:"";
 
   // Picking re-renders the day; keep a wide timeline scrolled where it was.
   const scrolled=el.dataset.date===selectedDateStr ? el.querySelector(".tl-scroll")?.scrollLeft : 0;
@@ -761,7 +779,7 @@ function renderDayDetail(){
     ${timeline}
     <h4 class="tl-section-title" id="dayList" tabindex="-1">${tr(here?'list.headingNear':'list.heading',{day:label})}</h4>
     ${nearMeHTML()}
-    <ul class="ev-list">${rowsFor(timed)}</ul>
+    <ul class="card-list">${rowsFor(timed)}</ul>
     ${campList}`;
   fitTimeline();
   // There is no timeline to restore if the text size just went to 150% or more.
@@ -799,8 +817,19 @@ function renderPlan(){
     // Re-read the day so a pick that has since been cancelled says so. Past
     // picks are left alone: the daily run prunes past dated sessions.
     const live=Object.fromEntries(getEventsForDate(d, PAGE_EVENTS_CTX).map(e=>[e.id,e]));
-    return `<div class="plan-group"><h3>${fmtDate(d,'dayYear')}</h3>`+
-      groups[ds].map(p=>{ const safe=safeUrl(p.url), time=timeText(live[p.id]||p); return `<div class="plan-item"><div class="up-info"><strong>${safe?`<a href="${escapeHtml(safe)}" target="_blank" rel="noopener">${published(p.title)}</a>`:published(p.title)} ${ageTagHTML(p)} ${live[p.id]?stateHTML(live[p.id]):((p.endDate||p.dateStr)>=today?`<span class="state-tag">${tr('state.gone')}</span>`:'')}</strong><span>${p.kind?`${kindLabel(p.kind)} • `:""}<bdi>${escapeHtml(time)}</bdi> • ${published(p.venue)}</span>${live[p.id]?freshnessHTML(live[p.id]):''}${joinHTML(p)}</div><button type="button" class="remove-btn" data-remove-id="${escapeHtml(p.id)}" aria-label="${escapeHtml(tr('plan.remove',{title:p.title, time}))}">✕</button></div>`; }).join("")+`</div>`;
+    const card=p=>{
+      const e=live[p.id], item=e||p, time=timeText(item), upcoming=(p.endDate||p.dateStr)>=today;
+      const gone=!e && upcoming ? `<span class="state-tag">${tr('state.gone')}</span>` : "";
+      // A pick keeps what was saved; the schedule as it is now wins.
+      return activityCard({...p, ...e, id:p.id}, {
+        context:'plan', heading:'h4', url:p.url, timeText:time, timeHtml:`<bdi>${escapeHtml(time)}</bdi>`,
+        stateHtml: e ? stateHTML(e) : gone, fresh: e ? freshnessOf(e) : null,
+        extraTags: adaptiveTagHTML(p.title),
+        addable: !!e && !e.state && upcoming,
+        details: `${joinHTML(item)}${e ? goLinksHTML(e)+venueLinkHTML(e)+reportHTML(e) : ""}`,
+      });
+    };
+    return `<div class="plan-group"><h3>${fmtDate(d,'dayYear')}</h3><ul class="card-list">${groups[ds].map(card).join("")}</ul></div>`;
   }).join("");
 }
 /* Calendar nav + plan actions + delegated pick/remove clicks (wired once) */
@@ -884,6 +913,17 @@ function renderPlan(){
     };
   }
   document.addEventListener("click",async e=>{
+    // A timeline title opens that activity's full card in the list.
+    const cardLink=e.target.closest("[data-card-link]");
+    if(cardLink){
+      const card=document.getElementById(cardLink.dataset.cardLink); if(!card) return;
+      e.preventDefault();
+      const more=card.querySelector("details");
+      if(more) more.open=true;
+      card.scrollIntoView({block:'start'});
+      more?.querySelector("summary").focus({preventScroll:true});
+      return;
+    }
     const copyBtn=e.target.closest("#copyDayLink");
     if(copyBtn){
       const ok=await copyText(currentViewLink());
@@ -957,6 +997,9 @@ function renderPlan(){
    events on screen instead of growing forever. */
 function render(){
   for (const k of Object.keys(EVENT_REGISTRY)) delete EVENT_REGISTRY[k];
+  // A shared plan's cards are not rewritten here, and their buttons look events
+  // up in the registry: register their days again, whatever month is shown.
+  for (const w of planFromHash(location.hash)) getEventsForDate(parseDateStr(w.dateStr), PAGE_EVENTS_CTX);
   renderAreaFilter();
   applyFiltersToPage();
   renderUpNext();
@@ -986,11 +1029,16 @@ function renderHolidays(){
   if (!items.length) { section.classList.add('hidden'); list.innerHTML = ''; return; }
   section.classList.remove('hidden');
   list.innerHTML = items.map((h) => {
-    const d = parseDateStr(h.date);
-    const box = h.dateBox || `<span>${fmtDate(d,'weekdayShort')}</span><b>${d.getDate()}</b><span>${fmtDate(d,'monthShort')}</span>`;
+    const activity = { id: `holiday-${h.date}-${slugify(h.title)}`, title: h.title, kind: 'Holiday', dateStr: h.date, venueIds: h.venueIds, ...(!h.always && { ages: h.ages, adultParticipates: h.adultParticipates, source: h.source }) };
     const tag = h.tag ? `<span class="tag ${escapeHtml(h.tagClass || 'tag-free')}">${published(h.tag)}</span>` : '';
-    const ages = h.always ? '' : ageTagHTML(h);
-    return `<article class="hol-item ${h.always ? 'closed' : ''}"><div class="date-box"${h.dateBox ? ' lang="en"' : ''}>${box}</div><div class="up-info"><strong>${published(h.title)} ${tag}${ages}</strong><span lang="en" dir="ltr">${h.blurb}</span>${h.always?'':joinHTML({title:h.title, dateStr:h.date})}</div></article>`;
+    const date = h.dateBox ? `<span class="card-datebox" lang="en">${h.dateBox}</span>` : escapeHtml(fmtDate(h.date, 'day'));
+    return activityCard(activity, {
+      context: 'highlight', tag: 'article', heading: 'h3', timeHtml: date, timeText: fmtDate(h.date, 'day'),
+      venueHtml: venueNames(h.venueIds), extraTags: tag, noJoin: h.always, className: h.always ? 'closed' : '',
+      noteHtml: `<p class="card-blurb" lang="en" dir="ltr">${h.blurb}</p>`,
+      details: h.always ? '' : joinHTML(activity),
+      fallback: h.always ? null : { href: '#calendar', label: tr('nav.calendar'), translated: true },
+    });
   }).join('');
 }
 
@@ -1011,7 +1059,14 @@ function renderSignups(){
     basicMatch(s) && extraMatch({title:s.title, priceDate:today}));
   grid.innerHTML = items.map((s) => {
     const label = s.sourceLabel ? published(s.sourceLabel) : escapeHtml(s.source.map(sourceLabel).filter(Boolean).join(' · '));
-    return `<div class="prog"><h3>${published(s.title)} ${ageTagHTML(s)}${label ? `<span class="source-tag">${label}</span>` : ''}</h3><div class="when" lang="en" dir="ltr">${escapeHtml(s.when)}</div><p lang="en" dir="ltr">${s.body}</p>${joinHTML({title:s.title, dateStr:today})}</div>`;
+    const activity = { id: `signup-${slugify(s.title)}`, title: s.title, kind: 'Sign-up', dateStr: today, venueIds: s.venueIds, ages: s.ages, adultParticipates: s.adultParticipates, source: s.source };
+    const [join] = joinInfo(activity, JOIN_DATA);
+    return activityCard(activity, {
+      context: 'highlight', tag: 'article', heading: 'h3', typeLabel: tr('card.signup'), timeHtml: published(s.when), timeText: s.when,
+      venueHtml: venueNames(s.venueIds), extraTags: label ? `<span class="source-tag">${label}</span>` : '',
+      details: `<p class="card-blurb" lang="en" dir="ltr">${s.body}</p>${joinHTML(activity)}`,
+      fallback: join.source ? { href: join.source, label: tr('join.source'), external: true, translated: true } : null,
+    });
   }).join('');
   section.classList.toggle('hidden', !items.length && !noticeLive);
 }
@@ -1036,11 +1091,17 @@ function renderCamps(){
     const rows=shown.map(c=>{
       // Link the first day the filters let through, or the calendar would hide it.
       const first=c.dates.find(ds=>extraMatch(campEventsOn(ds, [c])[0])) ?? c.dates[0];
-      const e=campEventsOn(c.dates[0], [c])[0];
-      return `<li class="ev-item"><div class="up-info"><strong>${published(c.title)} ${ageTagHTML(c)}</strong><span>${escapeHtml(dateRange(c.dates))} • ${tr('camps.days',{n:c.dates.length})} • ${escapeHtml(fmtRange(c))} • ${published(c.venue)}</span>${joinHTML(e)}<a href="?day=${first.replaceAll('-','')}">${tr('camps.see',{date:escapeHtml(dateRange([first]))})}</a></div></li>`;
+      const id=campEventsOn(c.dates[0], [c])[0].id;
+      const e=getEventsForDate(parseDateStr(first), PAGE_EVENTS_CTX).find(x=>x.id===id);
+      return eventCard(e, {
+        context:'camps', heading:'h3',
+        timeHtml:`${escapeHtml(dateRange(c.dates))} · ${tr('camps.days',{n:c.dates.length})} · ${escapeHtml(fmtRange(c))}`,
+        fresh:null, noteHtml: c.status ? `<p class="card-note">${escapeHtml(joinInfo(e, JOIN_DATA)[0].note)}</p>` : "",
+        details:`<a class="card-day-link" href="?day=${first.replaceAll('-','')}">${tr('camps.see',{date:escapeHtml(dateRange([first]))})}</a>`,
+      });
     }).join("");
     const heading=tr(`camps.break.${b.season}`,{year:b.year, month:fmtDate(b.from,'month')});
-    return `<details class="camp-break" data-break="${b.key}"${open.has(b.key)||(!el.dataset.shown&&i===0)?" open":""}><summary>${tr('camps.summary',{name:escapeHtml(heading), range:escapeHtml(b.range), n:shown.length})}</summary>${b.teens?"":`<p class="src">${tr('camps.noTeens')}</p>`}<ul class="ev-list">${rows||`<li class="src">${tr('camps.noMatch')}</li>`}</ul></details>`;
+    return `<details class="camp-break" data-break="${b.key}"${open.has(b.key)||(!el.dataset.shown&&i===0)?" open":""}><summary>${tr('camps.summary',{name:escapeHtml(heading), range:escapeHtml(b.range), n:shown.length})}</summary>${b.teens?"":`<p class="src">${tr('camps.noTeens')}</p>`}<ul class="card-list">${rows||`<li class="src">${tr('camps.noMatch')}</li>`}</ul></details>`;
   }).join("");
   el.innerHTML=notes+groups;
   el.dataset.shown="1";
