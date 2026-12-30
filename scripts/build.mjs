@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { LANGS } from './i18n.mjs';
 import { PROVIDERS, providerFilters, providerStrings, sourceChipsHtml } from './providers/index.mjs';
 import { readJsonOrDefault } from './read-json.mjs';
+import { redirectFiles } from './redirect.mjs';
 import { fillNames, siteNames } from './site-names.mjs';
 import { validateData } from './validate-data.mjs';
 
@@ -131,6 +132,15 @@ html = html.replace('<link rel="stylesheet" href="styles.css">', () => `<style>\
 if (!html.includes('<script src="app.js"></script>')) throw new Error('site/index.html is missing the app.js script');
 html = html.replace('<script src="app.js"></script>', () => `<script>\n${app}\n</script>`);
 
+// Runs in the head, before anything reads saved values, and clears the fragment
+// the old address may have sent them in.
+if (!html.includes('/*__MOVE__*/')) throw new Error('site/index.html is missing placeholder /*__MOVE__*/');
+html = html.replace('/*__MOVE__*/', () => `try{
+${inlined('move.mjs')}
+takeSaved(localStorage, location.hash);
+if(location.hash.startsWith(HANDOFF)) history.replaceState(null, '', location.pathname + location.search);
+}catch(e){}`);
+
 // The visible "last checked" stamp: the date of the most recent scrape
 // (data/last-checked.json, written by the scraper and never committed), so
 // the page shows today's check even on a quiet day with no data changes.
@@ -155,5 +165,15 @@ const manifest = readFileSync(join(root, 'site', 'manifest.webmanifest'), 'utf8'
 writeFileSync(join(root, 'dist', 'manifest.webmanifest'), fillManifest(manifest));
 for (const f of ['sw.js', 'icon-192.png', 'icon-512.png']) {
   copyFileSync(join(root, 'site', f), join(root, 'dist', f));
+}
+// The old address belongs to another Pages site: these are published there by
+// hand (see README, "Moving from the old address").
+const redirectDir = join(root, 'dist-redirect');
+mkdirSync(redirectDir, { recursive: true });
+for (const [name, content] of Object.entries(redirectFiles(site, JSON.parse(fillManifest(manifest)), inlined('move.mjs')))) {
+  writeFileSync(join(redirectDir, name), content);
+}
+for (const f of ['icon-192.png', 'icon-512.png']) {
+  copyFileSync(join(root, 'site', f), join(redirectDir, f));
 }
 console.log(`Built dist/index.html (${events.sessions.length} weekly sessions, ${events.specialEvents.length} special events, ${events.swimSessions.length} swim sessions; data updated ${events.updated})`);

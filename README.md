@@ -3,14 +3,50 @@
 A community page listing North Vancouver rec centre and community activities for
 seniors, adults, teens, and parents looking for their children, with a calendar, a day-view timeline, age and activity-type filters, and browser-local picks ("Your Plan").
 
-Live site: https://alex-hughes.com/parent-participation-gym-times/
-(also reachable at https://ahuge.github.io/parent-participation-gym-times/,
-which redirects to the custom domain)
+Live site: https://alex-hughes.com/RecCenterActivities/
 
-The address, the `ppgt-` browser storage keys and the calendar file UIDs keep the
-site's earlier name on purpose: changing them would break links, saved picks and
-already-added calendar entries. `scripts/names.test.mjs` fails if a child's name
-from the page's family-only days appears in a tracked file.
+The site was at `/parent-participation-gym-times/` before (see
+[Moving from the old address](#moving-from-the-old-address)). Calendar file UIDs
+keep that name on purpose: changing them would duplicate already-added calendar
+entries. `scripts/names.test.mjs` fails if a child's name from the page's
+family-only days appears in a tracked file.
+
+## Moving from the old address
+
+`data/site.json` holds the site's address (`url`) and the one it moved from
+(`oldUrl`). The manifest and service worker use relative paths, so the site works
+wherever it is published.
+
+The old path is served by the Pages site of the separate
+`Ahuge/parent-participation-gym-times` repository, so this repository's workflow
+cannot publish there. `node scripts/build.mjs` writes what belongs there to
+`dist-redirect/`: a redirect page (also as `404.html`) that keeps the query and
+fragment, a service worker replacing the old one, and the old manifest, so an
+installed app keeps opening. To publish it, once the new address is live:
+
+```sh
+node scripts/build.mjs
+git clone https://github.com/Ahuge/parent-participation-gym-times /tmp/old
+cp -a dist-redirect /tmp/redirect
+cd /tmp/old
+git checkout --orphan gh-pages && git rm -rfq .
+cp -a /tmp/redirect/. . && git add -A && git commit -m "Redirect to the new address"
+git push origin gh-pages
+# Stop the old daily run, which would publish the old site again, then serve the branch.
+gh workflow disable daily-scrape.yml -R Ahuge/parent-participation-gym-times
+gh api -X PUT repos/Ahuge/parent-participation-gym-times/pages -f build_type=legacy -f 'source[branch]=gh-pages' -f 'source[path]=/'
+```
+
+Keep that repository and its Pages site: deleting either breaks old links. If
+`url` changes, build and publish these files again.
+
+Saved picks and settings move from the `ppgt-` browser keys to `rec-` ones
+(`scripts/move.mjs`). The old keys are left in place, and each pick or setting is
+taken over once. If `url` is on another origin (a subdomain), the redirect page
+sends them in the address fragment, which browsers do not send to a server.
+An installed app keeps opening the old address, which now leads to the new one
+(outside its scope, so the browser may show an address bar). Installing again
+from the new address removes that.
 
 ## Areas, providers and names
 
@@ -25,7 +61,7 @@ and every activity has a venue: matched from its venue text, or named in
 `placeholder` venue (seniors' outings with no one place) has no card.
 
 The **area filter** shows only while more than one area has something still to
-come. It is remembered in the browser (`ppgt-area-v1`) and travels in links as
+come. It is remembered in the browser (`rec-area-v1`) and travels in links as
 `?area=`. Today West Vancouver's only listing is a library Mother Goose sign-up (the library's
 site returns 403, so its adult programs are not read).
 Schedule sources for West Vancouver and Burnaby rec centres are in
@@ -184,6 +220,8 @@ says "Age not listed"). Take ages from the source; never guess them.
   from the JSON endpoints behind NVRC's booking pages, and the registration
   dates section of nvrc.ca. `scripts/camps.mjs` (inlined into the page) turns
   them into calendar events and date ranges. See "Camps and teen drop-ins".
+- `scripts/move.mjs`, `scripts/redirect.mjs` — the move from the old address
+  (see "Moving from the old address").
 - `scripts/validate-data.mjs` — data integrity checks; also run by the build.
 - `scripts/freshness.mjs` — verified / stale / blocked states, closure and
   cancellation matching, and the "Report a mistake" link (a prefilled public
@@ -289,7 +327,7 @@ venue cards are not filtered.
 Age, type, source and area, plus (behind "More filters" on a phone) day of week, time of
 day, free, drop-in only and indoor/outdoor: `?days=0,6&time=morning,evening&free=1&dropin=1&setting=indoor`
 (`days` counts from Sunday = 0). The last choice is saved in the browser
-(`ppgt-filters-v1`, the area under `ppgt-area-v1`); a link that names any filter
+(`rec-filters-v1`, the area under `rec-area-v1`); a link that names any filter
 replaces it, and the widget ignores it (all but the area). `scripts/filters.mjs` holds the rules. An activity passes only on
 what is published:
 
@@ -391,7 +429,7 @@ Standing rules carried over from the original page:
 - Family listings at least partially inside 8:00am–5:00pm are shown (decided Dec 8, 2026) — a swim running 1–6pm counts because 1–5pm is in the window. This is why the weekend public swims appear. The window is set per audience (`WINDOWS` in `scripts/parsers.mjs`); adult drop-ins have none. Skates, like camps and youth drop-ins, are not limited to it.
 - Never add NSNH ballet or yoga, Capilano Move With Me, or United Strangers
   while its meetup is paused.
-- Picks are stored per browser (localStorage key `ppgt-picks-v1`). They do
+- Picks are stored per browser (localStorage key `rec-picks-v1`). They do
   not follow you between devices by themselves, so Your Plan has Share my plan,
   Add to calendar, and Export / Import picks (.json) to move them.
   There are no accounts for now (decided Dec 29, 2026; Firebase if they are added later): see
@@ -422,7 +460,7 @@ create the site there, set the code, and leave "individual pageviews" off.
 
 The page is offered in English, Farsi (right-to-left) and Simplified Chinese,
 chosen with the buttons at the top or `?lang=fa` / `?lang=zh`, and saved in the
-browser (`ppgt-lang-v1`). It is not guessed from the browser's language.
+browser (`rec-lang-v1`). It is not guessed from the browser's language.
 
 - Wording lives in `site/i18n/en.json`, `fa.json` and `zh.json`. `site/index.html`
   holds only `data-i18n="key"` / `data-i18n-label="key"` (the build fills in
@@ -447,7 +485,7 @@ browser (`ppgt-lang-v1`). It is not guessed from the browser's language.
 The page aims at WCAG 2.2 AA. Keep these when changing it:
 
 - Font sizes are in `rem`, so the browser setting and the page's **Text size**
-  control (saved as `ppgt-text-v1`) reach 200%. Let text wrap; don't fix the
+  control (saved as `rec-text-v1`) reach 200%. Let text wrap; don't fix the
   height of anything that holds it.
 - The calendar is an ARIA grid: one Tab stop, then arrows, Home/End and
   Page Up/Down. The day's list is the full equivalent of the timeline, which

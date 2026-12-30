@@ -125,7 +125,7 @@ test('filter changes are counted; repeating or undoing a toggle is not', () => {
 
 test('filters restored from a link or the last visit are not counted as changes', () => {
   assert.deepEqual(loadPage({ search: '?type=swim' }).events(), []);
-  const page = loadPage({ saved: { 'ppgt-filters-v1': '?age=senior' } });
+  const page = loadPage({ saved: { 'rec-filters-v1': '?age=senior' } });
   page.run('filtersChanged()');
   assert.deepEqual(page.events(), []);
 });

@@ -3,7 +3,7 @@
   "engines": {
     "node": ">=20"
   },
-  "name": "parent-participation-gym-times",
+  "name": "rec-centre-activities",
   "private": true,
   "scripts": {
     "build": "node scripts/build.mjs",
