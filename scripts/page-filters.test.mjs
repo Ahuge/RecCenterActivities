@@ -75,7 +75,8 @@ const FIXTURES = `
   for (const list of [SESSIONS, SWIM_SESSIONS, SPECIAL_EVENTS, STANDING_RULES, CAMPS.camps, CAMPS.teen, HIGHLIGHTS.holidays, HIGHLIGHTS.signups]) list.length = 0;
   SPECIAL_EVENTS.push(...${JSON.stringify(ACTIVITIES.map(([t, k, a]) => special(t, k, a)))});
   CAMPS.camps.push(${JSON.stringify({ id: '1', title: 'zz-school-camp', venue: 'Hall', dates: [DAY], start: '09:00', end: '15:00', status: 'open', url: 'https://example.org/', ...SCHOOL })});
-  HIGHLIGHTS.holidays.push(${JSON.stringify(card('zz-holiday-early-gym', ['gym'], EARLY))});
+  SEASONS.periods = [{ id: 'zz', kind: 'school-break', start: '${DAY}', end: '${DAY}', area: 'north-vancouver', source: 'https://example.org/', checked: '${DAY}' }];
+  HIGHLIGHTS.holidays.push(${JSON.stringify({ period: 'zz', ...card('zz-holiday-early-gym', ['gym'], EARLY) })});
   HIGHLIGHTS.signups.push(${JSON.stringify(card('zz-signup-senior-programs', ['programs'], SENIOR))});
   selectedDateStr = '${DAY}'; calCursor = { y: 2027, m: 0 };
   render();

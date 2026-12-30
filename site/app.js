@@ -15,6 +15,11 @@ const DATA_UPDATED = "__UPDATED__";
 /*__FRESHNESS__*/
 /*__NOW_NEXT__*/
 /*__TABS__*/
+/*__SEASONS_LIB__*/
+/* School breaks and holidays (data/seasons.json), and the dated sentences
+   about sources (data/dated-notes.json). No date is written into the page. */
+const SEASONS = /*__SEASONS__*/{ periods: [] };
+const DATED_NOTES = /*__DATED_NOTES__*/{ notes: [] };
 /* Per-source check dates (data/source-checks.json) and published closures
    and cancellations (data/notices.json). */
 const SOURCE_STATUS = /*__SOURCE_STATUS__*/{};
@@ -127,6 +132,7 @@ let activeSources = []; // of SOURCE_IDS
 /* Providers (scripts/providers/) and areas (data/site.json), injected by the build. */
 const SOURCE_IDS = /*__PROVIDERS__*/[]; // the providers with a filter chip
 const AREAS = /*__SITE_AREAS__*/[];
+const HOME_AREA = /*__HOME_AREA__*/"";
 const AREA_KEY = "vancouverrec-area-v1";
 function sourceLabel(id){ return SOURCE_IDS.includes(id) ? tr(`source.${id}`) : ""; }
 // The remembered areas; a link's own choice wins over them.
@@ -853,7 +859,7 @@ const PAGE_EVENTS_CTX = {
   sessions: SESSIONS, swimSessions: SWIM_SESSIONS, specialEvents: SPECIAL_EVENTS,
   specialUrls: SPECIAL_URLS, standingRules: STANDING_RULES, ruleExceptions: RULE_EXCEPTIONS,
   gymUrls: GYM_URLS, gymFallbackUrl: GYM_FALLBACK_URL, swimUrl: SWIM_URL,
-  register: registerEvent, ruleApplies, notices: NOTICES, noticeApplies,
+  register: registerEvent, ruleApplies, closedDays: closedDays(SEASONS), notices: NOTICES, noticeApplies,
   camps: CAMPS.camps, teen: CAMPS.teen, campEventsOn, teenEventsOn,
 };
 // Bring a saved or imported pick up to date; null when it is not a pick.
@@ -1328,20 +1334,43 @@ function render(){
   if (planStatusPending) { showPlanStatus(tr(planStatusPending)); planStatusPending = null; }
 }
 
-/* Seasonal highlights and sign-up cards, from data/highlights.json.
-   Blurbs are author-written HTML (bold, links) — that file is repo content,
-   not user input, so it renders as-is. An item hides once today passes its
-   expiresAfter date; the holidays section hides entirely when empty. */
+/* The break section and the sign-up cards. Blurbs are author-written HTML
+   (bold, links) — data/highlights.json is repo content, not user input, so it
+   renders as-is. The section is about one period from data/seasons.json and
+   hides when none is current or near; a highlight shows with its period, until
+   its expiresAfter date. */
+function periodName(p){ return p.name?.[lang] ?? tr(`period.kind.${p.kind}`); }
+function renderPeriod(period, today){
+  const tab = document.getElementById('tab-camps');
+  const dates = period ? [period.start, period.end].map((ds) => fmtDate(ds, 'monthDayShort')) : [];
+  const [start, end] = dates;
+  const oneDay = !!period && period.start === period.end;
+  const range = !period ? '' : oneDay ? start : `${start} – ${end}`;
+  if (tab) tab.innerHTML = tr('tab.breaks') + (period ? `<span class="tab-dates">${escapeHtml(range)}</span>` : '');
+  if (!period) return;
+  const words = { name: escapeHtml(periodName(period)), start: escapeHtml(start), end: escapeHtml(end) };
+  document.getElementById('holidaysHeading').innerHTML = tr(oneDay ? 'holidays.headingDay' : 'holidays.heading', words);
+  document.getElementById('holidaysBadge').innerHTML = tr(today >= period.start ? 'holidays.badgeNow' : 'holidays.badgeSoon', words);
+  const note = period.note?.[lang];
+  document.getElementById('holidaysIntro').innerHTML = `${tr(oneDay ? 'holidays.introDay' : 'holidays.intro', words)}${note ? ` ${escapeHtml(note)}` : ''}`;
+  document.getElementById('holidayClosures').innerHTML = noticesDuring(NOTICES, period).map((n) =>
+    `<li><strong>${escapeHtml(stateLabel(n.type))} · ${escapeHtml(dateRange([n.from, n.to]))}:</strong> ${published(n.message)} <a href="${escapeHtml(safeUrl(n.url))}" target="_blank" rel="noopener">${tr('link.source')} ↗</a></li>`).join('');
+  const link = (url, title) => `<a href="${escapeHtml(safeUrl(url))}" target="_blank" rel="noopener">${title}</a>`;
+  const links = [...(period.links ?? []).map((l) => link(l.url, published(l.title))),
+    tr('holidays.checked', { links: link(period.source, published(period.district ?? tr('link.source'))), date: escapeHtml(fmtDate(period.checked)) })];
+  document.getElementById('holidaysSources').innerHTML = tr('holidays.sources', { links: links.join(' · ') });
+}
 function renderHolidays(){
   const section = document.getElementById('holidays');
   const list = document.getElementById('holidayList');
   if (!section || !list) return;
   const today = dateStrOf(new Date());
-  const items = (HIGHLIGHTS.holidays || []).filter((h) =>
+  const period = shownPeriod(SEASONS, today, currentAreas(), HOME_AREA);
+  renderPeriod(period, today);
+  section.classList.toggle('hidden', !period);
+  const items = !period ? [] : (HIGHLIGHTS.holidays || []).filter((h) => h.period === period.id &&
     (!h.expiresAfter || today <= h.expiresAfter) &&
     (h.always || (basicMatch(h) && extraMatch({title:h.title, dateStr:h.date}))));
-  if (!items.length) { section.classList.add('hidden'); list.innerHTML = ''; return; }
-  section.classList.remove('hidden');
   list.innerHTML = items.map((h) => {
     const activity = { id: `holiday-${h.date}-${slugify(h.title)}`, title: h.title, kind: 'Holiday', activityTypes: h.activityTypes, dateStr: h.date, venueIds: h.venueIds, ...(!h.always && { ages: h.ages, adultParticipates: h.adultParticipates, source: h.source }) };
     const tag = h.tag ? `<span class="tag ${escapeHtml(h.tagClass || 'tag-free')}">${published(h.tag)}</span>` : '';
@@ -1654,11 +1683,25 @@ async function checkFollowing(){
 /* ===== LANGUAGE =====
    The head script has already set <html lang dir> from ?lang= or the saved
    choice; the page's own words (data-i18n, data-i18n-label) follow it. */
+// A string, followed by what is dated and still current: closures from
+// data/notices.json and notes from data/dated-notes.json.
+function withNotes(key){
+  const today=dateStrOf(new Date());
+  const extra=[];
+  if(key==='cal.note' || key==='panel.sd44.0'){
+    const closed=NOTICES.filter(n=>n.to>=today && n.match.ruleIds?.includes('strongStart')).sort((a,b)=>a.from.localeCompare(b.from));
+    if(closed.length) extra.push(tr('closures.strongStart',{dates:closed.map(n=>escapeHtml(dateRange([n.from,n.to]))).join('; ')}));
+    const until=STANDING_RULES.find(r=>r.id==='strongStart')?.endDate;
+    if(until && until>=today) extra.push(tr('closures.listedUntil',{date:escapeHtml(fmtDate(until))}));
+  }
+  extra.push(...liveNotes(DATED_NOTES, key, today, lang));
+  return [tr(key), ...extra].join(' ');
+}
 function applyLanguage(){
   const root=document.documentElement;
   root.lang=LANGS[lang].tag; root.dir=LANGS[lang].dir;
   document.title=tr('page.title');
-  document.querySelectorAll('[data-i18n]').forEach(el=>{ el.innerHTML=tr(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n]').forEach(el=>{ el.innerHTML=withNotes(el.dataset.i18n); });
   document.querySelectorAll('[data-i18n-label]').forEach(el=>{ el.setAttribute('aria-label', tr(el.dataset.i18nLabel)); });
   document.querySelectorAll('[data-lang-choice]').forEach(b=>{ const on=b.dataset.langChoice===lang; b.classList.toggle('active',on); b.setAttribute('aria-pressed',String(on)); });
   const review=document.getElementById('mtNotice');

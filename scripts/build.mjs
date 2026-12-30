@@ -18,6 +18,7 @@ import { movedPage, redirectFiles } from './redirect.mjs';
 import { ruleApplies } from './rules.mjs';
 import { fillNames, siteNames } from './site-names.mjs';
 import { scheduleIndex } from './follow.mjs';
+import { closedDays } from './seasons.mjs';
 import { validateData } from './validate-data.mjs';
 import { venueFor } from './venues.mjs';
 
@@ -83,6 +84,11 @@ inject('/*__CALENDAR__*/', calendarSrc);
 inject('/*__FRESHNESS__*/', inlined('freshness.mjs'));
 inject('/*__NOW_NEXT__*/', inlined('now-next.mjs'));
 inject('/*__TABS__*/', inlined('tabs.mjs'));
+inject('/*__SEASONS_LIB__*/', inlined('seasons.mjs'));
+const seasons = readJsonOrDefault(join(root, 'data', 'seasons.json'), null);
+if (!seasons) throw new Error('data/seasons.json is missing');
+inject('/*__SEASONS__*/{ periods: [] }', safeJsonForScript(seasons));
+inject('/*__DATED_NOTES__*/{ notes: [] }', safeJsonForScript(readJsonOrDefault(join(root, 'data', 'dated-notes.json'), { notes: [] })));
 // Per-source verification dates, plus the names and hand-check dates from the registry.
 const sources = readJsonOrDefault(join(root, 'data', 'sources.json'), {});
 const checks = readJsonOrDefault(join(root, 'data', 'source-checks.json'), {}).byId ?? {};
@@ -105,6 +111,7 @@ const venues = readJsonOrDefault(join(root, 'data', 'venues.json'), null);
 if (!venues) throw new Error('data/venues.json is missing');
 inject('/*__VENUES__*/{ checked: "", sources: {}, general: { support: [], programs: [] }, venues: [] }', safeJsonForScript(venues));
 inject('/*__SITE_AREAS__*/[]', safeJsonForScript(site.areas));
+inject('/*__HOME_AREA__*/""', safeJsonForScript(site.homeArea));
 inject("/*__REPORT__*/{ endpoint: '', turnstileSiteKey: '' }", safeJsonForScript({ endpoint: '', turnstileSiteKey: '', ...site.report }));
 inject('/*__STATS_CODE__*/""', safeJsonForScript(site.goatcounter ?? ''));
 inject('/*__PROVIDERS__*/[]', safeJsonForScript(providerFilters(PROVIDERS).map((pr) => pr.id)));
@@ -165,7 +172,7 @@ function publishedSchedule(today) {
   const ctx = {
     sessions: events.sessions, swimSessions: events.swimSessions, specialEvents: events.specialEvents,
     specialUrls: events.specialUrls, standingRules: standingRules.rules, ruleExceptions, gymUrls: events.gymUrls,
-    register: (e) => e, ruleApplies, notices: notices.notices, noticeApplies,
+    register: (e) => e, ruleApplies, closedDays: closedDays(seasons), notices: notices.notices, noticeApplies,
     camps: camps.camps, teen: camps.teen, campEventsOn, teenEventsOn,
   };
   return scheduleIndex(today, (ds) => getEventsForDate(new Date(`${ds}T12:00:00`), ctx), (e) => venueFor(e, venues.venues)?.id);

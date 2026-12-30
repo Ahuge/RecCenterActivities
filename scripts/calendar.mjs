@@ -44,7 +44,7 @@ function gymUrl(ctx, s) {
 
 export function getEventsForDate(date, ctx) {
   const ds = dateStrOf(date), dow = date.getDay(), out = [];
-  const closedDay = ds === '2026-12-25'; // rec centres closed Christmas Day; Jan 1 is handled per-session (only John Braithwaite Fri playtime runs)
+  const closedDay = ctx.closedDays?.includes(ds); // rec centres shut altogether (data/seasons.json); Jan 1 is handled per-session
   // Gym playtime (weekly, with the verified per-date exceptions on each session)
   if (!closedDay) {
     ctx.sessions.filter((s) => s.day === dow).forEach((s) => {

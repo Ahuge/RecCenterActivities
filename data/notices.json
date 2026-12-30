@@ -17,7 +17,7 @@
       "type": "cancelled",
       "from": "2026-12-21",
       "to": "2027-01-03",
-      "message": "No Adult / Early Years swims at Karen Magnussen on the holiday schedule.",
+      "message": "No Adult / Early Years swims at Karen Magnussen on the holiday schedule (public swims run a holiday schedule from Dec 19).",
       "url": "https://swimscout.ca/bc/north-vancouver/pools/karen-magnussen-community-recreation-centre/",
       "match": {
         "centres": [
@@ -49,6 +49,66 @@
       "match": {
         "ruleIds": [
           "parkgatePlaygroup"
+        ]
+      }
+    },
+    {
+      "type": "closed",
+      "from": "2027-02-12",
+      "to": "2027-02-12",
+      "message": "StrongStart is closed for the district Pro-D day.",
+      "url": "https://www.sd44.ca/district/calendar/",
+      "match": {
+        "ruleIds": [
+          "strongStart"
+        ]
+      }
+    },
+    {
+      "type": "closed",
+      "from": "2027-02-15",
+      "to": "2027-02-15",
+      "message": "StrongStart is closed for Family Day.",
+      "url": "https://www.sd44.ca/district/calendar/",
+      "match": {
+        "ruleIds": [
+          "strongStart"
+        ]
+      }
+    },
+    {
+      "type": "closed",
+      "from": "2027-03-15",
+      "to": "2027-03-29",
+      "message": "StrongStart is closed for spring break.",
+      "url": "https://www.sd44.ca/district/calendar/",
+      "match": {
+        "ruleIds": [
+          "strongStart"
+        ]
+      }
+    },
+    {
+      "type": "closed",
+      "from": "2027-04-26",
+      "to": "2027-04-26",
+      "message": "StrongStart is closed for the district Pro-D day.",
+      "url": "https://www.sd44.ca/district/calendar/",
+      "match": {
+        "ruleIds": [
+          "strongStart"
+        ]
+      }
+    },
+    {
+      "type": "closed",
+      "from": "2027-05-24",
+      "to": "2027-05-24",
+      "message": "StrongStart is closed for Victoria Day.",
+      "url": "https://www.sd44.ca/district/calendar/",
+      "match": {
+        "ruleIds": [
+          "strongStart"
         ]
       }
     }

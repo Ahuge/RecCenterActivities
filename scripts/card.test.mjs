@@ -71,9 +71,10 @@ const FIXTURES = {
   SPECIAL_EVENTS: [{ date: DAY, title: 'Fixture Party', venue: 'Delbrook', start: '10:00', end: '11:00', ages, adultParticipates: true, kind: 'Family event' },
     { date: DAY, title: 'Fixture Fair', venue: 'Delbrook', timeLabel: 'All day', ages: { min: null, max: null }, adultParticipates: false, kind: 'Community event', offer: { price: null, type: 'registration', booking: { labelKey: 'community.more', url: 'https://example.org/f' }, manual: [], unchecked: ['price'] } }],
   CAMPS: { registration: null, teen: [], camps: [{ id: 'c1', title: 'Fixture Camp', venue: 'Delbrook', dates: [DAY], start: '09:00', end: '12:00', ages: { min: 72, max: 131 }, price: '$10', url: 'https://example.org/c', status: 'open' }] },
+  SEASONS: { periods: [{ id: 'zz', kind: 'school-break', start: DAY, end: DAY, area: 'north-vancouver', source: 'https://example.org/', checked: DAY }] },
   HIGHLIGHTS: {
     notice: null,
-    holidays: [{ title: 'Fixture Holiday', date: DAY, ages, adultParticipates: true, source: ['nvrc'], blurb: '10 AM', venueIds: ['delbrook'] }],
+    holidays: [{ period: 'zz', title: 'Fixture Holiday', date: DAY, ages, adultParticipates: true, source: ['nvrc'], blurb: '10 AM', venueIds: ['delbrook'] }],
     signups: [{ title: 'Fixture Sign-up', when: 'Mondays', body: 'Body', ages, adultParticipates: true, source: ['nvrc'], venueIds: ['delbrook'] }],
   },
 };

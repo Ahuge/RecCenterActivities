@@ -81,6 +81,9 @@ h1,h2,h3,h4,h5{line-height:1.2;margin:0}
 .tabs{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;column-gap:18px;margin-top:8px;background:var(--bg);border-bottom:1px solid var(--line)}
 .tabs button{border:0;border-radius:0;border-bottom:2px solid transparent;background:none;padding:3px 0 0;font-size:.875rem;font-weight:600;color:var(--muted);cursor:pointer}
 .tabs button[aria-selected="true"]{border-bottom-color:var(--brand);color:var(--text);font-weight:600}
+.tab-dates{display:block;font-size:.75rem;font-weight:400}
+.period-closures{margin:0 0 12px;padding:0;list-style:none;font-size:.875rem}
+.period-closures li{padding:4px 0}
 [role="tabpanel"]:focus{outline-offset:-3px}
 
 /* UP NEXT */
