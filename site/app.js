@@ -121,7 +121,7 @@ let activeSource = "all"; // "all" or one of SOURCE_IDS
 /* Providers (scripts/providers/) and areas (data/site.json), injected by the build. */
 const SOURCE_IDS = /*__PROVIDERS__*/[]; // the providers with a filter chip
 const AREAS = /*__SITE_AREAS__*/[];
-const AREA_KEY = "ppgt-area-v1";
+const AREA_KEY = "vancouverrec-area-v1";
 function sourceLabel(id){ return SOURCE_IDS.includes(id) ? tr(`source.${id}`) : ""; }
 // The remembered area; a link's own area wins over it.
 let storedArea = "all";
@@ -159,7 +159,7 @@ function renderAreaFilter(){
 }
 // Day, time, free, drop-in and indoor/outdoor (scripts/filters.mjs).
 let extra = NO_EXTRA_FILTERS;
-const FILTERS_KEY = "ppgt-filters-v1";
+const FILTERS_KEY = "vancouverrec-filters-v1";
 const currentFilters = () => ({age:activeAge, type:activeType, adult:withAdultOnly, source:activeSource, ...extra});
 function useFilters({age, type, adult, source, area=storedArea, ...rest}){ activeAge=age; activeType=type; withAdultOnly=adult; activeSource=source; activeArea=area; extra=rest; }
 // Keep the address bar in step, so a reload does not bring back old filters.
@@ -498,7 +498,7 @@ function eventCard(e, o){
 }
 
 /* Picks — saved in this browser only (localStorage, this device) */
-const PICKS_KEY="ppgt-picks-v1";
+const PICKS_KEY="vancouverrec-picks-v1";
 let picks=[];
 let planStatusPending = null, planStatusTimer = null;
 function showPlanStatus(msg){
@@ -979,7 +979,7 @@ function renderPlan(){
   const ex=document.getElementById("planExport");
   if(ex) ex.onclick=()=>{
     if(!picks.length){ showPlanStatus(tr('plan.nothingExport')); return; }
-    downloadFile("rec-activities-picks.json", JSON.stringify(picks,null,2), "application/json");
+    downloadFile(`${tr('page.title').toLowerCase()}-picks.json`, JSON.stringify(picks,null,2), "application/json");
   };
   const im=document.getElementById("planImport"), imFile=document.getElementById("planImportFile");
   if(im && imFile){
@@ -1510,6 +1510,7 @@ document.addEventListener("click", (ev)=>{
    The widget shows none of this, so it does not use the changes up either. */
 async function checkFollowing(){
   if(document.documentElement.hasAttribute('data-hatch-view')) return;
+  if('caches' in window) await moveFollowing(caches);
   const sent=await followStore.read('sent') ?? {};
   const state=readFollows();
   if(!followsAnything(state)) return;
@@ -1545,7 +1546,7 @@ function applyLanguage(){
   applyLanguage();
   document.querySelectorAll('[data-lang-choice]').forEach(b=>{ b.onclick=()=>{
     setLang(b.dataset.langChoice);
-    try{ localStorage.setItem('ppgt-lang-v1', lang); }catch(_e){}
+    try{ localStorage.setItem('vancouverrec-lang-v1', lang); }catch(_e){}
     // Keep a shared or reloaded link in the chosen language.
     const url=new URL(location.href);
     if(url.searchParams.has('lang')){ url.searchParams.set('lang', lang); history.replaceState(null,'',url); }
@@ -1577,7 +1578,7 @@ checkFollowing();
   };
   buttons.forEach(b=>{ b.onclick=()=>{
     document.documentElement.setAttribute("data-text-size", b.dataset.textSizeChoice);
-    try{ localStorage.setItem("ppgt-text-v1", b.dataset.textSizeChoice); }catch(_e){}
+    try{ localStorage.setItem("vancouverrec-text-v1", b.dataset.textSizeChoice); }catch(_e){}
     show(); renderDayDetail();
   }; });
   show();
@@ -1649,7 +1650,7 @@ if (!document.documentElement.hasAttribute('data-hatch-view') && 'serviceWorker'
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     deferredPrompt = e;
-    if (!localStorage.getItem('ppgt-install-dismissed')) showBanner();
+    if (!localStorage.getItem('vancouverrec-install-dismissed')) showBanner();
   });
   window.addEventListener('appinstalled', () => { deferredPrompt = null; hideBanner(); });
   installBtn.addEventListener('click', async () => {
@@ -1663,7 +1664,7 @@ if (!document.documentElement.hasAttribute('data-hatch-view') && 'serviceWorker'
     showBanner();
   });
   dismissBtn.addEventListener('click', () => {
-    localStorage.setItem('ppgt-install-dismissed', '1');
+    localStorage.setItem('vancouverrec-install-dismissed', '1');
     hideBanner();
   });
   if (backdrop) backdrop.addEventListener('click', hideBanner);
