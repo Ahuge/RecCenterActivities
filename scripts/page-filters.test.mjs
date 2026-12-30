@@ -1,0 +1,175 @@
+// The age and activity-type filters on the built page: what the calendar, the
+// day view and the lists actually draw. The page script runs in a vm with a
+// stand-in DOM, on made-up activities, in a copy of the repo.
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { cpSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import test, { after } from 'node:test';
+import { fileURLToPath } from 'node:url';
+import vm from 'node:vm';
+import { vancouverClock } from './now-next.mjs';
+
+const root = fileURLToPath(new URL('..', import.meta.url));
+const copy = mkdtempSync(join(tmpdir(), 'page-'));
+after(() => rmSync(copy, { recursive: true, force: true }));
+for (const dir of ['scripts', 'site', 'data', 'package.json']) cpSync(join(root, dir), join(copy, dir), { recursive: true });
+execFileSync(process.execPath, [join(copy, 'scripts', 'build.mjs')], { stdio: 'ignore' });
+const script = [...readFileSync(join(copy, 'dist', 'index.html'), 'utf8').matchAll(/<script>\n([\s\S]*?)\n<\/script>/g)].at(-1)[1];
+
+// Monday, January 11, 2027, early morning.
+const NOW = new Date(2027, 0, 11, 6).getTime();
+
+function loadPage(search, saved = {}, now = NOW) {
+  const fake = () => {
+    const attrs = {}, classes = new Set();
+    return {
+      innerHTML: '', textContent: '', dataset: {}, style: {},
+      classList: { add: (c) => classes.add(c), remove: (c) => classes.delete(c), contains: (c) => classes.has(c), toggle: (c, on = !classes.has(c)) => { if (on) classes.add(c); else classes.delete(c); return on; } },
+      setAttribute: (k, v) => { attrs[k] = v; }, getAttribute: (k) => attrs[k] ?? null, hasAttribute: (k) => k in attrs, removeAttribute: (k) => { delete attrs[k]; },
+      addEventListener() {}, appendChild() {}, focus() {}, closest: () => null, contains: () => false, scrollIntoView() {},
+      querySelector: () => null, querySelectorAll: () => [],
+    };
+  };
+  const byId = new Map(), store = new Map(Object.entries(saved));
+  const url = new URL(`https://example.org/${search}`);
+  class FakeDate extends Date {
+    constructor(...args) { super(...(args.length ? args : [now])); }
+    static now() { return now; }
+  }
+  const context = vm.createContext({
+    Date: FakeDate, URL, URLSearchParams, Intl, console,
+    setTimeout: () => 0, clearTimeout() {}, setInterval: () => 0,
+    location: { href: url.href, search: url.search, hash: '', origin: url.origin, pathname: url.pathname, protocol: 'file:' },
+    history: { replaceState() {} },
+    localStorage: { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v), removeItem: (k) => store.delete(k) },
+    navigator: { userAgent: '' },
+    getComputedStyle: () => ({ fontSize: '16px' }),
+    document: {
+      documentElement: fake(), activeElement: null, hidden: false,
+      getElementById: (id) => byId.get(id) ?? byId.set(id, fake()).get(id),
+      querySelector: () => null, querySelectorAll: () => [], addEventListener() {},
+    },
+  });
+  context.window = Object.assign(context, { innerWidth: 390, addEventListener() {}, matchMedia: () => ({ matches: false }) });
+  vm.runInContext(script, context);
+  return { run: (code) => vm.runInContext(code, context), html: (id) => context.document.getElementById(id).innerHTML, store };
+}
+
+const DAY = '2027-01-11';
+const months = (min, max) => ({ ages: { min, max }, adultParticipates: false });
+const special = (title, kind, ages) => ({ title, kind, ...ages, date: DAY, start: '10:00', end: '11:00', venue: 'Hall', source: 'nvrc' });
+const card = (title, activityTypes, ages) => ({ title, activityTypes, ...ages, source: ['nvrc'], date: DAY, blurb: 'x', body: 'x', when: 'x' });
+const EARLY = months(0, 71), SCHOOL = months(72, 155), TEEN = months(156, 227), ADULT = months(228, 779), SENIOR = months(780, null);
+
+// One activity per group and type, plus the cards and camps.
+const ACTIVITIES = [
+  ['zz-early-gym', 'Gym playtime', EARLY],
+  ['zz-school-swim', 'Pool swim', SCHOOL],
+  ['zz-teen-fitness', 'Drop-in sport', TEEN],
+  ['zz-adult-swim', 'Pool swim', ADULT],
+  ['zz-senior-programs', 'Social', SENIOR],
+];
+const FIXTURES = `
+  for (const list of [SESSIONS, SWIM_SESSIONS, SPECIAL_EVENTS, STANDING_RULES, CAMPS.camps, CAMPS.teen, HIGHLIGHTS.holidays, HIGHLIGHTS.signups]) list.length = 0;
+  SPECIAL_EVENTS.push(...${JSON.stringify(ACTIVITIES.map(([t, k, a]) => special(t, k, a)))});
+  CAMPS.camps.push(${JSON.stringify({ id: '1', title: 'zz-school-camp', venue: 'Hall', dates: [DAY], start: '09:00', end: '15:00', status: 'open', url: 'https://example.org/', ...SCHOOL })});
+  HIGHLIGHTS.holidays.push(${JSON.stringify(card('zz-holiday-early-gym', ['gym'], EARLY))});
+  HIGHLIGHTS.signups.push(${JSON.stringify(card('zz-signup-senior-programs', ['programs'], SENIOR))});
+  selectedDateStr = '${DAY}'; calCursor = { y: 2027, m: 0 };
+  render();
+`;
+const ALL = [...ACTIVITIES.map((a) => a[0]), 'zz-school-camp', 'zz-holiday-early-gym', 'zz-signup-senior-programs'];
+const VIEWS = ['dayDetail', 'printSheet', 'campList', 'holidayList', 'signupGrid'];
+const shown = (page) => ALL.filter((title) => VIEWS.some((id) => page.html(id).includes(title)));
+
+const CASES = {
+  '': ALL,
+  '?age=early': ['zz-early-gym', 'zz-holiday-early-gym'],
+  '?age=school': ['zz-school-swim', 'zz-school-camp'],
+  '?age=teen': ['zz-teen-fitness'],
+  '?age=adult': ['zz-adult-swim'],
+  '?age=senior': ['zz-senior-programs', 'zz-signup-senior-programs'],
+  '?type=gym': ['zz-early-gym', 'zz-holiday-early-gym'],
+  '?type=swim': ['zz-school-swim', 'zz-adult-swim'],
+  '?type=fitness': ['zz-teen-fitness'],
+  '?type=programs': ['zz-senior-programs', 'zz-school-camp', 'zz-signup-senior-programs'],
+  '?age=school&type=swim': ['zz-school-swim'],
+  '?age=school&type=programs': ['zz-school-camp'],
+  '?age=senior&type=swim': [],
+};
+
+for (const [search, expected] of Object.entries(CASES)) {
+  test(`only matching activities are drawn for "${search || 'everything'}"`, () => {
+    const page = loadPage(search);
+    page.run(FIXTURES);
+    assert.deepEqual(shown(page), ALL.filter((t) => expected.includes(t)));
+    // The calendar day counts the same activities the day view lists.
+    const onDay = expected.filter((t) => !/holiday|signup/.test(t)).length;
+    const cell = new RegExp(`data-cal-date="${DAY}"[\\s\\S]*?class="cal-count">([^<]*)<`).exec(page.html('calRows'))[1];
+    assert.equal(cell, String(onDay || '–'));
+  });
+}
+
+test('the Up next card and the widget follow the type filter', () => {
+  const gym = { day: 1, centre: 'zz-centre', label: 'Playtime', full: 'Hall', start: '09:00', end: '11:00', ...EARLY };
+  const next = (search) => {
+    const page = loadPage(search);
+    page.run(`${FIXTURES} SESSIONS.push(${JSON.stringify(gym)}); render();`);
+    return { hidden: page.run('document.getElementById("nextCard").classList.contains("hidden")'), widget: page.run('document.getElementById("wCentre").textContent') };
+  };
+  assert.deepEqual(next('?type=gym'), { hidden: false, widget: 'zz-centre' });
+  assert.equal(next('?type=swim').hidden, true);
+  assert.equal(next('?type=swim').widget, 'No gym times match these filters');
+  // Turning the filter off brings the card back.
+  const page = loadPage('?type=swim');
+  page.run(`${FIXTURES} SESSIONS.push(${JSON.stringify(gym)}); render(); activeType = "all"; filtersChanged();`);
+  assert.equal(page.run('document.getElementById("nextCard").classList.contains("hidden")'), false);
+});
+
+test('the choice is remembered in this browser', () => {
+  const first = loadPage('');
+  first.run('activeType = "swim"; activeAge = "school"; filtersChanged();');
+  const again = loadPage('', Object.fromEntries(first.store));
+  assert.equal(again.run('activeAge + " " + activeType'), 'school swim');
+  // A link that names a filter replaces the saved one.
+  assert.equal(loadPage('?type=gym', Object.fromEntries(first.store)).run('activeAge + " " + activeType'), 'any gym');
+});
+
+// The start view reads North Vancouver's clock. Time zone data differs between
+// Node versions on the winter offset, so take whichever one reads as `time`.
+const vancouver = (time) => ['-07:00', '-08:00'].map((offset) => Date.parse(`${DAY}T${time}:00${offset}`))
+  .find((instant) => vancouverClock(new Date(instant)).minutes === Number(time.slice(0, 2)) * 60 + Number(time.slice(3)));
+const todayAt = (time, search = '') => {
+  const page = loadPage(search, {}, vancouver(time));
+  page.run(FIXTURES);
+  return page;
+};
+const groups = (page) => {
+  const out = {};
+  for (const part of page.html('todayList').split('<h3>').slice(1)) out[part.slice(0, part.indexOf('</h3>'))] = ALL.filter((t) => part.includes(t));
+  return out;
+};
+const TIMED = [...ACTIVITIES.map((a) => a[0]), 'zz-school-camp'];
+
+test('the start view moves activities from later today to on now to gone', () => {
+  assert.deepEqual(groups(todayAt('08:00')), { 'Later today': TIMED });
+  assert.deepEqual(groups(todayAt('09:30')), { 'On now': ['zz-school-camp'], 'Later today': TIMED.slice(0, -1) });
+  assert.deepEqual(groups(todayAt('10:30')), { 'On now': TIMED });
+  assert.deepEqual(groups(todayAt('11:00')), { 'On now': ['zz-school-camp'] });
+});
+
+test('the start view says when nothing is left today', () => {
+  const page = todayAt('15:00');
+  assert.deepEqual(groups(page), {});
+  assert.match(page.html('todayList'), /Nothing left today/);
+});
+
+test('the start view follows the age choice, and no other filter', () => {
+  assert.deepEqual(groups(todayAt('10:30', '?age=senior')), { 'On now': ['zz-senior-programs'] });
+  assert.deepEqual(groups(todayAt('10:30', '?type=swim&source=sd44')), { 'On now': TIMED });
+  const page = todayAt('10:30');
+  page.run('activeAge = "teen"; filtersChanged();');
+  assert.deepEqual(groups(page), { 'On now': ['zz-teen-fitness'] });
+});

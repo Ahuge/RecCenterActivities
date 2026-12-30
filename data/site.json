@@ -1,13 +1,14 @@
 {
-  "name": "Parent Participation Gym Times",
-  "nameAccent": "Gym Times",
-  "shortName": "Gym Times",
-  "widgetName": "Parent Gym",
+  "name": "North Vancouver Rec Centre Activities",
+  "nameAccent": "Activities",
+  "shortName": "Rec Activities",
+  "widgetName": "Gym Playtime",
   "homeArea": "north-vancouver",
   "report": {
-    "endpoint": "",
-    "turnstileSiteKey": ""
+    "endpoint": "https://localrec-report.ahughesalex.workers.dev",
+    "turnstileSiteKey": "0x4AAAAAAHJsKqIo3w48caC-"
   },
+  "goatcounter": "",
   "areas": [
     {
       "id": "north-vancouver",

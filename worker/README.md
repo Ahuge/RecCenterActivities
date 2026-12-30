@@ -6,6 +6,11 @@ hidden until the two values in step 6 are set.
 
 ## Setup (once, by a person with the Cloudflare and GitHub accounts)
 
+As of December 30, 2026, **steps 1, 2 and 4 are done**, and their values (with
+step 6's) are in `wrangler.toml` and `data/site.json`. The operator still has to
+do step 3, step 5 and the test in step 7. The Worker is `localrec-report`, at
+`https://localrec-report.ahughesalex.workers.dev`.
+
 1. In Cloudflare, add a **Turnstile** widget (Managed mode) for the site's
    hostname, `alex-hughes.com`. Note its site key and secret key.
 2. In GitHub, create the label:
@@ -18,8 +23,9 @@ hidden until the two values in step 6 are set.
 5. Run `npx wrangler secret put GITHUB_TOKEN`, then
    `npx wrangler secret put TURNSTILE_SECRET`, then `npx wrangler deploy`.
 6. In `data/site.json`, set `report.endpoint` to the Worker's `https://` address
-   and `report.turnstileSiteKey` to the site key (the site key is public). Merge,
-   and wait for the daily build or run that workflow by hand.
+   and `report.turnstileSiteKey` to the site key (the site key is public). Merge
+   after the Worker is deployed, so the form works as soon as it shows, and wait
+   for the daily build or run that workflow by hand.
 7. Send a test report with a made-up contact. Check that the issue has the
    `report` label and no contact details, then close it.
 

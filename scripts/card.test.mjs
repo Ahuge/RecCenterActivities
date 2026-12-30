@@ -1,0 +1,140 @@
+// The one activity card (scripts/card.mjs), and that every view of the built
+// page renders it. The page runs here against made-up activities and a stand-in
+// DOM that only records what is written into it.
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { before, test } from 'node:test';
+import { fileURLToPath } from 'node:url';
+import vm from 'node:vm';
+import { audienceOf, cardHtml, typeIcon } from './card.mjs';
+
+const helpers = { esc: (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'), safeUrl: (u) => (/^https?:/.test(u ?? '') ? u : '') };
+const joinWith = (offer) => ({ checked: '2027-01-01', match: [{ title: 'Yoga', offer: 'yoga' }], offers: { yoga: offer } });
+const yoga = { id: 'yoga-1', title: 'Yoga <b>', kind: 'Social', venue: 'Delbrook', ages: { min: 228, max: null }, dateStr: '2027-01-05' };
+const render = (activity, o = {}, offer = { type: 'drop-in', price: '$4' }) => cardHtml(activity, { context: 'day', join: joinWith(offer), timeHtml: '10–11', pickable: true, ...o }, helpers);
+const primary = (html) => [...html.matchAll(/<(a|button)\b[^>]*class="[^"]*\bcard-primary\b[^>]*>(.*?)<\/\1>/g)].map((m) => m[2].replace(/<[^>]*>|↗/g, '').trim());
+
+test('a card says title, time, venue, age band, price and how to join', () => {
+  const html = render(yoga);
+  for (const part of ['Yoga &lt;b&gt;', '10–11', 'Delbrook', '19+ yrs', 'Adults', '$4', 'Drop-in']) assert.ok(html.includes(part), part);
+  assert.deepEqual(primary(html), ['+ Pick']);
+});
+
+test('what is not published is said, not left out or made up', () => {
+  const html = render({ ...yoga, venue: '', ages: { min: null, max: null } }, { timeHtml: '' }, { type: null, price: null });
+  for (const part of ['Venue not listed', 'Time not listed', 'Age not listed', 'Price: not published', 'How to join: not published']) assert.ok(html.includes(part), part);
+});
+
+test('the primary action is booking where registration is asked for', () => {
+  const offer = { type: 'registration', price: '$4', booking: { label: 'Register here', url: 'https://example.org/r' } };
+  assert.deepEqual(primary(render(yoga, {}, offer)), ['Register here']);
+  assert.match(render(yoga, {}, offer), /data-pick-id="yoga-1"/);
+  // The timeline has one button: saving.
+  assert.deepEqual(primary(render(yoga, { compact: true }, offer)), ['+ Pick']);
+  // Closed camp registration is not offered as the thing to do.
+  assert.deepEqual(primary(render({ ...yoga, offer: { ...offer, noteKey: 'camps.status.closed' } })), ['+ Pick']);
+});
+
+test('a plan card adds to the calendar; a cancelled activity offers nothing new', () => {
+  assert.deepEqual(primary(render(yoga, { context: 'plan', addable: true })), ['Add to calendar (.ics)']);
+  assert.match(render(yoga, { context: 'plan' }), /data-remove-id="yoga-1"/);
+  const off = { ...yoga, state: 'cancelled' };
+  assert.doesNotMatch(render(off), /card-actions/);
+  assert.match(render(off, { picked: true }), /data-pick-id/);
+});
+
+test('audience words come only from what is published', () => {
+  assert.equal(audienceOf({ ages: { min: 0, max: 71 }, adultParticipates: true }).who, 'With an adult');
+  assert.equal(audienceOf({ ages: { min: null, max: null }, source: ['seniors'] }).who, 'Seniors');
+  assert.equal(audienceOf({ ages: { min: 72, max: 155 } }).who, 'Children & teens');
+  assert.equal(audienceOf({ ages: { min: 192, max: null } }).who, '');
+  assert.equal(audienceOf({}), null);
+  // A library program listed for grown-ups, with no age published.
+  assert.equal(audienceOf({ audience: 'adult', ages: { min: null, max: null } }).who, 'Adults');
+});
+
+test('skates, community events and library programs have their own type icons', () => {
+  assert.equal(typeIcon('Skating'), '⛸');
+  assert.equal(typeIcon('Community event'), '🎉');
+  assert.equal(typeIcon('Book club'), '📚');
+});
+
+/* The built page, run on fixtures: "today" is Mon Jan 4, 2027. */
+const DAY = '2027-01-05';
+const ages = { min: 0, max: 71 };
+const PICK = `family-event-${DAY}-fixture-party-10:00`;
+const FIXTURES = {
+  SESSIONS: [{ day: 2, centre: 'Delbrook', label: 'Playtime', full: 'Delbrook Community Recreation Centre', start: '09:00', end: '10:00', ages, adultParticipates: true }],
+  SWIM_SESSIONS: [], STANDING_RULES: [], NOTICES: [], RULE_EXCEPTIONS: {},
+  SPECIAL_EVENTS: [{ date: DAY, title: 'Fixture Party', venue: 'Delbrook', start: '10:00', end: '11:00', ages, adultParticipates: true, kind: 'Family event' },
+    { date: DAY, title: 'Fixture Fair', venue: 'Delbrook', timeLabel: 'All day', ages: { min: null, max: null }, adultParticipates: false, kind: 'Community event', offer: { price: null, type: 'registration', booking: { labelKey: 'community.more', url: 'https://example.org/f' }, manual: [], unchecked: ['price'] } }],
+  CAMPS: { registration: null, teen: [], camps: [{ id: 'c1', title: 'Fixture Camp', venue: 'Delbrook', dates: [DAY], start: '09:00', end: '12:00', ages: { min: 72, max: 131 }, price: '$10', url: 'https://example.org/c', status: 'open' }] },
+  HIGHLIGHTS: {
+    notice: null,
+    holidays: [{ title: 'Fixture Holiday', date: DAY, ages, adultParticipates: true, source: ['nvrc'], blurb: '10 AM', venueIds: ['delbrook'] }],
+    signups: [{ title: 'Fixture Sign-up', when: 'Mondays', body: 'Body', ages, adultParticipates: true, source: ['nvrc'], venueIds: ['delbrook'] }],
+  },
+};
+const page = {};
+
+before(() => {
+  execFileSync(process.execPath, [fileURLToPath(new URL('build.mjs', import.meta.url))]);
+  let script = readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8').split('<script>\n').at(-1).split('</script>')[0];
+  for (const [name, value] of Object.entries(FIXTURES)) {
+    const line = new RegExp(`^const ${name} = .*;$`, 'm');
+    assert.match(script, line, name);
+    script = script.replace(line, () => `const ${name} = ${JSON.stringify(value)};`);
+  }
+  const element = () => ({
+    innerHTML: '', textContent: '', dataset: {}, style: {},
+    classList: { add() {}, remove() {}, toggle() {}, contains: () => false },
+    setAttribute() {}, getAttribute: () => null, hasAttribute: () => false, removeAttribute() {},
+    querySelector: () => null, querySelectorAll: () => [], addEventListener() {}, contains: () => false, closest: () => null, focus() {}, scrollIntoView() {},
+  });
+  const byId = {};
+  const getElementById = (id) => { byId[id] ??= element(); return byId[id]; };
+  const stored = { 'ppgt-picks-v1': JSON.stringify([{ id: PICK, dateStr: DAY, title: 'Fixture Party', venue: 'Delbrook' }]) };
+  class FixedDate extends Date {
+    constructor(...args) { super(...(args.length ? args : [2027, 0, 4, 8, 0])); }
+  }
+  const noop = () => {};
+  vm.runInNewContext(script, {
+    Date: FixedDate, URL, URLSearchParams, console, setTimeout: noop, clearTimeout: noop, setInterval: noop,
+    document: { getElementById, documentElement: element(), body: element(), querySelector: () => null, querySelectorAll: () => [], addEventListener: noop, createElement: element, activeElement: null },
+    window: { innerWidth: 1000, addEventListener: noop, matchMedia: () => ({ matches: false }) },
+    localStorage: { getItem: (k) => stored[k] ?? null, setItem: noop, removeItem: noop },
+    location: { href: 'http://localhost/?day=20270105', search: '?day=20270105', origin: 'http://localhost', pathname: '/', hash: `#plan=${PICK}`, protocol: 'http:' },
+    history: { replaceState: noop }, navigator: { userAgent: '' }, getComputedStyle: () => ({ fontSize: '16px' }),
+  });
+  for (const id of Object.keys(byId)) page[id] = byId[id].innerHTML;
+});
+
+// Each card's markup, from its opening class to the next card's.
+const cards = (html) => html.split(/(?=<(?:li|article|div) class="card[ "])/).filter((part) => /^<\w+ class="card[ "]/.test(part));
+
+test('every view renders the same card', () => {
+  const views = { nextBody: 'Delbrook — Playtime', dayDetail: 'Fixture Party', planList: 'Fixture Party', sharedPlan: 'Fixture Party', campList: 'Fixture Camp', holidayList: 'Fixture Holiday', signupGrid: 'Fixture Sign-up' };
+  for (const [view, title] of Object.entries(views)) {
+    const found = cards(page[view] ?? '').filter((c) => c.includes(title));
+    assert.ok(found.length, `${view} has no card for ${title}`);
+    for (const card of found) {
+      for (const part of ['card-title', 'card-time', 'card-venue', 'Delbrook']) assert.ok(card.includes(part), `${view}: ${part}`);
+      assert.match(card, /card-(price|meta)/, view);
+      assert.match(card, /0–5 yrs|6–10 yrs/, view);
+    }
+  }
+});
+
+test('the day view has the timeline form and the full card, linked', () => {
+  const html = page.dayDetail;
+  assert.match(html, /class="card card-compact[^"]*tl-ev/);
+  assert.ok(html.includes(`data-card-link="card-day-${PICK}"`));
+  assert.ok(html.includes(`id="card-day-${PICK}"`));
+});
+
+test('a community listing without a start time gets the full card only', () => {
+  const [card, ...rest] = cards(page.dayDetail).filter((c) => c.includes('Fixture Fair'));
+  assert.equal(rest.length, 0);
+  for (const part of ['All day', 'Price: not checked', 'Organiser’s page']) assert.ok(card.includes(part), part);
+});

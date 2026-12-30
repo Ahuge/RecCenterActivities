@@ -1,6 +1,6 @@
 # See README.md in this directory. Secrets (GITHUB_TOKEN, TURNSTILE_SECRET) are
 # set with `npx wrangler secret put`, never written here.
-name = "gym-times-report"
+name = "localrec-report"
 main = "report.mjs"
 compatibility_date = "2026-12-01"
 
@@ -10,5 +10,4 @@ ALLOWED_ORIGINS = "https://alex-hughes.com"
 
 [[kv_namespaces]]
 binding = "REPORT_CONTACTS"
-# Replace with the id that `npx wrangler kv namespace create REPORT_CONTACTS` prints.
-id = "REPLACE_WITH_KV_NAMESPACE_ID"
+id = "9af89f69357c48c082b29802704fef0b"
