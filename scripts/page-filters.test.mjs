@@ -120,7 +120,11 @@ test('the Up next card and the widget follow the type filter', () => {
   };
   assert.deepEqual(next('?type=gym'), { hidden: false, widget: 'zz-centre' });
   assert.equal(next('?type=swim').hidden, true);
-  assert.notEqual(next('?type=swim').widget, 'zz-centre');
+  assert.equal(next('?type=swim').widget, 'No gym times match these filters');
+  // Turning the filter off brings the card back.
+  const page = loadPage('?type=swim');
+  page.run(`${FIXTURES} SESSIONS.push(${JSON.stringify(gym)}); render(); activeType = "all"; filtersChanged();`);
+  assert.equal(page.run('document.getElementById("nextCard").classList.contains("hidden")'), false);
 });
 
 test('the choice is remembered in this browser', () => {

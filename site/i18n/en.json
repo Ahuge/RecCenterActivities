@@ -123,6 +123,7 @@
   "footer.suggest": "opens a short public form in English on GitHub (free account needed). Please leave out personal details.",
   "widget.label": "__WIDGET_NAME__ • Up Next",
   "widget.foot": "$2 • Ages 0–5 • NVRC • Unofficial site",
+  "widget.noMatch": "No gym times match these filters",
   "lang.label": "Language",
   "review.notice": "This translation was made by a machine and has not yet been checked by a fluent reader. If something looks wrong or unclear, check the English page.",
   "review.english": "Activity names, venues, prices and other details from providers are shown in English, as published.",

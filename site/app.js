@@ -299,7 +299,7 @@ function renderUpNext(){
   // the card rather than show one that doesn't.
   if(!upcomingFiltered.length){
     document.getElementById("nextCard").classList.add("hidden");
-    document.getElementById("wCentre").textContent = tr('day.emptyTitle');
+    document.getElementById("wCentre").textContent = tr('widget.noMatch');
     document.getElementById("wCentre").lang = document.documentElement.lang;
     document.getElementById("wTime").textContent = "";
     document.getElementById("wWhen").textContent = "";
