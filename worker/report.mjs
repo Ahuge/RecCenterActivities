@@ -9,8 +9,10 @@ const LIMITS = { what: 2000, activity: 200, contact: 200, body: 16000 };
 const CONTACT_DAYS = 90;
 const SITEVERIFY = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 
-// \p{Nd} also catches Persian and full-width digits.
-const EMAIL_RE = /[\p{L}\p{N}._%+-]+\s?[@＠]\s?[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)+/gu;
+// \p{Nd} also catches Persian and full-width digits. The part before the @ is
+// capped at an address's 64 characters: unbounded, a long run of unspaced text
+// (Chinese) takes quadratic time, more than a Worker's CPU limit allows.
+const EMAIL_RE = /[\p{L}\p{N}._%+-]{1,64}\s?[@＠]\s?[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)+/gu;
 // Numbers written with a country code, or in the North American forms.
 const PHONE_RE = /\+\p{Nd}[\p{Nd}\s().\p{Pd}]{6,}\p{Nd}|(?<!\p{Nd})(?:(?:1[\s.\p{Pd}]?)?(?:\(\p{Nd}{3}\)|\p{Nd}{3})(?:\s?[.\p{Pd}]\s?|\s)?)?\p{Nd}{3}(?:\s?[.\p{Pd}]\s?|\s)?\p{Nd}{4}(?!\p{Nd})/gu;
 
@@ -89,7 +91,7 @@ export async function handle(request, env) {
   if (!(await passesTurnstile(field(data.token), request.headers.get('CF-Connecting-IP'), env))) return reply(403, { ok: false, error: 'spam-check' });
 
   // Keep the private part first, so a filed issue never points at nothing.
-  const removed = redact(report.what) !== report.what || redact(report.activity) !== report.activity;
+  const removed = ['what', 'activity'].some((k) => redact(report[k], report.contact) !== report[k]);
   const reference = report.contact || removed ? crypto.randomUUID() : '';
   if (reference) {
     const kept = { contact: report.contact, ...(removed && { what: report.what, activity: report.activity }) };

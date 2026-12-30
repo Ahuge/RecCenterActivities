@@ -62,6 +62,12 @@ test('contact details typed into the other fields stay out of the public issue',
   assert.match([...kv.values()][0].value.what, /555-0199/);
 });
 
+test('the original is kept when only the typed contact was removed from it', async () => {
+  const { kv, send } = setup();
+  await send({ ...report, what: 'The pool is on Fromme Road', contact: 'Fromme' });
+  assert.equal([...kv.values()][0].value.what, 'The pool is on Fromme Road');
+});
+
 test('spaced and typographic dashes in phone numbers are caught', () => {
   for (const n of ['604 - 555 - 0199', '604–555–0199', '604\u2011555\u20110199', '+1 604–555–0199']) assert.equal(redact(n), '[removed]', n);
 });
