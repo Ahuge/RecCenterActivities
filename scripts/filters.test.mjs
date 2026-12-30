@@ -92,15 +92,15 @@ test('each filter alone, then combined', () => {
 
 test('each kind of filter counts once', () => {
   assert.equal(activeFilterCount({}), 0);
-  assert.equal(activeFilterCount({ age: 'toddler', adult: true, source: 'nvrc', days: [0, 6], times: ['evening'], free: true, dropin: true, setting: 'indoor' }), 8);
+  assert.equal(activeFilterCount({ age: 'early', type: 'swim', adult: true, source: 'nvrc', days: [0, 6], times: ['evening'], free: true, dropin: true, setting: 'indoor' }), 9);
 });
 
 test('the filters travel in the URL and read back', () => {
-  const filters = { age: 'any', adult: false, source: 'all', days: [0, 6], times: ['morning', 'evening'], free: true, dropin: true, setting: 'indoor' };
+  const filters = { age: 'any', type: 'all', adult: false, source: 'all', days: [0, 6], times: ['morning', 'evening'], free: true, dropin: true, setting: 'indoor' };
   const link = viewLink('https://example.org/', filters);
   assert.equal(link, 'https://example.org/?days=0,6&time=morning,evening&free=1&dropin=1&setting=indoor');
   assert.deepEqual(filtersFromQuery(new URL(link).search, [], []), filters);
-  assert.deepEqual(filtersFromQuery('?days=7,x,&time=night&free=yes&setting=roof', [], []), { age: 'any', adult: false, source: 'all', ...NO_EXTRA_FILTERS });
+  assert.deepEqual(filtersFromQuery('?days=7,x,&time=night&free=yes&setting=roof', [], []), { age: 'any', type: 'all', adult: false, source: 'all', ...NO_EXTRA_FILTERS });
   assert.equal(filtersFromQuery('?setting=outdoor', [], [], [], ['indoor']).setting, '');
   // Changing filters keeps the day and language and drops what was turned off.
   assert.equal(withFilters('https://example.org/?day=20270102&free=1&lang=zh#x', { ...NO_EXTRA_FILTERS, days: [1] }), 'https://example.org/?day=20270102&lang=zh&days=1#x');

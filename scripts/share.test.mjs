@@ -4,17 +4,17 @@ import { NO_EXTRA_FILTERS } from './filters.mjs';
 import { filtersFromQuery, planFromHash, planLink, viewLink, weekDates, weekSheetHtml } from './share.mjs';
 
 const BASE = 'https://example.org/gym/';
-const AGES = ['any', 'toddler'], SOURCES = ['nvrc'];
+const AGES = ['any', 'early'], SOURCES = ['nvrc'];
 
 test('a view link carries the day and filters, and reads back the same', () => {
-  const link = viewLink(BASE, { day: '2027-01-05', age: 'toddler', adult: true, source: 'nvrc' });
-  assert.equal(link, `${BASE}?day=20270105&age=toddler&adult=1&source=nvrc`);
-  assert.deepEqual(filtersFromQuery(new URL(link).search, AGES, SOURCES), { ...NO_EXTRA_FILTERS, age: 'toddler', adult: true, source: 'nvrc' });
+  const link = viewLink(BASE, { day: '2027-01-05', age: 'early', type: 'swim', adult: true, source: 'nvrc' });
+  assert.equal(link, `${BASE}?day=20270105&age=early&type=swim&adult=1&source=nvrc`);
+  assert.deepEqual(filtersFromQuery(new URL(link).search, AGES, SOURCES), { ...NO_EXTRA_FILTERS, age: 'early', type: 'swim', adult: true, source: 'nvrc' });
   assert.equal(viewLink(BASE, {}), BASE);
 });
 
 test('unknown filters in a link show everything', () => {
-  assert.deepEqual(filtersFromQuery('?age=__proto__&source=<x>&adult=yes', AGES, SOURCES), { ...NO_EXTRA_FILTERS, age: 'any', adult: false, source: 'all' });
+  assert.deepEqual(filtersFromQuery('?age=__proto__&source=<x>&adult=yes', AGES, SOURCES), { ...NO_EXTRA_FILTERS, age: 'any', type: 'all', adult: false, source: 'all' });
 });
 
 test('a plan link holds pick ids in the fragment and reads back', () => {

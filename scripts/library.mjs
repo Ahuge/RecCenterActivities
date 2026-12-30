@@ -80,8 +80,8 @@ export function publishedAges(description) {
   return { min: years ? Number(years) * 12 : null, max: null };
 }
 
-// The wording on the page decides the kind; the type filter (issue #4) reads
-// `type`.
+// The wording on the page decides the kind. The page's activity-type filter
+// goes by `kind` (scripts/types.mjs).
 const KINDS = [
   [/book club/i, 'Book club', 'clubs'],
   [/screening|\bfilms?\b/i, 'Film screening', 'talks'],

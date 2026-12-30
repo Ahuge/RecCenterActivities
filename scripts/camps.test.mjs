@@ -113,8 +113,9 @@ test('a youth drop-in keeps its grades instead of guessing ages', () => {
   assert.deepEqual([s.date, s.grades, s.price], ['2027-01-09', 'Grades 6-9', '$6']);
   const [ev] = teenEventsOn('2027-01-09', [s]);
   assert.equal(ev.type, 'teen');
-  assert.equal(ageMatches(ev, 'youth'), true);
-  assert.equal(ageMatches(ev, 'under1'), false);
+  assert.equal(ageMatches(ev, 'school'), true);
+  assert.equal(ageMatches(ev, 'teen'), true);
+  assert.equal(ageMatches(ev, 'early'), false);
   assert.equal(ageMatches(ev, 'adult'), false);
   assert.equal(upgradePick({ ...ev, id: 'x' }).grades, 'Grades 6-9');
 });
