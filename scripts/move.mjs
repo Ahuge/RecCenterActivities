@@ -37,6 +37,13 @@ export function forwardAddress(newUrl, { origin, search, hash }, storage) {
   return `${newUrl}${search}${fragment}`;
 }
 
+/* The fragment, when the old address sent the visitor here, else ''. Anyone can
+   write a link with a handoff fragment, and it must not put made-up activities
+   in a plan. Only the host is compared: the old page may be on http. */
+export function handoffFrom(oldUrl, referrer, hash) {
+  try { return new URL(referrer).hostname === new URL(oldUrl).hostname ? hash : ''; } catch (_e) { return ''; }
+}
+
 /* Take over old values from this origin's storage and from a handoff fragment.
    Old keys are left as they are, and nothing already saved is overwritten. */
 export function takeSaved(storage, hash = '') {

@@ -37,11 +37,11 @@ function visitOld(store, { origin = new URL(site.oldUrl).origin, search = '', ha
 }
 
 /* Run the new page's first scripts: the move, then the head's saved settings. */
-function openNew(store, hash = '') {
+function openNew(store, hash = '', referrer = site.oldUrl) {
   let cleared = false;
   const move = scripts(built('dist/index.html')).find((s) => s.includes('takeSaved'));
   vm.runInNewContext(move, {
-    URL, localStorage: store, location: { hash, pathname: '/', search: '' }, history: { replaceState: () => { cleared = true; } },
+    URL, localStorage: store, document: { referrer }, location: { hash, pathname: '/', search: '' }, history: { replaceState: () => { cleared = true; } },
   });
   return cleared;
 }
@@ -83,6 +83,19 @@ test('picks reach a new address on another origin, once, and join the ones there
   store.setItem('rec-picks-v1', '[]');
   openNew(store, hash);
   assert.deepEqual(ids(store), []);
+});
+
+test('a handoff in a link from anywhere else is ignored and cleared', () => {
+  const hash = `${HANDOFF}${encodeURIComponent(JSON.stringify({ 'picks-v1': JSON.stringify([pick('made-up')]), 'lang-v1': 'fa' }))}`;
+  for (const referrer of ['', 'https://elsewhere.example/', 'not a url']) {
+    const store = storage();
+    assert.equal(openNew(store, hash, referrer), true);
+    assert.deepEqual([...store.map], [], referrer);
+  }
+  // The old address over http sends only its origin.
+  const store = storage();
+  openNew(store, hash, `http://${new URL(site.oldUrl).host}/`);
+  assert.deepEqual(ids(store), ['made-up']);
 });
 
 test('a damaged handoff or saved list changes nothing', () => {

@@ -138,7 +138,7 @@ html = html.replace('<script src="app.js"></script>', () => `<script>\n${app}\n<
 if (!html.includes('/*__MOVE__*/')) throw new Error('site/index.html is missing placeholder /*__MOVE__*/');
 html = html.replace('/*__MOVE__*/', () => `try{
 ${inlined('move.mjs')}
-takeSaved(localStorage, location.hash);
+takeSaved(localStorage, handoffFrom(${safeJsonForScript(site.oldUrl)}, document.referrer, location.hash));
 if(location.hash.startsWith(HANDOFF)) history.replaceState(null, '', location.pathname + location.search);
 }catch(e){}`);
 

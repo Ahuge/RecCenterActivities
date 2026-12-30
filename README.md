@@ -26,15 +26,19 @@ installed app keeps opening. To publish it, once the new address is live:
 
 ```sh
 node scripts/build.mjs
-git clone https://github.com/Ahuge/parent-participation-gym-times /tmp/old
-cp -a dist-redirect /tmp/redirect
-cd /tmp/old
+redirect="$PWD/dist-redirect"
+old="$(mktemp -d)"
+git clone https://github.com/Ahuge/parent-participation-gym-times "$old"
+cd "$old"
 git checkout --orphan gh-pages && git rm -rfq .
-cp -a /tmp/redirect/. . && git add -A && git commit -m "Redirect to the new address"
+cp -a "$redirect"/. . && git add -A && git commit -m "Redirect to the new address"
 git push origin gh-pages
 # Stop the old daily run, which would publish the old site again, then serve the branch.
 gh workflow disable daily-scrape.yml -R Ahuge/parent-participation-gym-times
+# Its github-pages environment lets only main deploy.
+gh api -X POST repos/Ahuge/parent-participation-gym-times/environments/github-pages/deployment-branch-policies -f name=gh-pages
 gh api -X PUT repos/Ahuge/parent-participation-gym-times/pages -f build_type=legacy -f 'source[branch]=gh-pages' -f 'source[path]=/'
+gh api -X POST repos/Ahuge/parent-participation-gym-times/pages/builds
 ```
 
 Keep that repository and its Pages site: deleting either breaks old links. If
@@ -44,6 +48,9 @@ Saved picks and settings move from the `ppgt-` browser keys to `rec-` ones
 (`scripts/move.mjs`). The old keys are left in place, and each pick or setting is
 taken over once. If `url` is on another origin (a subdomain), the redirect page
 sends them in the address fragment, which browsers do not send to a server.
+The new page takes them only when the browser says the visitor came from the old
+address's host, so that a link from elsewhere cannot add to a plan; a browser
+that hides the referrer starts with an empty plan there.
 An installed app keeps opening the old address, which now leads to the new one
 (outside its scope, so the browser may show an address bar). Installing again
 from the new address removes that.

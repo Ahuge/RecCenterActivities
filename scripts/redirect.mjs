@@ -7,7 +7,7 @@ const attr = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</
 // offline still moves on to the new address, which has its own offline copy.
 const worker = `const CACHE = 'ppgt-redirect-v1';
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.add('./')));
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.add(new Request('./', { cache: 'reload' }))));
   self.skipWaiting();
 });
 self.addEventListener('activate', (event) => {
