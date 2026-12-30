@@ -1,7 +1,7 @@
 {
   "version": 1,
   "generatedFrom": "Muse artifact parent-participation-gym-times, exported 2026-12-07",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "sessions": [
     {
       "day": 0,
@@ -1056,23 +1056,6 @@
       "full": "Harry Jerome Community Recreation Centre",
       "label": "Public Swim Leisure Pool",
       "dates": [
-        "2026-12-30"
-      ],
-      "start": "05:30",
-      "end": "09:00",
-      "ages": {
-        "min": 0,
-        "max": null
-      },
-      "adultParticipates": false,
-      "note": "Age 0+ · Leisure Pool - Games · Dated NVRC schedule",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-harry-jerome-leisure-pool-wednesday-530am-500pm"
-    },
-    {
-      "centre": "Harry Jerome",
-      "full": "Harry Jerome Community Recreation Centre",
-      "label": "Public Swim Leisure Pool",
-      "dates": [
         "2026-12-31"
       ],
       "start": "05:30",
@@ -1441,6 +1424,23 @@
       "adultParticipates": false,
       "note": "Age 0+ · Leisure Pool · Dated NVRC schedule",
       "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-harry-jerome-leisure-pool-monday-100-330pm"
+    },
+    {
+      "centre": "Harry Jerome",
+      "full": "Harry Jerome Community Recreation Centre",
+      "label": "Public Swim Leisure Pool",
+      "dates": [
+        "2027-01-12"
+      ],
+      "start": "05:30",
+      "end": "08:45",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "note": "Age 0+ · Leisure Pool - Games · Dated NVRC schedule",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-harry-jerome-leisure-pool-tuesday-530-845am"
     }
   ],
   "specialEvents": [
@@ -1865,26 +1865,6 @@
       "source": "nvrc"
     },
     {
-      "title": "$3 Pickleball 16yrs+ — Delbrook",
-      "date": "2026-12-30",
-      "start": "06:30",
-      "end": "08:30",
-      "venue": "Delbrook Community Recreation Centre · Gymnasium B South · See NVRC registration note · NVRC lists $3.00",
-      "ages": {
-        "min": 192,
-        "max": null
-      },
-      "adultParticipates": false,
-      "kind": "Drop-in sport",
-      "type": "sports",
-      "source": "nvrc",
-      "sourceId": "nvrc-drop-in-sports",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/3-pickleball-16yrs-delbrook-wednesday-630am-830am",
-      "auto": true,
-      "fees": "$3.00",
-      "registration": "See NVRC registration note"
-    },
-    {
       "date": "2026-12-30",
       "title": "Extended Holiday Playtime — Ron Andrews",
       "venue": "Ron Andrews Rec Centre · $2 · Extended holiday session",
@@ -2152,6 +2132,24 @@
       "fees": "$3.61, $6.02, $8.19"
     },
     {
+      "title": "Public Skate — Harry Jerome",
+      "date": "2026-12-30",
+      "start": "18:00",
+      "end": "19:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=8d342e17-d64c-4cc5-8f7c-041aaf58b931&occurrenceDate=20261230",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "$3 Table Tennis 16yrs+ — Delbrook",
       "date": "2026-12-30",
       "start": "18:00",
@@ -2169,24 +2167,6 @@
       "url": "https://www.nvrc.ca/programs-memberships/find-program/3-table-tennis-16yrs-delbrook-wednesday-600-800pm",
       "auto": true,
       "fees": "$0.00, $3.00"
-    },
-    {
-      "title": "Public Skate — Harry Jerome",
-      "date": "2026-12-30",
-      "start": "18:00",
-      "end": "19:30",
-      "venue": "Harry Jerome Community Recreation Centre · Arena",
-      "ages": {
-        "min": 24,
-        "max": 1199
-      },
-      "adultParticipates": false,
-      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=8d342e17-d64c-4cc5-8f7c-041aaf58b931&occurrenceDate=20261230",
-      "kind": "Skating",
-      "type": "skating",
-      "source": "nvrc",
-      "sourceId": "nvrc-skating",
-      "auto": true
     },
     {
       "title": "$3 Volleyball Youth 11-15yrs — Parkgate",
@@ -3111,6 +3091,24 @@
       "fees": "$3.61, $6.02, $8.19"
     },
     {
+      "title": "Family Skate — Karen Magnussen",
+      "date": "2027-01-02",
+      "start": "16:00",
+      "end": "17:30",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=91e00eff-9249-484d-98d7-ae19293609cc&occurrenceDate=20270102",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "$3 Table Tennis 16yrs+ — Delbrook",
       "date": "2027-01-02",
       "start": "16:00",
@@ -3130,17 +3128,17 @@
       "fees": "$0.00, $3.00"
     },
     {
-      "title": "Family Skate — Karen Magnussen",
+      "title": "Public Skate — Karen Magnussen",
       "date": "2027-01-02",
-      "start": "16:00",
-      "end": "17:30",
+      "start": "18:00",
+      "end": "19:30",
       "venue": "Karen Magnussen Community Recreation Centre · Arena",
       "ages": {
         "min": 0,
         "max": null
       },
       "adultParticipates": false,
-      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=91e00eff-9249-484d-98d7-ae19293609cc&occurrenceDate=20270102",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=0a590f56-824e-47b8-8e0c-534652c3cfad&occurrenceDate=20270102",
       "kind": "Skating",
       "type": "skating",
       "source": "nvrc",
@@ -3165,24 +3163,6 @@
       "url": "https://www.nvrc.ca/programs-memberships/find-program/basketball-8yrs-delbrook-saturday-600-800pm",
       "auto": true,
       "fees": "$3.61, $6.02, $8.19"
-    },
-    {
-      "title": "Public Skate — Karen Magnussen",
-      "date": "2027-01-02",
-      "start": "18:00",
-      "end": "19:30",
-      "venue": "Karen Magnussen Community Recreation Centre · Arena",
-      "ages": {
-        "min": 0,
-        "max": null
-      },
-      "adultParticipates": false,
-      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=0a590f56-824e-47b8-8e0c-534652c3cfad&occurrenceDate=20270102",
-      "kind": "Skating",
-      "type": "skating",
-      "source": "nvrc",
-      "sourceId": "nvrc-skating",
-      "auto": true
     },
     {
       "title": "Basketball 19yrs+ — Harry Jerome",
@@ -3413,6 +3393,24 @@
       "fees": "$3.61"
     },
     {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2027-01-03",
+      "start": "16:00",
+      "end": "17:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=e035abf6-7f05-4c9c-8a72-3efa93f2f3dc&occurrenceDate=20270103",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "Volleyball All Levels 16+ — Delbrook",
       "date": "2027-01-03",
       "start": "16:00",
@@ -3430,24 +3428,6 @@
       "url": "https://www.nvrc.ca/programs-memberships/find-program/volleyball-all-levels-16-delbrook-sunday-400pm-600pm-0",
       "auto": true,
       "fees": "$6.02, $8.19"
-    },
-    {
-      "title": "Family Skate — Harry Jerome",
-      "date": "2027-01-03",
-      "start": "16:00",
-      "end": "17:30",
-      "venue": "Harry Jerome Community Recreation Centre · Arena",
-      "ages": {
-        "min": 24,
-        "max": 1199
-      },
-      "adultParticipates": false,
-      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=e035abf6-7f05-4c9c-8a72-3efa93f2f3dc&occurrenceDate=20270103",
-      "kind": "Skating",
-      "type": "skating",
-      "source": "nvrc",
-      "sourceId": "nvrc-skating",
-      "auto": true
     },
     {
       "title": "Public Skate — Harry Jerome",
@@ -3569,6 +3549,24 @@
       "source": "capilano"
     },
     {
+      "title": "Adult Skate 19yrs+ — Karen Magnussen",
+      "date": "2027-01-04",
+      "start": "11:00",
+      "end": "12:15",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 228,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=bd07a4e6-1138-4906-a43d-6369a3886c62&occurrenceDate=20270104",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "Pickleball 19yrs+ — Lynn Creek",
       "date": "2027-01-04",
       "start": "11:00",
@@ -3587,24 +3585,6 @@
       "auto": true,
       "fees": "$6.02, $8.19",
       "registration": "Advance registration required"
-    },
-    {
-      "title": "Adult Skate 19yrs+ — Karen Magnussen",
-      "date": "2027-01-04",
-      "start": "11:00",
-      "end": "12:15",
-      "venue": "Karen Magnussen Community Recreation Centre · Arena",
-      "ages": {
-        "min": 228,
-        "max": null
-      },
-      "adultParticipates": false,
-      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=bd07a4e6-1138-4906-a43d-6369a3886c62&occurrenceDate=20270104",
-      "kind": "Skating",
-      "type": "skating",
-      "source": "nvrc",
-      "sourceId": "nvrc-skating",
-      "auto": true
     },
     {
       "title": "$3 Badminton 16yrs + — Delbrook",
@@ -3803,7 +3783,7 @@
       "type": "sports",
       "source": "nvrc",
       "sourceId": "nvrc-drop-in-sports",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/badminton-advanced-19yrs-jbcc-monday-800-1000pm-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/badminton-advanced-19yrs-jbcc-monday-800-1000pm",
       "auto": true,
       "fees": "$6.02, $8.19"
     },
@@ -4022,6 +4002,24 @@
       "auto": true
     },
     {
+      "title": "Public Skate — Harry Jerome",
+      "date": "2027-01-05",
+      "start": "11:00",
+      "end": "12:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=714e818f-a579-4faa-887d-1edce1b4634c&occurrenceDate=20270105",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "Badminton 16yrs + — Harry Jerome",
       "date": "2027-01-05",
       "start": "11:00",
@@ -4055,24 +4053,6 @@
       "source": "seniors",
       "sourceId": "capilano-seniors",
       "url": "https://www.capservices.ca/event/english-language-learners-ell-class/2027-01-05/",
-      "auto": true
-    },
-    {
-      "title": "Public Skate — Harry Jerome",
-      "date": "2027-01-05",
-      "start": "11:00",
-      "end": "12:30",
-      "venue": "Harry Jerome Community Recreation Centre · Arena",
-      "ages": {
-        "min": 24,
-        "max": 1199
-      },
-      "adultParticipates": false,
-      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=714e818f-a579-4faa-887d-1edce1b4634c&occurrenceDate=20270105",
-      "kind": "Skating",
-      "type": "skating",
-      "source": "nvrc",
-      "sourceId": "nvrc-skating",
       "auto": true
     },
     {
@@ -4239,7 +4219,7 @@
       "type": "sports",
       "source": "nvrc",
       "sourceId": "nvrc-drop-in-sports",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/badminton-16yrs-delbrook-tuesday-800pm-1000pm-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/badminton-16yrs-delbrook-tuesday-800pm-1000pm",
       "auto": true,
       "fees": "$6.02, $8.19"
     },
@@ -4258,7 +4238,7 @@
       "type": "sports",
       "source": "nvrc",
       "sourceId": "nvrc-drop-in-sports",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/ball-hockey-adult-19yrs-jbcc-tuesday-800-1000pm-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/ball-hockey-adult-19yrs-jbcc-tuesday-800-1000pm",
       "auto": true,
       "fees": "$6.02, $8.19"
     },
@@ -4641,6 +4621,24 @@
       "fees": "$3.61, $6.02, $8.19"
     },
     {
+      "title": "Adult Skate 19yrs+ — Karen Magnussen",
+      "date": "2027-01-06",
+      "start": "19:00",
+      "end": "20:00",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 228,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=9168aa8e-1ac6-46ca-b53e-df53b52b95d2&occurrenceDate=20270106",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "Pickleball 16yrs+ — Lions Gate",
       "date": "2027-01-06",
       "start": "19:00",
@@ -4678,24 +4676,6 @@
       "url": "https://www.nvrc.ca/programs-memberships/find-program/soccer-30yrs-lynn-creek-wednesday-700-900pm-1",
       "auto": true,
       "fees": "$6.02, $8.19"
-    },
-    {
-      "title": "Adult Skate 19yrs+ — Karen Magnussen",
-      "date": "2027-01-06",
-      "start": "19:00",
-      "end": "20:00",
-      "venue": "Karen Magnussen Community Recreation Centre · Arena",
-      "ages": {
-        "min": 228,
-        "max": null
-      },
-      "adultParticipates": false,
-      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=9168aa8e-1ac6-46ca-b53e-df53b52b95d2&occurrenceDate=20270106",
-      "kind": "Skating",
-      "type": "skating",
-      "source": "nvrc",
-      "sourceId": "nvrc-skating",
-      "auto": true
     },
     {
       "title": "$3 Table Tennis 16yrs+ — Delbrook",
@@ -5070,6 +5050,24 @@
       "registration": "Advance registration required"
     },
     {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2027-01-07",
+      "start": "18:45",
+      "end": "20:45",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=1cf816cd-ab4e-4260-86ad-6fc8b0789fde&occurrenceDate=20270107",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "Volleyball All Levels 16yrs+ — Lions Gate",
       "date": "2027-01-07",
       "start": "18:45",
@@ -5087,24 +5085,6 @@
       "url": "https://www.nvrc.ca/programs-memberships/find-program/volleyball-all-levels-16yrs-lions-gate-thursday-645-745pm",
       "auto": true,
       "fees": "$6.02, $8.19"
-    },
-    {
-      "title": "Family Skate — Harry Jerome",
-      "date": "2027-01-07",
-      "start": "18:45",
-      "end": "20:45",
-      "venue": "Harry Jerome Community Recreation Centre · Arena",
-      "ages": {
-        "min": 24,
-        "max": 1199
-      },
-      "adultParticipates": false,
-      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=1cf816cd-ab4e-4260-86ad-6fc8b0789fde&occurrenceDate=20270107",
-      "kind": "Skating",
-      "type": "skating",
-      "source": "nvrc",
-      "sourceId": "nvrc-skating",
-      "auto": true
     },
     {
       "title": "North Shore knitters — City Library",
@@ -5758,6 +5738,24 @@
       "fees": "$3.00, $3.61, $6.02, $8.19"
     },
     {
+      "title": "Family Skate — Harry Jerome",
+      "date": "2027-01-09",
+      "start": "13:00",
+      "end": "14:30",
+      "venue": "Harry Jerome Community Recreation Centre · Arena",
+      "ages": {
+        "min": 24,
+        "max": 1199
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=52960c38-e5fb-43ce-aaee-f4a540181bd0&occurrenceDate=20270109",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "Pickleball 16yrs+ — Delbrook",
       "date": "2027-01-09",
       "start": "13:00",
@@ -5776,24 +5774,6 @@
       "auto": true,
       "fees": "$6.02, $8.19",
       "registration": "See NVRC registration note"
-    },
-    {
-      "title": "Family Skate — Harry Jerome",
-      "date": "2027-01-09",
-      "start": "13:00",
-      "end": "14:30",
-      "venue": "Harry Jerome Community Recreation Centre · Arena",
-      "ages": {
-        "min": 24,
-        "max": 1199
-      },
-      "adultParticipates": false,
-      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=52960c38-e5fb-43ce-aaee-f4a540181bd0&occurrenceDate=20270109",
-      "kind": "Skating",
-      "type": "skating",
-      "source": "nvrc",
-      "sourceId": "nvrc-skating",
-      "auto": true
     },
     {
       "title": "Volleyball 10-17yrs — Lynn Creek",
@@ -6196,6 +6176,24 @@
       "source": "capilano"
     },
     {
+      "title": "Adult Skate 19yrs+ — Karen Magnussen",
+      "date": "2027-01-11",
+      "start": "11:00",
+      "end": "12:15",
+      "venue": "Karen Magnussen Community Recreation Centre · Arena",
+      "ages": {
+        "min": 228,
+        "max": null
+      },
+      "adultParticipates": false,
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=bd07a4e6-1138-4906-a43d-6369a3886c62&occurrenceDate=20270111",
+      "kind": "Skating",
+      "type": "skating",
+      "source": "nvrc",
+      "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
       "title": "Pickleball 19yrs+ — Lynn Creek",
       "date": "2027-01-11",
       "start": "11:00",
@@ -6214,24 +6212,6 @@
       "auto": true,
       "fees": "$6.02, $8.19",
       "registration": "Advance registration required"
-    },
-    {
-      "title": "Adult Skate 19yrs+ — Karen Magnussen",
-      "date": "2027-01-11",
-      "start": "11:00",
-      "end": "12:15",
-      "venue": "Karen Magnussen Community Recreation Centre · Arena",
-      "ages": {
-        "min": 228,
-        "max": null
-      },
-      "adultParticipates": false,
-      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=bd07a4e6-1138-4906-a43d-6369a3886c62&occurrenceDate=20270111",
-      "kind": "Skating",
-      "type": "skating",
-      "source": "nvrc",
-      "sourceId": "nvrc-skating",
-      "auto": true
     },
     {
       "title": "$3 Badminton 16yrs + — Delbrook",
@@ -6536,6 +6516,62 @@
       "source": "libraries"
     },
     {
+      "title": "$3 Badminton 50yrs+ — Parkgate",
+      "date": "2027-01-12",
+      "start": "10:00",
+      "end": "12:00",
+      "venue": "Parkgate Community Centre · Gymnasium · NVRC lists $3.00",
+      "ages": {
+        "min": 600,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Drop-in sport",
+      "type": "sports",
+      "source": "nvrc",
+      "sourceId": "nvrc-drop-in-sports",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/3-badminton-50yrs-parkgate-tuesday-1000am-1200pm-0",
+      "auto": true,
+      "fees": "$3.00"
+    },
+    {
+      "title": "Pickleball 16yrs+ — Lions Gate",
+      "date": "2027-01-12",
+      "start": "10:00",
+      "end": "12:00",
+      "venue": "Lions Gate Community Recreation Centre · Gymnasium · See NVRC registration note · NVRC lists $6.02, $8.19",
+      "ages": {
+        "min": 192,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Drop-in sport",
+      "type": "sports",
+      "source": "nvrc",
+      "sourceId": "nvrc-drop-in-sports",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/pickleball-16yrs-lions-gate-tuesday-1000am-1200pm",
+      "auto": true,
+      "fees": "$6.02, $8.19",
+      "registration": "See NVRC registration note"
+    },
+    {
+      "title": "Mah Jong — Parkgate seniors",
+      "date": "2027-01-12",
+      "start": "10:00",
+      "end": "12:00",
+      "venue": "Parkgate Community Centre · Seniors Lounge · $5.00 · Membership required",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "parkgate-seniors",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/mah-jong-1",
+      "auto": true
+    },
+    {
       "title": "Play & Ask (newborn–30 mo) — Capilano at Lions Gate",
       "venue": "Lions Gate Community Recreation Centre · Newborn–30 mo · By donation · First-come",
       "date": "2027-01-12",
@@ -6550,11 +6586,28 @@
       "source": "capilano"
     },
     {
-      "title": "English Language Learners (ELL) Class — Capilano seniors",
+      "title": "Craft Circle — Parkgate seniors",
       "date": "2027-01-12",
-      "start": "11:00",
+      "start": "10:30",
       "end": "12:30",
-      "venue": "Marine Room (1733 Lions Gate Lane) · By Donation",
+      "venue": "Parkgate Community Centre · Seniors Multipurpose 07/08 · Free · Membership required",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Arts",
+      "source": "seniors",
+      "sourceId": "parkgate-seniors",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/craft-circle-0",
+      "auto": true
+    },
+    {
+      "title": "Men's Walking and Talking Club — Parkgate seniors",
+      "date": "2027-01-12",
+      "start": "10:30",
+      "end": "12:30",
+      "venue": "Parkgate Community Centre · Meeting Room C04 · Free · Membership required",
       "ages": {
         "min": 660,
         "max": null
@@ -6562,8 +6615,8 @@
       "adultParticipates": false,
       "kind": "Social",
       "source": "seniors",
-      "sourceId": "capilano-seniors",
-      "url": "https://www.capservices.ca/event/english-language-learners-ell-class/2027-01-12/",
+      "sourceId": "parkgate-seniors",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/mens-walking-and-talking-club-0",
       "auto": true
     },
     {
@@ -6582,6 +6635,23 @@
       "type": "skating",
       "source": "nvrc",
       "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "English Language Learners (ELL) Class — Capilano seniors",
+      "date": "2027-01-12",
+      "start": "11:00",
+      "end": "12:30",
+      "venue": "Marine Room (1733 Lions Gate Lane) · By Donation",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "capilano-seniors",
+      "url": "https://www.capservices.ca/event/english-language-learners-ell-class/2027-01-12/",
       "auto": true
     },
     {
@@ -7642,23 +7712,6 @@
       "source": "capilano"
     },
     {
-      "title": "English Language Learners (ELL) Class — Capilano seniors",
-      "date": "2027-01-19",
-      "start": "11:00",
-      "end": "12:30",
-      "venue": "Marine Room (1733 Lions Gate Lane) · By Donation",
-      "ages": {
-        "min": 660,
-        "max": null
-      },
-      "adultParticipates": false,
-      "kind": "Social",
-      "source": "seniors",
-      "sourceId": "capilano-seniors",
-      "url": "https://www.capservices.ca/event/english-language-learners-ell-class/2027-01-19/",
-      "auto": true
-    },
-    {
       "title": "Public Skate — Harry Jerome",
       "date": "2027-01-19",
       "start": "11:00",
@@ -7674,6 +7727,23 @@
       "type": "skating",
       "source": "nvrc",
       "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "English Language Learners (ELL) Class — Capilano seniors",
+      "date": "2027-01-19",
+      "start": "11:00",
+      "end": "12:30",
+      "venue": "Marine Room (1733 Lions Gate Lane) · By Donation",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "capilano-seniors",
+      "url": "https://www.capservices.ca/event/english-language-learners-ell-class/2027-01-19/",
       "auto": true
     },
     {
@@ -8010,23 +8080,6 @@
       "auto": true
     },
     {
-      "title": "Quilting Social — Capilano seniors",
-      "date": "2027-01-21",
-      "start": "09:30",
-      "end": "12:30",
-      "venue": "Canyon Room (1733 Lions Gate Lane) · $10.00",
-      "ages": {
-        "min": 660,
-        "max": null
-      },
-      "adultParticipates": false,
-      "kind": "Arts",
-      "source": "seniors",
-      "sourceId": "capilano-seniors",
-      "url": "https://www.capservices.ca/event/quilting-social/2027-01-21/",
-      "auto": true
-    },
-    {
       "title": "Early Years/ Family Skate 0-6yrs Skate — Karen Magnussen",
       "date": "2027-01-21",
       "start": "09:30",
@@ -8042,6 +8095,23 @@
       "type": "skating",
       "source": "nvrc",
       "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Quilting Social — Capilano seniors",
+      "date": "2027-01-21",
+      "start": "09:30",
+      "end": "12:30",
+      "venue": "Canyon Room (1733 Lions Gate Lane) · $10.00",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Arts",
+      "source": "seniors",
+      "sourceId": "capilano-seniors",
+      "url": "https://www.capservices.ca/event/quilting-social/2027-01-21/",
       "auto": true
     },
     {
@@ -16289,6 +16359,36 @@
           "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
         },
         "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170084",
+        "manual": [],
+        "unchecked": [
+          "type"
+        ]
+      },
+      "source": "community"
+    },
+    {
+      "title": "Campfire Storytime",
+      "date": "2027-06-27",
+      "start": "10:30",
+      "end": "11:30",
+      "venue": "MONOVA: Museum of North Vancouver · Included with admission",
+      "ages": {
+        "min": null,
+        "max": 71
+      },
+      "adultParticipates": false,
+      "kind": "Community event",
+      "sourceId": "cnv-community-events",
+      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170085",
+      "auto": true,
+      "offer": {
+        "price": "Included with admission",
+        "type": null,
+        "booking": {
+          "labelKey": "community.more",
+          "url": "https://www.eventbrite.ca/e/campfire-storytime-tickets-1991640069060?aff=oddtdtcreator&keep_tld=true"
+        },
+        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D207170085",
         "manual": [],
         "unchecked": [
           "type"
