@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 import { before, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
-import { audienceOf, cardHtml, shortPrice } from './card.mjs';
+import { audienceOf, cardHtml, shortPrice, tellApart, withoutPrice } from './card.mjs';
 
 const helpers = { esc: (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'), safeUrl: (u) => (/^https?:/.test(u ?? '') ? u : '') };
 const joinWith = (offer) => ({ checked: '2027-01-01', match: [{ title: 'Yoga', offer: 'yoga' }], offers: { yoga: offer } });
@@ -166,4 +166,53 @@ test('a long price note is cut to what it says; Details keeps the whole of it', 
   assert.equal(short('Varies by program; shown with each activity. Membership is $35 a year'), 'Price varies');
   assert.equal(short('Sources disagree: the program guide says free; the web page says $3'), 'Price unclear: sources disagree');
   assert.equal(short('Shown with each session where NVRC publishes it'), '');
+});
+
+// The words on the row itself: what is under Details is not counted.
+const rowText = (html) => html.split('<details')[0].replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ');
+const times = (text, part) => text.split(part).length - 1;
+
+test('a row says its price once; the place line is the place, session notes are in Details', () => {
+  const html = render({ ...yoga, venue: 'Delbrook · Gymnasium · $4 · Extended holiday session' }, { details: '<p>more</p>' });
+  assert.equal(times(rowText(html), '$4'), 1);
+  assert.match(html, /<p class="card-venue"><bdi lang="en">Delbrook · Gymnasium<\/bdi><\/p>/);
+  assert.doesNotMatch(rowText(html), /Extended holiday session/);
+  assert.match(html.split('<details')[1], /Extended holiday session/);
+});
+
+test('the price line takes the activity’s own price and way in where the offer names none', () => {
+  const line = (venue, offer) => rowText(render({ ...yoga, venue }, {}, offer));
+  const varies = { type: 'drop-in', price: 'Varies by program; shown with each activity' };
+  assert.match(line('Hall · $5 drop-in · Membership required', varies), /\$5 · Drop-in · Membership required/);
+  assert.match(line('Hall · Free, pre-register', varies), /Free · Registration required/);
+  assert.match(line('Hall · NVRC lists $3.00, $6.02, $8.19', { type: 'either', price: 'Shown with each session where NVRC publishes it' }), /\$3\.00–\$8\.19 · Drop-in or register ahead/);
+});
+
+test('a note to read before going stays on the row', () => {
+  assert.match(rowText(render({ ...yoga, venue: 'Delbrook · $4 · Listed full' })), /Listed full/);
+});
+
+test('a session note stays on the row only to tell twins apart', () => {
+  const a = { id: 'a', title: 'Swim', start: '10:00', end: '11:00', venue: 'Pool Centre · $2 · Lanes' };
+  const b = { ...a, id: 'b', venue: 'Pool Centre · $2 · Quiet session' };
+  assert.deepEqual(tellApart(a, [a, b]), ['Lanes']);
+  assert.deepEqual(tellApart(a, [a, { ...b, start: '12:00' }]), []);
+  assert.match(rowText(render({ ...yoga, venue: a.venue }, { tellApart: ['Lanes'] })), /Lanes/);
+});
+
+test('a holiday tag or sign-up time line does not repeat the price line', () => {
+  const tag = { text: '$4', html: '<span class="tag">$4</span>' };
+  assert.equal(times(rowText(render(yoga, { priceTag: tag })), '$4'), 1);
+  assert.match(render(yoga, { priceTag: { text: 'Paid', html: '<span class="tag">Paid</span>' } }), />Paid</);
+  assert.equal(withoutPrice('Registered · $68.94 total · Mon · Delbrook', '$68.94 for Dec 28–30'), 'Registered · Mon · Delbrook');
+  assert.equal(withoutPrice('Free drop-in · Mondays', 'Free'), 'Mondays');
+  assert.equal(withoutPrice('Registered · $8 child / $15 adult · Sat', '$8 to $15'), 'Registered · Sat');
+  assert.equal(withoutPrice('Register · $5', 'not checked'), 'Register · $5');
+});
+
+test('every view’s row says its price once', () => {
+  for (const [view, price] of Object.entries({ dayDetail: '$10', campList: '$10' })) {
+    const card = cards(page[view]).find((c) => c.includes('Fixture Camp') && !/card-compact/.test(c));
+    assert.equal(times(rowText(card), price), 1, view);
+  }
 });

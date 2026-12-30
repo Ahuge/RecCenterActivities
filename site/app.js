@@ -626,6 +626,7 @@ function eventCard(e, o){
   const dayOf=e.dayCount>1?` · ${tr('camps.dayOf',{day:e.dayNumber, total:e.dayCount})}`:"";
   const source=sourceLabel(e.source)?`<span class="source-tag">${sourceLabel(e.source)}</span>`:"";
   return activityCard(e, {
+    tellApart: tellApart(e, getEventsForDate(parseDateStr(e.dateStr), PAGE_EVENTS_CTX)),
     timeHtml: timeHTML(e)+dayOf, timeText: timeText(e), url: e.url, pickable: true, picked: isPicked(e.id),
     stateHtml: stateHTML(e), fresh, far: distanceLabel(v?.location, here),
     extraTags: adaptiveTagHTML(e.title)+source,
@@ -1053,6 +1054,7 @@ function renderPlan(){
         stateHtml: e ? stateHTML(e) : gone, fresh: e ? freshnessOf(e) : null,
         extraTags: adaptiveTagHTML(p.title),
         addable: !!e && !e.state && upcoming,
+        tellApart: e ? tellApart(e, Object.values(live)) : [],
         details: `${joinHTML(item)}${e ? goLinksHTML(e)+venueLinkHTML(e)+reportHTML(e) : ""}`,
       });
     };
@@ -1348,7 +1350,7 @@ function renderHolidays(){
     const date = h.dateBox ? `<span class="card-datebox" lang="en" dir="ltr">${h.dateBox}</span>` : escapeHtml(fmtDate(h.date, 'day'));
     return activityCard(activity, {
       context: 'highlight', tag: 'article', heading: 'h3', timeHtml: date, timeText: fmtDate(h.date, 'day'),
-      venueHtml: venueNames(h.venueIds), extraTags: tag, noJoin: h.always, className: h.always ? 'closed' : '',
+      venueHtml: venueNames(h.venueIds), priceTag: h.tag ? { text: h.tag, html: tag } : null, noJoin: h.always, className: h.always ? 'closed' : '',
       noteHtml: `<p class="card-blurb" lang="en" dir="ltr">${h.blurb}</p>`,
       details: h.always ? '' : joinHTML(activity),
       fallback: h.always ? null : { href: '#calendar', label: tr('nav.calendar'), translated: true },
@@ -1376,7 +1378,7 @@ function renderSignups(){
     const activity = { id: `signup-${slugify(s.title)}`, title: s.title, kind: 'Sign-up', activityTypes: s.activityTypes, dateStr: today, venueIds: s.venueIds, ages: s.ages, adultParticipates: s.adultParticipates, source: s.source };
     const [join] = joinInfo(activity, JOIN_DATA);
     return activityCard(activity, {
-      context: 'highlight', tag: 'article', heading: 'h3', typeLabel: tr('card.signup'), timeHtml: published(s.when), timeText: s.when,
+      context: 'highlight', tag: 'article', heading: 'h3', typeLabel: tr('card.signup'), timeHtml: published(withoutPrice(s.when, join.price)), timeText: withoutPrice(s.when, join.price),
       venueHtml: venueNames(s.venueIds), extraTags: label ? `<span class="source-tag">${label}</span>` : '',
       details: `<p class="card-blurb" lang="en" dir="ltr">${s.body}</p>${joinHTML(activity)}`,
       fallback: join.source ? { href: join.source, label: tr('join.source'), external: true, translated: true } : null,
