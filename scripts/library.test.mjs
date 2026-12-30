@@ -62,7 +62,7 @@ test('a program with no published age is listed for adults, not for children', (
   assert.deepEqual(event.ages, { min: null, max: null });
   assert.equal(ageMatches(event, 'adult'), true);
   assert.equal(ageMatches(event, 'any'), true);
-  for (const group of ['under1', 'toddler', 'preschool', 'youth']) assert.equal(ageMatches(event, group), false, group);
+  for (const group of ['early', 'school', 'teen']) assert.equal(ageMatches(event, group), false, group);
 });
 
 // The provider against saved pages: every calendar card's page is one of them.
@@ -120,5 +120,5 @@ test('adult programs from two library systems appear under the adult filter', as
   assert.ok(adult.some((e) => e.title.endsWith('— City Library')));
   const club = adult.find((e) => e.title === nvdpl.title);
   assert.deepEqual([club.start, club.end, club.timeLabel, club.type], ['19:00', undefined, 'Starts 7:00 PM', 'clubs']);
-  assert.deepEqual(under('under1'), []);
+  assert.deepEqual(under('early'), []);
 });

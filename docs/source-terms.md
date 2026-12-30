@@ -30,7 +30,7 @@ whether to ask any source for permission.
   retries).
 - If a `Retry-After` or `Crawl-delay` asks for more than 60 seconds, sends that
   host nothing more in that run; its sources are recorded as errors.
-- Sends `ParentParticipationGymTimes/1.0
+- Sends `NorthVanRecActivities/1.0
   (+https://github.com/Ahuge/RecCenterActivities)` as its User-Agent.
 
 It does not act on terms of use or on `Content-Signal`.
@@ -150,8 +150,10 @@ times are reused; the others are extra requests, spaced by each host's
   is allowed.
 - Scraper: also reads the calendar (up to 13 pages) and one page per adult
   program title daily, about 60 requests, at most 4 at a time.
-- Scraper: fetches two storytime pages and the accessibility page daily. One
-  storytime address (`/events/baby-storytime-305`) redirects to `/calendar`.
+- Scraper: fetches the accessibility page daily, and the page of the next Baby
+  Storytime sitting listed on the calendar (for price and drop-in). Baby
+  Storytime dates come from the calendar pages above. A retired event address
+  redirects to `/calendar`.
 
 ### westvanlibrary.ca
 

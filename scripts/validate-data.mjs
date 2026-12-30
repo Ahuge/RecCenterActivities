@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { joinOfferIds } from './join.mjs';
 import { overlapsWindow } from './parsers.mjs';
 import { PROVIDERS } from './providers/index.mjs';
+import { ACTIVITY_TYPES } from './types.mjs';
 import { VENUE_FIELDS, venueFor } from './venues.mjs';
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -39,6 +40,8 @@ function checkSite(root, err) {
   try { site = JSON.parse(readFileSync(join(root, 'data', 'site.json'), 'utf8')); }
   catch (e) { err('data/site.json', `unreadable: ${e.message}`); return new Set(); }
   for (const f of ['name', 'nameAccent', 'shortName', 'widgetName']) if (!site[f]) err('data/site.json', `missing ${f}`);
+  // Empty or absent turns usage counting off; it becomes a host name.
+  if (!/^([a-z0-9][a-z0-9-]*)?$/.test(site.goatcounter ?? '')) err('data/site.json', 'goatcounter must be the site code alone, as in <code>.goatcounter.com');
   const ids = new Set((site.areas ?? []).map((a) => a.id));
   for (const a of site.areas ?? []) if (!a.id || !a.name) err('data/site.json areas', 'each area needs an id and a name');
   if (!ids.has(site.homeArea)) err('data/site.json', `homeArea ${JSON.stringify(site.homeArea)} is not one of the areas`);
@@ -232,6 +235,11 @@ export function validateData(root) {
     }
   } catch (e) { if (e.code !== 'ENOENT') err('data/notices.json', `unreadable: ${e.message}`); }
 
+  // The activity-type filter reads this on cards, which have no kind.
+  const checkTypes = (where, { activityTypes: types }) => {
+    if (!(Array.isArray(types) && types.length && types.every((t) => ACTIVITY_TYPES.includes(t)))) err(where, `activityTypes must list some of ${ACTIVITY_TYPES.join(', ')}`);
+  };
+
   // Highlights: holiday items and sign-up cards.
   let highlights = null;
   try { highlights = JSON.parse(readFileSync(join(root, 'data', 'highlights.json'), 'utf8')); }
@@ -244,6 +252,7 @@ export function validateData(root) {
       if (!isRealDate(h.date)) err(where, `bad date ${h.date}`);
       if (h.expiresAfter && !isRealDate(h.expiresAfter)) err(where, `bad expiresAfter ${h.expiresAfter}`);
       if (!h.always) checkAges(where, h);
+      if (!h.always) checkTypes(where, h);
       if (!h.always && (!Array.isArray(h.source) || h.source.some((s) => !KNOWN_SOURCES.has(s)))) err(where, 'unknown source');
     }
     for (const [i, s] of (highlights.signups ?? []).entries()) {
@@ -254,6 +263,7 @@ export function validateData(root) {
       if (s.expiresAfter && !isRealDate(s.expiresAfter)) err(where, `bad expiresAfter ${s.expiresAfter}`);
       checkAges(where, s);
       if (!Array.isArray(s.source) || s.source.some((x) => !KNOWN_SOURCES.has(x))) err(where, 'unknown source');
+      checkTypes(where, s);
     }
   }
 

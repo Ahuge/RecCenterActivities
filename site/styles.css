@@ -37,7 +37,7 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font-family:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5}
 a{color:inherit}
 button{min-height:2.75rem;font-family:inherit}
-.day-link-btn,.remove-btn{color:var(--text)}
+.day-link-btn{color:var(--text)}
 h1,h2,h3{line-height:1.05;letter-spacing:-.02em;margin:0}
 h1{font-family:"Fraunces",serif;font-weight:900}
 .wrap{max-width:1080px;margin:0 auto;padding:0 18px 48px}
@@ -58,13 +58,8 @@ h1{font-family:"Fraunces",serif;font-weight:900}
 @media(prefers-color-scheme:dark){.next-card{background:#14532D}}
 .next-card::after{content:"";position:absolute;inset-inline-end:-30px;top:-30px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.12)}
 .next-label{font-size:0.75rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;opacity:.85;display:flex;justify-content:space-between;gap:12px;position:relative;z-index:1}
-.next-main{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:flex-end;margin-top:10px}
-.next-main h2{font-size:clamp(1.75rem,5vw,2.75rem);font-family:"Fraunces",serif}
-.next-time{font-size:0.9375rem;opacity:.9;font-weight:600;margin-top:6px}
-.join{margin-top:6px;font-size:0.8125rem;line-height:1.5;font-weight:600;color:var(--muted);overflow-wrap:anywhere}
 .join b{display:block}
 .join a{color:inherit;text-decoration:underline}
-.next-card .join{color:inherit}
 .next-cta{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
 .btn{border-radius:999px;padding:11px 16px;font-weight:800;font-size:0.875rem;border:1px solid transparent;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;min-height:2.75rem}
 .btn-white{background:white;color:#14532D}
@@ -89,6 +84,7 @@ h1{font-family:"Fraunces",serif;font-weight:900}
 /* SECTIONS */
 .section{margin-top:32px}
 .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:16px}
+.section-head>*{min-width:0;max-width:100%}
 .section-head h2{font-size:1.75rem;font-family:"Fraunces",serif;font-weight:800}
 .section-head p{color:var(--muted);font-size:0.875rem;margin:4px 0 0;font-weight:500}
 .badge{font-size:0.75rem;font-weight:800;background:var(--amber-light);color:#9A3412;border:1px solid #FED7AA;padding:6px 10px;border-radius:999px}
@@ -155,7 +151,7 @@ h1{font-family:"Fraunces",serif;font-weight:900}
 .venue summary .venue-far{color:var(--text)}
 .near-me{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 12px;font-size:0.8125rem;color:var(--muted)}
 .venue-link{display:block;font-size:0.8125rem;font-weight:700;color:var(--muted)}
-a.venue-link{display:flex;align-items:center;min-height:2.75rem;text-decoration:underline;text-underline-offset:2px}
+a.venue-link{display:block;min-height:2.75rem;padding:.75rem 0;text-decoration:underline;text-underline-offset:2px}
 
 /* HOLIDAY + PROGRAMS */
 .jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
@@ -165,9 +161,6 @@ a.venue-link{display:flex;align-items:center;min-height:2.75rem;text-decoration:
 .verdict .big{font-size:1.625rem;line-height:1}
 .verdict strong{font-size:1rem;display:block}
 .verdict p{margin:4px 0 0;font-size:0.875rem;line-height:1.6;color:var(--muted)}
-.hol-item{display:flex;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px;align-items:flex-start}
-.hol-item .date-box{flex:0 0 3.625rem}
-.hol-item.closed{background:var(--surface-2)}
 .tag{font-size:0.75rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:3px 7px;border-radius:999px}
 .tag-free{background:var(--green-light);color:var(--green-2)}
 .tag-paid{background:var(--amber-light);color:#9A3412}
@@ -178,10 +171,6 @@ a.venue-link{display:flex;align-items:center;min-height:2.75rem;text-decoration:
 .cal-camps{display:block;font-size:0.6875rem;font-weight:800;color:var(--green-2)}
 .prog-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:14px}
 @media(min-width:720px){.prog-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-.prog{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
-.prog h3{font-size:1.0625rem;margin-bottom:4px}
-.prog .when{font-size:0.8125rem;font-weight:800;color:var(--green-2)}
-.prog p{margin:6px 0 0;font-size:0.875rem;line-height:1.6;color:var(--muted)}
 .ss-table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;font-size:0.875rem}
 .ss-table th{text-align:start;padding:12px 14px;background:var(--surface-2);font-size:0.75rem;letter-spacing:.06em;text-transform:uppercase}
 .ss-table td{padding:11px 14px;border-top:1px solid var(--line);vertical-align:top}
@@ -192,14 +181,12 @@ a.venue-link{display:flex;align-items:center;min-height:2.75rem;text-decoration:
 .widget-foot{margin-top:auto;font-size:0.75rem;font-weight:700;color:var(--muted)}
 .cal-note{font-size:0.8125rem;color:var(--muted);margin-top:8px;font-weight:500}
 .plan-blurb{color:var(--muted);font-size:0.875rem;margin:6px 0 0;font-weight:500;max-width:560px}
-.ev-list{list-style:none;margin:0;padding:0}
 .tl-section-title{font-family:'Fraunces',serif;font-size:1.125rem;margin:20px 0 10px}
 .src a{font-weight:700;text-decoration:underline;text-underline-offset:2px}
 
 .footer{margin-top:36px;padding:18px;border-radius:18px;background:var(--surface);border:1px solid var(--line);display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
 .footer p{margin:0;font-size:0.84375rem;color:var(--muted);line-height:1.6;max-width:560px}
 .footer strong{color:var(--text)}
-.age-tag{background:var(--green-light);color:var(--green-2);display:inline-block;font-size:0.75rem;font-weight:800;letter-spacing:.04em;padding:3px 7px;border-radius:999px;vertical-align:middle;margin-inline-start:6px}
 .filter-hint{font-size:0.84375rem;color:var(--muted);font-weight:600;margin-top:8px;line-height:1.5}
 .filter-hint a{font-weight:800;text-decoration:underline;text-underline-offset:2px}
 /* Status banner for plan import/save feedback (replaces alert()). */
@@ -263,16 +250,66 @@ a.venue-link{display:flex;align-items:center;min-height:2.75rem;text-decoration:
 .tl-now::before{content:"";position:absolute;inset-inline-start:-6px;top:-6px;width:10px;height:10px;border-radius:50%;background:#C2410C}
 .tl-ev{position:absolute;border-radius:12px;padding-block:7px;padding-inline:10px 8px;overflow:hidden;border:1px solid;z-index:3;display:flex;gap:6px;align-items:flex-start;text-align:start}
 .tl-ev.picked{box-shadow:inset 0 0 0 2px var(--green);z-index:4}
-.tl-ev-main{flex:1;min-width:0}
-.tl-ev-time{display:block;font-size:0.75rem;font-weight:800;letter-spacing:.02em;}
-.tl-ev-title{display:block;font-size:0.8125rem;font-weight:800;line-height:1.25;margin-top:1px}
-.tl-ev-venue{display:block;font-size:0.75rem;font-weight:600;line-height:1.35;margin-top:2px}
-.tl-ev .pick-btn{padding:5px 9px;min-height:32px;font-size:0.75rem;background:var(--surface);flex:0 0 auto}
-.tl-ev .pick-btn.picked{background:var(--green-fill);color:#fff}
-.tl-ev.short .tl-ev-venue{display:none}
-.tl-ev.short .tl-ev-title{font-size:0.75rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-a.tl-ev-title{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
-.session strong a,.plan-item .up-info strong a{text-decoration:underline;text-underline-offset:2px}
+.session strong a{text-decoration:underline;text-underline-offset:2px}
+/* ACTIVITY CARD (scripts/card.mjs): the same everywhere an activity is listed.
+   Words and icons carry type, audience and state; colour only adds to them. */
+.card-list{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.card{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:18px;padding:14px 16px;min-width:0;overflow-wrap:anywhere;text-align:start}
+.card.picked{border-color:var(--green);box-shadow:inset 0 0 0 2px var(--green)}
+.card.card-off{border-style:dashed}
+.card.closed{background:var(--surface-2)}
+.card-tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.card-tags:empty{display:none}
+.card-tag,.card-tags .source-tag,.card-tags .tag{display:inline-flex;align-items:center;gap:5px;margin:0;padding:3px 9px;border-radius:999px;font-size:.875rem;font-weight:700;background:var(--surface-2);color:var(--text)}
+.card-tags .tag-free{background:var(--green-light);color:var(--green-2)}
+.card-audience{background:var(--green-light);color:var(--green-2)}
+.card-title{font-size:1.1875rem;line-height:1.3;margin:0 0 6px;letter-spacing:0}
+.card-title a{display:inline-block;min-height:2.75rem;padding:.55rem 0;text-decoration:underline;text-underline-offset:3px}
+.card-line{display:flex;gap:8px;margin:3px 0 0;font-size:1rem;font-weight:600}
+.card-line>.card-icon{flex:0 0 1.4em;text-align:center}
+.card-line>span:last-child{min-width:0}
+.card-time{font-weight:800}
+.card-off .card-line.card-time>span:last-child,.card-off.card-compact .card-title{text-decoration:line-through}
+.card-datebox>*{margin-inline-end:.3em}
+.card-note,.card-blurb{margin:8px 0 0;font-size:1rem;line-height:1.55}
+.card .fresh{margin:8px 0 0;font-size:.875rem;color:var(--muted);opacity:1}
+.card .fresh-warn{color:var(--text)}
+.card-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.card-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:2.75rem;min-width:2.75rem;padding:9px 18px;border-radius:999px;border:1px solid var(--green);background:var(--surface);color:var(--green-2);font:inherit;font-size:1rem;font-weight:800;text-align:center;text-decoration:none;cursor:pointer}
+.card-primary{background:var(--green-fill);color:#fff}
+.card-btn.picked{background:var(--green-light);color:var(--green-2);border-width:2px}
+.card-btn.remove-btn{border-color:var(--line);color:var(--text)}
+.card-more{margin-top:8px;border-top:1px solid var(--line)}
+.card-more summary{display:flex;align-items:center;gap:6px;min-height:2.75rem;font-weight:800;cursor:pointer}
+.card-more summary::before{content:"▸";display:inline-block}
+.card-more[open] summary::before{content:"▾"}
+[dir="rtl"] .card-more:not([open]) summary::before{content:"◂"}
+.card-day-link,.join-links a{display:inline-flex;align-items:center;min-height:2.75rem;text-decoration:underline;text-underline-offset:2px}
+.join{margin-top:6px;font-size:.9375rem;line-height:1.55;font-weight:600;overflow-wrap:anywhere}
+.join b{display:block}
+.join a{color:inherit;text-decoration:underline}
+#holidayList,#signupGrid{align-items:start}
+@media(max-width:560px){.card{padding:13px}.card-actions .card-btn{flex:1 1 100%}}
+.next-card #nextBody{position:relative;z-index:1;margin-top:10px}
+.next-card .next-cta{margin-top:12px}
+.next-card .card :focus-visible{outline-color:var(--green-2)}
+
+/* The card's compact form: a block on the day timeline. */
+.card.tl-ev{position:absolute;overflow:auto;display:flex;flex-direction:column;gap:5px;padding-block:7px;padding-inline:10px 8px;border-radius:12px;z-index:3;align-items:flex-start}
+.card.tl-ev.picked{z-index:4}
+.card.tl-ev.wide{flex-direction:row}
+.tl-ev .card-main{width:100%;flex:0 0 auto}
+.tl-ev.wide .card-main{flex:1;width:auto;min-width:0}
+.tl-ev .card-main p{margin:2px 0 0;font-size:.875rem;font-weight:600;line-height:1.35}
+.tl-ev .card-main .card-time{margin:0;font-weight:800}
+.tl-ev .card-time .card-icon,.tl-ev .card-meta .card-icon{margin-inline-end:4px}
+.tl-ev .card-title{font-size:.9375rem;margin:1px 0 0}
+.tl-ev .card-title a{display:inline-block;min-height:1.75rem;padding:4px 0}
+.tl-ev .card-btn{flex:0 0 auto;padding:4px 10px;font-size:.875rem;margin:0}
+.tl-ev.short .card-venue,.tl-ev.short .card-meta{display:none}
+.tl-ev.short .card-title{font-size:.875rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+
+/* Timeline colours by kind; the kind is also written on each block. */
 .tl-gym{background:var(--green-light);border-color:var(--green-2);color:var(--text)}
 .tl-pool{background:#E0F2FE;border-color:#0284C7;color:#0C2D3E}
 .tl-baby{background:#FCE7F3;border-color:#DB2777;color:#3F0A22}
@@ -288,10 +325,6 @@ a.tl-ev-title{text-decoration:underline;text-decoration-thickness:1px;text-under
   .tl-lib{background:#2E1065;color:#EDE9FE}
   .tl-gym{color:var(--text)}
 }
-.ev-item{display:flex;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px;align-items:flex-start;margin-bottom:10px}
-.ev-item.picked{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
-.pick-btn{flex:0 0 auto;border-radius:999px;padding:9px 14px;font-weight:800;font-size:0.84375rem;cursor:pointer;border:1px solid var(--green);background:var(--surface);color:var(--green-2);min-height:2.75rem}
-.pick-btn.picked{background:var(--green-fill);color:#fff}
 .plan-card{background:var(--surface);border:2px solid var(--green);border-radius:20px;padding:18px}
 .follow-btn{margin-inline-end:6px}
 .follow-btn[aria-pressed="true"]{border-color:var(--green);color:var(--green-2)}
@@ -300,7 +333,7 @@ a.tl-ev-title{text-decoration:underline;text-decoration-thickness:1px;text-under
 #followBody h3{margin:18px 0 8px;font-size:1rem}
 #followBody summary{padding-block:12px;cursor:pointer;font-weight:700}
 .follow-list{list-style:none;padding:0}
-.follow-list .plan-item{justify-content:space-between}
+.follow-list li{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--surface-2);border-radius:14px;padding:11px 13px;margin-bottom:8px}
 .follow-list .ics-btn{flex:0 0 auto;margin:0}
 .plan-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
 .plan-head h2{font-size:1.75rem;font-family:"Fraunces",serif}
@@ -311,13 +344,19 @@ a.tl-ev-title{text-decoration:underline;text-decoration-thickness:1px;text-under
 .plan-empty{color:var(--muted);font-size:0.90625rem;line-height:1.6;margin:12px 0 0}
 .plan-group{margin-top:16px}
 .plan-group h3{margin:0 0 8px;font-size:0.8125rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.plan-item{display:flex;gap:12px;align-items:center;background:var(--surface-2);border-radius:14px;padding:11px 13px;margin-bottom:8px}
-.plan-item .up-info strong{white-space:normal}
-.remove-btn{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);border-radius:999px;width:2.75rem;height:2.75rem;min-height:2.75rem;font-weight:800;cursor:pointer}
 .plan-count{background:var(--green-fill);color:#fff;font-size:0.75rem;font-weight:800;border-radius:999px;padding:4px 9px;vertical-align:middle;margin-inline-start:8px}
-@media(max-width:560px){.up-item,.ev-item{flex-wrap:wrap}.pick-btn{margin-inline-start:auto}}
+@media(max-width:560px){.up-item{flex-wrap:wrap}.pick-btn{margin-inline-start:auto}}
 
 /* WIDGET */
+/* The start view (today) and the full page are never shown together. */
+html:not([data-view="start"]) #today{display:none}
+html[data-view="start"] :is(main, .hero .eyebrow, .hero .lede, .hero .jump, .hero .next-card){display:none}
+#today{margin-top:18px}
+#today h2{font-family:"Fraunces",serif;font-weight:800;font-size:1.5625rem;line-height:1.15;margin-top:18px}
+#today h3{margin:18px 0 10px}
+.today-open{margin-top:12px}
+.today-empty{font-weight:700;margin:12px 0}
+
 #widget-view{display:none}
 html[data-hatch-view="widget"] #app-view{display:none}
 html[data-hatch-view="widget"] #widget-view{display:block}
@@ -362,8 +401,6 @@ img, svg{ max-width:100% }
   .jump a{ min-height:2.75rem; padding:10px 14px }
   /* Up Next card stacks, CTAs become full-width thumb targets */
   .next-card{ padding:18px 16px; border-radius:20px; margin-top:18px }
-  .next-main{ flex-direction:column; align-items:stretch; gap:14px }
-  .next-main h2{ font-size:2rem }
   .next-cta{ flex-direction:column; flex-wrap:nowrap }
   .next-cta .btn{ justify-content:center; width:100%; min-height:3rem; font-size:0.9375rem }
   .next-label{ font-size:0.75rem }
@@ -389,8 +426,8 @@ img, svg{ max-width:100% }
   .day-detail-note{ font-size:0.8125rem }
   /* Lists — stop truncating titles, let everything wrap and breathe */
   .up-info strong{ white-space:normal; overflow:visible; text-overflow:clip; line-height:1.35; font-size:0.96875rem }
-  .up-item, .hol-item, .ev-item{ gap:10px; padding:13px 13px; border-radius:16px }
-  .hol-item .date-box, .up-item .date-box{ width:3.125rem; flex-basis:3.125rem; padding:7px 2px }
+  .up-item{ gap:10px; padding:13px 13px; border-radius:16px }
+  .up-item .date-box{ width:3.125rem; flex-basis:3.125rem; padding:7px 2px }
   .date-box b{ font-size:1.1875rem }
   .time-pill{ font-size:0.78125rem }
   /* Your Plan */
@@ -399,11 +436,6 @@ img, svg{ max-width:100% }
   .plan-head h2{ font-size:1.5625rem }
   .plan-actions{ width:100%; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr)); gap:8px }
   .plan-actions button{ min-height:3rem; width:100%; justify-content:center }
-  .plan-item{ align-items:flex-start; padding:11px 12px }
-  .remove-btn{ flex-basis:2.75rem }
-  /* Sign-ups & programmes */
-  .prog{ padding:15px 14px }
-  .prog h3{ font-size:1rem; line-height:1.35 }
   .notice-box, .note-card, .verdict{ padding:14px }
   .src-tab{ min-height:2.75rem; padding:10px 14px }
   .src-panel{ padding:16px 14px }
@@ -412,19 +444,9 @@ img, svg{ max-width:100% }
   .footer{ flex-direction:column; padding:16px 14px }
   .footer p{ max-width:none }
   .footer p[style]{ text-align:start !important }
-  /* Pick buttons everywhere meet 44px touch target */
-  .pick-btn{ min-height:2.75rem; padding:10px 14px }
   .btn{ min-height:3rem }
 }
 @media (max-width:560px){
-  /* Holiday / list items: date becomes a compact top strip on very small screens so text gets full width */
-  .hol-item{ flex-wrap:wrap }
-  .hol-item .date-box{ flex-direction:row; display:flex; align-items:center; gap:6px; width:auto; flex-basis:auto; padding:6px 10px; text-align:start }
-  .hol-item .date-box span{ display:inline }
-  .hol-item .date-box b{ display:inline; font-size:1rem }
-  .hol-item .up-info{ flex-basis:100% }
-  .ev-item{ flex-wrap:wrap }
-  .ev-item .pick-btn{ width:100%; justify-content:center; margin-inline-start:0 }
   .up-item{ align-items:flex-start }
 }
 @media (max-width:380px){
@@ -465,19 +487,13 @@ html[data-text-size]:not([data-text-size="normal"]) .cal-cell{align-items:center
 .tl-scroll{overflow-x:auto;padding:10px 0}
 .tl-body{margin-inline-start:3.75rem}
 .tl-hour-label{inset-inline-start:-3.75rem;width:3.25rem;font-size:.75rem}
-.tl-ev{overflow:auto;flex-direction:column;gap:5px}
 .tl-ev.wide{flex-direction:row}
-.tl-ev-main{width:100%;flex:0 0 auto}
-.tl-ev.wide .tl-ev-main{flex:1;width:auto}
-.tl-ev-title{font-size:.8125rem}
-.tl-ev .pick-btn{min-height:2.75rem;padding:4px 10px;font-size:.8125rem;margin:0}
 .tl-skip{display:inline-flex;align-items:center;min-height:2.75rem;font-weight:800;font-size:.875rem}
 
 /* Tap targets: controls and stand-alone links are 44px tall. Links inside a
    sentence stay as text. Timeline titles are shorter so blocks stay readable;
-   the list under the timeline has the same link at full size. */
+   the full card under the timeline is the same activity at full size. */
 :is(.up-info strong,.src,.src-contact,.link-row) a{display:inline-flex;align-items:center;min-height:2.75rem}
-a.tl-ev-title{min-height:1.75rem;padding:4px 0}
 
 @media (prefers-reduced-motion: reduce){
   html{ scroll-behavior:auto }
@@ -487,15 +503,12 @@ a.tl-ev-title{min-height:1.75rem;padding:4px 0}
 .fresh, .report-link { display:block; font-size:.8125rem; opacity:.85; margin-top:2px; }
 .fresh-warn { font-weight:700; opacity:1; }
 .report-link { display:flex; align-items:center; min-height:2.75rem; color:inherit; }
-.state-tag, .up-info .state-tag, .tl-ev .state-tag { display:inline-block; margin-inline-end:4px; padding:1px 6px; border-radius:6px; background:#b91c1c; color:#fff; font-size:.72rem; font-weight:700; text-decoration:none; }
-.ev-off .up-info > span:not(.fresh):not(.state-tag):not(.venue-link):not(.venue-go), .tl-off .tl-ev-title { text-decoration:line-through; }
-.tl-off { border-style:dashed; }
+.state-tag { display:inline-block; margin-inline-end:4px; padding:1px 6px; border-radius:6px; background:#b91c1c; color:#fff; font-size:.72rem; font-weight:700; text-decoration:none; }
 .cal-off { font-size:min(.75rem,5vw); font-weight:700; white-space:nowrap; }
 @media(max-width:640px){.cal-off-word{display:none}}
 html[data-text-size]:not([data-text-size="normal"]) .cal-off-word{display:none}
 .source-status, .day-notice { border:2px solid #b91c1c; border-radius:10px; padding:10px 12px; margin:10px 0; font-size:.9rem; }
 .source-status ul { margin:6px 0 0; padding-inline-start:18px; }
-.next-fresh { font-size:.8rem; opacity:.85; }
 
 /* Languages */
 .lang-switch{display:flex;flex-wrap:wrap;gap:8px;padding-top:14px}

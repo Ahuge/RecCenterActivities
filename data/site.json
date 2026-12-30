@@ -1,9 +1,10 @@
 {
-  "name": "Parent Participation Gym Times",
-  "nameAccent": "Gym Times",
-  "shortName": "Gym Times",
-  "widgetName": "Parent Gym",
+  "name": "North Vancouver Rec Centre Activities",
+  "nameAccent": "Activities",
+  "shortName": "Rec Activities",
+  "widgetName": "Gym Playtime",
   "homeArea": "north-vancouver",
+  "goatcounter": "",
   "areas": [
     {
       "id": "north-vancouver",

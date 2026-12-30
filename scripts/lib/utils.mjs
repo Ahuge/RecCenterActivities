@@ -6,7 +6,7 @@ import { isDisallowed, parseRobots } from './robots.mjs';
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // Names the site and links to its repo, so a host can find out who is asking.
-export const AGENT_TOKEN = 'ParentParticipationGymTimes';
+export const AGENT_TOKEN = 'NorthVanRecActivities';
 export const USER_AGENT = `${AGENT_TOKEN}/1.0 (+https://github.com/Ahuge/RecCenterActivities)`;
 
 const MAX_PER_HOST = 4;
@@ -26,6 +26,14 @@ function retryAfterMs(value, now) {
   return Math.max(ms || 0, 0);
 }
 
+// nvcl.ca redirects an event address it has retired to its general calendar,
+// which loads fine but is not the page asked for.
+export function lostToCalendar(asked, got) {
+  const from = new URL(asked);
+  const to = new URL(got ?? asked);
+  return /(^|\.)nvcl\.ca$/.test(from.hostname) && from.pathname.startsWith('/events/') && to.pathname === '/calendar';
+}
+
 // One fetcher per run: it remembers each host's robots.txt, crawl delay and
 // Retry-After, so every caller of the same host is spaced together while
 // other hosts carry on in parallel.
@@ -36,7 +44,7 @@ function retryAfterMs(value, now) {
 // and a redirect onto google.com is a bot block, not a success — Capilano
 // does this, so it is reported as blocked and the last verified dates are
 // kept. init ({ method, body, headers }) makes it a POST; Set-Cookie headers
-// come back as `cookies`. A robots.txt Disallow is logged, not obeyed (docs/source-terms.md).
+// come back as `cookies`, and `url` is where redirects ended. A robots.txt Disallow is logged, not obeyed (docs/source-terms.md).
 export function createFetcher({ fetch: request = globalThis.fetch, sleep: wait = sleep, now = Date.now, log = console.log } = {}) {
   const hosts = new Map();
   const robotsByOrigin = new Map();
@@ -99,7 +107,7 @@ export function createFetcher({ fetch: request = globalThis.fetch, sleep: wait =
       }
       if (res.status === 429 || res.status >= 500) throw new Error(`HTTP ${res.status}`);
       if (!res.ok) throw final(`HTTP ${res.status}`);
-      return { status: res.status, buffer, contentType: res.headers.get('content-type') ?? '', cookies };
+      return { url: url.href, status: res.status, buffer, contentType: res.headers.get('content-type') ?? '', cookies };
     }
     throw final('too many redirects');
   }
@@ -145,9 +153,9 @@ export function createFetcher({ fetch: request = globalThis.fetch, sleep: wait =
   }
 
   return async function fetchText(url, timeoutMs = 20000, retries = 2, init = undefined) {
-    const { status, buffer, contentType, cookies } = await withRetries(url, timeoutMs, retries, true, init);
+    const { url: finalUrl, status, buffer, contentType, cookies } = await withRetries(url, timeoutMs, retries, true, init);
     // PDFs are binary: keep the raw bytes for hashing instead of a lossy
     // UTF-8 decode. HTML/XML/text decode as UTF-8.
-    return { status, text: contentType.includes('pdf') ? '' : buffer.toString('utf8'), buffer, contentType, cookies };
+    return { url: finalUrl, status, text: contentType.includes('pdf') ? '' : buffer.toString('utf8'), buffer, contentType, cookies };
   };
 }
