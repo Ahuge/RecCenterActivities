@@ -150,6 +150,7 @@ test('nothing is sent with Do Not Track, from a local preview, or with no GoatCo
     { nav: { doNotTrack: '1' } },
     { nav: { globalPrivacyControl: true } },
     { href: 'http://localhost/' },
+    { href: 'http://[::1]:8000/' },
     { href: 'file:///tmp/index.html' },
     { script: off },
   ];

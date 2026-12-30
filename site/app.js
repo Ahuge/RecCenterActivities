@@ -85,7 +85,7 @@ const CAMPS = /*__CAMPS__*/{ registration: null, camps: [], teen: [] };
    name in data/site.json, from a local preview, or when the browser asks not
    to be tracked. No cookies or referrer go with a count. */
 const STATS_CODE = /*__STATS_CODE__*/"";
-const countingOn = () => !!STATS_CODE && location.protocol.startsWith('http') && !["localhost","127.0.0.1"].includes(location.hostname) && !trackingRefused(navigator, window);
+const countingOn = () => !!STATS_CODE && location.protocol.startsWith('http') && !["localhost","127.0.0.1","[::1]"].includes(location.hostname) && !trackingRefused(navigator, window);
 function sendCount(path, event=true){
   if(!countingOn()) return;
   // A count that fails (offline, blocked) must never disturb the page.

@@ -468,7 +468,7 @@
   "privacy.heading": "Privacy",
   "privacy.off": "Counting is not switched on yet, so no counts are sent.",
   "privacy.counted": "To learn what people look for, this page counts with GoatCounter: page loads (the page or the widget), which filters are chosen, and which activity types (gym, swim, fitness, programs) are saved, added to a calendar or opened to book. A count does not say which activity it was, and never includes your plan, your location or anything you type.",
-  "privacy.how": "No cookies, nothing stored on your device for counting, and no tracking across sites. We see totals only. As with any web request, GoatCounter receives your IP address and browser details. It says it does not store the IP address, and totals things like browser, system, country, language and screen size.",
+  "privacy.how": "No cookies, nothing stored on your device for counting, and no tracking across sites. We see totals only. As with any web request, GoatCounter receives your IP address and browser details. It says it does not store the IP address, and totals things like browser, system and country.",
   "privacy.dnt": "If your browser sends Do Not Track or Global Privacy Control, nothing is counted.",
   "privacy.others": "Your plan and filter choices are saved in your browser. The page’s fonts come from Google Fonts and the site is served by GitHub Pages; both receive your IP address, as any website does."
 }
