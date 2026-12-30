@@ -41,7 +41,7 @@ function open(start = '', saved = {}) {
       querySelector: () => null, querySelectorAll: () => [],
     };
   };
-  const byId = new Map(), listeners = [], store = new Map(Object.entries(saved));
+  const byId = new Map(), listeners = { hashchange: [], popstate: [] }, store = new Map(Object.entries(saved));
   const location = {};
   const go = (address) => {
     const url = new URL(address, location.href ?? 'https://example.org/');
@@ -66,14 +66,21 @@ function open(start = '', saved = {}) {
       querySelector: () => null, querySelectorAll: () => [], addEventListener() {},
     },
   });
-  context.window = Object.assign(context, { innerWidth: 390, scrollTo() {}, matchMedia: () => ({ matches: false }), addEventListener: (type, fn) => { if (type === 'hashchange') listeners.push(fn); } });
+  context.window = Object.assign(context, { innerWidth: 390, scrollTo() {}, matchMedia: () => ({ matches: false }), addEventListener: (type, fn) => { listeners[type]?.push(fn); } });
   vm.runInContext(script, context);
-  const changed = () => { for (const fn of listeners) fn(); };
+  const fire = (type) => { for (const fn of listeners[type]) fn(); };
+  const changed = () => { fire('popstate'); fire('hashchange'); };
   const el = (id) => context.document.getElementById(id);
   return {
-    el, root, store, location,
+    el, root, store, location, context,
     follow: (hash) => { go(hash); stack.push(location.href); changed(); },
-    back: () => { stack.pop(); go(stack.at(-1)); changed(); },
+    // As Chrome does: no hashchange when the query differs as well.
+    back: () => {
+      const { search } = location;
+      stack.pop(); go(stack.at(-1));
+      fire('popstate');
+      if (location.search === search) fire('hashchange');
+    },
     click: (tab) => el(`tab-${tab}`).onclick(),
     // Exactly one panel shows, and its tab is the selected one.
     shown: () => {
@@ -107,6 +114,15 @@ test('pressing a tab gives it an address that Back leaves', () => {
   page.back();
   assert.equal(page.shown(), 'signups');
   assert.equal(open('#signups').shown(), 'signups');
+});
+
+test('Back does not bring old filters back into the address', () => {
+  const page = open('?age=early');
+  page.click('calendar');
+  vm.runInContext("setFilter('age', ['teen'])", page.context);
+  page.back();
+  assert.equal(page.shown(), 'today');
+  assert.equal(page.location.search, '?age=teen');
 });
 
 test('a #plan= link opens Your plan with the shared activities', () => {

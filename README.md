@@ -157,8 +157,8 @@ stays at the top while scrolling. Age is always in it; the other filters join it
 in the views they narrow (Calendar, Camps & breaks, Sign-ups).
 
 A plain visit opens on Today: what is on now and later today in North Vancouver
-time, with activities whose hours need checking listed separately. Only the age
-choice applies there. Each tab has its own `#name`; a link to a section
+time, with activities whose hours need checking listed separately. Only the Age
+menu applies there ("With an adult" included). Each tab has its own `#name`; a link to a section
 (`#holidays`, `#venue-…`, `#privacy`) opens the tab that holds it, `#plan=…`
 opens Your plan, and a shared day (`?day=`) opens the calendar.
 `scripts/tabs.mjs` holds that table: add any new section to it.

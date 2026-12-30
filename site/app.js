@@ -287,10 +287,12 @@ function renderFilterMenus(){
     if(r.right>document.documentElement.clientWidth || r.left<0) pop.classList.add('flip');
     dd.querySelector('.dd-option:not(.hidden) input')?.focus({preventScroll:true});
   };
+  // A menu behind "More filters" goes away with its last choice.
+  const focusButton=(button)=>(button.offsetParent ? button : document.getElementById('moreToggle')).focus();
   const close=(refocus)=>{
     const dd=openMenu(); if(!dd) return;
     toggle(dd, false);
-    if(refocus) dd.querySelector('.dd-btn').focus();
+    if(refocus) focusButton(dd.querySelector('.dd-btn'));
   };
   const keysOf=(menu)=>FILTER_MENUS[menu];
   const clearMenu=(menu)=>{ keysOf(menu).forEach(key=>{ if(filterValues(key).length) setFilter(key, []); }); };
@@ -323,8 +325,7 @@ function renderFilterMenus(){
       const dd=clear.closest('.dd'), name=dd.querySelector('.dd-btn');
       clearMenu(clear.dataset.ddClear);
       close(false);
-      // A menu behind "More filters" goes away with its last choice.
-      (name.offsetParent ? name : document.getElementById('moreToggle')).focus();
+      focusButton(name);
     }
   });
   bar.addEventListener('keydown', e=>{
@@ -453,8 +454,8 @@ function renderUpNext(){
 }
 /* ===== TODAY: THE START VIEW =====
    A plain visit opens on who it is for, then what is on now and later today
-   (scripts/now-next.mjs). Only the age choice applies here: a source, type or
-   day filter chosen on the full page has no control on this view. */
+   (scripts/now-next.mjs). Only the Age menu applies here ("With an adult"
+   included): the other filters have no control on this view. */
 /* ===== TABS =====
    One view at a time, each with its own #name (scripts/tabs.mjs says which tab
    an address opens), so links, bookmarks and Back work. */
@@ -495,7 +496,7 @@ function renderToday(){
   const clock=vancouverClock(new Date());
   const date=parseDateStr(clock.dateStr);
   document.getElementById("todayHeading").textContent=tr('today.heading',{date:fmtDate(date,'day')});
-  const events=getEventsForDate(date, PAGE_EVENTS_CTX).filter(e=>ageMatches(e, activeAges, false));
+  const events=getEventsForDate(date, PAGE_EVENTS_CTX).filter(ageFilterMatch);
   const {now, next, checkTimes}=nowAndNext(events, clock.minutes);
   const near=document.getElementById("todayNear"), nearHtml=events.length ? nearMeHTML('today') : "";
   if(near.dataset.html!==nearHtml){ near.dataset.html=nearHtml; near.innerHTML=nearHtml; }
@@ -507,14 +508,20 @@ function renderToday(){
   list.dataset.html=html;
   keepFocus(()=>{ list.innerHTML=html; });
 }
-window.addEventListener('hashchange', ()=>{
+function followAddress(){
   const tab=tabFor(location.search, location.hash);
   if(!tab) return;
+  // Back can return to an address from before the filters last changed. A
+  // shared plan's ids are left exactly as sent.
+  if(!location.hash.startsWith('#plan=')) syncFiltersInUrl();
   const changed=tab!==activeTab;
   if(changed) openTab(tab);
   // Also for a section of the view already open, so focus follows the link.
   if(changed || location.hash.slice(1)!==tab) goTo(tab);
-});
+}
+window.addEventListener('hashchange', followAddress);
+// Back to an address whose filters differ too sends popstate alone.
+window.addEventListener('popstate', followAddress);
 function chooseTab(tab){
   if(tab!==activeTab){
     history.pushState(null, '', `${location.pathname}${location.search}#${tab}`);

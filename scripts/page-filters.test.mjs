@@ -173,6 +173,8 @@ test('the start view says when nothing is left today', () => {
 test('the start view follows the age choice, and no other filter', () => {
   assert.deepEqual(groups(todayAt('10:30', '?age=senior')), { 'On now': ['zz-senior-programs'] });
   assert.deepEqual(groups(todayAt('10:30', '?type=swim&source=sd44')), { 'On now': TIMED });
+  // "With an adult" sits in the Age menu, so it applies here too.
+  assert.deepEqual(groups(todayAt('10:30', '?adult=1')), {});
   const page = todayAt('10:30');
   page.run('setFilter("age", ["teen"]);');
   assert.deepEqual(groups(page), { 'On now': ['zz-teen-fitness'] });
