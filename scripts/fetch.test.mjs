@@ -59,7 +59,7 @@ test('robots.txt is read once per host and every request names the site', async 
   await Promise.all([fetchText('https://a.test/x'), fetchText('https://a.test/x'), fetchText('https://a.test/x')]);
   assert.equal(web.urls().filter((u) => u.endsWith('/robots.txt')).length, 1);
   assert.ok(web.calls.every((c) => c.agent === USER_AGENT));
-  assert.match(USER_AGENT, /^NorthVanRecActivities\/\S+ \(\+https:\/\/github\.com\/[^@]+\)$/);
+  assert.match(USER_AGENT, /^VancouverRec\/\S+ \(\+https:\/\/github\.com\/[^@]+\)$/);
 });
 
 test('Disallow does not stop a fetch and is logged once per host', async () => {

@@ -1,8 +1,11 @@
 {
-  "name": "North Vancouver Rec Centre Activities",
-  "nameAccent": "Activities",
-  "shortName": "Rec Activities",
-  "widgetName": "Gym Playtime",
+  "name": "VancouverRec",
+  "nameAccent": "Rec",
+  "shortName": "VancouverRec",
+  "widgetName": "VancouverRec",
+  "domain": "https://vancouverrec.ca/",
+  "url": "https://alex-hughes.com/RecCenterActivities/",
+  "oldUrl": "https://alex-hughes.com/parent-participation-gym-times/",
   "homeArea": "north-vancouver",
   "goatcounter": "",
   "areas": [

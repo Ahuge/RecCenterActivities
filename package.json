@@ -1,9 +1,9 @@
 {
-  "description": "Daily scraper and static site for North Vancouver rec centre activities.",
+  "description": "VancouverRec: daily scraper and static site for North Vancouver rec centre activities.",
   "engines": {
     "node": ">=20"
   },
-  "name": "parent-participation-gym-times",
+  "name": "vancouverrec",
   "private": true,
   "scripts": {
     "build": "node scripts/build.mjs",

@@ -11,8 +11,12 @@
 // venue, occ: [[date, start, end, state, timeLabel]] } } }. A state is what
 // scripts/freshness.mjs words: cancelled, closed, unlisted or ''.
 
-export const FOLLOW_KEY = 'ppgt-follows-v1';
-export const FOLLOW_CACHE = 'ppgt-follows';
+export const FOLLOW_KEY = 'vancouverrec-follows-v1';
+// Also the tag of the periodic background check.
+export const FOLLOW_CACHE = 'vancouverrec-follows';
+// Both from the site's earlier name. FOLLOW_KEY's old value is moved with the
+// other saved values (scripts/move.mjs).
+const OLD_FOLLOW_CACHE = 'ppgt-follows';
 // How far ahead changes are watched.
 export const FOLLOW_DAYS = 150;
 const NEWS_MAX = 50;
@@ -184,7 +188,7 @@ export function notificationFor(notice, words) {
     .map((c) => `${day(c.date)}${c.start ? ` ${c.start}` : ''} · ${c.title}${c.kind ? `: ${words.kinds[c.kind]}` : ''}`);
   const left = notice.items.length - lines.length;
   if (left > 0) lines.push(words.more.replace('{n}', left));
-  return { title: words[notice.kind], body: lines.join('\n'), tag: `ppgt-${notice.kind}` };
+  return { title: words[notice.kind], body: lines.join('\n'), tag: `vancouverrec-${notice.kind}` };
 }
 
 export async function deliver(notices, words, send) {
@@ -205,4 +209,27 @@ export async function backgroundCheck({ store, fetchSchedule, send, today }) {
   await deliver(notices, saved.words, send);
   const digest = notices.some((n) => n.kind === 'digest') ? weekOf(today) : sent.digest;
   await store.write('sent', { rev: saved.state.rev, ids: changes.map(changeId), digest });
+}
+
+/* Take over the worker's records (what it has already sent) and its periodic
+   check from the earlier name. The page runs this before reading them and the
+   worker when it takes over, so either may come first. `periodicSync` is the
+   registration's, where the browser has it. */
+export async function moveFollowing(cacheStorage, periodicSync) {
+  try {
+    if (await cacheStorage.has(OLD_FOLLOW_CACHE)) {
+      const from = await cacheStorage.open(OLD_FOLLOW_CACHE), to = await cacheStorage.open(FOLLOW_CACHE);
+      for (const name of ['follows.json', 'sent.json']) {
+        const hit = await from.match(name);
+        if (hit && !(await to.match(name))) await to.put(name, hit);
+      }
+      await cacheStorage.delete(OLD_FOLLOW_CACHE);
+    }
+  } catch (_e) {} // Left in place, to be tried again.
+  try {
+    if ((await periodicSync?.getTags())?.includes(OLD_FOLLOW_CACHE)) {
+      await periodicSync.register(FOLLOW_CACHE, { minInterval: 12 * 60 * 60 * 1000 });
+      await periodicSync.unregister(OLD_FOLLOW_CACHE);
+    }
+  } catch (_e) {} // The next visit registers the check again.
 }

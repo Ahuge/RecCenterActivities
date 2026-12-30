@@ -7,15 +7,18 @@
 <link rel="icon" href="icon-192.png" />
 <link rel="apple-touch-icon" href="icon-192.png" />
 <link rel="manifest" href="manifest.webmanifest" />
+<link rel="canonical" href="__SITE_URL__" />
 <meta name="theme-color" content="#14532D" />
 <title data-i18n="page.title"></title>
 <!-- Widget mode: open the page with ?widget=1 for the small glanceable view. -->
 <script>try{ if(new URLSearchParams(location.search).get("widget")==="1"){ document.documentElement.setAttribute("data-hatch-view","widget"); } }catch(e){}</script>
+<!-- Take over what was saved under the site's earlier name, before it is read. -->
+<script>/*__MOVE__*/</script>
 <!-- Apply the saved text size before first paint. Not used by the widget. -->
-<script>try{ var t=localStorage.getItem("ppgt-text-v1"); if(t && !document.documentElement.hasAttribute("data-hatch-view")) document.documentElement.setAttribute("data-text-size",t); }catch(e){}</script>
+<script>try{ var t=localStorage.getItem("vancouverrec-text-v1"); if(t && !document.documentElement.hasAttribute("data-hatch-view")) document.documentElement.setAttribute("data-text-size",t); }catch(e){}</script>
 <!-- Set the language (?lang=fa, or the saved choice) before first paint, so a
      right-to-left page does not flash left-to-right. -->
-<script>try{ var p=new URLSearchParams(location.search).get("lang"); var l=p||localStorage.getItem("ppgt-lang-v1"); if(l==="fa"||l==="zh"){ var d=document.documentElement; d.dataset.lang=l; d.lang=l==="zh"?"zh-Hans":l; d.dir=l==="fa"?"rtl":"ltr"; } }catch(e){}</script>
+<script>try{ var p=new URLSearchParams(location.search).get("lang"); var l=p||localStorage.getItem("vancouverrec-lang-v1"); if(l==="fa"||l==="zh"){ var d=document.documentElement; d.dataset.lang=l; d.lang=l==="zh"?"zh-Hans":l; d.dir=l==="fa"?"rtl":"ltr"; } }catch(e){}</script>
 <!-- DATA_UPDATED: __UPDATED__ -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -410,6 +413,8 @@
       <p><a id="suggestLink" href="https://github.com/Ahuge/RecCenterActivities/issues/new?template=suggestion.yml" target="_blank" rel="noopener" data-i18n="suggest.link"></a> — <span data-i18n="footer.suggest"></span></p>
       <p><a href="#privacy" data-i18n="privacy.link"></a></p>
       <p class="src-contact"><strong lang="en">NVRC</strong><br><a href="tel:6049877529" dir="ltr">604-987-7529</a><br><span lang="en">North Vancouver Recreation &amp; Culture</span></p>
+      <p class="credit" data-i18n="footer.madeBy"></p>
+      <p class="credit" data-i18n="footer.notAffiliated"></p>
     </footer>
   </div>
   <div class="sr-only" id="announce" role="status"></div>

@@ -206,7 +206,7 @@ test('the built service worker handles a periodic sync', async () => {
     Intl, Response,
   });
   let done;
-  listeners.periodicsync({ tag: 'ppgt-follows', waitUntil: (p) => { done = p; } });
+  listeners.periodicsync({ tag: 'vancouverrec-follows', waitUntil: (p) => { done = p; } });
   await done;
   assert.deepEqual(shown, ['Changes']);
 });

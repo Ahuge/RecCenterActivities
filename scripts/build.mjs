@@ -4,6 +4,7 @@
 // Writes dist/index.html (the GitHub Pages artifact) and index.html at the
 // repo root (local preview; gitignored). The output is a single self-contained
 // file: CSS and JS are inlined, so it works offline.
+import { createHash } from 'node:crypto';
 import { copyFileSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -13,6 +14,7 @@ import { readJsonOrDefault } from './read-json.mjs';
 import { getEventsForDate } from './calendar.mjs';
 import { campEventsOn, teenEventsOn } from './camps.mjs';
 import { noticeApplies } from './freshness.mjs';
+import { movedPage, redirectFiles } from './redirect.mjs';
 import { ruleApplies } from './rules.mjs';
 import { fillNames, siteNames } from './site-names.mjs';
 import { scheduleIndex } from './follow.mjs';
@@ -54,7 +56,7 @@ const i18nSrc = readFileSync(join(root, 'scripts', 'i18n.mjs'), 'utf8')
   .replace(/^import EN .*$/m, () => `const EN = ${safeJsonForScript(english)};`)
   .replace(/^export /gm, '');
 const otherLangs = Object.keys(LANGS).filter((code) => code !== 'en')
-  .map((code) => `addDictionary('${code}', ${safeJsonForScript(dictionary(code))});`);
+  .map((code) => `addDictionary('${code}', ${safeJsonForScript(fillNames(dictionary(code), site))});`);
 inject('/*__I18N__*/', [i18nSrc, ...otherLangs].join('\n'));
 // The other shared modules get tr() and friends from the block above.
 const inlined = (file) => readFileSync(join(root, 'scripts', file), 'utf8').replace(/^import .*\n/gm, '').replace(/^export /gm, '');
@@ -128,6 +130,7 @@ const englishFor = (key) => {
   return english[key];
 };
 html = html
+  .replace('__SITE_URL__', () => attr(site.domain))
   .replace('<!--__SOURCE_CHIPS__-->', () => sourceChipsHtml(PROVIDERS, english))
   .replace(/<(\w+)\b([^<>]*\bdata-i18n="([^"]+)"[^<>]*)><\/\1>/g, (_, tag, attrs, key) => `<${tag}${attrs}>${englishFor(key)}</${tag}>`)
   .replace(/\bdata-i18n-label="([^"]+)"/g, (m, key) => `${m} aria-label="${attr(englishFor(key))}"`);
@@ -137,6 +140,15 @@ if (!html.includes('<link rel="stylesheet" href="styles.css">')) throw new Error
 html = html.replace('<link rel="stylesheet" href="styles.css">', () => `<style>\n${css}</style>`);
 if (!html.includes('<script src="app.js"></script>')) throw new Error('site/index.html is missing the app.js script');
 html = html.replace('<script src="app.js"></script>', () => `<script>\n${app}\n</script>`);
+
+// Runs in the head, before anything reads saved values, and clears the fragment
+// the old address may have sent them in.
+if (!html.includes('/*__MOVE__*/')) throw new Error('site/index.html is missing placeholder /*__MOVE__*/');
+html = html.replace('/*__MOVE__*/', () => `try{
+${inlined('move.mjs')}
+takeSaved(localStorage, handoffFrom(${safeJsonForScript(site.oldUrl)}, document.referrer, location.hash));
+if(location.hash.startsWith(HANDOFF)) history.replaceState(null, '', location.pathname + location.search);
+}catch(e){}`);
 
 // The visible "last checked" stamp: the date of the most recent scrape
 // (data/last-checked.json, written by the scraper and never committed), so
@@ -175,9 +187,25 @@ writeFileSync(join(root, 'dist', 'manifest.webmanifest'), fillManifest(manifest)
 // schedule, published beside it (only an installed app with notifications on
 // asks for it).
 const follow = readFileSync(join(root, 'scripts', 'follow.mjs'), 'utf8').replace(/^export /gm, '');
-writeFileSync(join(root, 'dist', 'sw.js'), `${follow}\n${readFileSync(join(root, 'site', 'sw.js'), 'utf8')}`);
+// The worker's way to the new domain, once this address redirects there.
+const movedHtml = movedPage({ url: site.domain, name: site.name, moveSource: inlined('move.mjs') });
+writeFileSync(join(root, 'dist', 'moved.html'), movedHtml);
+// The page's hash changes the worker whenever the page changes, so installed
+// workers fetch it again: after the switch they cannot update any more.
+const moved = safeJsonForScript({ url: site.domain, name: site.name, page: createHash('sha256').update(movedHtml).digest('hex').slice(0, 12) });
+writeFileSync(join(root, 'dist', 'sw.js'), `const MOVED_TO = ${moved};\n${follow}\n${readFileSync(join(root, 'site', 'sw.js'), 'utf8')}`);
 writeFileSync(join(root, 'dist', 'schedule.json'), JSON.stringify({ data: updated, ...publishedSchedule(updated) }));
 for (const f of ['icon-192.png', 'icon-512.png']) {
   copyFileSync(join(root, 'site', f), join(root, 'dist', f));
+}
+// The old address belongs to another Pages site: these are published there by
+// hand (see README, "Moving from the old address").
+const redirectDir = join(root, 'dist-redirect');
+mkdirSync(redirectDir, { recursive: true });
+for (const [name, content] of Object.entries(redirectFiles(site, JSON.parse(fillManifest(manifest)), inlined('move.mjs')))) {
+  writeFileSync(join(redirectDir, name), content);
+}
+for (const f of ['icon-192.png', 'icon-512.png']) {
+  copyFileSync(join(root, 'site', f), join(redirectDir, f));
 }
 console.log(`Built dist/index.html (${events.sessions.length} weekly sessions, ${events.specialEvents.length} special events, ${events.swimSessions.length} swim sessions; data updated ${events.updated})`);
