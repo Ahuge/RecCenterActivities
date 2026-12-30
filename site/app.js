@@ -891,11 +891,12 @@ function renderCalendar(){
     if(i%7===0) html+='<div class="cal-row" role="row">';
     html+=`<div class="cal-slot" role="gridcell" aria-selected="${ds===selectedDateStr}"><button type="button" class="cal-cell ${outside?'outside':''} ${ds===todayStr?'today':''} ${ds===selectedDateStr?'selected':''}" data-cal-date="${ds}" tabindex="${ds===tabStop?0:-1}"${ds===todayStr?' aria-current="date"':''} aria-label="${escapeHtml(label)}">
       <span class="cal-num">${d.getDate()}</span>${pickedCount?`<span class="cal-picked">✓ ${pickedCount}<span class="cal-picked-word"> ${tr('cal.pickedWord')}</span></span>`:""}
-      ${camps?`<span class="cal-camps">${tr('cal.camps',{n:camps})}</span>`:""}
-      ${others.slice(0,2).map((e,idx)=>`<span class="cal-ev ${idx===0?'first':''}"><b>${e.start?fmtTime(e.start):''}</b> ${published(e.title.split(" — ")[0])}</span>`).join("")}
+      ${camps?`<span class="cal-camps t-camp">${tr('cal.camps',{n:camps})}</span>`:""}
+      ${others.slice(0,2).map((e,idx)=>`<span class="cal-ev t-${colourOf(e)} ${idx===0?'first':''}"><b>${e.start?fmtTime(e.start):''}</b> ${published(e.title.split(" — ")[0])}</span>`).join("")}
       ${more>0?`<span class="cal-more">${tr('cal.more',{n:more})}</span>`:""}
       ${running.length===0?`<span class="cal-ev first">${tr('cal.nothing')}</span>`:""}
       <span class="cal-count">${running.length||"–"}</span>
+      <span class="cal-dots">${COLOURS.filter(c=>running.some(e=>colourOf(e)===c)).map(c=>`<i class="t-${c}"></i>`).join("")}</span>
       ${off?`<span class="cal-off"><span aria-hidden="true">✕</span> ${off}<span class="cal-off-word"> ${tr('cal.off')}</span></span>`:""}
     </button></div>`;
     if(i%7===6) html+='</div>';
@@ -1780,7 +1781,7 @@ if (!document.documentElement.hasAttribute('data-hatch-view') && 'serviceWorker'
   const params = new URLSearchParams(location.search);
   const showBanner = () => banner.classList.remove('hidden');
   const menuInstall = document.getElementById('menuInstall');
-  const behind = () => document.querySelectorAll('#app-view > .skip-link, .wrap > header, .wrap > .audience, .wrap > .tabs, .wrap > main, .wrap > footer');
+  const behind = () => document.querySelectorAll('#app-view > .skip-link, #app-view > header, .wrap > .audience, .wrap > .tabs, .wrap > main, .wrap > footer');
   const hideBanner = () => {
     if (banner.classList.contains('install-popup')) {
       banner.setAttribute('role', 'region');

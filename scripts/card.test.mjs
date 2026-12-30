@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 import { before, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
-import { audienceOf, cardHtml } from './card.mjs';
+import { audienceOf, cardHtml, shortPrice } from './card.mjs';
 
 const helpers = { esc: (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'), safeUrl: (u) => (/^https?:/.test(u ?? '') ? u : '') };
 const joinWith = (offer) => ({ checked: '2027-01-01', match: [{ title: 'Yoga', offer: 'yoga' }], offers: { yoga: offer } });
@@ -132,7 +132,7 @@ test('every view renders the same card', () => {
 
 test('the day view has the timeline form and the full card, linked', () => {
   const html = page.dayDetail;
-  assert.match(html, /class="card card-compact[^"]*tl-ev/);
+  assert.match(html, /class="card t-[a-z]+ card-compact[^"]*tl-ev/);
   assert.ok(html.includes(`data-card-link="card-day-${PICK}"`));
   assert.ok(html.includes(`id="card-day-${PICK}"`));
 });
@@ -145,7 +145,7 @@ test('a community listing without a start time gets the full card only', () => {
 
 test('cards for calendar activities offer Follow in their details', () => {
   for (const view of ['nextBody', 'dayDetail', 'sharedPlan', 'campList']) {
-    const full = cards(page[view]).filter((c) => !c.startsWith('<div class="card card-compact'));
+    const full = cards(page[view]).filter((c) => !/^<div class="card t-[a-z]+ card-compact/.test(c));
     assert.ok(full.length, view);
     for (const card of full) assert.match(card.split('<details')[1] ?? '', /data-follow="/, view);
   }
@@ -155,4 +155,15 @@ test('following from a shared plan updates its button', () => {
   assert.match(built.sharedPlan.innerHTML, /aria-pressed="false"[^>]*>Follow</);
   vm.runInContext("toggleFollow('activities', followKey('delbrook', 'Fixture Party'), { title: 'Fixture Party', venue: 'delbrook' }); refreshFollowing()", context);
   assert.match(built.sharedPlan.innerHTML, /aria-pressed="true"[^>]*>Following ✓</);
+});
+
+test('a long price note is cut to what it says; Details keeps the whole of it', () => {
+  const short = (price) => shortPrice(price, (v) => v).replace(/<[^>]+>/g, '');
+  assert.equal(short('$2'), '$2');
+  assert.equal(short('$2 admission; each family pays for at least 1 child. Young siblings are free'), '$2');
+  assert.equal(short('Day visit: adult $7.80, youth $4.84, child (3–12) $3.82, plus tax'), '$3.82–$7.80');
+  assert.equal(short('Free (the library describes its children’s events as free)'), 'Free');
+  assert.equal(short('Varies by program; shown with each activity. Membership is $35 a year'), 'Price varies');
+  assert.equal(short('Sources disagree: the program guide says free; the web page says $3'), 'Price unclear: sources disagree');
+  assert.equal(short('Shown with each session where NVRC publishes it'), '');
 });

@@ -7,11 +7,23 @@
 import { formatAges } from './ages.mjs';
 import { tr } from './i18n.mjs';
 import { joinInfo } from './join.mjs';
-import { typesOf } from './types.mjs';
+import { colourOf, typesOf } from './types.mjs';
 
-// The timeline's blocks have room for a price only this short. Full cards
-// always show the whole published price.
+// A row has room for a price only this long; Details has the publisher's own.
 const SHORT_PRICE = 20;
+
+/* A long price note cut to what a row can hold, using only what it says: "Free",
+   the amount, or the range of amounts. '' when it names none. Returns HTML. */
+export function shortPrice(price, esc) {
+  const published = (v) => `<bdi lang="en">${esc(v)}</bdi>`;
+  if (price.length <= SHORT_PRICE) return published(price);
+  if (price.startsWith('Free (')) return published('Free');
+  if (price.startsWith('Sources disagree')) return tr('card.priceDisagree');
+  if (price.startsWith('Varies')) return tr('card.priceVaries');
+  const amounts = [...new Set(price.match(/\$\d+(\.\d\d)?/g) ?? [])].sort((a, b) => Number(a.slice(1)) - Number(b.slice(1)));
+  if (!amounts.length) return '';
+  return published(amounts.length > 1 ? `${amounts[0]}–${amounts.at(-1)}` : amounts[0]);
+}
 
 /* Who it is for: the published age range, with a short word where the data
    says one (an adult takes part, a seniors' source, an 18-and-under or
@@ -28,17 +40,16 @@ export function audienceOf(activity) {
   return band || who ? { who: who ? tr(who) : '', band, published: !!activity.grades } : null;
 }
 
-// The price and drop-in-or-register line. `short` is the timeline's version.
-function priceLine(info, esc, short) {
+// The price and drop-in-or-register line.
+function priceLine(info, esc) {
   if (!info.length) return '';
   if (info.length > 1) return tr('card.joinInDetails');
   const [{ price, type, way }] = info;
   const own = [tr('join.notPublished'), tr('join.notChecked')].includes(price);
-  const value = own ? esc(price) : `<bdi lang="en">${esc(price)}</bdi>`;
   const how = way ? esc(type) : tr('join.how', { value: esc(type) });
-  if (short) return price.length <= SHORT_PRICE && !own ? `${value} · ${how}` : how;
   // A published price speaks for itself; a missing one needs its label.
-  return `${own ? tr('join.price', { value }) : value} · ${how}`;
+  const value = own ? tr('join.price', { value: esc(price) }) : shortPrice(price, esc);
+  return [value, how].filter(Boolean).join(' · ');
 }
 
 const registers = (info) => info.length === 1 && (info[0].way === 'registration' || info[0].way === 'either');
@@ -101,10 +112,10 @@ export function cardHtml(activity, o, h) {
   const band = audience && (audience.published ? `<bdi lang="en">${esc(audience.band)}</bdi>` : esc(audience.band));
   const who = audience ? [audience.who, band].filter(Boolean).join(' · ') : '';
   const venue = o.venueHtml ?? (activity.venue ? `<bdi lang="en">${esc(activity.venue)}</bdi>` : tr('card.noVenue'));
-  const price = priceLine(info, esc, o.compact);
+  const price = priceLine(info, esc);
   const heading = o.heading ?? 'h3';
   const line = (cls, html) => (html ? `<p class="${cls}">${html}</p>` : '');
-  const classes = ['card', o.compact && 'card-compact', activity.state && 'card-off', o.picked && 'picked', o.className].filter(Boolean).join(' ');
+  const classes = ['card', `t-${colourOf(activity)}`, o.compact && 'card-compact', activity.state && 'card-off', o.picked && 'picked', o.className].filter(Boolean).join(' ');
   const actions = actionsHtml(activity, info, o, h);
 
   if (o.compact) {

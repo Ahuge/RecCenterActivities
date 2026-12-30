@@ -529,5 +529,15 @@
   "age.short.school": "6–12",
   "age.short.teen": "13–18",
   "age.short.adult": "19–64",
-  "age.short.senior": "65+"
+  "age.short.senior": "65+",
+  "card.priceVaries": "价格不一",
+  "card.priceDisagree": "价格不确定：来源说法不一",
+  "key.swim": "游泳",
+  "key.skate": "滑冰",
+  "key.gym": "体育馆游戏",
+  "key.sports": "运动",
+  "key.library": "图书馆",
+  "key.camp": "营",
+  "key.community": "社区",
+  "key.program": "其他项目"
 }

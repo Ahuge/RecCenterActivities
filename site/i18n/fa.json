@@ -538,5 +538,15 @@
   "age.short.school": "6 تا 12",
   "age.short.teen": "13 تا 18",
   "age.short.adult": "19 تا 64",
-  "age.short.senior": "+65"
+  "age.short.senior": "+65",
+  "card.priceVaries": "قیمت متفاوت است",
+  "card.priceDisagree": "قیمت نامشخص: منابع همخوان نیستند",
+  "key.swim": "شنا",
+  "key.skate": "اسکیت",
+  "key.gym": "سالن و بازی",
+  "key.sports": "ورزش",
+  "key.library": "کتابخانه",
+  "key.camp": "اردو",
+  "key.community": "محله",
+  "key.program": "برنامه‌های دیگر"
 }

@@ -537,5 +537,15 @@
   "age.short.school": "6–12",
   "age.short.teen": "13–18",
   "age.short.adult": "19–64",
-  "age.short.senior": "65+"
+  "age.short.senior": "65+",
+  "card.priceVaries": "Price varies",
+  "card.priceDisagree": "Price unclear: sources disagree",
+  "key.swim": "Swim",
+  "key.skate": "Skating",
+  "key.gym": "Gym &amp; playtime",
+  "key.sports": "Sports",
+  "key.library": "Library",
+  "key.camp": "Camp",
+  "key.community": "Community",
+  "key.program": "Other programs"
 }

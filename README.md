@@ -139,11 +139,18 @@ It should read like a timetable someone keeps by hand, not an app template.
 - One system font stack: no web fonts. Hierarchy comes from size, weight and
   rules between rows, not boxes or pills. Buttons have 8px corners, popovers
   10px, and only a popover has a shadow.
-- Ink on paper, and one accent (`--accent`) for state only: today, cancelled,
-  full, out of date, and what is in use (the open tab, a filter with a choice).
-  Greys are neutral. `scripts/a11y.test.mjs` fails on any other colour, a
-  gradient, another shadow or a web font.
-- Schedules are rows: time, activity, place, price, audience.
+- Harbour blue (`--brand`, and `--band` behind the name) is the site's colour:
+  header, links, activity titles, the Pick button, the open tab, a filter in
+  use. `--tint`, a pale shade of it, marks day headings and the chosen day.
+- Red (`--warn`) is for warnings only: cancelled, not confirmed, full, out of
+  date.
+- Each activity row starts with a bar in its kind's colour (`--type-*`,
+  `colourOf` in `scripts/types.mjs`); the calendar and the Activity filter use
+  the same colours. The words beside them always say the same.
+- `scripts/a11y.test.mjs` checks contrast, and fails on a colour outside these
+  tokens, a gradient, another shadow or a web font.
+- Schedules are rows: time, activity, place, price, audience. A long published
+  price is cut to its amount (`shortPrice`); Details has it in full.
 - No emoji in the page's own words, no taglines, and labels that say what
   things are.
 - Settings (language, text size, install) are in the one menu at the top.

@@ -492,5 +492,15 @@
   "age.short.school": "fb3e1756",
   "age.short.teen": "5db2023e",
   "age.short.adult": "77bdd924",
-  "age.short.senior": "4e83de7a"
+  "age.short.senior": "4e83de7a",
+  "card.priceVaries": "256cf216",
+  "card.priceDisagree": "303e79eb",
+  "key.swim": "fe28fbbe",
+  "key.skate": "73bf775f",
+  "key.gym": "228741e0",
+  "key.sports": "6ff6ec3a",
+  "key.library": "8d211c78",
+  "key.camp": "cc097dda",
+  "key.community": "fce9814c",
+  "key.program": "bf0e6dfc"
 }
