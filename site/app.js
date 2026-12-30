@@ -34,7 +34,16 @@ function campDates(ev){
 }
 function timeText(ev){ return ev.unclearTimes || !ev.start || !ev.end ? (ev.timeLabel||"") : campDates(ev)+fmtRange(ev); }
 function timeHTML(ev){ return ev.unclearTimes || !ev.start || !ev.end ? published(ev.timeLabel||"") : escapeHtml(campDates(ev)+fmtRange(ev)); }
+/* The no-account report form (data/site.json "report"); off until both are set. */
+const REPORT_CONFIG = /*__REPORT__*/{ endpoint: '', turnstileSiteKey: '' };
+const reportForm = !!(REPORT_CONFIG.endpoint && REPORT_CONFIG.turnstileSiteKey);
 function reportHTML(ev){
+  if(reportForm){
+    // ISO date and 24-hour times: whoever fixes it reads the same in any language.
+    const when=ev.unclearTimes || !ev.start || !ev.end ? ev.timeLabel : `${ev.start}–${ev.end}`;
+    const activity=[ev.title, ev.dateStr, when, ev.venue].filter(Boolean).join(', ').slice(0,200);
+    return `<button type="button" class="report-link" aria-haspopup="dialog" data-report="${escapeHtml(activity)}" data-report-url="${escapeHtml(reportUrl(ev, dayUrl(ev.dateStr)))}" data-report-page="${escapeHtml(dayUrl(ev.dateStr))}" aria-label="${escapeHtml(tr('report.label',{title:ev.title, time:timeText(ev)}))}">${tr('report.link')}</button>`;
+  }
   return `<a class="report-link" href="${escapeHtml(reportUrl(ev, dayUrl(ev.dateStr)))}" target="_blank" rel="noopener" aria-label="${escapeHtml(tr('report.label',{title:ev.title, time:timeText(ev)}))}">${tr('report.link')}</a>`;
 }
 /* Sources that could not be read, or have not been for several days. */
@@ -1060,6 +1069,90 @@ function renderPlan(){
     document.querySelector(`[data-cal-date="${target}"]`)?.focus();
   });
 })();
+/* ===== REPORT A MISTAKE without an account ===== */
+(()=>{
+  const dialog=document.getElementById("reportDialog");
+  if(!reportForm || !dialog?.showModal) return;
+  const form=document.getElementById("reportForm"), done=document.getElementById("reportDone");
+  const what=document.getElementById("reportWhat"), activity=document.getElementById("reportActivity");
+  const error=document.getElementById("reportError"), status=document.getElementById("reportStatus");
+  const send=document.getElementById("reportSend");
+  let opener=null, widget=null, token="", sending=false;
+  document.getElementById("reportFormRow").hidden=false;
+
+  const fail=(key)=>{ error.textContent=tr(key); };
+  // Cloudflare's spam check, loaded only once someone opens the form.
+  function loadCheck(){
+    if(widget!==null || document.getElementById("turnstileScript")) return;
+    const script=document.createElement("script");
+    script.id="turnstileScript";
+    script.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    // No turnstile.ready(): it refuses a script added this way.
+    script.onload=()=>{
+      widget=window.turnstile.render("#reportTurnstile", {
+        sitekey: REPORT_CONFIG.turnstileSiteKey,
+        // The flexible widget is at least 300px wide; a small phone has less.
+        size: document.getElementById("reportTurnstile").clientWidth < 300 ? "compact" : "flexible",
+        language: {fa:"fa", zh:"zh-cn"}[lang] || "en",
+        callback: t=>{ token=t; error.textContent=""; },
+        "expired-callback": ()=>{ token=""; },
+        "error-callback": ()=>{ token=""; fail('form.checkFailed'); },
+      });
+    };
+    script.onerror=()=>{ script.remove(); fail('form.checkFailed'); };
+    document.head.appendChild(script);
+  }
+  function open(button){
+    opener=button;
+    const about=button.dataset.report || "";
+    // Keep what was typed if the same activity's form is opened again.
+    if(!done.hidden || activity.dataset.about!==about){ form.reset(); activity.value=about; activity.dataset.about=about; }
+    done.hidden=true; form.hidden=false; error.textContent=""; status.textContent="";
+    what.removeAttribute("aria-invalid");
+    document.getElementById("reportGithub").href=button.dataset.reportUrl || reportUrl(null, location.href);
+    dialog.showModal();
+    what.focus();
+    loadCheck();
+  }
+  document.addEventListener("click", e=>{
+    const button=e.target.closest("[data-report], #reportOpen");
+    if(button) open(button);
+    else if(e.target.closest("[data-report-close]")) dialog.close();
+  });
+  // The list may have been drawn again while the form was open.
+  dialog.addEventListener("close", ()=>{
+    if(opener && !opener.isConnected) (document.querySelector(`[aria-label="${CSS.escape(opener.getAttribute("aria-label")||"")}"]`) || document.getElementById("dayList"))?.focus();
+  });
+  what.addEventListener("input", ()=>{ what.removeAttribute("aria-invalid"); error.textContent=""; });
+  form.addEventListener("submit", async e=>{
+    e.preventDefault();
+    if(sending) return;
+    error.textContent="";
+    what.removeAttribute("aria-invalid");
+    if(!what.value.trim()){ what.setAttribute("aria-invalid","true"); fail('form.needWhat'); what.focus(); return; }
+    if(!token){ fail('form.needCheck'); loadCheck(); return; }
+    const about=activity.dataset.about;
+    sending=true; send.setAttribute("aria-disabled","true"); status.textContent=tr('form.sending');
+    const abort=new AbortController(), timer=setTimeout(()=>abort.abort(), 20000);
+    try{
+      const res=await fetch(REPORT_CONFIG.endpoint, {
+        method:"POST", headers:{"Content-Type":"application/json"}, signal:abort.signal,
+        body: JSON.stringify({...Object.fromEntries(new FormData(form)), page:opener.dataset.reportPage || location.href, token}),
+      });
+      if(!res.ok) throw new Error(`HTTP ${res.status}`);
+      // Closed and reopened for another activity meanwhile: leave that draft alone.
+      if(activity.dataset.about!==about) return;
+      form.reset(); form.hidden=true; done.hidden=false; status.textContent="";
+      document.getElementById("reportThanks").focus();
+    }catch(_e){ if(activity.dataset.about===about){ status.textContent=""; fail('form.failed'); } }
+    finally{
+      clearTimeout(timer); sending=false; send.removeAttribute("aria-disabled");
+      // A token works once.
+      token=""; if(widget!==null) window.turnstile.reset(widget);
+    }
+  });
+})();
+/* ===== END REPORT A MISTAKE ===== */
 /* Sources tabs (bottom section) */
 (function wireSourceTabs(){
   const tabs=[...document.querySelectorAll("[data-src-tab]")];

@@ -53,9 +53,11 @@ test('location is asked for only on a click, and never stored or sent', () => {
   const app = readFileSync(new URL('../site/app.js', import.meta.url), 'utf8');
   assert.equal(app.match(/getCurrentPosition/g).length, 1);
   assert.doesNotMatch(app, /watchPosition|sendBeacon|XMLHttpRequest/);
-  // The one request the page makes is the usage count (scripts/stats.test.mjs),
-  // and neither it nor anything near-me counts the position.
-  assert.equal(app.match(/\bfetch\(/g).length, 1);
+  // The page makes two requests: the usage count (scripts/stats.test.mjs) and the
+  // report form. Neither sees the position.
+  const report = app.slice(app.indexOf('/* ===== REPORT A MISTAKE'), app.indexOf('/* ===== END REPORT A MISTAKE'));
+  assert.equal(app.replace(report, '').match(/\bfetch\(/g).length, 1);
+  assert.doesNotMatch(report, /\bhere\b|nearMe|coords|sendCount|countActivity/);
   const counting = app.slice(app.indexOf('/* ===== USAGE COUNTS'), app.indexOf('const countActivity'));
   assert.match(counting, /\bfetch\(countUrl\(STATS_CODE, path, event\)/);
   assert.doesNotMatch(counting, /\bhere\b/);

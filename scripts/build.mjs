@@ -104,6 +104,7 @@ const venues = readJsonOrDefault(join(root, 'data', 'venues.json'), null);
 if (!venues) throw new Error('data/venues.json is missing');
 inject('/*__VENUES__*/{ checked: "", sources: {}, general: { support: [], programs: [] }, venues: [] }', safeJsonForScript(venues));
 inject('/*__SITE_AREAS__*/[]', safeJsonForScript(site.areas));
+inject("/*__REPORT__*/{ endpoint: '', turnstileSiteKey: '' }", safeJsonForScript({ endpoint: '', turnstileSiteKey: '', ...site.report }));
 inject('/*__STATS_CODE__*/""', safeJsonForScript(site.goatcounter ?? ''));
 inject('/*__PROVIDERS__*/[]', safeJsonForScript(providerFilters(PROVIDERS).map((pr) => pr.id)));
 const venuesSrc = ['nearby.mjs', 'venues.mjs'].map(inlined).join('\n');

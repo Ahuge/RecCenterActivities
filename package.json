@@ -10,7 +10,7 @@
     "scrape": "node scripts/scrape.mjs",
     "test": "node --test scripts/*.test.mjs",
     "validate": "node scripts/validate-data.mjs",
-    "lint": "biome lint scripts/ site/app.js"
+    "lint": "biome lint scripts/ worker/ site/app.js"
   },
   "type": "module",
   "devDependencies": {
