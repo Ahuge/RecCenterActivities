@@ -50,10 +50,14 @@ test('audience words come only from what is published', () => {
   assert.equal(audienceOf({ ages: { min: 72, max: 155 } }).who, 'Children & teens');
   assert.equal(audienceOf({ ages: { min: 192, max: null } }).who, '');
   assert.equal(audienceOf({}), null);
+  // A library program listed for grown-ups, with no age published.
+  assert.equal(audienceOf({ audience: 'adult', ages: { min: null, max: null } }).who, 'Adults');
 });
 
-test('skates have their own type icon', () => {
+test('skates, community events and library programs have their own type icons', () => {
   assert.equal(typeIcon('Skating'), '⛸');
+  assert.equal(typeIcon('Community event'), '🎉');
+  assert.equal(typeIcon('Book club'), '📚');
 });
 
 /* The built page, run on fixtures: "today" is Mon Jan 4, 2027. */
@@ -63,7 +67,8 @@ const PICK = `family-event-${DAY}-fixture-party-10:00`;
 const FIXTURES = {
   SESSIONS: [{ day: 2, centre: 'Delbrook', label: 'Playtime', full: 'Delbrook Community Recreation Centre', start: '09:00', end: '10:00', ages, adultParticipates: true }],
   SWIM_SESSIONS: [], STANDING_RULES: [], NOTICES: [], RULE_EXCEPTIONS: {},
-  SPECIAL_EVENTS: [{ date: DAY, title: 'Fixture Party', venue: 'Delbrook', start: '10:00', end: '11:00', ages, adultParticipates: true, kind: 'Family event' }],
+  SPECIAL_EVENTS: [{ date: DAY, title: 'Fixture Party', venue: 'Delbrook', start: '10:00', end: '11:00', ages, adultParticipates: true, kind: 'Family event' },
+    { date: DAY, title: 'Fixture Fair', venue: 'Delbrook', timeLabel: 'All day', ages: { min: null, max: null }, adultParticipates: false, kind: 'Community event', offer: { price: null, type: 'registration', booking: { labelKey: 'community.more', url: 'https://example.org/f' }, manual: [], unchecked: ['price'] } }],
   CAMPS: { registration: null, teen: [], camps: [{ id: 'c1', title: 'Fixture Camp', venue: 'Delbrook', dates: [DAY], start: '09:00', end: '12:00', ages: { min: 72, max: 131 }, price: '$10', url: 'https://example.org/c', status: 'open' }] },
   HIGHLIGHTS: {
     notice: null,
@@ -126,4 +131,10 @@ test('the day view has the timeline form and the full card, linked', () => {
   assert.match(html, /class="card card-compact[^"]*tl-ev/);
   assert.ok(html.includes(`data-card-link="card-day-${PICK}"`));
   assert.ok(html.includes(`id="card-day-${PICK}"`));
+});
+
+test('a community listing without a start time gets the full card only', () => {
+  const [card, ...rest] = cards(page.dayDetail).filter((c) => c.includes('Fixture Fair'));
+  assert.equal(rest.length, 0);
+  for (const part of ['All day', 'Price: not checked', 'Organiser’s page']) assert.ok(card.includes(part), part);
 });

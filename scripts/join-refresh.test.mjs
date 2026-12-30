@@ -140,3 +140,38 @@ test('a source that is slow to answer does not hold up reads from other hosts', 
   release();
   await done;
 });
+
+const storytime = { ...hand, price: null, source: 'https://www.nvcl.ca/calendar' };
+const calendarDay = (date, slug, title = 'Baby storytime') => `<h2 id="d">${date}</h2><div class="eventinstance-card"><a href="/events/${slug}" class="link-black">${title}</a><span class="text-grey">10:15 am to 10:45 am</span></div>`;
+async function refreshStorytime(sitePages) {
+  const join = { offers: { storytimeCity: { ...storytime } } };
+  const asked = [];
+  const result = await refreshJoin(join, {
+    fetchPage: async (url) => {
+      asked.push(url);
+      if (!(url in sitePages)) throw new Error('HTTP 404');
+      return { html: sitePages[url], plain: stripHtml(sitePages[url]) };
+    },
+    classPages: [],
+    today: '2027-01-16',
+  });
+  return { asked, offer: join.offers.storytimeCity, ...result };
+}
+
+test('storytime is read from a sitting the calendar currently lists', async () => {
+  const calendar = storytime.source;
+  const { asked, offer, unreadable } = await refreshStorytime({
+    [calendar]: `<main>${calendarDay('Friday, January 15, 2027', 'past')}${calendarDay('Friday, January 22, 2027', 'off', 'CANCELLED: Baby storytime')}<a href="?page=1">2</a></main>`,
+    [`${calendar}?page=1`]: `<main>${calendarDay('Friday, January 29, 2027', 'baby-storytime-97')}</main>`,
+    'https://www.nvcl.ca/events/baby-storytime-97': pages.storytimeCity,
+  });
+  assert.deepEqual(unreadable, []);
+  assert.deepEqual(asked, [calendar, `${calendar}?page=1`, 'https://www.nvcl.ca/events/baby-storytime-97']);
+  assert.deepEqual([offer.type, offer.manual, offer.source], ['drop-in', ['booking'], calendar]);
+});
+
+test('with no storytime listed the recorded values stay, flagged manual', async () => {
+  const { offer, unreadable } = await refreshStorytime({ [storytime.source]: '<main></main>' });
+  assert.deepEqual(unreadable, []);
+  assert.deepEqual([offer.type, offer.manual, offer.unreadable], ['drop-in', ['price', 'type', 'booking'], undefined]);
+});

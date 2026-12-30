@@ -714,7 +714,8 @@ function renderDayDetail(){
   // under their date range instead of being drawn on the timeline.
   const campEvs=evs.filter(e=>e.type==='camp');
   const timed=evs.filter(e=>e.type!=='camp');
-  const items=timed.map(e=>{
+  // Without a published start there is no place on the graph; the list has them.
+  const items=timed.filter(e=>e.start).map(e=>{
     const sMin=timeToMin(e.start), eRaw=timeToMin(e.end);
     const eMin=(eRaw!=null && eRaw>sMin) ? eRaw : sMin+60;
     return {...e, sMin, eMin};

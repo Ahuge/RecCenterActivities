@@ -16,7 +16,8 @@ const SHORT_PRICE = 20;
 // is always written next to it, so the icon carries nothing on its own.
 const TYPE_ICONS = [
   [/camp/i, '⛺'], [/teen/i, '🎮'], [/gym/i, '🤸'], [/pool|swim/i, '🏊'], [/skat/i, '⛸'], [/sport/i, '🏓'], [/baby/i, '👶'],
-  [/library/i, '📚'], [/strongstart/i, '🎒'], [/thrive/i, '🌱'], [/playgroup|family/i, '🧸'],
+  [/community/i, '🎉'], [/language|talk/i, '💬'], [/tech/i, '💻'], [/film/i, '🎬'], [/class/i, '✏️'], [/library|book/i, '📚'], [/club/i, '👥'],
+  [/strongstart/i, '🎒'], [/thrive/i, '🌱'], [/playgroup|family/i, '🧸'],
   [/holiday/i, '🎄'], [/art/i, '🎨'], [/social/i, '☕'], [/outing/i, '🚌'], [/sign-up/i, '📝'],
 ];
 export const typeIcon = (kind) => TYPE_ICONS.find(([re]) => re.test(kind ?? ''))?.[1] ?? '📌';
@@ -32,7 +33,7 @@ export function audienceOf(activity) {
   if (activity.adultParticipates) [who, icon] = ['card.withAdult', '👪'];
   else if (sources.includes('seniors')) [who, icon] = ['card.seniors', '🧓'];
   else if (activity.grades || (max !== null && max <= 227)) [who, icon] = ['card.children', '🧒'];
-  else if (min !== null && min >= 228) [who, icon] = ['card.adults', '🧑'];
+  else if (activity.audience === 'adult' ? min === null && max === null : min !== null && min >= 228) [who, icon] = ['card.adults', '🧑'];
   return band || who ? { icon, who: who ? tr(who) : '', band, published: !!activity.grades } : null;
 }
 

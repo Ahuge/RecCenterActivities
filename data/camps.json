@@ -78,7 +78,7 @@
         "max": 155
       },
       "price": "$237.28",
-      "status": "waitlist",
+      "status": "closed",
       "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=1abed569-f038-4c10-bee5-ef9971c62ff4"
     },
     {
@@ -880,48 +880,6 @@
     }
   ],
   "teen": [
-    {
-      "title": "Lynn Creek Youth Centre Tuesday 3:30pm-5:30pm (Grade 4-7)",
-      "venue": "Lynn Creek Community Recreation Centre",
-      "date": "2026-12-29",
-      "start": "15:30",
-      "end": "17:30",
-      "grades": "Grades 4-7",
-      "ages": {
-        "min": null,
-        "max": null
-      },
-      "price": "No fee",
-      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=2176d740-dad3-46c6-96cf-e6223e73820d&occurrenceDate=20261229"
-    },
-    {
-      "title": "Delbrook Youth Centre (Grades 5+) Tuesdays 4:00-8:00pm",
-      "venue": "Delbrook Community Recreation Centre",
-      "date": "2026-12-29",
-      "start": "16:00",
-      "end": "20:00",
-      "grades": "Grades 5+",
-      "ages": {
-        "min": 120,
-        "max": 227
-      },
-      "price": "No fee",
-      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=f8f1165a-6648-1747-49dc-feb85ea9995d&occurrenceDate=20261229"
-    },
-    {
-      "title": "Lynn Creek Youth Centre Tuesday 5:30pm-7:30pm (Grade 7+)",
-      "venue": "Lynn Creek Community Recreation Centre",
-      "date": "2026-12-29",
-      "start": "17:30",
-      "end": "19:30",
-      "grades": "Grades 7+",
-      "ages": {
-        "min": null,
-        "max": null
-      },
-      "price": "No fee",
-      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=b1eea6f3-5b3e-4577-af18-e58694330750&occurrenceDate=20261229"
-    },
     {
       "title": "Delbrook Youth Centre (Grades 5+) Wednesdays 4:00-8:00pm",
       "venue": "Delbrook Community Recreation Centre",

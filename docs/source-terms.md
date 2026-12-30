@@ -135,8 +135,11 @@ times are reused; the others are extra requests, spaced by each host's
   documents themselves were not read).
 - robots.txt: `Content-Signal: search=yes, ai-input=yes`, `Allow: /`,
   disallows `*?lightbox=`.
-- Scraper: fetches the December post, the RSS feed and the kids services page
-  daily.
+- Scraper: fetches the December post, the RSS feed, the book clubs page and the
+  kids services page daily.
+- The book club dates are typed in by hand from the 2026-2027 schedule PDF the
+  book clubs page links, on Wix's file host (usrfiles.com), read once and not
+  fetched by the scraper.
 
 ### nvcl.ca
 
@@ -145,8 +148,12 @@ times are reused; the others are extra requests, spaced by each host's
   out.
 - robots.txt: Drupal defaults (admin, search, user and system paths). `/events/`
   is allowed.
-- Scraper: fetches two storytime pages and the accessibility page daily. One
-  storytime address (`/events/baby-storytime-305`) redirects to `/calendar`.
+- Scraper: also reads the calendar (up to 13 pages) and one page per adult
+  program title daily, about 60 requests, at most 4 at a time.
+- Scraper: fetches the accessibility page daily, and the page of the next Baby
+  Storytime sitting listed on the calendar (for price and drop-in). Baby
+  Storytime dates come from the calendar pages above. A retired event address
+  redirects to `/calendar`.
 
 ### westvanlibrary.ca
 
@@ -191,6 +198,39 @@ times are reused; the others are extra requests, spaced by each host's
   scraper honours.
 - Scraper: fetches the programs page daily to notice a new newsletter. Program
   times are typed in by hand from the newsletter PDF.
+
+### trumba.com
+
+- Hosts the City of North Vancouver's calendars. The City links the feeds from
+  <https://www.cnv.org/RSS> ("calendar RSS feeds": Community Events, The
+  Shipyards, Council Meetings), "to subscribe to". Each calendar is also served
+  as iCal (`.ics`) and JSON (`.json`) at the same address.
+- Trumba's terms: <https://trumba.com/company/terms-of-use> (last revised
+  January 10, 2024). They cover Trumba's site and services and say that public
+  calendars "could be accessed, indexed, archived, linked to and republished by
+  others". No clause about automated access turned up in a keyword search.
+- The City's terms: <https://www.cnv.org/Site-Disclaimer> is a liability
+  disclaimer; pages carry "All rights reserved". No reuse licence for the feeds
+  was found. `https://www.cnv.org/robots.txt` returned HTTP 404.
+- robots.txt (trumba.com): `User-agent: *`, nothing disallowed.
+- Scraper: fetches the Community Events JSON feed daily (one request). The page
+  republishes title, date, time, place and any stated price or age, and links
+  back; descriptions and contact details are not copied. The Shipyards feed is
+  not read: both its events on December 29 were also in Community Events.
+  Council Meetings is not read.
+- How often it changes: the 109 events listed on December 29 were last stamped
+  between July and December 2026, 14 of them in December.
+
+### dnv.org
+
+- The District of North Vancouver's <https://www.dnv.org/events> is a JavaScript
+  app. No iCal, RSS or published JSON feed was found (the app's own API is not
+  documented and is not used). Its sitemap lists each event page, many of them
+  council and committee meetings.
+- No website terms found; the sitemap lists only privacy pages.
+- robots.txt: `User-agent: *`, nothing disallowed.
+- Scraper: fetches the sitemap daily and notes when the list of event pages
+  changes. Nothing from it is published on this page.
 
 ## Seniors' programs: what was found
 

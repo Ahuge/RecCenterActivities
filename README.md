@@ -21,7 +21,8 @@ and every activity has a venue: matched from its venue text, or named in
 
 The **area filter** shows only while more than one area has something still to
 come. It is remembered in the browser (`ppgt-area-v1`) and travels in links as
-`?area=`. Today West Vancouver's only listing is a library Mother Goose sign-up.
+`?area=`. Today West Vancouver's only listing is a library Mother Goose sign-up (the library's
+site returns 403, so its adult programs are not read).
 Schedule sources for West Vancouver and Burnaby rec centres are in
 [`docs/area-sources.md`](docs/area-sources.md).
 
@@ -148,6 +149,7 @@ says "Age not listed"). Take ages from the source; never guess them.
 - `scripts/lib/utils.mjs` — the scraper's fetcher: per-host limits and crawl
   delays, retries, `Retry-After`, and block detection.
 - `scripts/lib/robots.mjs` — pure `robots.txt` parsing.
+- `scripts/library.mjs` — pure parsers for the City Library's adult programs.
 - `scripts/seniors.mjs` — pure parsers for the seniors' sources (NVRC drop-in
   calendar, program pages, iCal feed) and the reconciling of their dated sessions.
 - `scripts/skating.mjs` — NVRC arena skates (see "Skating").
@@ -211,7 +213,8 @@ assistance programs are under `assistance` (hand-entered).
 
 The daily scrape refreshes it. `scripts/join-parsers.mjs` has one parser per
 offer id, reading `read` (or else `source`); `scripts/join-refresh.mjs` applies
-the result. Parsers return only what they found, and put amounts into fixed
+the result. City Library Baby Storytime has no lasting page, so its address is
+the library calendar and the refresh reads the next sitting listed there. Parsers return only what they found, and put amounts into fixed
 sentences.
 
 - `manual`: fields the last scrape did not read (no parser, unfamiliar wording,
@@ -315,8 +318,9 @@ hand-entered ones too, and the scrape log names it. The NSNH and NVDPL parsers
 only watch for new schedules, so they never flag. Since Dec 29, 2026 the Thrive
 calendar page prints the calendar plugin's shortcode (`[MEC id="11361"]`)
 instead of any events, so Thrive is flagged until the publisher restores it.
-The NVCL calendar is a JS app the scraper cannot read, so Baby Storytime is
-flagged too.
+Baby Storytime is read from the City Library's calendar, not from a storytime
+page: each sitting has its own address, which later redirects to the calendar.
+An nvcl.ca event address that does that counts as not read.
 
 A usual session that the source stops listing is shown as "Not listed by
 source" instead of disappearing. This covers the weekly gym times and standing
@@ -345,7 +349,8 @@ affiliated with any of them. The page covers NVRC Parent
 Participation Playtime, Karen Magnussen and Harry Jerome swims, arena skates, SD44 StrongStart, Thrive,
 Parkgate Society, NVDPL / NVCL / West Vancouver library programs, North Shore
 Neighbourhood House, Capilano Community Services, United Strangers
-(currently paused), NVRC drop-in sports, and seniors' programs (Silver Harbour, Parkgate, Capilano).
+(currently paused), NVRC drop-in sports, seniors' programs (Silver Harbour, Parkgate, Capilano)
+and City of North Vancouver community events.
 
 Known fetch limits (recorded, not silently skipped):
 
@@ -367,6 +372,8 @@ Standing rules carried over from the original page:
 - Picks are stored per browser (localStorage key `ppgt-picks-v1`). They do
   not follow you between devices by themselves, so Your Plan has Share my plan,
   Add to calendar, and Export / Import picks (.json) to move them.
+  There are no accounts for now (decided Dec 29, 2026; Firebase if they are added later): see
+  [`docs/decisions/0001-accounts-and-sync.md`](docs/decisions/0001-accounts-and-sync.md).
 - Widget mode: open the page with `?widget=1` for the small glanceable view.
 
 ## Languages
@@ -460,6 +467,18 @@ is shown, because the page does not say who pays which. Sessions open to adults
 are kept at any hour; child-only ones keep the daytime window. The Open Gym
 schedule is not included.
 
+## Community events
+
+The City of North Vancouver's Community Events calendar (a Trumba JSON feed) is
+read daily into `specialEvents` with `"source": "community"`
+(`scripts/community.mjs`). Each carries its own `offer`. It is free only when
+the description says so and nothing in it limits that; a price is otherwise
+recorded only as "Pay what you can", "By donation" or "Included with admission",
+and ages only from an "Audience:" or "Recommended for ages" line. All-day events
+show as "All day"; runs longer than 7 days and online events are left out. The
+District of North Vancouver has no feed, so its event pages are only watched.
+Feeds and terms are in [`docs/source-terms.md`](docs/source-terms.md).
+
 ## Seniors' programs
 
 Parkgate seniors and Capilano seniors are parsed daily into dated
@@ -469,6 +488,24 @@ classes are left out. Silver Harbour is typed in by hand as `sh-*` rules in
 the scrape reports that its programs page changed: update those rules and
 `handVerified` in `data/sources.json`. What was found at each centre is in
 [`docs/source-terms.md`](docs/source-terms.md).
+
+## Libraries' adult programs
+
+`scripts/library.mjs` reads the City Library's calendar daily (90 days ahead)
+and each program's page. A program is listed when its event types include an
+adult-interest one and none for children, teens or tweens. Ages are set only
+from wording that states them ("seniors (55+)", "16+"); most programs state
+none. These carry `"audience": "adult"`, so the child age filters leave them
+out, and a `type` (`talks`, `clubs`, `tech-help`, `classes` or `programs`) for
+the type filter of issue #4.
+
+NVDPL's Books to Talk About dates are typed into `data/events.json`
+(`"sourceId": "nvdpl-book-clubs"`) from the schedule PDF linked on its
+[book clubs page](https://www.nvdpl.ca/book-clubs). No end time or age is
+published. When the scrape reports a new PDF, update those entries,
+`handVerified` in `data/sources.json` and `BOOK_CLUB_PDF` in
+`scripts/providers/libraries.mjs`. NVDPL's event pages and the West Vancouver
+library return HTTP 403, so their other adult programs are not read.
 
 ## Adding a new NVRC session
 

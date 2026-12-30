@@ -1,5 +1,5 @@
 {
-  "notes": "Source registry for the daily scraper. NVRC entries are checked structurally (session dates on the PerfectMind class page, or the ScoutMySpot listing for Harry Jerome Toddler & Me, whose course changes every week). perfectMindClassIds is a list because a class gets a new ID each term (Lynn Creek Sunday 12:15 has a fall ID and a winter ID); the scraper merges the dates from all of them. Thrive, NSNH, Capilano, NVCL and Harry Jerome public swims are parsed structurally too (dated events merged into events.json, rule exceptions into rule-exceptions.json). Every other source is fetched, hashed, and keyword-scanned so a change is flagged even when its layout cannot be parsed yet. Exclusions that must never be added: NSNH ballet/yoga, Capilano Move With Me, and United Strangers while paused. Known fetch blocks: Capilano redirects non-browser requests to google.com (the scraper records it as blocked and keeps the last verified dates); NVDPL's December post is a JS-rendered Wix page whose text shifts on every fetch, so its hash is skipped (skipHash) and only its RSS feed is watched for a new post; West Vancouver library returns 403. Seniors' (55+) sources: Parkgate seniors drop-ins (NVRC drop-in calendar, ages and fees from each program page) and Capilano seniors (iCal feed) are parsed by scripts/seniors.mjs; Silver Harbour is entered by hand from its monthly newsletter PDF into standing-rules.json and its programs page is watched; NSNH seniors and Parkgate's social page are watched only. NVRC drop-in sports (all centres, ages and fees from each session's program page) are parsed by scripts/sports.mjs.",
+  "notes": "Source registry for the daily scraper. NVRC entries are checked structurally (session dates on the PerfectMind class page, or the ScoutMySpot listing for Harry Jerome Toddler & Me, whose course changes every week). perfectMindClassIds is a list because a class gets a new ID each term (Lynn Creek Sunday 12:15 has a fall ID and a winter ID); the scraper merges the dates from all of them. Thrive, NSNH, Capilano, NVCL and Harry Jerome public swims are parsed structurally too (dated events merged into events.json, rule exceptions into rule-exceptions.json). Every other source is fetched, hashed, and keyword-scanned so a change is flagged even when its layout cannot be parsed yet. Exclusions that must never be added: NSNH ballet/yoga, Capilano Move With Me, and United Strangers while paused. Known fetch blocks: Capilano redirects non-browser requests to google.com (the scraper records it as blocked and keeps the last verified dates); NVDPL's December post is a JS-rendered Wix page whose text shifts on every fetch, so its hash is skipped (skipHash) and only its RSS feed is watched for a new post; West Vancouver library returns 403. Seniors' (55+) sources: Parkgate seniors drop-ins (NVRC drop-in calendar, ages and fees from each program page) and Capilano seniors (iCal feed) are parsed by scripts/seniors.mjs; Silver Harbour is entered by hand from its monthly newsletter PDF into standing-rules.json and its programs page is watched; NSNH seniors and Parkgate's social page are watched only. NVRC drop-in sports (all centres, ages and fees from each session's program page) are parsed by scripts/sports.mjs. City of North Vancouver community events (its Trumba calendar feed) are parsed by scripts/community.mjs; the District of North Vancouver publishes no feed, so its event pages are only watched. Libraries' adult programs: the NVCL calendar is parsed daily (scripts/library.mjs); NVDPL's Books to Talk About dates are typed in by hand from the schedule PDF linked on its book clubs page. NVDPL's event pages (mylibrary.digital) and the West Vancouver library return 403, so their other adult programs are not read.",
   "nvrc": [
     {
       "centre": "Lynn Creek",
@@ -259,7 +259,29 @@
       ],
       "name": "NVCL Baby Storytime",
       "parser": "nvcl",
-      "url": "https://www.nvcl.ca/events/baby-storytime-305",
+      "skipHash": true,
+      "url": "https://www.nvcl.ca/calendar",
+      "provider": "libraries"
+    },
+    {
+      "id": "nvcl-programs",
+      "keywords": [],
+      "name": "NVCL adult and seniors programs (calendar)",
+      "parser": "nvcl-programs",
+      "skipHash": true,
+      "url": "https://www.nvcl.ca/calendar",
+      "provider": "libraries"
+    },
+    {
+      "id": "nvdpl-book-clubs",
+      "keywords": [
+        "Books to Talk About"
+      ],
+      "name": "NVDPL book clubs",
+      "parser": "nvdpl-book-clubs",
+      "skipHash": true,
+      "url": "https://www.nvdpl.ca/book-clubs",
+      "handVerified": "2026-12-29",
       "provider": "libraries"
     },
     {
@@ -391,6 +413,22 @@
       "provider": "nvrc",
       "skipHash": true,
       "keywords": []
+    },
+    {
+      "id": "cnv-community-events",
+      "provider": "community",
+      "parser": "cnv-events",
+      "name": "City of North Vancouver community events calendar",
+      "url": "https://www.trumba.com/calendars/city-of-north-vancouver-community-events.json",
+      "skipHash": true
+    },
+    {
+      "id": "dnv-events",
+      "provider": "community",
+      "parser": "dnv-events",
+      "name": "District of North Vancouver event pages (watched only)",
+      "url": "https://www.dnv.org/sitemap.xml",
+      "skipHash": true
     }
   ],
   "poolRule": "Karen Magnussen and Harry Jerome swims are shown when they at least partially overlap 8:00am-5:00pm (Alex, Dec 8, 2026: anything at least partially in our good time is included). Harry Jerome dated sessions are reconciled daily from the NVRC drop-in calendar embedded events; sessions past the calendar window are kept until the window reaches them.",

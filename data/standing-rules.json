@@ -14,8 +14,19 @@
         {
           "from": "2026-12-21",
           "to": "2027-01-01"
+        },
+        {
+          "from": "2027-03-15",
+          "to": "2027-03-29"
         }
       ],
+      "excludeDates": [
+        "2027-02-12",
+        "2027-02-15",
+        "2027-04-26",
+        "2027-05-24"
+      ],
+      "endDate": "2027-06-29",
       "id": "strongStart",
       "ages": {
         "min": 0,
@@ -107,7 +118,7 @@
       "start": "10:15",
       "timeLabel": "10:15–10:45 AM & 11:15–11:45 AM",
       "title": "Baby Storytime — City Library",
-      "url": "https://www.nvcl.ca/events/baby-storytime-305",
+      "url": "https://www.nvcl.ca/calendar",
       "venue": "North Vancouver City Library · Up to 24 mo · Free · Two sittings 10:15 & 11:15 AM",
       "sourceId": "nvcl-baby-storytime",
       "autoChecked": true
