@@ -4,18 +4,24 @@
 
 import { NO_EXTRA_FILTERS, SETTINGS, TIMES } from './filters.mjs';
 import { tr } from './i18n.mjs';
+import { ACTIVITY_TYPES } from './types.mjs';
 
-const FILTER_PARAMS = ['age', 'adult', 'source', 'days', 'time', 'free', 'dropin', 'setting', 'area'];
+// Age groups that links and saved filters used before; 6–18 now spans two
+// groups, so it falls back to everything.
+const OLD_AGES = { under1: 'early', toddler: 'early', preschool: 'early' };
+
+const FILTER_PARAMS = ['age', 'type', 'adult', 'source', 'days', 'time', 'free', 'dropin', 'setting', 'area'];
 
 // Enough for months of picks, and a bound on what a pasted link can ask for.
 const MAX_SHARED_PICKS = 100;
 
 /* A link to one day with the current filters. `base` is the page address
    without its query or fragment. */
-export function viewLink(base, { day, age = 'any', adult = false, source = 'all', area, days = [], times = [], free = false, dropin = false, setting = '' }) {
+export function viewLink(base, { day, age = 'any', type = 'all', adult = false, source = 'all', area, days = [], times = [], free = false, dropin = false, setting = '' }) {
   const params = new URLSearchParams();
   if (day) params.set('day', day.replaceAll('-', ''));
   if (age !== 'any') params.set('age', age);
+  if (type !== 'all') params.set('type', type);
   if (adult) params.set('adult', '1');
   if (source !== 'all') params.set('source', source);
   if (days.length) params.set('days', days.join(','));
@@ -34,7 +40,8 @@ export function viewLink(base, { day, age = 'any', adult = false, source = 'all'
 /* The filters a link asks for; anything unknown falls back to showing all. */
 export function filtersFromQuery(search, ageKeys, sourceKeys, areaKeys = [], settingKeys = SETTINGS) {
   const params = new URLSearchParams(search);
-  const age = params.get('age'), source = params.get('source'), area = params.get('area'), setting = params.get('setting');
+  const asked = params.get('age'), type = params.get('type'), source = params.get('source'), area = params.get('area'), setting = params.get('setting');
+  const age = Object.hasOwn(OLD_AGES, asked ?? '') ? OLD_AGES[asked] : asked;
   const list = (key) => (params.get(key) ?? '').split(',');
   const days = list('days'), times = list('time');
   return {
@@ -45,6 +52,7 @@ export function filtersFromQuery(search, ageKeys, sourceKeys, areaKeys = [], set
     dropin: params.get('dropin') === '1',
     setting: settingKeys.includes(setting) ? setting : '',
     age: ageKeys.includes(age) ? age : 'any',
+    type: ACTIVITY_TYPES.includes(type) ? type : 'all',
     adult: params.get('adult') === '1',
     source: sourceKeys.includes(source) ? source : 'all',
     // Absent unless the link asks, so a remembered choice can apply.

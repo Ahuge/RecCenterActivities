@@ -80,6 +80,6 @@ export function extraFiltersMatch(activity, filters, join) {
 }
 
 /* How many filters are on: each kind counts once, however many days or times. */
-export function activeFilterCount({ age = 'any', adult = false, source = 'all', area = 'all', days = [], times = [], free = false, dropin = false, setting = '' }) {
-  return [age !== 'any', adult, source !== 'all', area !== 'all', days.length, times.length, free, dropin, setting].filter(Boolean).length;
+export function activeFilterCount({ age = 'any', type = 'all', adult = false, source = 'all', area = 'all', days = [], times = [], free = false, dropin = false, setting = '' }) {
+  return [age !== 'any', type !== 'all', adult, source !== 'all', area !== 'all', days.length, times.length, free, dropin, setting].filter(Boolean).length;
 }

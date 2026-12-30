@@ -14,28 +14,34 @@ const activity = (min, max, adultParticipates = false) => ({ ages: { min, max },
 const groupsFor = (a) => Object.keys(AGE_GROUPS).filter((k) => k !== 'any' && ageMatches(a, k));
 
 test('a closed range matches every group it overlaps', () => {
-  assert.deepEqual(groupsFor(activity(0, 71)), ['under1', 'toddler', 'preschool']);
-  assert.deepEqual(groupsFor(activity(0, 18)), ['under1', 'toddler']);
-  assert.deepEqual(groupsFor(activity(24, 47)), ['toddler', 'preschool']);
+  assert.deepEqual(groupsFor(activity(0, 71)), ['early']);
+  assert.deepEqual(groupsFor(activity(36, 155)), ['early', 'school']);
+  assert.deepEqual(groupsFor(activity(120, 227)), ['school', 'teen']); // "10 to 18"
+  assert.deepEqual(groupsFor(activity(660, null)), ['adult', 'senior']); // "55+"
 });
 
-test('range ends are inclusive', () => {
-  assert.equal(agesOverlap({ min: 0, max: 12 }, AGE_GROUPS.toddler), true);
-  assert.equal(agesOverlap({ min: 0, max: 11 }, AGE_GROUPS.toddler), false);
-  assert.equal(agesOverlap({ min: 35, max: null }, AGE_GROUPS.toddler), true);
-  assert.equal(agesOverlap({ min: 36, max: null }, AGE_GROUPS.toddler), false);
+test('range ends are inclusive, on NVRC\u2019s band boundaries', () => {
+  assert.equal(agesOverlap({ min: 0, max: 72 }, AGE_GROUPS.school), true);
+  assert.equal(agesOverlap({ min: 0, max: 71 }, AGE_GROUPS.school), false);
+  assert.deepEqual(groupsFor(activity(156, 227)), ['teen']); // Youth 13–18
+  assert.deepEqual(groupsFor(activity(228, 779)), ['adult']); // Adult 19–64
+  assert.deepEqual(groupsFor(activity(780, null)), ['senior']); // Senior 65+
 });
 
 test('open-ended ranges match everything past the closed end', () => {
-  assert.deepEqual(groupsFor(activity(12, null)), ['toddler', 'preschool', 'youth', 'adult']);
-  assert.deepEqual(groupsFor(activity(null, 11)), ['under1']);
+  assert.deepEqual(groupsFor(activity(192, null)), ['teen', 'adult', 'senior']); // "16+"
+  assert.deepEqual(groupsFor(activity(null, 11)), ['early']);
   assert.deepEqual(groupsFor(activity(null, null)), Object.keys(AGE_GROUPS).filter((k) => k !== 'any'));
 });
 
-test('the adult group and the with-an-adult filter use adultParticipates', () => {
-  assert.equal(ageMatches(activity(null, null, true), 'adult'), false);
+test('the grown-up groups and the with-an-adult filter use adultParticipates', () => {
+  for (const group of ['adult', 'senior']) assert.equal(ageMatches(activity(null, null, true), group), false, group);
   assert.equal(ageMatches(activity(null, null, true), 'any', true), true);
   assert.equal(ageMatches(activity(null, null, false), 'any', true), false);
+});
+
+test('a seniors\u2019 program with no published age is not offered to children', () => {
+  assert.deepEqual(groupsFor({ ...activity(null, null), source: 'seniors' }), ['adult', 'senior']);
 });
 
 test('formatAges labels months, years and open ends', () => {
@@ -57,7 +63,7 @@ const oldPick = {
   title: 'Lynn Creek — Parent Participation Playtime',
   venue: 'Lynn Creek Community Recreation Centre',
   timeLabel: '9 AM – 11 AM',
-  kids: ['jasper', 'gemma'],
+  kids: ['older', 'younger'],
   kind: 'Gym playtime',
   source: 'nvrc',
   url: 'https://example.org/playtime',
@@ -75,7 +81,7 @@ test('an old pick whose event is gone still loads, without ages', () => {
   assert.equal(pick.title, oldPick.title);
   assert.equal('ages' in pick, false);
   assert.equal('kids' in pick, false);
-  assert.equal(ageMatches(pick, 'preschool'), true);
+  assert.equal(ageMatches(pick, 'early'), true);
 });
 
 test('a current pick keeps its own ages, and non-picks are rejected', () => {

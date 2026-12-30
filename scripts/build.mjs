@@ -4,7 +4,7 @@
 // Writes dist/index.html (the GitHub Pages artifact) and index.html at the
 // repo root (local preview; gitignored). The output is a single self-contained
 // file: CSS and JS are inlined, so it works offline.
-import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { LANGS } from './i18n.mjs';
@@ -104,7 +104,7 @@ inject('/*__CAMPS__*/{ registration: null, camps: [], teen: [] }', safeJsonForSc
 inject('/*__CAMPS_LIB__*/', inlined('camps.mjs'));
 inject('/*__CARD_LIB__*/', inlined('card.mjs'));
 // Age filtering, saved-pick loading, calendar files and share links, shared with the tests the same way.
-for (const [token, file] of [['/*__AGES__*/', 'ages.mjs'], ['/*__PICKS__*/', 'picks.mjs'], ['/*__FILTERS__*/', 'filters.mjs'], ['/*__ICS__*/', 'ics.mjs'], ['/*__SHARE__*/', 'share.mjs'], ['/*__AREAS__*/', 'areas.mjs']]) {
+for (const [token, file] of [['/*__AGES__*/', 'ages.mjs'], ['/*__PICKS__*/', 'picks.mjs'], ['/*__FILTERS__*/', 'filters.mjs'], ['/*__TYPES__*/', 'types.mjs'], ['/*__ICS__*/', 'ics.mjs'], ['/*__SHARE__*/', 'share.mjs'], ['/*__AREAS__*/', 'areas.mjs']]) {
   inject(token, inlined(file));
 }
 const ruleExceptions = readJsonOrDefault(join(root, 'data', 'rule-exceptions.json'), {});
@@ -139,8 +139,12 @@ const updated = lastChecked?.date ?? events.updated ?? new Date().toISOString().
 html = html.replaceAll('__UPDATED__', updated);
 
 mkdirSync(join(root, 'dist'), { recursive: true });
-writeFileSync(join(root, 'dist', 'index.html'), html);
-writeFileSync(join(root, 'index.html'), html);
+// Renamed into place: some tests build at the same time and read the page, and
+// must not see it half written.
+for (const out of [join(root, 'dist', 'index.html'), join(root, 'index.html')]) {
+  writeFileSync(`${out}.${process.pid}.tmp`, html);
+  renameSync(`${out}.${process.pid}.tmp`, out);
+}
 // PWA files are separate from the single self-contained page, so copy them
 // into dist/ (the Pages artifact) alongside it. The service worker must sit
 // next to index.html to control the whole sub-path.

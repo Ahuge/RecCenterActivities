@@ -1,7 +1,7 @@
 # Parent Participation Gym Times
 
 A page listing North Vancouver parent participation gym times and toddler/baby
-activities, with a calendar, a day-view timeline, an age filter, and browser-local picks ("Your Plan").
+activities, with a calendar, a day-view timeline, age and activity-type filters, and browser-local picks ("Your Plan").
 
 Live site: https://alex-hughes.com/parent-participation-gym-times/
 (also reachable at https://ahuge.github.io/parent-participation-gym-times/,
@@ -161,6 +161,7 @@ says "Age not listed"). Take ages from the source; never guess them.
   day events, timeline layout and sizing, calendar keyboard moves), shared by the page and the tests; the build
   inlines it into `site/app.js` the same way it inlines the rule evaluator.
 - `scripts/ages.mjs` — age ranges, the age filter and age labels.
+- `scripts/types.mjs` — the activity-type filter.
 - `scripts/filters.mjs` — the day, time, free, drop-in and indoor/outdoor filters.
 - `scripts/picks.mjs` — loads saved and imported picks, including ones saved
   before age ranges. Both are inlined into the page like `rules.mjs`.
@@ -238,7 +239,7 @@ calendars read are listed under `nvrcBooking` in `data/sources.json`.
 - Add to calendar writes one entry per camp day still to come. The printed
   week counts camps per day instead of listing them.
 - Youth centres publish school grades, not ages. The grades are stored as
-  written and match only the "6–18 yrs" age filter.
+  written and match only the "6–12" and "13–18" age filters.
 - A list that cannot be read in full keeps its last version and is flagged.
   A list that comes back empty while the last one still has future dates is
   treated the same way.
@@ -255,7 +256,7 @@ calendars read are listed under `nvrcBooking` in `data/sources.json`.
   (`timeLabel` rules) become all-day entries with the published wording.
   Cancelled, closed, unlisted and past picks are left out. A file is a
   snapshot: it does not update.
-- **Share links**: `?day=&age=&adult=1&source=&area=` plus the filters below
+- **Share links**: `?day=&age=&type=&adult=1&source=&area=` plus the filters below
   opens the same view.
   `#plan=<pick ids>` offers someone's upcoming picks; they are looked up in the
   recipient's schedule and added only when the recipient asks.
@@ -264,7 +265,23 @@ calendars read are listed under `nvrcBooking` in `data/sources.json`.
 
 ## Filters
 
-Age, source and area, plus (behind "More filters" on a phone) day of week, time of
+**Age** (`?age=early|school|teen|adult|senior`): 0–5, 6–12, 13–18, 19–64, 65+.
+The last three are NVRC's
+[fee bands](https://www.nvrc.ca/programs-memberships/fitness-memberships-fees);
+NVRC's "Child" is 3–12, split here at 6 so babies are included. An activity shows
+under every group its range overlaps, and one with no published age under all of
+them (seniors' and adult library programs: adults and seniors only). Youth centre
+grades show under 6–12 and 13–18. Old `under1`, `toddler` and `preschool` links
+open as 0–5; `youth` (6–18) opens everything.
+
+**Activity type** (`?type=gym|swim|fitness|programs`): `scripts/types.mjs` maps
+each `kind` to one. Gym and playtime includes family playgroups, StrongStart and
+youth centre gymnasium drop-ins; fitness and sports is drop-in sports and skating;
+everything else is programs. A new `kind` must be added there, and a
+`data/highlights.json` card names its own `activityTypes`. Your plan and the
+venue cards are not filtered.
+
+Age, type, source and area, plus (behind "More filters" on a phone) day of week, time of
 day, free, drop-in only and indoor/outdoor: `?days=0,6&time=morning,evening&free=1&dropin=1&setting=indoor`
 (`days` counts from Sunday = 0). The last choice is saved in the browser
 (`ppgt-filters-v1`, the area under `ppgt-area-v1`); a link that names any filter
@@ -496,8 +513,8 @@ and each program's page. A program is listed when its event types include an
 adult-interest one and none for children, teens or tweens. Ages are set only
 from wording that states them ("seniors (55+)", "16+"); most programs state
 none. These carry `"audience": "adult"`, so the child age filters leave them
-out, and a `type` (`talks`, `clubs`, `tech-help`, `classes` or `programs`) for
-the type filter of issue #4.
+out, and a `type` (`talks`, `clubs`, `tech-help`, `classes` or `programs`). The
+page's activity-type filter goes by `kind`, so all of them are programs.
 
 NVDPL's Books to Talk About dates are typed into `data/events.json`
 (`"sourceId": "nvdpl-book-clubs"`) from the schedule PDF linked on its
