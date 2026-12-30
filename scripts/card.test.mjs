@@ -77,6 +77,7 @@ const FIXTURES = {
   },
 };
 const page = {};
+let built, context;
 
 before(() => {
   execFileSync(process.execPath, [fileURLToPath(new URL('build.mjs', import.meta.url))]);
@@ -99,7 +100,7 @@ before(() => {
     constructor(...args) { super(...(args.length ? args : [2027, 0, 4, 8, 0])); }
   }
   const noop = () => {};
-  vm.runInNewContext(script, {
+  context = vm.createContext({
     Date: FixedDate, URL, URLSearchParams, console, setTimeout: noop, clearTimeout: noop, setInterval: noop,
     document: { getElementById, documentElement: element(), body: element(), querySelector: () => null, querySelectorAll: () => [], addEventListener: noop, createElement: element, activeElement: null },
     window: { innerWidth: 1000, addEventListener: noop, matchMedia: () => ({ matches: false }) },
@@ -107,6 +108,8 @@ before(() => {
     location: { href: 'http://localhost/?day=20270105', search: '?day=20270105', origin: 'http://localhost', pathname: '/', hash: `#plan=${PICK}`, protocol: 'http:' },
     history: { replaceState: noop }, navigator: { userAgent: '' }, getComputedStyle: () => ({ fontSize: '16px' }),
   });
+  vm.runInContext(script, context);
+  built = byId;
   for (const id of Object.keys(byId)) page[id] = byId[id].innerHTML;
 });
 
@@ -137,4 +140,18 @@ test('a community listing without a start time gets the full card only', () => {
   const [card, ...rest] = cards(page.dayDetail).filter((c) => c.includes('Fixture Fair'));
   assert.equal(rest.length, 0);
   for (const part of ['All day', 'Price: not checked', 'Organiser’s page']) assert.ok(card.includes(part), part);
+});
+
+test('cards for calendar activities offer Follow in their details', () => {
+  for (const view of ['nextBody', 'dayDetail', 'sharedPlan', 'campList']) {
+    const full = cards(page[view]).filter((c) => !c.startsWith('<div class="card card-compact'));
+    assert.ok(full.length, view);
+    for (const card of full) assert.match(card.split('<details')[1] ?? '', /data-follow="/, view);
+  }
+});
+
+test('following from a shared plan updates its button', () => {
+  assert.match(built.sharedPlan.innerHTML, /aria-pressed="false"[^>]*>Follow</);
+  vm.runInContext("toggleFollow('activities', followKey('delbrook', 'Fixture Party'), { title: 'Fixture Party', venue: 'delbrook' }); refreshFollowing()", context);
+  assert.match(built.sharedPlan.innerHTML, /aria-pressed="true"[^>]*>Following ✓</);
 });

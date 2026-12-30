@@ -8,6 +8,7 @@ import { join } from 'node:path';
 import test, { after } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
+import { emptyFollows, FOLLOW_CACHE, FOLLOW_KEY, followKey, loadFollows } from './follow.mjs';
 import { forwardAddress, HANDOFF, takeSaved } from './move.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -124,4 +125,57 @@ test('an installed app keeps its identity at the old address', () => {
   assert.equal(manifest.name, site.name);
   assert.ok(manifest.icons.every((icon) => readFileSync(join(copy, 'dist-redirect', icon.src)).length));
   new vm.Script(built('dist-redirect/sw.js'));
+});
+
+const FOLLOWS = {
+  ...emptyFollows(), notify: true,
+  activities: { [followKey('delbrook', 'Swim')]: { title: 'Swim', venue: 'delbrook' } },
+  venues: { parkgate: { name: 'Parkgate' } },
+};
+
+test('a follow survives the move, on the same origin and another', () => {
+  const old = { 'ppgt-follows-v1': JSON.stringify(FOLLOWS) };
+  const same = storage(old);
+  openNew(same);
+  assert.deepEqual(loadFollows(JSON.parse(same.getItem(FOLLOW_KEY))), FOLLOWS);
+  const sent = forwardAddress('https://rec.example.org/', { origin: 'https://alex-hughes.com', search: '', hash: '' }, storage(old));
+  const other = storage();
+  openNew(other, sent.slice(sent.indexOf('#')));
+  assert.deepEqual(loadFollows(JSON.parse(other.getItem(FOLLOW_KEY))), FOLLOWS);
+});
+
+/* The browser's cache storage and periodic sync, as far as the move uses them. */
+function browser(start, tags) {
+  const stores = new Map(Object.entries(start).map(([name, files]) => [name, new Map(Object.entries(files))]));
+  const registered = new Set(tags);
+  return {
+    stores, registered,
+    caches: {
+      has: async (name) => stores.has(name),
+      keys: async () => [...stores.keys()],
+      delete: async (name) => stores.delete(name),
+      open: async (name) => {
+        const files = stores.get(name) ?? stores.set(name, new Map()).get(name);
+        return { match: async (k) => files.get(k), put: async (k, v) => files.set(k, v) };
+      },
+    },
+    periodicSync: { getTags: async () => [...registered], register: async (t) => registered.add(t), unregister: async (t) => registered.delete(t) },
+  };
+}
+
+test('the new worker takes over the followed records and the background check', async () => {
+  const b = browser({ 'ppgt-follows': { 'follows.json': 'old', 'sent.json': 'sent' }, 'gym-times-v1': {}, 'another-page': {} }, ['ppgt-follows']);
+  // The page may have written here before the worker took over.
+  b.stores.set(FOLLOW_CACHE, new Map([['follows.json', 'newer']]));
+  const listeners = {};
+  vm.runInNewContext(built('dist/sw.js'), {
+    self: { addEventListener: (name, fn) => { listeners[name] = fn; }, clients: { claim() {} }, registration: { periodicSync: b.periodicSync } },
+    caches: b.caches,
+  });
+  let done;
+  listeners.activate({ waitUntil: (p) => { done = p; } });
+  await done;
+  assert.deepEqual([...b.stores.keys()].sort(), ['another-page', FOLLOW_CACHE]);
+  assert.deepEqual(Object.fromEntries(b.stores.get(FOLLOW_CACHE)), { 'follows.json': 'newer', 'sent.json': 'sent' });
+  assert.deepEqual([...b.registered], [FOLLOW_CACHE]);
 });

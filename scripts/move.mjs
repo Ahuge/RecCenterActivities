@@ -4,7 +4,7 @@
 // it dependency-free.
 
 // Each is stored as `ppgt-<name>` before the move and `localrec-<name>` after.
-export const MOVED_KEYS = ['picks-v1', 'filters-v1', 'area-v1', 'lang-v1', 'text-v1', 'install-dismissed'];
+export const MOVED_KEYS = ['picks-v1', 'filters-v1', 'area-v1', 'lang-v1', 'text-v1', 'install-dismissed', 'follows-v1'];
 export const HANDOFF = '#moved=';
 // What has been taken over, so that a pick removed (or a setting cleared) since
 // the move does not come back from the old copy.

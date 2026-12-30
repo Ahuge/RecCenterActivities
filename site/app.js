@@ -80,6 +80,7 @@ const CAMPS = /*__CAMPS__*/{ registration: null, camps: [], teen: [] };
 /*__FILTERS__*/
 /*__TYPES__*/
 /*__SHARE__*/
+/*__FOLLOW__*/
 /*__STATS__*/
 /* ===== USAGE COUNTS =====
    Cookieless totals (scripts/stats.mjs). Nothing is sent without a GoatCounter
@@ -483,7 +484,7 @@ function eventCard(e, o){
     stateHtml: stateHTML(e), fresh, far: distanceLabel(v?.location, here),
     extraTags: adaptiveTagHTML(e.title)+source,
     ...o,
-    details: `${joinHTML(e)}${goLinksHTML(e)}${venueLinkHTML(e)}${ics}${reportHTML(e)}${o.details ?? ""}`,
+    details: `${joinHTML(e)}${goLinksHTML(e)}${venueLinkHTML(e)}${followButtonHTML(e)}${ics}${reportHTML(e)}${o.details ?? ""}`,
   });
 }
 
@@ -515,9 +516,9 @@ function announce(msg){ const el=document.getElementById("announce"); if(el) el.
    focus to the top of the page. Note what had focus, then put it back. */
 function keepFocus(update){
   const a=document.activeElement;
-  const box=a?.closest("#todayList,#calRows,#dayDetail,#planList,#campList,#holidayList,#signupGrid,#nextBody");
+  const box=a?.closest("#todayList,#calRows,#dayDetail,#planList,#campList,#holidayList,#signupGrid,#nextBody,#followBody,#sharedPlan");
   if(!box){ update(); return; }
-  const attr=["data-cal-date","data-pick-id","data-remove-id","id","aria-label","href"].find(n=>a.getAttribute(n));
+  const attr=["data-cal-date","data-pick-id","data-remove-id","data-follow","data-unfollow","data-unfollow-venue","data-follow-action","id","aria-label","href"].find(n=>a.getAttribute(n));
   const selector=attr ? `[${attr}="${CSS.escape(a.getAttribute(attr))}"]` : "a[href],button";
   const index=[...box.querySelectorAll(selector)].indexOf(a);
   const removeIndex=[...box.querySelectorAll("[data-remove-id]")].indexOf(a);
@@ -529,6 +530,8 @@ function keepFocus(update){
   }
   // Unpicking a cancelled or closed activity removes its button.
   if(!target && a.hasAttribute("data-pick-id")) target=document.getElementById("dayList");
+  // Unfollowing removes its button, and the whole section after the last one.
+  if(!target && box.id==="followBody") target=document.getElementById(followsAnything(follows) ? "followHeading" : "planHeading");
   target?.focus({preventScroll:true});
 }
 
@@ -1096,6 +1099,7 @@ function render(){
   renderCalendar();
   renderDayDetail();
   renderPlan();
+  renderFollowing();
   renderSourceStatus();
   renderCamps();
   renderHolidays();
@@ -1255,10 +1259,10 @@ function renderVenueList(){
   // Cards move when sorted, so note the focused one by id.
   const focused = list.contains(document.activeElement) ? document.activeElement : null;
   const card = focused?.closest('.venue');
-  const index = card ? [...card.querySelectorAll('summary,a[href]')].indexOf(focused) : -1;
-  list.innerHTML = venuesHtml(VENUES, escapeHtml, here);
+  const index = card ? [...card.querySelectorAll('summary,a[href],button')].indexOf(focused) : -1;
+  list.innerHTML = venuesHtml(VENUES, escapeHtml, here, venueFollowHTML);
   for (const id of open) document.getElementById(id).open = true;
-  if (card) document.getElementById(card.id).querySelectorAll('summary,a[href]')[index]?.focus({ preventScroll: true });
+  if (card) document.getElementById(card.id).querySelectorAll('summary,a[href],button')[index]?.focus({ preventScroll: true });
   document.getElementById('venuesNearMe').innerHTML = nearMeHTML();
   document.getElementById('venuesChecked').textContent = tr('venues.checked', { date: fmtDate(VENUES.checked) });
 }
@@ -1271,6 +1275,157 @@ function renderVenues(){
     if (ev.target.closest('a.venue-link')) setTimeout(openLinkedVenue, 0);
   });
   openLinkedVenue();
+}
+
+/* ===== FOLLOWING (scripts/follow.mjs) =====
+   Kept in this browser only. The page holds its schedule, so it compares it
+   with what was followed and last seen; nothing is sent to a server. */
+function readFollows(){
+  try { return loadFollows(JSON.parse(localStorage.getItem(FOLLOW_KEY))); } catch (_e) { return emptyFollows(); }
+}
+let follows = readFollows();
+function followStatus(message){ const el=document.getElementById("followStatus"); if(el) el.textContent=message; }
+const followVenueId = (e) => venueFor(e, VENUES.venues)?.id ?? "";
+let followIndexCache = null;
+function followIndex(){
+  const today=dateStrOf(new Date());
+  if(followIndexCache?.from!==today){
+    // Its own register, so months of events do not pile up in EVENT_REGISTRY.
+    const ctx={...PAGE_EVENTS_CTX, register:(e)=>e};
+    followIndexCache=scheduleIndex(today, ds=>getEventsForDate(parseDateStr(ds), ctx), followVenueId);
+  }
+  return followIndexCache;
+}
+function followWords(){
+  return {
+    locale: LANGS[lang].locale,
+    changes: tr('follow.notice.changes'),
+    digest: tr('follow.notice.digest'),
+    more: tr('follow.notice.more'),
+    kinds: followKinds(),
+  };
+}
+function followKinds(){
+  return { added: tr('follow.kind.added'), removed: tr('follow.kind.removed'), cancelled: tr('follow.kind.cancelled'), closed: tr('follow.kind.closed'), time: tr('follow.kind.time'), restored: tr('follow.kind.restored') };
+}
+/* The service worker cannot read localStorage, so it gets a copy. */
+const followStore = {
+  async read(name){ try { const hit=await (await caches.open(FOLLOW_CACHE)).match(`${name}.json`); return hit ? await hit.json() : null; } catch (_e) { return null; } },
+  async write(name, value){ try { await (await caches.open(FOLLOW_CACHE)).put(`${name}.json`, new Response(JSON.stringify(value))); } catch (_e) {} },
+};
+function saveFollows(state){
+  follows=state;
+  try { localStorage.setItem(FOLLOW_KEY, JSON.stringify(state)); } catch (_e) { followStatus(tr('follow.saveError')); }
+  followStore.write('follows', { state, words: followWords() });
+}
+function canNotify(){ return 'Notification' in window && Notification.permission==='granted'; }
+async function browserNotify({title, body, tag}){
+  if(!canNotify()) return;
+  const options={body, tag, icon:'icon-192.png'};
+  try {
+    const registration=await navigator.serviceWorker?.getRegistration();
+    if(registration?.active) await registration.showNotification(title, options);
+    else new Notification(title, options);
+  } catch (_e) {}
+}
+/* Where the browser allows it (an installed app in Chrome or Edge), it wakes the
+   service worker now and then to look for changes while the site is closed. */
+async function setBackgroundCheck(on){
+  try {
+    const registration=await navigator.serviceWorker.ready;
+    if(on) await registration.periodicSync?.register(FOLLOW_CACHE, {minInterval: 12*60*60*1000});
+    else await registration.periodicSync?.unregister(FOLLOW_CACHE);
+  } catch (_e) {}
+}
+function toggleFollow(kind, key, item){
+  const state=readFollows(), list={...state[kind]};
+  const on=!Object.hasOwn(list, key);
+  if(on) list[key]=item; else delete list[key];
+  saveFollows(rebase({...state, [kind]:list}, followIndex(), DATA_UPDATED));
+  const name=item?.title ?? item?.name ?? state[kind][key]?.title ?? state[kind][key]?.name;
+  announce(tr(on ? 'follow.added' : 'follow.removed', {title:name}));
+}
+function followButtonHTML(e){
+  const venue=followVenueId(e), key=followKey(venue, e.title);
+  const on=Object.hasOwn(follows.activities, key);
+  return `<button type="button" class="ics-btn follow-btn" data-follow="${escapeHtml(key)}" data-title="${escapeHtml(e.title)}" data-venue="${escapeHtml(venue)}" aria-pressed="${on}" aria-label="${escapeHtml(tr(on ? 'follow.followingLabel' : 'follow.label', {title:e.title}))}">${tr(on ? 'follow.following' : 'follow.follow')}</button>`;
+}
+function venueFollowHTML(v){
+  const on=Object.hasOwn(follows.venues, v.id);
+  return `<button type="button" class="ics-btn follow-btn" data-follow-venue="${escapeHtml(v.id)}" data-title="${escapeHtml(v.name)}" aria-pressed="${on}">${tr(on ? 'follow.followingVenue' : 'follow.venue')}</button>`;
+}
+function followDay(c){
+  return `${escapeHtml(fmtDate(c.date,'dayShort'))}${c.start ? ` · ${escapeHtml(c.start && c.end ? fmtRange(c) : fmtTime(c.start))}` : c.timeLabel ? ` · ${published(c.timeLabel)}` : ""}`;
+}
+function renderFollowing(){
+  const section=document.getElementById("following"), body=document.getElementById("followBody"); if(!section||!body) return;
+  const any=followsAnything(follows);
+  section.classList.toggle("hidden", !any && !follows.notify);
+  const changed=follows.news.filter(c=>c.date>=dateStrOf(new Date())).length;
+  const link=document.getElementById("todayFollow");
+  link.classList.toggle("hidden", !any && !follows.notify);
+  link.textContent=changed ? tr('follow.startChanges',{n:changed}) : tr('follow.heading');
+  if(!any && !follows.notify){ body.innerHTML=""; return; }
+  const today=dateStrOf(new Date());
+  const kinds=followKinds();
+  const news=follows.news.filter(c=>c.date>=today);
+  const week=any ? weekAhead(follows, followIndex(), today) : [];
+  const row=(title, attribute, value)=>`<li><strong>${published(title)}</strong><button type="button" class="ics-btn" ${attribute}="${escapeHtml(value)}" aria-label="${escapeHtml(tr('follow.unfollowLabel',{title}))}">${tr('follow.unfollow')}</button></li>`;
+  const on=follows.notify && canNotify();
+  // A followed venue can list dozens in a week: fold a long list, and keep it open once opened.
+  const open=week.length<=10 || !!body.querySelector("details[open]");
+  body.innerHTML=
+    (news.length?`<h3>${tr('follow.newsHeading')}</h3><ul>${news.map(c=>`<li><strong>${escapeHtml(kinds[c.kind] ?? "")}</strong>: ${published(c.title)}, ${followDay(c)}</li>`).join("")}</ul><div class="plan-actions"><button type="button" class="btn-outline" data-follow-action="seen">${tr('follow.seen')}</button></div>`:"")+
+    (any?`<h3>${tr('follow.weekHeading')}</h3>${week.length?`<details${open?" open":""}><summary>${tr('follow.weekCount',{n:week.length})}</summary><ul>${week.map(c=>`<li>${followDay(c)} · ${published(c.title)}</li>`).join("")}</ul></details>`:`<p>${tr('follow.weekEmpty')}</p>`}
+    <h3>${tr('follow.listHeading')}</h3><ul class="follow-list">${Object.entries(follows.venues).map(([id,v])=>row(v.name, 'data-unfollow-venue', id)).join("")}${Object.entries(follows.activities).map(([key,a])=>row(a.title, 'data-unfollow', key)).join("")}</ul>`:"")+
+    `<h3>${tr('follow.notifyHeading')}</h3><div class="plan-actions"><button type="button" class="${on?'btn-outline':'btn-solid'}" data-follow-action="notify">${tr(on?'follow.notifyOff':'follow.notifyOn')}</button>${on?`<button type="button" class="${follows.digest?'btn-solid':'btn-outline'}" data-follow-action="digest" aria-pressed="${follows.digest}">${tr('follow.digest')}</button>`:""}</div>
+    <p class="plan-blurb">${tr('follow.notifyNote')}</p>`;
+}
+// render() leaves a shared plan's cards alone, so rewrite them for the button.
+function refreshFollowing(){ keepFocus(()=>{ render(); renderSharedPlan(); }); renderVenueList(); }
+async function followAction(action){
+  const today=dateStrOf(new Date());
+  if(action==="seen"){ saveFollows({...readFollows(), news:[], rev:follows.rev+1}); }
+  else if(action==="digest"){ saveFollows(setDigest(readFollows(), !follows.digest, today)); }
+  else if(follows.notify && canNotify()){
+    saveFollows(setNotify(readFollows(), false, today));
+    setBackgroundCheck(false);
+    followStatus(tr('follow.offDone'));
+  } else {
+    if(!('Notification' in window)){ followStatus(tr('follow.unsupported')); return; }
+    if(await Notification.requestPermission()!=='granted'){ followStatus(tr('follow.denied')); return; }
+    saveFollows(setNotify(readFollows(), true, today));
+    setBackgroundCheck(true);
+    followStatus(tr('follow.onDone'));
+  }
+  refreshFollowing();
+}
+document.addEventListener("click", (ev)=>{
+  const b=ev.target.closest("[data-follow],[data-follow-venue],[data-unfollow],[data-unfollow-venue],[data-follow-action]");
+  if(!b) return;
+  b.focus({preventScroll:true}); // Safari does not focus a clicked button
+  followStatus("");
+  const d=b.dataset;
+  if(d.followAction){ followAction(d.followAction); return; }
+  if(d.follow!==undefined) toggleFollow('activities', d.follow, {title:d.title, venue:d.venue});
+  else if(d.followVenue!==undefined) toggleFollow('venues', d.followVenue, {name:d.title});
+  else if(d.unfollow!==undefined) toggleFollow('activities', d.unfollow);
+  else toggleFollow('venues', d.unfollowVenue);
+  refreshFollowing();
+});
+/* Once per visit: what changed since last time, and a notification if asked for.
+   The widget shows none of this, so it does not use the changes up either. */
+async function checkFollowing(){
+  if(document.documentElement.hasAttribute('data-hatch-view')) return;
+  if('caches' in window) await moveFollowing(caches);
+  const sent=await followStore.read('sent') ?? {};
+  const state=readFollows();
+  if(!followsAnything(state)) return;
+  const result=checkFollows(state, followIndex(), {today:dateStrOf(new Date()), data:DATA_UPDATED, already: sent.rev===state.rev ? sent : {digest:sent.digest}});
+  saveFollows(result.state);
+  refreshFollowing();
+  if(state.notify && canNotify()) setBackgroundCheck(true);
+  await deliver(result.notices, followWords(), browserNotify);
 }
 
 /* ===== LANGUAGE =====
@@ -1308,6 +1463,8 @@ function applyLanguage(){
     document.getElementById('planStatus').textContent='';
     document.getElementById('shareStatus').textContent='';
     announce('');
+    followStatus('');
+    if(followsAnything(follows) || follows.notify) saveFollows(readFollows());
     render();
     renderVenueList();
     renderSharedPlan();
@@ -1317,6 +1474,7 @@ function applyLanguage(){
 render();
 renderVenues();
 const _sharedPlan = renderSharedPlan();
+checkFollowing();
 
 /* Text size control, saved in this browser. */
 (function wireTextSize(){
