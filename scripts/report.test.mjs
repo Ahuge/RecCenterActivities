@@ -36,7 +36,7 @@ function setup({ human = true, githubStatus = 201 } = {}) {
   }), env);
   return { issues, kv, send, env };
 }
-const report = { what: 'The swim starts at 2, not 1.', activity: 'Public Swim (Dec 29, 2026)', contact: 'pat@example.com', page: `${ORIGIN}/parent-participation-gym-times/?day=20261229&x=secret#plan=1`, token: 'ok' };
+const report = { what: 'The swim starts at 2, not 1.', activity: 'Public Swim (Dec 29, 2026)', contact: 'pat@example.com', page: `${ORIGIN}/RecCenterActivities/?day=20261229&x=secret#plan=1`, token: 'ok' };
 
 test('a report becomes a labelled issue without the contact details', async () => {
   const { issues, kv, send } = setup();
@@ -47,7 +47,7 @@ test('a report becomes a labelled issue without the contact details', async () =
   assert.deepEqual(issue.labels, ['report']);
   assert.equal(issue.title, 'Mistake: Public Swim (Dec 29, 2026)');
   assert.match(issue.body, /The swim starts at 2, not 1\./);
-  assert.ok(issue.body.includes(`Page: ${ORIGIN}/parent-participation-gym-times/?day=20261229\n`));
+  assert.ok(issue.body.includes(`Page: ${ORIGIN}/RecCenterActivities/?day=20261229\n`));
   assert.doesNotMatch(JSON.stringify(issue), /pat@|example\.com|secret/);
   const [[reference, kept]] = kv;
   assert.ok(issue.body.includes(reference));
