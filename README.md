@@ -55,6 +55,15 @@ Schedule sources for West Vancouver and Burnaby rec centres are in
 The page and the other providers need no change. An "About the sources" tab and
 the official-site link in `site/index.html` are hand-written copy to add too.
 
+## The start view
+
+A plain visit opens on "Today": choose who it is for (age group), then see what
+is on now and later today in North Vancouver time, with activities whose hours
+need checking listed separately. Only the age choice applies there. The full
+calendar and every other section are one tap away; a shared day (`?day=`) or a
+link to a section (`#calendar`, `#plan=…`, `#venue-…`) opens them directly, and
+`#today` comes back.
+
 ## How it updates
 
 A GitHub Actions workflow (`.github/workflows/daily-scrape.yml`) runs every
@@ -165,6 +174,8 @@ says "Age not listed"). Take ages from the source; never guess them.
 - `scripts/calendar.mjs` — the page's calendar logic (session end dates,
   day events, timeline layout and sizing, calendar keyboard moves), shared by the page and the tests; the build
   inlines it into `site/app.js` the same way it inlines the rule evaluator.
+- `scripts/now-next.mjs` — splits today's events into on now, later and "check
+  times", and decides whether an address opens on the start view.
 - `scripts/ages.mjs` — age ranges, the age filter and age labels.
 - `scripts/types.mjs` — the activity-type filter.
 - `scripts/filters.mjs` — the day, time, free, drop-in and indoor/outdoor filters.
@@ -471,6 +482,10 @@ node scripts/scrape.mjs   # fetch sources, update data/*.json (quiet days: no di
 node scripts/scrape.mjs --dry-run  # report what would change, write nothing
 node scripts/build.mjs     # rebuild dist/index.html (+ index.html for preview)
 ```
+
+Time zone data differs between Node versions for Vancouver's winter offset from
+late 2026 (UTC−7 or UTC−8), so a test that needs a Vancouver time should not
+hardcode the offset.
 
 Node 20+, no runtime dependencies (Biome is a devDependency for linting).
 Open `dist/index.html` (or the root `index.html`) in a browser to preview.
