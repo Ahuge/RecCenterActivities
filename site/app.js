@@ -516,7 +516,7 @@ function announce(msg){ const el=document.getElementById("announce"); if(el) el.
    focus to the top of the page. Note what had focus, then put it back. */
 function keepFocus(update){
   const a=document.activeElement;
-  const box=a?.closest("#todayList,#calRows,#dayDetail,#planList,#campList,#holidayList,#signupGrid,#nextBody,#followBody");
+  const box=a?.closest("#todayList,#calRows,#dayDetail,#planList,#campList,#holidayList,#signupGrid,#nextBody,#followBody,#sharedPlan");
   if(!box){ update(); return; }
   const attr=["data-cal-date","data-pick-id","data-remove-id","data-follow","data-unfollow","data-unfollow-venue","data-follow-action","id","aria-label","href"].find(n=>a.getAttribute(n));
   const selector=attr ? `[${attr}="${CSS.escape(a.getAttribute(attr))}"]` : "a[href],button";
@@ -1381,7 +1381,8 @@ function renderFollowing(){
     `<h3>${tr('follow.notifyHeading')}</h3><div class="plan-actions"><button type="button" class="${on?'btn-outline':'btn-solid'}" data-follow-action="notify">${tr(on?'follow.notifyOff':'follow.notifyOn')}</button>${on?`<button type="button" class="${follows.digest?'btn-solid':'btn-outline'}" data-follow-action="digest" aria-pressed="${follows.digest}">${tr('follow.digest')}</button>`:""}</div>
     <p class="plan-blurb">${tr('follow.notifyNote')}</p>`;
 }
-function refreshFollowing(){ keepFocus(render); renderVenueList(); }
+// render() leaves a shared plan's cards alone, so rewrite them for the button.
+function refreshFollowing(){ keepFocus(()=>{ render(); renderSharedPlan(); }); renderVenueList(); }
 async function followAction(action){
   const today=dateStrOf(new Date());
   if(action==="seen"){ saveFollows({...readFollows(), news:[], rev:follows.rev+1}); }
