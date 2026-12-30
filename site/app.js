@@ -399,7 +399,11 @@ window.addEventListener('hashchange', ()=>{
   // could not scroll to a hidden target.
   renderDayDetail();
   const target=location.hash.length>1 && document.getElementById(location.hash.slice(1));
-  if(target) target.scrollIntoView({block:'start'});
+  if(!target) return;
+  // The link followed is now hidden: move keyboard focus to where it led.
+  if(!target.hasAttribute('tabindex')) target.setAttribute('tabindex','-1');
+  target.focus({preventScroll:true});
+  target.scrollIntoView({block:'start'});
 });
 document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) renderToday(); });
 
