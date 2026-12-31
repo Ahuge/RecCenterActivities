@@ -146,6 +146,8 @@
         "Babytime"
       ],
       "name": "West Vancouver library",
+      "parser": "wvml-events",
+      "skipHash": true,
       "url": "https://westvanlibrary.ca",
       "provider": "libraries"
     },

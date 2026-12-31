@@ -756,6 +756,22 @@
       }
     },
     {
+      "id": "westvan-library-offsite",
+      "name": "West Vancouver library programs elsewhere",
+      "area": "west-vancouver",
+      "provider": "libraries",
+      "match": [
+        "West Vancouver library programs elsewhere"
+      ],
+      "access": [],
+      "changeRooms": [],
+      "other": [],
+      "programs": [],
+      "location": null,
+      "locationNote": "Held at places that change. See the program’s own listing.",
+      "placeholder": true
+    },
+    {
       "id": "monova",
       "name": "MONOVA: Museum of North Vancouver",
       "area": "north-vancouver",
