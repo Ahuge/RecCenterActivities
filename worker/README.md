@@ -3,8 +3,9 @@
 `report.mjs` is a Cloudflare Worker. The page's two forms post to it, and it opens
 a public GitHub issue, so the sender needs no account: "Report a mistake" makes
 one labelled `report`, and "Suggest an activity or source" (`"kind": "suggestion"`)
-one labelled `suggestion`. The forms stay hidden until the two values in step 6
-are set.
+one labelled `suggestion`. Both are also labelled `tori-hold` (see
+[The tori-hold label](#the-tori-hold-label)). The forms stay hidden until the two
+values in step 6 are set.
 
 ## After a change to this directory
 
@@ -24,10 +25,19 @@ widget lists `vancouverrec.ca` before the site moves there. The Worker is `vanco
    hostnames, `alex-hughes.com` and `vancouverrec.ca`. Note its site key and secret key.
 2. In GitHub, create the label:
    `gh label create report --description "Sent with the Report a mistake form"`,
-   and the same for `suggestion` if it is missing.
-3. Create a **fine-grained personal access token** for this repository only,
-   with **Issues: Read and write** and nothing else. Note when it expires: the
-   form fails after that. Issues are opened in the token owner's name.
+   and the same for `suggestion` if it is missing. Then create the hold label:
+   `gh label create tori-hold --description "Tori ignores this issue until the label is removed"`.
+3. Create the token the Worker files issues with. Issues are opened in the token
+   owner's name, so use an account that is **not on the allowed list of any Tori
+   trigger**. That account needs push access (the Write role) to this
+   repository: without it GitHub silently drops the labels, and the Worker then
+   closes every issue and the forms fail. GitHub's fine-grained tokens do not
+   work for a collaborator on another user's repository, so for a separate
+   account create a **classic token** with only the `public_repo` scope, and add
+   the account to no other repository. (A fine-grained token of the repository
+   owner, for this repository only with **Issues: Read and write**, also works,
+   but files the issues in the owner's name.) Note when the token expires: the
+   forms fail after that.
 4. In this directory, run `npx wrangler kv namespace create REPORT_CONTACTS`
    and put the printed id in `wrangler.toml`.
 5. Run `npx wrangler secret put GITHUB_TOKEN`, then
@@ -37,10 +47,24 @@ widget lists `vancouverrec.ca` before the site moves there. The Worker is `vanco
    after the Worker is deployed, so the form works as soon as it shows, and wait
    for the daily build or run that workflow by hand.
 7. Send a test report with a made-up contact. Check that the issue has the
-   `report` label and no contact details, then close it.
+   `report` and `tori-hold` labels and no contact details, then close it.
 
 The Worker accepts only the origins in `ALLOWED_ORIGINS`. Add the new one there,
 and to the Turnstile widget, if the site moves.
+
+## The tori-hold label
+
+The text in these issues is a stranger's. Tori can start an agent run on a new
+issue, so `tori-hold` tells it to ignore the issue
+([the Tori side](https://github.com/Ahuge/Tori/issues/1686); until that ships the
+label has no effect). **Removing the label lets an agent work on the text**: read
+the issue first, and remove it only if you want that.
+
+If GitHub's answer for a new issue does not list `tori-hold`, the Worker closes
+the issue and the form shows that sending failed. The closed issue stays public,
+and its contact details are kept as below. If closing fails too, the issue stays
+open: the Worker's log (`npx wrangler tail`) names it. Check the token's account
+(step 3).
 
 ## Contact details and privacy
 

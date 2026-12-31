@@ -10,14 +10,22 @@ const realFetch = globalThis.fetch;
 afterEach(() => { globalThis.fetch = realFetch; });
 
 // Stubs Turnstile, GitHub and KV; returns what was sent to each.
-function setup({ human = true, githubStatus = 201 } = {}) {
+// `dropped` are labels GitHub leaves off the new issue without saying so.
+function setup({ human = true, githubStatus = 201, dropped = [], answer, closeStatus = 200 } = {}) {
   const issues = [];
+  const closed = [];
   const kv = new Map();
   globalThis.fetch = async (url, init) => {
     if (String(url).includes('siteverify')) return Response.json({ success: human });
+    if (init.method === 'PATCH') {
+      closed.push({ url: String(url), ...JSON.parse(init.body) });
+      return Response.json({}, { status: closeStatus });
+    }
     assert.equal(String(url), 'https://api.github.com/repos/o/r/issues');
-    issues.push(JSON.parse(init.body));
-    return Response.json({}, { status: githubStatus });
+    const issue = JSON.parse(init.body);
+    issues.push(issue);
+    const labels = issue.labels.filter((name) => !dropped.includes(name)).map((name) => ({ name }));
+    return answer ? answer() : Response.json({ number: 7, labels }, { status: githubStatus });
   };
   const env = {
     ALLOWED_ORIGINS: ORIGIN,
@@ -34,7 +42,7 @@ function setup({ human = true, githubStatus = 201 } = {}) {
     headers: { Origin: origin, 'Content-Type': 'application/json' },
     body: method === 'POST' ? JSON.stringify(body) : undefined,
   }), env);
-  return { issues, kv, send, env };
+  return { issues, closed, kv, send, env };
 }
 const report = { what: 'The swim starts at 2, not 1.', activity: 'Public Swim (Dec 29, 2026)', contact: 'pat@example.com', page: `${ORIGIN}/RecCenterActivities/?day=20261229&x=secret#plan=1`, token: 'ok' };
 
@@ -44,7 +52,7 @@ test('a report becomes a labelled issue without the contact details', async () =
   assert.equal(res.status, 201);
   assert.equal(res.headers.get('Access-Control-Allow-Origin'), ORIGIN);
   const [issue] = issues;
-  assert.deepEqual(issue.labels, ['report']);
+  assert.deepEqual(issue.labels, ['report', 'tori-hold']);
   assert.equal(issue.title, 'Mistake: Public Swim (Dec 29, 2026)');
   assert.match(issue.body, /The swim starts at 2, not 1\./);
   assert.ok(issue.body.includes(`Page: ${ORIGIN}/RecCenterActivities/?day=20261229\n`));
@@ -118,7 +126,7 @@ test('a suggestion becomes an issue labelled suggestion, without the contact det
   const { issues, kv, send } = setup();
   assert.equal((await send(suggestion)).status, 201);
   const [issue] = issues;
-  assert.deepEqual(issue.labels, ['suggestion']);
+  assert.deepEqual(issue.labels, ['suggestion', 'tori-hold']);
   assert.equal(issue.title, 'Suggestion: Tai chi in the park');
   for (const text of ['Tai chi in the park', 'Mahon Park', 'https://example.org/tai-chi', '\nAdults, Seniors\n']) assert.ok(issue.body.includes(text), text);
   assert.doesNotMatch(JSON.stringify(issue), /pat@|Mistake/);
@@ -149,13 +157,46 @@ test('an incomplete or oversized suggestion, or an unknown kind, opens no issue'
 test('a report may name its kind', async () => {
   const { issues, send } = setup();
   assert.equal((await send({ ...report, kind: 'report' })).status, 201);
-  assert.deepEqual(issues[0].labels, ['report']);
+  assert.deepEqual(issues[0].labels, ['report', 'tori-hold']);
 });
 
 test('a GitHub failure is reported and leaves no stored contact', async () => {
   const { kv, send } = setup({ githubStatus: 401 });
   assert.equal((await send(report)).status, 502);
   assert.equal(kv.size, 0);
+});
+
+test('an issue GitHub did not label tori-hold is closed, and the form gets an error', async () => {
+  for (const body of [report, suggestion]) {
+    const { closed, send } = setup({ dropped: ['tori-hold'] });
+    const res = await send(body);
+    assert.equal(res.status, 502);
+    assert.equal(res.headers.get('Access-Control-Allow-Origin'), ORIGIN);
+    assert.deepEqual(await res.json(), { ok: false, error: 'github' });
+    assert.deepEqual(closed, [{ url: 'https://api.github.com/repos/o/r/issues/7', state: 'closed', state_reason: 'not_planned' }]);
+  }
+});
+
+test('a labelled issue stays open', async () => {
+  const { closed, send } = setup();
+  await send(report);
+  await send(suggestion);
+  assert.equal(closed.length, 0);
+});
+
+test('an unlabelled issue that cannot be closed still returns an error', async () => {
+  const { closed, send } = setup({ dropped: ['tori-hold'], closeStatus: 403 });
+  assert.equal((await send(report)).status, 502);
+  assert.equal(closed.length, 1);
+});
+
+test('an answer from GitHub that cannot be read is an error', async () => {
+  for (const answer of [() => new Response('not json', { status: 201 }), () => Response.json(null, { status: 201 })]) {
+    const { send } = setup({ answer });
+    const res = await send(report);
+    assert.equal(res.status, 502);
+    assert.equal(res.headers.get('Access-Control-Allow-Origin'), ORIGIN);
+  }
 });
 
 test('without a Turnstile secret the endpoint refuses everything', async () => {
