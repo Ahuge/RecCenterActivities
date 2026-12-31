@@ -2,291 +2,293 @@
   "byId": {
     "nvrc-Lynn Creek-0-08:00": {
       "status": "ok",
-      "lastRead": "2026-12-30",
-      "lastVerified": "2026-12-30",
+      "lastRead": "2026-12-31",
+      "lastVerified": "2026-12-31",
       "through": "2027-03-21"
     },
     "nvrc-Harry Jerome-0-08:00": {
       "status": "ok",
-      "lastRead": "2026-12-30",
-      "lastVerified": "2026-12-30",
+      "lastRead": "2026-12-31",
+      "lastVerified": "2026-12-31",
       "through": "2027-01-17"
     },
     "nvrc-Delbrook-0-08:30": {
       "status": "ok",
-      "lastRead": "2026-12-30",
-      "lastVerified": "2026-12-30",
+      "lastRead": "2026-12-31",
+      "lastVerified": "2026-12-31",
       "through": "2027-03-28"
     },
     "nvrc-John Braithwaite-0-09:00": {
       "status": "ok",
-      "lastRead": "2026-12-30",
-      "lastVerified": "2026-12-30",
+      "lastRead": "2026-12-31",
+      "lastVerified": "2026-12-31",
       "through": "2027-03-28"
     },
     "nvrc-Lynn Creek-0-12:15": {
       "status": "ok",
-      "lastRead": "2026-12-30",
-      "lastVerified": "2026-12-30",
+      "lastRead": "2026-12-31",
+      "lastVerified": "2026-12-31",
       "through": "2027-03-21"
     },
     "nvrc-Ron Andrews-0-15:00": {
       "status": "ok",
-      "lastRead": "2026-12-30",
-      "lastVerified": "2026-12-30",
+      "lastRead": "2026-12-31",
+      "lastVerified": "2026-12-31",
       "through": "2027-03-14"
     },
     "nvrc-John Braithwaite-1-09:30": {
       "status": "ok",
-      "lastRead": "2026-12-30",
-      "lastVerified": "2026-12-30",
+      "lastRead": "2026-12-31",
+      "lastVerified": "2026-12-31",
       "through": "2027-03-29"
     },
     "nvrc-Ron Andrews-2-11:00": {
       "status": "ok",
-      "lastRead": "2026-12-30",
-      "lastVerified": "2026-12-30",
+      "lastRead": "2026-12-31",
+      "lastVerified": "2026-12-31",
       "through": "2027-03-09"
     },
     "nvrc-Lynn Creek-3-09:00": {
       "status": "ok",
-      "lastRead": "2026-12-30",
-      "lastVerified": "2026-12-30",
+      "lastRead": "2026-12-31",
+      "lastVerified": "2026-12-31",
       "through": "2027-03-24"
     },
     "nvrc-Lions Gate-3-09:30": {
       "status": "ok",
-      "lastRead": "2026-12-30",
-      "lastVerified": "2026-12-30",
+      "lastRead": "2026-12-31",
+      "lastVerified": "2026-12-31",
       "through": "2027-03-10"
     },
     "nvrc-Delbrook-4-08:30": {
       "status": "ok",
-      "lastRead": "2026-12-30",
-      "lastVerified": "2026-12-30",
+      "lastRead": "2026-12-31",
+      "lastVerified": "2026-12-31",
       "through": "2027-03-25"
     },
     "nvrc-Ron Andrews-4-10:30": {
       "status": "ok",
-      "lastRead": "2026-12-30",
-      "lastVerified": "2026-12-30",
+      "lastRead": "2026-12-31",
+      "lastVerified": "2026-12-31",
       "through": "2027-03-11"
     },
     "nvrc-John Braithwaite-5-09:30": {
       "status": "ok",
-      "lastRead": "2026-12-30",
-      "lastVerified": "2026-12-30",
-      "through": "2027-03-26"
+      "lastRead": "2026-12-31",
+      "lastVerified": "2026-12-31",
+      "through": "2027-03-12"
     },
     "nvrc-Lions Gate-5-09:30": {
       "status": "ok",
-      "lastRead": "2026-12-30",
-      "lastVerified": "2026-12-30",
+      "lastRead": "2026-12-31",
+      "lastVerified": "2026-12-31",
       "through": "2027-03-12"
     },
     "nvrc-Lynn Creek-5-14:00": {
       "status": "ok",
-      "lastRead": "2026-12-30",
-      "lastVerified": "2026-12-30",
+      "lastRead": "2026-12-31",
+      "lastVerified": "2026-12-31",
       "through": "2027-03-19"
     },
     "nvrc-Parkgate-5-15:15": {
       "status": "ok",
-      "lastRead": "2026-12-30",
+      "lastRead": "2026-12-31",
       "noDates": true
     },
     "nvrc-Lynn Creek-6-08:30": {
       "status": "ok",
-      "lastRead": "2026-12-30",
-      "lastVerified": "2026-12-30",
+      "lastRead": "2026-12-31",
+      "lastVerified": "2026-12-31",
       "through": "2027-03-27"
     },
     "nvrc-Delbrook-6-08:30": {
       "status": "ok",
-      "lastRead": "2026-12-30",
-      "lastVerified": "2026-12-30",
+      "lastRead": "2026-12-31",
+      "lastVerified": "2026-12-31",
       "through": "2027-03-27"
     },
     "nvrc-Ron Andrews-6-08:30": {
       "status": "ok",
-      "lastRead": "2026-12-30",
-      "lastVerified": "2026-12-30",
+      "lastRead": "2026-12-31",
+      "lastVerified": "2026-12-31",
       "through": "2027-03-13"
     },
     "nvrc-Lions Gate-6-15:30": {
       "status": "ok",
-      "lastRead": "2026-12-30",
-      "lastVerified": "2026-12-30",
+      "lastRead": "2026-12-31",
+      "lastVerified": "2026-12-31",
       "through": "2027-03-13"
     },
     "nvrc-playtime": {
-      "hash": "80f9a1119e9bf725024b72fd997e4e594e1c799c2841f5b46f9b1ef7277628b9",
+      "hash": "343caceba180919851aaf5dcedc8a146d80a79a5eda7eabbe268464bf48a6bd3",
       "status": "ok",
-      "lastRead": "2026-12-30"
+      "lastRead": "2026-12-31"
     },
     "nvrc-karen-magnussen-swims": {
       "hash": "e17df5c71f3ed9d6dec4262207ec9090bc545be72cd150be9529983de8b5cdae",
       "status": "ok",
-      "lastRead": "2026-12-30"
+      "lastRead": "2026-12-31"
     },
     "nvrc-harry-jerome-swims": {
       "hash": "6a79532aa512b6e35f84962ac914a6d4b15087e9aac49b9174d3a08600f33092",
       "status": "ok",
-      "lastRead": "2026-12-30",
-      "lastVerified": "2026-12-30",
-      "through": "2027-01-12"
+      "lastRead": "2026-12-31",
+      "lastVerified": "2026-12-31",
+      "through": "2027-01-13"
     },
     "sd44-strongstart": {
       "hash": "e1faee0665e700d658096df4d1a1c00f2622163740f1c4e828178ae36397f56c",
       "status": "ok",
-      "lastRead": "2026-12-30"
+      "lastRead": "2026-12-31"
     },
     "thrive-calendar": {
       "hash": "64bbb2938aedcaa0e0e71b4f3dbddb3e4f31ee746a0deb876262e49b9161b891",
       "status": "ok",
-      "lastRead": "2026-12-30",
+      "lastRead": "2026-12-31",
       "noDates": true
     },
     "parkgate": {
       "hash": "ec4ecc480929660123c6b32fa734ae0baeefe252ce5951567aa66737106a090c",
       "status": "ok",
-      "lastRead": "2026-12-30"
+      "lastRead": "2026-12-31"
     },
     "parkgate-guide": {
       "hash": "fbe8f36666c149c6f140f6c493cf75d82fdf49e2324630ef328b6c6cd21fe375",
       "status": "ok",
-      "lastRead": "2026-12-30"
+      "lastRead": "2026-12-31"
     },
     "nvdpl-december": {
       "hash": null,
       "status": "ok",
-      "lastRead": "2026-12-30"
+      "lastRead": "2026-12-31"
     },
     "nvcl-baby-storytime": {
       "hash": null,
       "status": "ok",
-      "lastRead": "2026-12-30",
-      "lastVerified": "2026-12-30",
+      "lastRead": "2026-12-31",
+      "lastVerified": "2026-12-31",
       "through": "2027-03-12"
     },
     "nvcl-programs": {
       "status": "ok",
       "hash": null,
-      "lastRead": "2026-12-30",
-      "lastVerified": "2026-12-30",
-      "through": "2027-03-28"
+      "lastRead": "2026-12-31",
+      "lastVerified": "2026-12-31",
+      "through": "2027-03-31"
     },
     "nvdpl-book-clubs": {
       "status": "ok",
       "hash": null,
-      "lastRead": "2026-12-30"
+      "lastRead": "2026-12-31"
     },
     "westvan-library": {
-      "hash": "810ef43664fb30a52c2f67cf6d580397856e81adb212b5a33b63b15bce422922",
+      "hash": null,
       "status": "ok",
-      "lastRead": "2026-12-30"
+      "lastRead": "2026-12-31",
+      "lastVerified": "2026-12-31",
+      "through": "2027-03-31"
     },
     "nsnh-family": {
       "hash": "f334cac7394f371d433cdf5a90144d0e4497ca56b192121be024898f801a25c4",
       "status": "ok",
-      "lastRead": "2026-12-30"
+      "lastRead": "2026-12-31"
     },
     "nsnh-playgroup-flyer": {
       "hash": "0621ffdb9a150791e7931cd2bffa2aae452c824a40339d4a2937079e6e0ecd83",
       "status": "ok",
-      "lastRead": "2026-12-30"
+      "lastRead": "2026-12-31"
     },
     "capilano-family": {
       "status": "ok",
-      "lastRead": "2026-12-30",
-      "hash": "cdcdd7d71916fd9702710e43f76b23a17c312c243c38f7d44c932704cad28374",
+      "lastRead": "2026-12-31",
+      "hash": "60cc677328ad59f192bc793dcb54fffb7310de531a3d708100e36c12f38e29b2",
       "noDates": true
     },
     "united-strangers": {
       "hash": "4f5fddcb2c8f656ad758571fb5e35fb51bebc5380663b4ce9f40fed064f4c1c0",
       "status": "ok",
-      "lastRead": "2026-12-30"
+      "lastRead": "2026-12-31"
     },
     "parkgate-seniors": {
       "status": "ok",
       "hash": null,
-      "lastRead": "2026-12-30",
-      "lastVerified": "2026-12-30",
-      "through": "2027-01-12"
+      "lastRead": "2026-12-31",
+      "lastVerified": "2026-12-31",
+      "through": "2027-01-13"
     },
     "capilano-seniors": {
       "status": "ok",
-      "hash": "d8b7ba5467d6fa5bd5809e0baf9ba44363de58d5f088894ac6756fee0be22754",
-      "lastRead": "2026-12-30",
-      "lastVerified": "2026-12-30",
+      "hash": "90df475d45428b3c6c16caa03f79ef2b9b1155dd59a871ed3a3499a5c4ccbe10",
+      "lastRead": "2026-12-31",
+      "lastVerified": "2026-12-31",
       "through": "2027-01-22"
     },
     "silver-harbour": {
       "status": "ok",
       "hash": "ff373426b23b8d0360b12f410926caf0645c730607e6910dba39a6757ef7e37e",
-      "lastRead": "2026-12-30"
+      "lastRead": "2026-12-31"
     },
     "nsnh-seniors": {
       "status": "ok",
       "hash": "66a56801060ad8a3880ea465207ebf73a9bd62876925a763ed1f2c775990e94e",
-      "lastRead": "2026-12-30"
+      "lastRead": "2026-12-31"
     },
     "parkgate-seniors-page": {
       "status": "ok",
       "hash": "8726c920e93c9d4a63c3d743c37d1d3670d5f711856eed60e704414d0ca48227",
-      "lastRead": "2026-12-30"
+      "lastRead": "2026-12-31"
     },
     "nvrc-accessibility": {
       "status": "ok",
       "hash": "2b65c5a1156b444df895c9db9bb0f8034390783bdd41a90305d8a75862730ecc",
-      "lastRead": "2026-12-30"
+      "lastRead": "2026-12-31"
     },
     "nvcl-accessibility": {
       "status": "ok",
-      "hash": "69b730f065f15a7268a1a15bd3cbd520bde2799c6221ec7dcec40949d748f9d1",
-      "lastRead": "2026-12-30"
+      "hash": "b588afe53b30d7e72f7f7392dac11d0918bb245bf548342511a53cee34182747",
+      "lastRead": "2026-12-31"
     },
     "nvrc-drop-in-sports": {
       "status": "ok",
-      "lastRead": "2026-12-30",
-      "lastVerified": "2026-12-30",
-      "through": "2027-01-12",
+      "lastRead": "2026-12-31",
+      "lastVerified": "2026-12-31",
+      "through": "2027-01-13",
       "hash": null
     },
     "cnv-community-events": {
       "status": "ok",
       "hash": null,
-      "lastRead": "2026-12-30",
-      "lastVerified": "2026-12-30",
+      "lastRead": "2026-12-31",
+      "lastVerified": "2026-12-31",
       "through": "2027-06-27"
     },
     "dnv-events": {
       "status": "ok",
       "hash": "1f43f384292444cd9322816d83f5aef2d4a903f788fc2502c311784ac8c5ef3f",
-      "lastRead": "2026-12-30"
+      "lastRead": "2026-12-31"
     },
     "nvrc-playtime-listing": {
       "status": "ok",
-      "lastRead": "2026-12-30",
-      "lastVerified": "2026-12-30",
+      "lastRead": "2026-12-31",
+      "lastVerified": "2026-12-31",
       "through": "2027-03-29"
     },
     "nvrc-camps": {
       "status": "ok",
-      "lastRead": "2026-12-30",
-      "lastVerified": "2026-12-30",
+      "lastRead": "2026-12-31",
+      "lastVerified": "2026-12-31",
       "through": "2027-03-26"
     },
     "nvrc-youth-centres": {
       "status": "ok",
-      "lastRead": "2026-12-30",
-      "lastVerified": "2026-12-30",
+      "lastRead": "2026-12-31",
+      "lastVerified": "2026-12-31",
       "through": "2027-06-25"
     },
     "nvrc-skating": {
       "status": "ok",
-      "lastRead": "2026-12-30",
-      "lastVerified": "2026-12-30",
+      "lastRead": "2026-12-31",
+      "lastVerified": "2026-12-31",
       "through": "2027-03-25"
     }
   }

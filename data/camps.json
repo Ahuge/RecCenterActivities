@@ -24,44 +24,6 @@
       "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=6163a254-d7fd-40eb-9931-b986812c0873"
     },
     {
-      "id": "00441317",
-      "title": "Camp Delbrook Little Campers Winter Break 3-5yrs",
-      "venue": "Delbrook Community Recreation Centre",
-      "dates": [
-        "2026-12-28",
-        "2026-12-29",
-        "2026-12-30"
-      ],
-      "start": "11:45",
-      "end": "14:45",
-      "ages": {
-        "min": 36,
-        "max": 71
-      },
-      "price": "$103.41",
-      "status": "closed",
-      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=39b48905-49ee-4f44-9e25-3e56017a679c"
-    },
-    {
-      "id": "00441315",
-      "title": "Camp Delbrook Littlest Campers Winter Break 2-3yrs",
-      "venue": "Delbrook Community Recreation Centre",
-      "dates": [
-        "2026-12-28",
-        "2026-12-29",
-        "2026-12-30"
-      ],
-      "start": "09:15",
-      "end": "11:15",
-      "ages": {
-        "min": 24,
-        "max": 47
-      },
-      "price": "$68.94",
-      "status": "closed",
-      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=2ac612f6-c500-4add-854b-967b48a83a10"
-    },
-    {
       "id": "00444038",
       "title": "Camp Delbrook Winter Break 7yrs-12yrs",
       "venue": "Delbrook Community Recreation Centre",
@@ -118,7 +80,7 @@
         "max": 71
       },
       "price": "$91.92",
-      "status": "waitlist",
+      "status": "closed",
       "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=635bb49b-c3ac-4989-bada-f7e5e5dbb2b4"
     },
     {
@@ -138,7 +100,7 @@
         "max": 71
       },
       "price": "$91.92",
-      "status": "waitlist",
+      "status": "closed",
       "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=d1ea34f4-1280-43f1-a03c-48e27c8b1178"
     },
     {
@@ -880,20 +842,6 @@
     }
   ],
   "teen": [
-    {
-      "title": "Delbrook Youth Centre (Grades 5+) Wednesdays 4:00-8:00pm",
-      "venue": "Delbrook Community Recreation Centre",
-      "date": "2026-12-30",
-      "start": "16:00",
-      "end": "20:00",
-      "grades": "Grades 5+",
-      "ages": {
-        "min": 120,
-        "max": 227
-      },
-      "price": "No fee",
-      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=1aa9c280-c198-4862-1e62-49805979e09e&occurrenceDate=20261230"
-    },
     {
       "title": "Harry Jerome Youth Centre (Grades 4+) Saturday 4:00-9:00pm",
       "venue": "Harry Jerome Community Recreation Centre",
