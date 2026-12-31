@@ -34,7 +34,8 @@ widget lists `vancouverrec.ca` before the site moves there. The Worker is `vanco
    closes every issue and the forms fail. GitHub's fine-grained tokens do not
    work for a collaborator on another user's repository, so for a separate
    account create a **classic token** with only the `public_repo` scope, and add
-   the account to no other repository. (A fine-grained token of the repository
+   the account to no other repository. That token can also push code to this
+   repository, so keep it only in the Worker's secret. (A fine-grained token of the repository
    owner, for this repository only with **Issues: Read and write**, also works,
    but files the issues in the owner's name.) Note when the token expires: the
    forms fail after that.
