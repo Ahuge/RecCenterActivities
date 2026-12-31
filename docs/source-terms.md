@@ -42,7 +42,7 @@ It does not act on terms of use or on `Content-Signal`.
 | scoutmyspot.com | **Terms forbid scraping** | Fetched daily for Harry Jerome Toddler & Me |
 | sd44.ca | **robots.txt disallows all paths** for crawlers it does not name | StrongStart page fetched daily |
 | nvrc.ca (and, unconfirmed, nvrc.perfectmind.com) | Terms limit use of material to personal, non-commercial use (reuse limit; automation is not mentioned) | Main source of times, fetched daily and republished |
-| westvanlibrary.ca | Answers automated requests with HTTP 403 (bot challenge); robots.txt allows the home page | Fetched daily, always blocked |
+| westvanlibrary.ca | Answers some automated requests with HTTP 403 (bot challenge); robots.txt disallows only `/wp-admin/` | Home page and events API fetched daily; a refusal is not worked around |
 | parkgatesociety.ca | `Crawl-delay: 10`, which the scraper honours | Four pages fetched daily, 10 seconds apart |
 | silverharbourcentre.com | `Crawl-delay: 10`, which the scraper honours | One page fetched daily |
 
@@ -158,11 +158,18 @@ times are reused; the others are extra requests, spaced by each host's
 
 ### westvanlibrary.ca
 
-- **Terms not read**: the home page and every guessed terms address returned
-  HTTP 403 (bot challenge).
+- **Terms not read**: from an agent pod the home page and every guessed terms
+  address returned HTTP 403 (Cloudflare challenge; checked again December 31).
 - robots.txt: disallows `/wp-admin/` only.
-- Scraper: requests the home page once a day. The 403 is final, so it is not
-  retried.
+- The daily GitHub Actions run of December 30 read the home page, so the refusal
+  depends on where the request comes from.
+- Scraper: fetches the home page and the events calendar's JSON API
+  (`/wp-json/tribe/events/v1/events`, 90 days, 50 events a page) daily. A 403 is
+  final: it is not retried or worked around.
+- The API's format was taken from the library's responses kept by
+  web.archive.org (June and September 2025); it was not reachable live.
+- The BiblioCommons catalogue says it has no events feature, and the RSS feed of
+  `westvanlibrary.libcal.com` listed nothing on December 31.
 
 ### nsnh.bc.ca
 
@@ -279,7 +286,9 @@ a web search, which does not show that none exists.
 
 - NVDPL's event pages on a third-party platform, linked from library sessions.
 - **Terms and robots.txt not read**: every request, including `/robots.txt`,
-  returned HTTP 403 (bot challenge).
+  returned HTTP 403 (bot challenge), again on December 31.
+- The scraper does not fetch it. No iCal or RSS feed turned up, and the
+  nvdpl.ca blog feed carries posts, not events.
 
 ### monova.ca
 
@@ -304,7 +313,7 @@ Google Maps itself.
 ## Sources read once by hand
 
 The West Vancouver Memorial Library's address comes from its 2022 financial
-information filing on www2.gov.bc.ca, because the library's own site returns 403.
+information filing on www2.gov.bc.ca, because the library's own site returned 403 to an agent pod.
 
 West Vancouver and Burnaby rec centre sources, which the scraper does not fetch,
 are in [`area-sources.md`](area-sources.md).

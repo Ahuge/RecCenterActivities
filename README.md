@@ -103,8 +103,8 @@ and every activity has a venue: matched from its venue text, or named in
 
 The **area filter** shows only while more than one area has something still to
 come. It is remembered in the browser (`vancouverrec-area-v1`) and travels in links as
-`?area=`. Today West Vancouver's only listing is a library Mother Goose sign-up (the library's
-site returns 403, so its adult programs are not read).
+`?area=`. West Vancouver's listings are a library Mother Goose sign-up and the library's
+adult programs (see "Libraries' adult programs").
 Schedule sources for West Vancouver and Burnaby rec centres are in
 [`docs/area-sources.md`](docs/area-sources.md).
 
@@ -601,7 +601,8 @@ Known fetch limits (recorded, not silently skipped):
   every fetch, so the scraper skips hashing it (its `skipHash` flag) and
   watches its RSS feed for a new post instead (e.g. "January at the
   Library"). Before this fix the page flagged "changed" on every run.
-- West Vancouver library returns 403 to the scraper.
+- West Vancouver library and NVDPL's event site answer some automated requests
+  with HTTP 403, a Cloudflare challenge (see "Libraries' adult programs").
 
 Standing rules carried over from the original page:
 
@@ -768,8 +769,21 @@ NVDPL's Books to Talk About dates are typed into `data/events.json`
 [book clubs page](https://www.nvdpl.ca/book-clubs). No end time or age is
 published. When the scrape reports a new PDF, update those entries,
 `handVerified` in `data/sources.json` and `BOOK_CLUB_PDF` in
-`scripts/providers/libraries.mjs`. NVDPL's event pages and the West Vancouver
-library return HTTP 403, so their other adult programs are not read.
+`scripts/providers/libraries.mjs`.
+
+West Vancouver Memorial Library's programs come from its events calendar's JSON
+API (`WVML_API` in `scripts/library.mjs`, 90 days ahead). A program is listed
+when its "Audiences" include Adults or Seniors and nothing younger. All-day,
+multi-day and zero-length entries are left out. The site's Cloudflare check refuses some
+addresses with HTTP 403: on Dec 31, 2026 it refused an agent pod, while the
+daily GitHub Actions run had read the home page the day before. The challenge is
+not worked around; a refused run keeps the last list and flags the source.
+
+NVDPL's other adult programs and its community book clubs (Cooking the Books, My
+Queer Friend's Story Club) are only on
+[its event site](https://nvdpl.events.mylibrary.digital/), which refuses the same
+way, `robots.txt` included, and publishes no feed that turned up. The page says
+they are not listed.
 
 ## NVRC catalogue
 

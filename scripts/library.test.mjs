@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { ageMatches } from './ages.mjs';
 import { getEventsForDate } from './calendar.mjs';
-import { isAdultProgram, isChildCard, libraryKind, parseNvclCalendar, parseNvclEvent, publishedAges, toLibraryEvent } from './library.mjs';
+import { isAdultProgram, isChildCard, isWvmlAdultProgram, libraryKind, parseNvclCalendar, parseNvclEvent, publishedAges, toLibraryEvent, toWvmlEvent } from './library.mjs';
 import { PROVIDERS } from './providers/index.mjs';
 import { runProviders } from './providers/runtime.mjs';
 import { ruleApplies } from './rules.mjs';
@@ -121,4 +121,75 @@ test('adult programs from two library systems appear under the adult filter', as
   const club = adult.find((e) => e.title === nvdpl.title);
   assert.deepEqual([club.start, club.end, club.timeLabel, club.type], ['19:00', undefined, 'Starts 7:00 PM', 'clubs']);
   assert.deepEqual(under('early'), []);
+});
+
+// Cut down from the library's own API responses of June and September 2025,
+// as kept by web.archive.org.
+const wvml = JSON.parse(readFileSync(new URL('./fixtures/wvml-events.json', import.meta.url), 'utf8')).events;
+const wvmlEvent = (start) => wvml.find((e) => e.title.startsWith(start));
+
+test('West Vancouver: adult programs are those listed for no one younger', () => {
+  assert.deepEqual(wvml.filter(isWvmlAdultProgram).map((e) => e.title.split(/[:–]/)[0].trim()),
+    ['Tech Talk', 'Connect with Confidence', 'Adult Summer Reading Club', 'West Vancouver Library Stories']);
+  const listed = (value) => isWvmlAdultProgram({ custom_fields: { _ecp_custom_4: { value } } });
+  assert.equal(listed('Seniors'), true);
+  assert.equal(listed('Teens|Adults|Newcomers'), false);
+  assert.equal(listed('All Ages|Adults'), false);
+  assert.equal(isWvmlAdultProgram({}), false);
+});
+
+test('West Vancouver: takes dates, times, price and room from the API', () => {
+  const event = toWvmlEvent(wvmlEvent('Tech Talk'), 'westvan-library');
+  assert.equal(event.title, 'Tech Talk: The Silent Disco Project — West Vancouver Library');
+  assert.deepEqual([event.date, event.start, event.end], ['2025-08-17', '14:00', '15:00']);
+  assert.match(event.venue, /^West Vancouver Memorial Library, Welsh Hall · Free/);
+  assert.equal(venueFor(event, data('venues').venues).area, 'west-vancouver');
+  assert.equal(ageMatches(event, 'adult'), true);
+  assert.equal(ageMatches(event, 'early'), false);
+  assert.equal(toWvmlEvent(wvmlEvent('Connect with'), 'x').type, 'tech-help');
+  // WordPress writes its punctuation as numbered entities.
+  assert.match(toWvmlEvent({ ...wvmlEvent('Tech Talk'), title: 'Writers&#8217; circle &#8211; &#8220;Home&#8221;' }, 'x').title, /^Writers’ circle – “Home” —/);
+});
+
+test('West Vancouver: places elsewhere are not put at the library; all-day events are left out', () => {
+  const base = wvmlEvent('Tech Talk');
+  const at = (venue) => venueFor(toWvmlEvent({ ...base, venue }, 'x'), data('venues').venues).id;
+  assert.equal(at({ venue: 'Municipal Hall', address: '750 17th Street', city: 'West Vancouver' }), 'westvan-library-offsite');
+  assert.equal(at({ venue: 'The Pipe Shop', address: '115 Victory Ship Way', city: 'North Vancouver' }), 'library-offsite');
+  assert.equal(toWvmlEvent({ ...base, all_day: true }, 'x'), null);
+  assert.equal(toWvmlEvent({ ...base, end_date: '2025-08-18 15:00:00' }, 'x'), null);
+  assert.equal(toWvmlEvent({ ...base, end_date: base.start_date }, 'x'), null);
+});
+
+async function scrapeWvml(events, api) {
+  const sources = { pages: data('sources').pages.filter((p) => p.id === 'westvan-library') };
+  const asked = [];
+  const fetch = async (url) => {
+    asked.push(url);
+    if (url === sources.pages[0].url) return { text: '<main></main>', contentType: 'text/html' };
+    return { text: api(Number(new URL(url).searchParams.get('page'))), contentType: 'application/json' };
+  };
+  const { checks } = await runProviders(PROVIDERS.filter((p) => p.id === 'libraries'), {
+    sources, events, exceptions: {}, standingRules: [], venues: data('venues').venues,
+    today: new Date(2025, 7, 14), todayStr: '2025-08-14', previousChecks: {}, fetch,
+  });
+  return { check: checks[0], asked };
+}
+
+test('West Vancouver: the scrape reads every page of the API', async () => {
+  const events = { specialEvents: [] };
+  const { check, asked } = await scrapeWvml(events, (page) => JSON.stringify({ events: page === 1 ? wvml.slice(0, 3) : wvml.slice(3), total_pages: 2 }));
+  assert.equal(check.reconciled, true, JSON.stringify(check));
+  assert.equal(events.specialEvents.length, 4);
+  assert.match(asked[2], /page=2&start_date=2025-08-14&end_date=2025-11-12/);
+});
+
+test('West Vancouver: a refused or unexpected API keeps the last list and flags the source', async () => {
+  const kept = { title: 'Kept', venue: 'West Vancouver Memorial Library', date: '2025-08-20', source: 'libraries', sourceId: 'westvan-library' };
+  for (const api of [() => { throw new Error('HTTP 403'); }, () => '<html>challenge</html>', () => '{}']) {
+    const events = { specialEvents: [kept] };
+    const { check } = await scrapeWvml(events, api);
+    assert.equal(check.noDates, true, JSON.stringify(check));
+    assert.deepEqual(events.specialEvents, [kept]);
+  }
 });
