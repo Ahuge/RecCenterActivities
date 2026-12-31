@@ -1,7 +1,7 @@
 // The endpoint for the "Report a mistake" and "Suggest an activity or source"
 // forms: a Cloudflare Worker that turns each into a public GitHub issue labelled
-// "report" or "suggestion", so the sender needs no account. Setup and privacy
-// notes: worker/README.md.
+// "report" or "suggestion", so the sender needs no account. Each is also labelled
+// HOLD_LABEL. Setup and privacy notes: worker/README.md.
 //
 // The issue is public, so contact details never go in it. They are kept in the
 // REPORT_CONTACTS KV namespace, under the reference the issue shows.
@@ -10,6 +10,8 @@ const LIMITS = { what: 2000, activity: 200, suggestion: 2000, where: 200, link: 
 // The options of .github/ISSUE_TEMPLATE/suggestion.yml.
 const AUDIENCES = ['Babies and toddlers', 'Children', 'Teens', 'Adults', 'Seniors', 'Not sure'];
 const CONTACT_DAYS = 90;
+// Tori starts no agent on an issue with this label: the text is a stranger's.
+const HOLD_LABEL = 'tori-hold';
 const SITEVERIFY = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 
 // \p{Nd} also catches Persian and full-width digits. The part before the @ is
@@ -59,7 +61,7 @@ export function issueFor({ what, activity, contact, page }, reference, origins) 
   return {
     title: `Mistake: ${safeActivity.slice(0, 100) || 'this page'}`,
     body: lines.join('\n'),
-    labels: ['report'],
+    labels: ['report', HOLD_LABEL],
   };
 }
 
@@ -75,7 +77,7 @@ export function suggestionFor({ suggestion, where, link, who, contact }, referen
     '**Who is it for?**', '', who.join(', '),
     ...footer('Suggest an activity or source', reference, contact),
   ];
-  return { title: `Suggestion: ${oneLine(safe).slice(0, 100)}`, body: lines.join('\n'), labels: ['suggestion'] };
+  return { title: `Suggestion: ${oneLine(safe).slice(0, 100)}`, body: lines.join('\n'), labels: ['suggestion', HOLD_LABEL] };
 }
 
 // What each form sends. The suggestion form has no "what", so a Worker that only
@@ -93,6 +95,36 @@ async function passesTurnstile(token, ip, env) {
   if (ip) form.set('remoteip', ip);
   const res = await fetch(SITEVERIFY, { method: 'POST', body: form });
   return res.ok && (await res.json()).success === true;
+}
+
+// Creates the issue and checks it is held: GitHub drops labels without an error
+// when the token may not set them. An issue without the label is closed.
+async function fileIssue(content, env) {
+  const api = `https://api.github.com/repos/${env.GITHUB_REPO}/issues`;
+  const send = (url, method, body) => fetch(url, {
+    method,
+    headers: {
+      Authorization: `Bearer ${env.GITHUB_TOKEN}`,
+      Accept: 'application/vnd.github+json',
+      'Content-Type': 'application/json',
+      'User-Agent': 'vancouverrec-report',
+    },
+    body: JSON.stringify(body),
+  });
+  const res = await send(api, 'POST', content);
+  // Statuses only, here and below: a response or request can hold what was sent.
+  if (!res.ok) {
+    console.error(`GitHub answered ${res.status}`);
+    return { filed: false, held: false };
+  }
+  const created = await res.json().catch(() => null);
+  if (created?.labels?.some((label) => label.name === HOLD_LABEL)) return { filed: true, held: true };
+  console.error(`The new issue ${created?.number ?? '(unknown)'} lacks ${HOLD_LABEL}`);
+  if (created?.number) {
+    const closed = await send(`${api}/${created.number}`, 'PATCH', { state: 'closed', state_reason: 'not_planned' });
+    if (!closed.ok) console.error(`Closing it failed: GitHub answered ${closed.status}`);
+  }
+  return { filed: true, held: false };
 }
 
 export async function handle(request, env) {
@@ -141,22 +173,10 @@ export async function handle(request, env) {
     const kept = { contact: sent.contact, ...(removed && Object.fromEntries(fields.map((k) => [k, sent[k]]))) };
     await env.REPORT_CONTACTS.put(reference, JSON.stringify(kept), { expirationTtl: CONTACT_DAYS * 86400 });
   }
-  const res = await fetch(`https://api.github.com/repos/${env.GITHUB_REPO}/issues`, {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${env.GITHUB_TOKEN}`,
-      Accept: 'application/vnd.github+json',
-      'Content-Type': 'application/json',
-      'User-Agent': 'vancouverrec-report',
-    },
-    body: JSON.stringify(issue(sent, reference, origins)),
-  });
-  if (!res.ok) {
-    // The status only: the response and the request can hold what was sent.
-    console.error(`GitHub answered ${res.status}`);
-    if (reference) await env.REPORT_CONTACTS.delete(reference);
-    return reply(502, { ok: false, error: 'github' });
-  }
+  const { filed, held } = await fileIssue(issue(sent, reference, origins), env);
+  // A closed issue still shows its reference, so only a refused one drops it.
+  if (!filed && reference) await env.REPORT_CONTACTS.delete(reference);
+  if (!held) return reply(502, { ok: false, error: 'github' });
   return reply(201, { ok: true });
 }
 

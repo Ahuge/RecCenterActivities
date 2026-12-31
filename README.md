@@ -563,7 +563,10 @@ uses `match.centres`. Each standing rule names its source in `sourceId`.
 "Report a mistake" can open a short form (what is wrong, which activity, an
 optional contact) that posts to a Cloudflare Worker, `worker/report.mjs`. The
 Worker checks a honeypot and Turnstile, then opens a public issue labelled
-`report`; contact details are kept privately, never in the issue. The GitHub
+`report`; contact details are kept privately, never in the issue. Its issues
+(suggestions too) are also labelled
+[`tori-hold`](worker/README.md#the-tori-hold-label), so no agent works on a
+stranger's text until a person removes it. The GitHub
 link stays in the form and the footer. The form is off until `report.endpoint`
 and `report.turnstileSiteKey` are set in `data/site.json`: setup is in
 [`worker/README.md`](worker/README.md). While it is off, the report links open
