@@ -398,6 +398,10 @@ html[data-text-size]:not([data-text-size="normal"]) .cal-cell{align-items:center
 .report-dialog label{display:block;font-weight:700;margin-top:12px}
 .report-dialog input[type=text],.report-dialog textarea{box-sizing:border-box;width:100%;min-height:2.75rem;margin-top:4px;padding:8px 10px;border:1px solid var(--muted);border-radius:8px;background:var(--surface);color:var(--text);font:inherit;font-size:1rem}
 .report-dialog a{display:inline-flex;align-items:center;min-height:2.75rem;color:inherit}
+.report-dialog fieldset{margin:12px 0 0;padding:0;border:0}
+.report-dialog legend{padding:0;font-weight:700}
+.report-dialog label.report-check{display:flex;align-items:center;gap:8px;min-height:2.75rem;margin:0;font-weight:400}
+.report-check input{width:1.25rem;height:1.25rem;flex:none}
 .report-hint{font-size:.8125rem;margin:4px 0}
 .report-error{font-weight:700;color:var(--text)}
 .report-error:not(:empty){border:2px solid var(--warn);border-radius:8px;padding:8px 10px}

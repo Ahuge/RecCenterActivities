@@ -571,13 +571,13 @@ the prefilled GitHub issue.
 
 ## Suggestions
 
-The footer's "Suggest an activity or source" link opens a GitHub issue form
-(`.github/ISSUE_TEMPLATE/suggestion.yml`): what, where, link and who it is for.
-It files a public issue labelled `suggestion`, so no email address is involved.
-The label must exist in the repository, or GitHub drops it silently. Visitors
-need a free GitHub account, which is also the spam protection, and the form is
-in English only. GitHub offers the form once it is on `main`. Suggestions are
-unverified: check the publisher's own page before adding anything.
+"Suggest an activity or source" opens a short form (what, where, link, who it is
+for, an optional contact) that posts to the same Worker, which opens a public
+issue labelled `suggestion`. The same settings switch it on. The footer also
+links to a GitHub issue form (`.github/ISSUE_TEMPLATE/suggestion.yml`, in
+English, account needed). The `suggestion` label must exist in the repository.
+Suggestions are unverified: check the publisher's own page before adding
+anything.
 
 ## Sources
 

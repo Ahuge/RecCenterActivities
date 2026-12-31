@@ -1,11 +1,14 @@
-// The "Report a mistake" endpoint: a Cloudflare Worker that turns the page's
-// form into a public GitHub issue labelled "report", so the reporter needs no
-// account. Setup and privacy notes: worker/README.md.
+// The endpoint for the "Report a mistake" and "Suggest an activity or source"
+// forms: a Cloudflare Worker that turns each into a public GitHub issue labelled
+// "report" or "suggestion", so the sender needs no account. Setup and privacy
+// notes: worker/README.md.
 //
 // The issue is public, so contact details never go in it. They are kept in the
 // REPORT_CONTACTS KV namespace, under the reference the issue shows.
 
-const LIMITS = { what: 2000, activity: 200, contact: 200, body: 16000 };
+const LIMITS = { what: 2000, activity: 200, suggestion: 2000, where: 200, link: 500, contact: 200, body: 16000 };
+// The options of .github/ISSUE_TEMPLATE/suggestion.yml.
+const AUDIENCES = ['Babies and toddlers', 'Children', 'Teens', 'Adults', 'Seniors', 'Not sure'];
 const CONTACT_DAYS = 90;
 const SITEVERIFY = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 
@@ -30,10 +33,19 @@ function fenced(text) {
   return `${fence}text\n${text}\n${fence}`;
 }
 
+// The last lines of every issue: it is unverified, and where the rest is kept.
+function footer(form, reference, contact) {
+  const lines = ['', '---', `Sent with the ${form} form on VancouverRec. It is unverified: check the publisher’s own page before changing anything.`];
+  if (reference) lines.push(`${contact ? 'The sender left contact details' : 'Parts that looked like contact details were removed'}. Reference: \`${reference}\` (kept privately for ${CONTACT_DAYS} days).`);
+  return lines;
+}
+
+const oneLine = (text) => text.replace(/\s+/g, ' ');
+
 // The public issue. page is kept only as this site's address and the day shown.
 export function issueFor({ what, activity, contact, page }, reference, origins) {
   const safeWhat = redact(what, contact);
-  const safeActivity = redact(activity, contact).replace(/\s+/g, ' ');
+  const safeActivity = oneLine(redact(activity, contact));
   const lines = ['**What is wrong**', '', fenced(safeWhat), '', '**Which activity**', '', fenced(safeActivity || 'Not given')];
   const url = URL.canParse(page) ? new URL(page) : null;
   // The URL parser leaves [ ] ( ) ! @ in a path, so only a plain one is printed:
@@ -43,14 +55,35 @@ export function issueFor({ what, activity, contact, page }, reference, origins) 
     const query = /^\d{8}$/.test(day ?? '') ? `?day=${day}` : '';
     lines.push('', `Page: ${url.origin}${url.pathname}${query}`);
   }
-  lines.push('', '---', 'Sent with the form on VancouverRec. It is unverified: check the publisher’s own page before changing anything.');
-  if (reference) lines.push(`${contact ? 'The reporter left contact details' : 'Parts that looked like contact details were removed'}. Reference: \`${reference}\` (kept privately for ${CONTACT_DAYS} days).`);
+  lines.push(...footer('Report a mistake', reference, contact));
   return {
     title: `Mistake: ${safeActivity.slice(0, 100) || 'this page'}`,
     body: lines.join('\n'),
     labels: ['report'],
   };
 }
+
+// An address inside a link may have its @ written as %40.
+const readable = (link) => link.replace(/%40/gi, '@');
+
+export function suggestionFor({ suggestion, where, link, who, contact }, reference) {
+  const safe = redact(suggestion, contact);
+  const lines = [
+    '**What is the activity or source?**', '', fenced(safe), '',
+    '**Where is it?**', '', fenced(oneLine(redact(where, contact))), '',
+    '**Link**', '', fenced(redact(readable(link), contact) || 'Not given'), '',
+    '**Who is it for?**', '', who.join(', '),
+    ...footer('Suggest an activity or source', reference, contact),
+  ];
+  return { title: `Suggestion: ${oneLine(safe).slice(0, 100)}`, body: lines.join('\n'), labels: ['suggestion'] };
+}
+
+// What each form sends. The suggestion form has no "what", so a Worker that only
+// knows reports refuses it instead of filing it as a mistake.
+const KINDS = {
+  report: { fields: ['what', 'activity'], extra: ['page'], required: ['what'], issue: issueFor },
+  suggestion: { fields: ['suggestion', 'where', 'link'], extra: [], required: ['suggestion', 'where'], issue: suggestionFor },
+};
 
 const field = (value) => (typeof value === 'string' ? value.replace(/\r\n?/g, '\n').trim() : '');
 
@@ -85,16 +118,27 @@ export async function handle(request, env) {
   try { data = JSON.parse(raw); } catch { return reply(400, { ok: false, error: 'invalid' }); }
   // Honeypot: people never see this field. Tell the bot it worked.
   if (field(data?.website)) return reply(200, { ok: true });
-  const report = { what: field(data?.what), activity: field(data?.activity), contact: field(data?.contact), page: field(data?.page) };
-  if (!report.what) return reply(400, { ok: false, error: 'what' });
-  if (['what', 'activity', 'contact'].some((k) => report[k].length > LIMITS[k])) return reply(413, { ok: false, error: 'too-long' });
+  // The report form names no kind.
+  const kind = data?.kind ?? 'report';
+  if (typeof kind !== 'string' || !Object.hasOwn(KINDS, kind)) return reply(400, { ok: false, error: 'kind' });
+  const { fields, extra, required, issue } = KINDS[kind];
+  const sent = Object.fromEntries([...fields, ...extra, 'contact'].map((k) => [k, field(data?.[k])]));
+  const missing = required.find((k) => !sent[k]);
+  if (missing) return reply(400, { ok: false, error: missing });
+  if (kind === 'suggestion') {
+    // Only the listed options, so nothing typed reaches this line of the issue.
+    sent.who = AUDIENCES.filter((a) => Array.isArray(data.who) && data.who.includes(a));
+    if (!sent.who.length) return reply(400, { ok: false, error: 'who' });
+  }
+  if ([...fields, 'contact'].some((k) => sent[k].length > LIMITS[k])) return reply(413, { ok: false, error: 'too-long' });
   if (!(await passesTurnstile(field(data.token), request.headers.get('CF-Connecting-IP'), env))) return reply(403, { ok: false, error: 'spam-check' });
 
   // Keep the private part first, so a filed issue never points at nothing.
-  const removed = ['what', 'activity'].some((k) => redact(report[k], report.contact) !== report[k]);
-  const reference = report.contact || removed ? crypto.randomUUID() : '';
+  const original = (k) => (k === 'link' ? readable(sent[k]) : sent[k]);
+  const removed = fields.some((k) => redact(original(k), sent.contact) !== original(k));
+  const reference = sent.contact || removed ? crypto.randomUUID() : '';
   if (reference) {
-    const kept = { contact: report.contact, ...(removed && { what: report.what, activity: report.activity }) };
+    const kept = { contact: sent.contact, ...(removed && Object.fromEntries(fields.map((k) => [k, sent[k]]))) };
     await env.REPORT_CONTACTS.put(reference, JSON.stringify(kept), { expirationTtl: CONTACT_DAYS * 86400 });
   }
   const res = await fetch(`https://api.github.com/repos/${env.GITHUB_REPO}/issues`, {
@@ -105,10 +149,10 @@ export async function handle(request, env) {
       'Content-Type': 'application/json',
       'User-Agent': 'vancouverrec-report',
     },
-    body: JSON.stringify(issueFor(report, reference, origins)),
+    body: JSON.stringify(issue(sent, reference, origins)),
   });
   if (!res.ok) {
-    // The status only: the response and the request can hold the report.
+    // The status only: the response and the request can hold what was sent.
     console.error(`GitHub answered ${res.status}`);
     if (reference) await env.REPORT_CONTACTS.delete(reference);
     return reply(502, { ok: false, error: 'github' });

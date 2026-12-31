@@ -1,8 +1,16 @@
-# Report a mistake: the endpoint
+# Report a mistake and Suggest: the endpoint
 
-`report.mjs` is a Cloudflare Worker. The page's form posts to it, and it opens a
-GitHub issue labelled `report`, so the reporter needs no account. The form stays
-hidden until the two values in step 6 are set.
+`report.mjs` is a Cloudflare Worker. The page's two forms post to it, and it opens
+a public GitHub issue, so the sender needs no account: "Report a mistake" makes
+one labelled `report`, and "Suggest an activity or source" (`"kind": "suggestion"`)
+one labelled `suggestion`. The forms stay hidden until the two values in step 6
+are set.
+
+## After a change to this directory
+
+Run `npx wrangler deploy` here. Merging does not deploy the Worker. Until a
+Worker that knows suggestions is deployed, sending that form fails and the page
+points to GitHub.
 
 ## Setup (once, by a person with the Cloudflare and GitHub accounts)
 
@@ -15,7 +23,8 @@ widget lists `vancouverrec.ca` before the site moves there. The Worker is `vanco
 1. In Cloudflare, add a **Turnstile** widget (Managed mode) for the site's
    hostnames, `alex-hughes.com` and `vancouverrec.ca`. Note its site key and secret key.
 2. In GitHub, create the label:
-   `gh label create report --description "Sent with the Report a mistake form"`.
+   `gh label create report --description "Sent with the Report a mistake form"`,
+   and the same for `suggestion` if it is missing.
 3. Create a **fine-grained personal access token** for this repository only,
    with **Issues: Read and write** and nothing else. Note when it expires: the
    form fails after that. Issues are opened in the token owner's name.
@@ -35,7 +44,7 @@ and to the Turnstile widget, if the site moves.
 
 ## Contact details and privacy
 
-The issue is public. The reporter's contact is kept in the `REPORT_CONTACTS`
+The issue is public. The sender's contact is kept in the `REPORT_CONTACTS`
 KV namespace for 90 days, under the reference shown in the issue:
 
 ```sh
