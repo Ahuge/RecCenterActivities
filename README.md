@@ -788,7 +788,8 @@ nvrc.ca).
 
 ### Weekly gym sessions
 
-`scripts/playtime.mjs` reads every session in the "Indoor Playtime" calendar.
+`scripts/playtime.mjs` reads every session in the "Indoor Playtime" calendar whose
+name says "playtime" (on December 31, 2026, all of them).
 No class IDs are needed, so a new term is picked up by itself.
 
 - A weekly session in `data/events.json` is matched by centre, weekday and start
