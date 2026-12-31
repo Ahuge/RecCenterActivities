@@ -168,15 +168,17 @@ export function validateData(root, { today = new Date().toISOString().slice(0, 1
   try { exceptions = JSON.parse(readFileSync(join(root, 'data', 'rule-exceptions.json'), 'utf8')); }
   catch (e) { if (e.code !== 'ENOENT') err('data/rule-exceptions.json', `unreadable: ${e.message}`); }
 
-  // NVRC registry and sessions must match by (centre, day, start).
+  // NVRC registry and sessions must match by (centre, day, start). A session
+  // not in the registry is read from the playtime listing, if one is named.
   const key = (s) => `${s.centre}|${s.day}|${s.start}`;
   const sessionKeys = new Set((events.sessions ?? []).map(key));
   for (const [i, w] of (sources.nvrc ?? []).entries()) {
     if (!sessionKeys.has(key(w))) err(`data/sources.json nvrc[${i}]`, `no matching session in events.json for ${w.centre} day ${w.day} ${w.start}`);
   }
   const wiredKeys = new Set((sources.nvrc ?? []).map(key));
+  const listing = (sources.nvrcBooking ?? []).some((b) => b.list === 'playtime');
   for (const [i, s] of (events.sessions ?? []).entries()) {
-    if (!wiredKeys.has(key(s))) err(`data/events.json sessions[${i}]`, `no wired source in sources.json for ${s.centre} day ${s.day} ${s.start}`);
+    if (!listing && !wiredKeys.has(key(s))) err(`data/events.json sessions[${i}]`, `no wired source in sources.json for ${s.centre} day ${s.day} ${s.start}`);
   }
 
   const checkTime = (where, start, end) => {
