@@ -142,7 +142,7 @@ export async function runProviders(providers, env) {
     }
   }));
   const order = [
-    ...(env.sources.nvrc ?? []).map((w) => `nvrc-${w.centre}-${w.day}-${w.start}`),
+    ...(env.events.sessions ?? env.sources.nvrc ?? []).map((w) => `nvrc-${w.centre}-${w.day}-${w.start}`),
     ...(env.sources.pages ?? []).map((p) => p.id),
     ...(env.sources.nvrcBooking ?? []).map((b) => b.id),
   ];
