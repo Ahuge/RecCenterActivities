@@ -493,13 +493,19 @@ plan, camps, holidays and sign-ups. Calendar days show one-line previews, and
 the day's cards sit below the calendar. The widget and the printed week are
 their own small layouts.
 
-A card is a row: time first, then title, venue, price and drop-in or
-registration, type and audience in words, how current it is, one primary button and a
+A card is a row: time first, then title, place (with any room or pool), price
+and drop-in or registration, type and audience in words, how current it is, one primary button and a
 **Details** section (price sources, maps, accessibility, add to calendar,
 report). The primary button is Book where the provider asks for registration
 and publishes a link (not for a camp whose registration has closed), Pick
 otherwise, and Add to calendar in Your plan. A timeline title opens the same
-activity's full card. Anything unpublished says so. `scripts/card.test.mjs`
+activity's full card. Anything unpublished says so.
+
+A provider's `venue` is stored as " · " separated facts (place, room, price,
+booking, notes) and split only when drawn (`venueParts`). The row says the price
+once: the offer's, or the venue line's own where the offer names none. Other
+notes go in Details, except warnings ("full", "waitlist", "confirm") and a note
+that is all that tells two same-titled rows apart. `scripts/card.test.mjs`
 runs the built page on made-up activities and checks each view.
 
 ## Following
