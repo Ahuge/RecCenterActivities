@@ -582,6 +582,26 @@ English, account needed). The `suggestion` label must exist in the repository.
 Suggestions are unverified: check the publisher's own page before adding
 anything.
 
+## Where the data comes from
+
+`.github/workflows/daily-scrape.yml` (GitHub Actions) scrapes these sources daily:
+
+- **NVRC (North Vancouver Recreation & Culture)**: playtime gym sessions, Harry
+  Jerome swims, arena skates, drop-in sports, day camps, youth centre drop-ins.
+- **ScoutMySpot**, **SwimScout**: NVRC's Toddler & Me and Karen Magnussen swim listings.
+- **SD44 (North Vancouver School District)**: StrongStart; its times are standing rules.
+- **Thrive Family Centres** (familyservices.bc.ca): the family program calendar.
+- **Parkgate Society**: playgroups, Mother Goose, Baby & Me and seniors' drop-ins.
+- **NVDPL (North Vancouver District Public Library)**: children's programs, book clubs.
+- **NVCL (North Vancouver City Library)**: Baby Storytime and adult programs.
+- **West Vancouver Memorial Library**: adult and seniors' programs.
+- **North Shore Neighbourhood House (NSNH)**: family playgroups.
+- **Capilano Community Services**: family drop-ins and seniors' programs.
+- **Silver Harbour Seniors' Activity Centre**: programs typed in from its newsletter.
+- **City of North Vancouver**: community events, from its calendar feed.
+- **District of North Vancouver**: event pages, watched for changes only.
+- **United Strangers**: its events page, watched while its meetup is paused.
+
 ## Sources
 
 See `data/sources.json` for the full registry. Each source's
