@@ -168,7 +168,7 @@ html:is([data-view="calendar"],[data-view="camps"],[data-view="signups"]) #moreF
 }
 /* MOTION: colour changes ease in, only for readers who have not asked for less. */
 @media (prefers-reduced-motion: no-preference){
-  button,a,summary,input,textarea,.dd-option,.cal-cell,.card{transition-property:background-color,border-color,color,box-shadow;transition-duration:150ms;transition-timing-function:ease}
+  button,a,summary,input,textarea,.dd-option,.cal-cell,.cal-ev b,.card{transition-property:background-color,border-color,color,box-shadow;transition-duration:150ms;transition-timing-function:ease}
 }
 
 /* SECTIONS: a rule and a heading, not a box. */
@@ -200,6 +200,8 @@ html:is([data-view="calendar"],[data-view="camps"],[data-view="signups"]) #moreF
 :where(.card-list,#nextBody,#holidayList,#signupGrid)>.card:last-child{border-bottom:0}
 .card-list>.src{padding:0 12px}
 #nextBody{margin-top:8px}
+/* A message in place of rows keeps clear of the panel’s border. */
+#nextBody>p,#signupGrid>.empty{margin:0;padding:12px 14px}
 .card{display:flex;flex-wrap:wrap;gap:4px 12px;border-bottom:1px solid var(--line);border-inline-start:4px solid var(--type, transparent);padding-block:12px;padding-inline:10px;min-width:0;overflow-wrap:anywhere;text-align:start}
 .card.picked{background:var(--tint)}
 .card.closed{color:var(--muted)}
