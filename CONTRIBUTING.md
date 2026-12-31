@@ -31,6 +31,6 @@ npm run lint      # Biome lint for scripts/, worker/, and site/app.js
 `scripts/scrape.mjs` runs the daily scrape across provider modules in `scripts/providers/` (registered in `scripts/providers/index.mjs`; `ctx` interface and `DATE_PARSERS` in `scripts/providers/runtime.mjs`). Pure parsers live in `scripts/parsers.mjs` and topic modules in `scripts/`, with fetch and `robots.txt` helpers in `scripts/lib/`.
 
 To add a new source (see `README.md`, "Adding a provider or area", for full details):
-1. Add `scripts/providers/<id>.mjs` exporting `id` and `check(ctx)` (or extend an existing provider), list it in `scripts/providers/index.mjs`, and add any date parser to `DATE_PARSERS` in `scripts/providers/runtime.mjs`.
-2. Add its pages to `data/sources.json`, venues to `data/venues.json` (new areas to `data/site.json`), pricing/booking to `data/join.json` (parser in `scripts/join-parsers.mjs`), and host terms to `docs/source-terms.md`.
+1. Add `scripts/providers/<id>.mjs` whose default export is an object with `id` and `check(ctx)` (or extend an existing provider), list it in `scripts/providers/index.mjs`, and add any date parser to `DATE_PARSERS` in `scripts/providers/runtime.mjs`.
+2. Add its pages to `data/sources.json`, venues to `data/venues.json` (new areas to `data/site.json`), weekly schedules to `data/standing-rules.json`, pricing/booking to `data/join.json` (parser in `scripts/join-parsers.mjs`), and host terms to `docs/source-terms.md`.
 3. Add tests in `scripts/*.test.mjs` and run `npm test`, `npm run validate`, and `npm run build`.
