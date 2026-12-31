@@ -206,6 +206,14 @@ export function parseHarryJeromeSwims(html) {
 }
 
 // Order of data/events.json specialEvents. An all-day event has no start.
+// The order is total: providers finish in any order, so entries that tie on
+// date and start must not keep the order they arrived in, or a scrape that
+// changed nothing rewrites the file. Ties compare code units, not the locale,
+// and fall back to the whole entry.
+const compare = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 export function byDateAndStart(a, b) {
-  return a.date.localeCompare(b.date) || (a.start ?? '').localeCompare(b.start ?? '');
+  return a.date.localeCompare(b.date) || (a.start ?? '').localeCompare(b.start ?? '')
+    || compare(a.title, b.title) || compare(a.venue ?? '', b.venue ?? '')
+    || compare(a.sourceId ?? '', b.sourceId ?? '')
+    || compare(JSON.stringify(a), JSON.stringify(b));
 }

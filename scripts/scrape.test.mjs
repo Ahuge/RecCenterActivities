@@ -8,7 +8,7 @@ import { existsSync, mkdtempSync, writeFileSync, rmSync, readFileSync } from 'no
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { yearFor, stripHtml, parsePerfectMindRows, parseThrive, parseCapilano, parseNsnh, parseHarryJeromeSwims, to24, nextMonthName, vancouverDateString } from './parsers.mjs';
+import { yearFor, stripHtml, parsePerfectMindRows, parseThrive, parseCapilano, parseNsnh, parseHarryJeromeSwims, to24, nextMonthName, vancouverDateString, byDateAndStart } from './parsers.mjs';
 import { ruleApplies } from './rules.mjs';
 import { readJsonOrDefault } from './read-json.mjs';
 
@@ -237,4 +237,23 @@ test('day param parses YYYYMMDD and rejects impossible dates', () => {
   assert.equal(parse('20260229'), null);
   assert.equal(parse('2026-12-11'), null);
   assert.equal(parse('not-a-date'), null);
+});
+
+test('byDateAndStart gives one order however the providers finished', () => {
+  const base = { date: '2026-12-31', start: '10:00', title: 'Skate', venue: 'A', sourceId: 'a', end: '11:00' };
+  const tied = [
+    base,
+    { ...base, title: 'Swim' },
+    { ...base, venue: 'B' },
+    { ...base, sourceId: 'b' },
+    { ...base, end: '12:00' },
+  ];
+  const sorted = (list) => JSON.stringify([...list].sort(byDateAndStart));
+  for (let i = 0; i < tied.length; i++) {
+    const rotated = [...tied.slice(i), ...tied.slice(0, i)];
+    assert.equal(sorted(rotated), sorted(tied));
+    assert.equal(sorted(rotated.reverse()), sorted(tied));
+  }
+  const { specialEvents } = JSON.parse(readFileSync(join(root, 'data', 'events.json'), 'utf8'));
+  assert.equal(sorted([...specialEvents].reverse()), sorted(specialEvents));
 });
