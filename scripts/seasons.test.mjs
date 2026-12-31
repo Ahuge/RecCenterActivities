@@ -17,12 +17,39 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const read = (dir, path) => JSON.parse(readFileSync(join(dir, path), 'utf8'));
 const write = (dir, path, value) => writeFileSync(join(dir, path), `${JSON.stringify(value, null, 2)}\n`);
 
+// The periods and what hangs off them are the tests' own, so that adding next
+// year's break (or clearing out this one) is still a change to data only.
+const period = (id, kind, start, end, more) => ({ id, kind, start, end, area: 'north-vancouver', district: 'SD44', source: 'https://www.sd44.ca/district/calendar/', checked: '2026-12-30', ...more });
+const named = (en, fa, zh) => ({ name: { en, fa, zh } });
+const SEASONS = {
+  showDaysBefore: 21,
+  periods: [
+    period('winter-break-2026', 'school-break', '2026-12-18', '2027-01-05', { ...named('Winter break', 'تعطیلات زمستانی', '寒假'), recCentresClosed: ['2026-12-25'] }),
+    period('pro-d-2027-02', 'pro-d', '2027-02-12', '2027-02-12'),
+    period('spring-break-2027', 'school-break', '2027-03-15', '2027-03-29', named('Spring break', 'تعطیلات بهاری', '春假')),
+  ],
+};
+const closure = (from, to, message, match) => ({ type: 'closed', from, to, message, url: 'https://www.sd44.ca/district/calendar/', match });
+const NOTICES = {
+  notices: [
+    closure('2026-12-21', '2027-01-01', 'StrongStart is closed for winter break.', { ruleIds: ['strongStart'] }),
+    closure('2026-12-21', '2027-01-03', 'No swims at Karen Magnussen.', { centres: ['Karen Magnussen'] }),
+    closure('2027-03-15', '2027-03-29', 'StrongStart is closed for spring break.', { ruleIds: ['strongStart'] }),
+  ],
+};
+const DATED_NOTES = { notes: [{ at: 'panel.nvrc.1', until: '2027-01-03', text: { en: 'Holiday swims note.', fa: 'یادداشت', zh: '说明' } }] };
+const HOLIDAYS = [{ period: 'winter-break-2026', title: 'Winter highlight', blurb: 'Over the break.', always: true, date: '2026-12-21', expiresAfter: '2027-01-01' }];
+
 const copies = [];
 after(() => { for (const dir of copies) rmSync(dir, { recursive: true, force: true }); });
 function copyRepo() {
   const dir = mkdtempSync(join(tmpdir(), 'seasons-'));
   copies.push(dir);
   for (const name of ['scripts', 'site', 'data', 'package.json']) cpSync(join(root, name), join(dir, name), { recursive: true });
+  write(dir, 'data/seasons.json', SEASONS);
+  write(dir, 'data/notices.json', NOTICES);
+  write(dir, 'data/dated-notes.json', DATED_NOTES);
+  write(dir, 'data/highlights.json', { ...read(root, 'data/highlights.json'), holidays: HOLIDAYS });
   return dir;
 }
 function build(dir) {
@@ -78,7 +105,7 @@ const shipped = build(copyRepo());
 const PARTS = ['holidaysHeading', 'holidaysBadge', 'tab-camps', 'holidaysIntro'];
 
 test('the section is about the current period, else the next one near enough', () => {
-  const data = read(root, 'data/seasons.json');
+  const data = SEASONS;
   const id = (day) => shownPeriod(data, day, [], 'north-vancouver')?.id ?? null;
   assert.equal(id('2026-12-30'), 'winter-break-2026');
   assert.equal(id('2027-01-05'), 'winter-break-2026');
@@ -133,11 +160,11 @@ test('the section hides after the last period and shows spring break during it',
 test('closures and dated notes are added to the source wording until they pass', () => {
   const winter = loadPage(shipped, '2026-12-30');
   assert.match(winter.text('panel.sd44.0'), /StrongStart is closed: Dec 21, 2026.*Jan 1, 2027/);
-  assert.match(winter.text('panel.nvrc.1'), /holiday public swims run Dec 19/);
+  assert.match(winter.text('panel.nvrc.1'), /Holiday swims note/);
   assert.match(winter.html('holidayClosures'), /Karen Magnussen/);
-  const later = loadPage(shipped, '2027-07-01');
+  const later = loadPage(shipped, '2099-07-01');
   assert.doesNotMatch(later.text('panel.sd44.0'), /is closed:|listed here until/);
-  assert.doesNotMatch(later.text('panel.nvrc.1'), /holiday public swims/);
+  assert.doesNotMatch(later.text('panel.nvrc.1'), /Holiday swims note/);
 });
 
 test('the translations and page carry no dates', () => {
@@ -147,6 +174,10 @@ test('the translations and page carry no dates', () => {
       if (key !== '_meta') assert.doesNotMatch(JSON.stringify(value), DATE, `${lang} ${key}`);
     }
   }
+});
+
+test('the shipped data passes the validator', () => {
+  assert.deepEqual(validateData(root).errors, []);
 });
 
 test('the validator checks periods, the highlights that name them, and past ones', () => {

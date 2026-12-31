@@ -94,9 +94,9 @@
       "at": "panel.nvrc.1",
       "until": "2027-01-03",
       "text": {
-        "en": "Its holiday public swims run Dec 19 – Jan 3, with no Adult / Early Years swims Dec 21 – Jan 3; the standard pattern resumes Jan 4.",
-        "fa": "شنای عمومی تعطیلات آن از 19 دسامبر تا 3 ژانویه است و از 21 دسامبر تا 3 ژانویه شنای Adult / Early Years ندارد؛ برنامه عادی از 4 ژانویه از سر گرفته می‌شود.",
-        "zh": "其假期公众游泳为12月19日至1月3日，12月21日至1月3日没有 Adult / Early Years 游泳；1月4日恢复常规安排。"
+        "en": "Karen Magnussen’s holiday public swims run Dec 19 – Jan 3, with no Adult / Early Years swims Dec 21 – Jan 3; the standard pattern resumes Jan 4.",
+        "fa": "شنای عمومی تعطیلات Karen Magnussen از 19 دسامبر تا 3 ژانویه است و از 21 دسامبر تا 3 ژانویه شنای Adult / Early Years ندارد؛ برنامه عادی از 4 ژانویه از سر گرفته می‌شود.",
+        "zh": "Karen Magnussen 的假期公众游泳为12月19日至1月3日，12月21日至1月3日没有 Adult / Early Years 游泳；1月4日恢复常规安排。"
       }
     },
     {
@@ -175,6 +175,15 @@
       "at": "panel.capilano.0",
       "until": "2027-03-31",
       "text": {
+        "en": "The Family Playgroup and Play &amp; Ask series continue into February and March; later dates get added as the refresh reaches them.",
+        "fa": "برنامه‌های Family Playgroup و Play &amp; Ask تا فوریه و مارس ادامه دارند؛ تاریخ‌های بعدی با رسیدن به‌روزرسانی افزوده می‌شوند.",
+        "zh": "Family Playgroup 和 Play &amp; Ask 系列持续到2月和3月；之后的日期会在更新到达时添加。"
+      }
+    },
+    {
+      "at": "panel.capilano.0",
+      "until": "2027-03-31",
+      "text": {
         "en": "<strong>Mother Goose, newborn–15 months</strong> (registered) ended Nov 13, 2026 — listed as watched in Sign-ups with no new term invented.",
         "fa": "<strong>Mother Goose، نوزاد تا 15 ماه</strong> (ثبت‌نامی) در 13 نوامبر 2026 پایان یافت — در بخش ثبت‌نام زیر نظر است و ترم تازه‌ای از خود ساخته نشده.",
         "zh": "<strong>Mother Goose，新生儿至15个月</strong>（报名制）已于2026年11月13日结束——在“报名”中列为关注项目，没有虚构新学期。"
@@ -214,15 +223,6 @@
         "en": "Silver Harbour listings are from the January 2027 newsletter (checked Dec 29, 2026); those with no dates are shown for January only.",
         "fa": "فهرست‌های Silver Harbour از خبرنامهٔ ژانویه 2027 است (بررسی در 29 دسامبر 2026)؛ موارد بدون تاریخ فقط برای ژانویه نشان داده می‌شوند.",
         "zh": "Silver Harbour 的活动摘自其 2027 年 1 月通讯（2026年12月29日查看）；未列日期的仅显示于 1 月。"
-      }
-    },
-    {
-      "at": "panel.capilano.0",
-      "until": "2027-03-31",
-      "text": {
-        "en": "The series continue into February and March; later dates get added as the refresh reaches them.",
-        "fa": "برنامه‌ها تا فوریه و مارس ادامه دارند؛ تاریخ‌های بعدی با رسیدن به‌روزرسانی افزوده می‌شوند.",
-        "zh": "该系列持续到2月和3月；之后的日期会在更新到达时添加。"
       }
     }
   ]
