@@ -1205,87 +1205,117 @@ function renderPlan(){
     document.querySelector(`[data-cal-date="${target}"]`)?.focus();
   });
 })();
-/* ===== REPORT A MISTAKE without an account ===== */
+/* ===== REPORT A MISTAKE and SUGGEST, without an account ===== */
 (()=>{
-  const dialog=document.getElementById("reportDialog");
-  if(!reportForm || !dialog?.showModal) return;
-  const form=document.getElementById("reportForm"), done=document.getElementById("reportDone");
-  const what=document.getElementById("reportWhat"), activity=document.getElementById("reportActivity");
-  const error=document.getElementById("reportError"), status=document.getElementById("reportStatus");
-  const send=document.getElementById("reportSend");
-  let opener=null, widget=null, token="", sending=false;
-  document.getElementById("reportFormRow").hidden=false;
-
-  const fail=(key)=>{ error.textContent=tr(key); };
-  // Cloudflare's spam check, loaded only once someone opens the form.
-  function loadCheck(){
-    if(widget!==null || document.getElementById("turnstileScript")) return;
+  if(!reportForm || !document.getElementById("reportDialog")?.showModal) return;
+  const byId=(id)=>document.getElementById(id);
+  // Cloudflare's spam check, loaded once, when someone first opens a form.
+  let library=null;
+  const loadLibrary=()=>library ||= new Promise((resolve,reject)=>{
     const script=document.createElement("script");
-    script.id="turnstileScript";
     script.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
     // No turnstile.ready(): it refuses a script added this way.
-    script.onload=()=>{
-      widget=window.turnstile.render("#reportTurnstile", {
-        sitekey: REPORT_CONFIG.turnstileSiteKey,
-        // The flexible widget is at least 300px wide; a small phone has less.
-        size: document.getElementById("reportTurnstile").clientWidth < 300 ? "compact" : "flexible",
-        language: {fa:"fa", zh:"zh-cn"}[lang] || "en",
-        callback: t=>{ token=t; error.textContent=""; },
-        "expired-callback": ()=>{ token=""; },
-        "error-callback": ()=>{ token=""; fail('form.checkFailed'); },
-      });
-    };
-    script.onerror=()=>{ script.remove(); fail('form.checkFailed'); };
+    script.onload=resolve;
+    script.onerror=()=>{ script.remove(); library=null; reject(); };
     document.head.appendChild(script);
-  }
-  function open(button){
-    opener=button;
-    const about=button.dataset.report || "";
-    // Keep what was typed if the same activity's form is opened again.
-    if(!done.hidden || activity.dataset.about!==about){ form.reset(); activity.value=about; activity.dataset.about=about; }
-    done.hidden=true; form.hidden=false; error.textContent=""; status.textContent="";
-    what.removeAttribute("aria-invalid");
-    document.getElementById("reportGithub").href=button.dataset.reportUrl || reportUrl(null, location.href);
-    dialog.showModal();
-    what.focus();
-    loadCheck();
-  }
-  document.addEventListener("click", e=>{
-    const button=e.target.closest("[data-report], #reportOpen");
-    if(button) open(button);
-    else if(e.target.closest("[data-report-close]")) dialog.close();
   });
-  // The list may have been drawn again while the form was open.
-  dialog.addEventListener("close", ()=>{
-    if(opener && !opener.isConnected) (document.querySelector(`[aria-label="${CSS.escape(opener.getAttribute("aria-label")||"")}"]`) || document.getElementById("dayList"))?.focus();
-  });
-  what.addEventListener("input", ()=>{ what.removeAttribute("aria-invalid"); error.textContent=""; });
-  form.addEventListener("submit", async e=>{
-    e.preventDefault();
-    if(sending) return;
-    error.textContent="";
-    what.removeAttribute("aria-invalid");
-    if(!what.value.trim()){ what.setAttribute("aria-invalid","true"); fail('form.needWhat'); what.focus(); return; }
-    if(!token){ fail('form.needCheck'); loadCheck(); return; }
-    const about=activity.dataset.about;
-    sending=true; send.setAttribute("aria-disabled","true"); status.textContent=tr('form.sending');
-    const abort=new AbortController(), timer=setTimeout(()=>abort.abort(), 20000);
-    try{
-      const res=await fetch(REPORT_CONFIG.endpoint, {
-        method:"POST", headers:{"Content-Type":"application/json"}, signal:abort.signal,
-        body: JSON.stringify({...Object.fromEntries(new FormData(form)), page:opener.dataset.reportPage || location.href, token}),
-      });
-      if(!res.ok) throw new Error(`HTTP ${res.status}`);
-      // Closed and reopened for another activity meanwhile: leave that draft alone.
-      if(activity.dataset.about!==about) return;
-      form.reset(); form.hidden=true; done.hidden=false; status.textContent="";
-      document.getElementById("reportThanks").focus();
-    }catch(_e){ if(activity.dataset.about===about){ status.textContent=""; fail('form.failed'); } }
-    finally{
-      clearTimeout(timer); sending=false; send.removeAttribute("aria-disabled");
-      // A token works once.
-      token=""; if(widget!==null) window.turnstile.reset(widget);
+
+  /* One dialog, its ids starting with name. missing() gives the first unfilled
+     required field, body() what is posted, draft() what the form is about. */
+  function wire({ name, openers, prepare, missing, body, draft, checkFailed, failed }){
+    const dialog=byId(`${name}Dialog`), form=byId(`${name}Form`), done=byId(`${name}Done`);
+    const error=byId(`${name}Error`), status=byId(`${name}Status`), send=byId(`${name}Send`);
+    let opener=null, widget=null, loading=false, token="", sending=false;
+    byId(`${name}FormRow`).hidden=false;
+
+    const fail=(key)=>{ error.textContent=tr(key); };
+    const clearError=()=>{ error.textContent=""; for(const el of form.querySelectorAll("[aria-invalid]")) el.removeAttribute("aria-invalid"); };
+    function loadCheck(){
+      if(widget!==null || loading) return;
+      loading=true;
+      loadLibrary().then(()=>{
+        const box=byId(`${name}Turnstile`);
+        widget=window.turnstile.render(box, {
+          sitekey: REPORT_CONFIG.turnstileSiteKey,
+          // The flexible widget is at least 300px wide; a small phone has less.
+          size: box.clientWidth < 300 ? "compact" : "flexible",
+          language: {fa:"fa", zh:"zh-cn"}[lang] || "en",
+          callback: t=>{ token=t; error.textContent=""; },
+          "expired-callback": ()=>{ token=""; },
+          "error-callback": ()=>{ token=""; fail(checkFailed); },
+        });
+      }, ()=>fail(checkFailed)).finally(()=>{ loading=false; });
     }
+    document.addEventListener("click", e=>{
+      const button=e.target.closest(openers);
+      if(!button) return;
+      opener=button;
+      // Start afresh after a sent form; otherwise keep what was typed.
+      if(!done.hidden) form.reset();
+      prepare?.(button);
+      done.hidden=true; form.hidden=false; status.textContent="";
+      clearError();
+      dialog.showModal();
+      form.querySelector("textarea").focus();
+      loadCheck();
+    });
+    dialog.addEventListener("click", e=>{ if(e.target.closest("[data-report-close]")) dialog.close(); });
+    // The list may have been drawn again while the form was open.
+    dialog.addEventListener("close", ()=>{
+      if(opener && !opener.isConnected) (document.querySelector(`[aria-label="${CSS.escape(opener.getAttribute("aria-label")||"")}"]`) || byId("dayList"))?.focus();
+    });
+    form.addEventListener("input", clearError);
+    form.addEventListener("submit", async e=>{
+      e.preventDefault();
+      if(sending) return;
+      clearError();
+      const gap=missing(form);
+      if(gap){ gap.el.setAttribute("aria-invalid","true"); fail(gap.key); gap.el.focus(); return; }
+      if(!token){ fail('form.needCheck'); loadCheck(); return; }
+      const about=draft?.();
+      sending=true; send.setAttribute("aria-disabled","true"); status.textContent=tr('form.sending');
+      const abort=new AbortController(), timer=setTimeout(()=>abort.abort(), 20000);
+      try{
+        const res=await fetch(REPORT_CONFIG.endpoint, {
+          method:"POST", headers:{"Content-Type":"application/json"}, signal:abort.signal,
+          body: JSON.stringify({...body(new FormData(form), opener), token}),
+        });
+        if(!res.ok) throw new Error(`HTTP ${res.status}`);
+        // Closed and reopened for another activity meanwhile: leave that draft alone.
+        if(draft?.()!==about) return;
+        form.reset(); form.hidden=true; done.hidden=false; status.textContent="";
+        byId(`${name}Thanks`).focus();
+      }catch(_e){ if(draft?.()===about){ status.textContent=""; fail(failed); } }
+      finally{
+        clearTimeout(timer); sending=false; send.removeAttribute("aria-disabled");
+        // A token works once.
+        token=""; if(widget!==null) window.turnstile.reset(widget);
+      }
+    });
+  }
+
+  const activity=byId("reportActivity"), what=byId("reportWhat");
+  wire({
+    name:"report", openers:"[data-report], #reportOpen", checkFailed:'form.checkFailed', failed:'form.failed',
+    prepare: button=>{
+      const about=button.dataset.report || "";
+      // Keep what was typed if the same activity's form is opened again.
+      if(!byId("reportDone").hidden || activity.dataset.about!==about){ byId("reportForm").reset(); activity.value=about; activity.dataset.about=about; }
+      byId("reportGithub").href=button.dataset.reportUrl || reportUrl(null, location.href);
+    },
+    draft: ()=>activity.dataset.about,
+    missing: ()=>what.value.trim() ? null : {el:what, key:'form.needWhat'},
+    body: (data, opener)=>({...Object.fromEntries(data), page:opener.dataset.reportPage || location.href}),
+  });
+  wire({
+    name:"suggest", openers:"#suggestOpen", checkFailed:'suggest.checkFailed', failed:'suggest.failed',
+    missing: form=>{
+      for(const [id,key] of [["suggestWhat",'suggest.needWhat'],["suggestWhere",'suggest.needWhere']])
+        if(!byId(id).value.trim()) return {el:byId(id), key};
+      return form.querySelector("[name=who]:checked") ? null : {el:form.querySelector("[name=who]"), key:'suggest.needWho'};
+    },
+    // No "what": a Worker that only knows reports then refuses it.
+    body: data=>({...Object.fromEntries(data), kind:"suggestion", who:data.getAll("who")}),
   });
 })();
 /* ===== END REPORT A MISTAKE ===== */

@@ -112,6 +112,46 @@ test('spam, other origins and bad input open no issue', async () => {
   assert.equal(failed.issues.length + failed.kv.size, 0);
 });
 
+const suggestion = { kind: 'suggestion', suggestion: 'Tai chi in the park', where: 'Mahon Park', link: 'https://example.org/tai-chi', who: ['Seniors', 'Adults'], contact: 'pat@example.com', token: 'ok' };
+
+test('a suggestion becomes an issue labelled suggestion, without the contact details', async () => {
+  const { issues, kv, send } = setup();
+  assert.equal((await send(suggestion)).status, 201);
+  const [issue] = issues;
+  assert.deepEqual(issue.labels, ['suggestion']);
+  assert.equal(issue.title, 'Suggestion: Tai chi in the park');
+  for (const text of ['Tai chi in the park', 'Mahon Park', 'https://example.org/tai-chi', '\nAdults, Seniors\n']) assert.ok(issue.body.includes(text), text);
+  assert.doesNotMatch(JSON.stringify(issue), /pat@|Mistake/);
+  const [[reference, kept]] = kv;
+  assert.ok(issue.body.includes(reference));
+  assert.deepEqual(kept.value, { contact: 'pat@example.com' });
+});
+
+test('contact details and markdown in a suggestion stay out of the public issue', async () => {
+  const { issues, kv, send } = setup();
+  await send({ ...suggestion, contact: '', suggestion: 'Call 604-555-0199', where: 'ask a@b.ca', link: 'https://example.org/?e=pat%40example.com', who: ['Teens', '@someone'] });
+  assert.doesNotMatch(JSON.stringify(issues[0]), /555|a@b|pat|someone/);
+  assert.equal([...kv.values()][0].value.link, 'https://example.org/?e=pat%40example.com');
+  await send({ ...suggestion, where: '```\n@someone' });
+  assert.ok(issues[1].body.includes('````text\n``` @someone\n````'));
+});
+
+test('an incomplete or oversized suggestion, or an unknown kind, opens no issue', async () => {
+  const { issues, kv, send } = setup();
+  for (const bad of [{ suggestion: '' }, { where: ' ' }, { who: [] }, { who: 'Adults' }, { who: ['Everyone'] }, { kind: 'bug' }, { kind: 'constructor' }, { kind: ['report'] }]) {
+    assert.equal((await send({ ...suggestion, ...bad })).status, 400, JSON.stringify(bad));
+  }
+  assert.equal((await send({ ...suggestion, link: 'x'.repeat(501) })).status, 413);
+  assert.equal((await send({ ...suggestion, token: '' })).status, 403);
+  assert.equal(issues.length + kv.size, 0);
+});
+
+test('a report may name its kind', async () => {
+  const { issues, send } = setup();
+  assert.equal((await send({ ...report, kind: 'report' })).status, 201);
+  assert.deepEqual(issues[0].labels, ['report']);
+});
+
 test('a GitHub failure is reported and leaves no stored contact', async () => {
   const { kv, send } = setup({ githubStatus: 401 });
   assert.equal((await send(report)).status, 502);
