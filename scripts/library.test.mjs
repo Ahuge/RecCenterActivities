@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import { ageMatches } from './ages.mjs';
 import { getEventsForDate } from './calendar.mjs';
 import { isAdultProgram, isChildCard, isWvmlAdultProgram, libraryKind, parseNvclCalendar, parseNvclEvent, publishedAges, toLibraryEvent, toWvmlEvent } from './library.mjs';
+import { byDateAndStart } from './parsers.mjs';
 import { PROVIDERS } from './providers/index.mjs';
 import { runProviders } from './providers/runtime.mjs';
 import { ruleApplies } from './rules.mjs';
@@ -169,11 +170,11 @@ async function scrapeWvml(events, api) {
     if (url === sources.pages[0].url) return { text: '<main></main>', contentType: 'text/html' };
     return { text: api(Number(new URL(url).searchParams.get('page'))), contentType: 'application/json' };
   };
-  const { checks } = await runProviders(PROVIDERS.filter((p) => p.id === 'libraries'), {
+  const { checks, changes } = await runProviders(PROVIDERS.filter((p) => p.id === 'libraries'), {
     sources, events, exceptions: {}, standingRules: [], venues: data('venues').venues,
     today: new Date(2025, 7, 14), todayStr: '2025-08-14', previousChecks: {}, fetch,
   });
-  return { check: checks[0], asked };
+  return { check: checks[0], changes, asked };
 }
 
 test('West Vancouver: the scrape reads every page of the API', async () => {
@@ -182,6 +183,15 @@ test('West Vancouver: the scrape reads every page of the API', async () => {
   assert.equal(check.reconciled, true, JSON.stringify(check));
   assert.equal(events.specialEvents.length, 4);
   assert.match(asked[2], /page=2&start_date=2025-08-14&end_date=2025-11-12/);
+});
+
+test('a listing in another order than the file’s is not a change', async () => {
+  const base = wvmlEvent('Tech Talk');
+  const api = () => JSON.stringify({ events: [{ ...base, title: 'Tech Talk: B' }, { ...base, title: 'Tech Talk: A' }] });
+  const events = { specialEvents: [] };
+  assert.equal((await scrapeWvml(events, api)).changes.length, 1);
+  events.specialEvents.sort(byDateAndStart);
+  assert.deepEqual((await scrapeWvml(events, api)).changes, []);
 });
 
 test('West Vancouver: a refused or unexpected API keeps the last list and flags the source', async () => {
