@@ -20,10 +20,8 @@
       "source": "https://www.nvrc.ca/programs-memberships/find-program/2-parent-participation-playtime-0-5yrs-jbcc-sunday-900am-1100am-0",
       "assistance": "nvrc",
       "classPages": true,
-      "manual": [
-        "booking"
-      ],
-      "checked": "2026-12-29",
+      "manual": [],
+      "checked": "2026-12-30",
       "setting": {
         "value": "indoor",
         "source": "https://www.nvrc.ca/drop-in-schedules?activity=512&location=1922&service=All",
@@ -67,12 +65,8 @@
       },
       "source": "https://www.nvrc.ca/programs-memberships/fitness-memberships-fees",
       "assistance": "nvrc",
-      "manual": [
-        "price",
-        "type",
-        "booking"
-      ],
-      "checked": "2026-12-29"
+      "manual": [],
+      "checked": "2026-12-30"
     },
     "toonieSwim": {
       "name": "NVRC $2 swim",
@@ -101,12 +95,8 @@
       "source": "https://www.nvrc.ca/notices-events-blog/whats-new/nvrc-holiday-events-activities-2026",
       "assistance": "nvrc",
       "note": "Everyone attending registers, adults too. Limited drop-in spaces.",
-      "manual": [
-        "price",
-        "type",
-        "booking"
-      ],
-      "checked": "2026-12-29"
+      "manual": [],
+      "checked": "2026-12-30"
     },
     "enchantedDelbrook": {
       "name": "Enchanted Delbrook holiday event",
@@ -118,12 +108,8 @@
       },
       "source": "https://www.nvrc.ca/notices-events-blog/whats-new/nvrc-holiday-events-activities-2026",
       "assistance": "nvrc",
-      "manual": [
-        "price",
-        "type",
-        "booking"
-      ],
-      "checked": "2026-12-29"
+      "manual": [],
+      "checked": "2026-12-30"
     },
     "campDelbrook": {
       "name": "Camp Delbrook: Littlest Campers",
@@ -409,12 +395,8 @@
         "url": "https://www.eventbrite.ca/e/new-years-at-noon-tickets-2003674813304"
       },
       "source": "https://www.nvrc.ca/notices-events-blog/events-calendar/new-years-noon-0",
-      "manual": [
-        "price",
-        "type",
-        "booking"
-      ],
-      "checked": "2026-12-29"
+      "manual": [],
+      "checked": "2026-12-30"
     },
     "market": {
       "name": "Peak of Christmas & Shipyards Market",
@@ -534,11 +516,9 @@
       "source": "https://www.nvrc.ca/programs-memberships/fitness-memberships-fees",
       "note": "NVRC says helmets and skates are available to rent.",
       "manual": [
-        "price",
-        "type",
         "booking"
       ],
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "toonieSkate": {
       "name": "NVRC $2 skate",
@@ -900,44 +880,76 @@
   ],
   "classPages": {
     "Delbrook|0|08:30": {
-      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=2c6eb6c3-20d2-4646-8dcb-fa1e7e729390",
-      "through": "2027-01-03"
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=4c3db9cf-9f5b-4da7-ae84-9f3a9a5e5bcb",
+      "through": "2027-03-28"
     },
     "Delbrook|4|08:30": {
-      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=76f8f444-ad8f-4ec9-b26b-94fe3a5a7beb",
-      "through": "2027-01-07"
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=1bdebc02-66a3-4b21-ba57-9f579a500a8c",
+      "through": "2027-03-25"
     },
     "Delbrook|6|08:30": {
-      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=fb14c842-165b-4559-adf7-655b84d9e33e",
-      "through": "2027-01-02"
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=7bb8fdc3-09ed-4c59-9b82-8de39b0a6199",
+      "through": "2027-03-27"
     },
     "John Braithwaite|0|09:00": {
-      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=81d3277a-b1f2-4052-bdb7-6bf783f8ead6",
-      "through": "2027-01-03"
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=a28f8f83-8500-477b-8a87-6486ea0a63b2",
+      "through": "2027-03-28"
+    },
+    "John Braithwaite|1|09:30": {
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=d85235d1-40d0-4ec1-a234-a2ac827a5924",
+      "through": "2027-03-29"
     },
     "John Braithwaite|5|09:30": {
-      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=10d0f052-c428-4df6-b377-ee4d1358dec0",
-      "through": "2027-01-01"
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=12115f30-5725-42ac-9607-402b559809ff",
+      "through": "2027-03-26"
     },
     "Lions Gate|3|09:30": {
-      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=1171394b-99b7-4dd9-a47e-22f1ce18804c",
-      "through": "2026-12-30"
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=2df8bb56-2035-4936-a3f0-64434955a871",
+      "through": "2027-03-10"
+    },
+    "Lions Gate|5|09:30": {
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=2fb66aec-fa08-4231-8274-03e22289ef36",
+      "through": "2027-03-12"
+    },
+    "Lions Gate|6|15:30": {
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=1c6499d5-c890-4f9f-a134-08d952695bd0",
+      "through": "2027-03-13"
     },
     "Lynn Creek|0|08:00": {
-      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=dd649241-a733-4cac-9764-0475ec52d875",
-      "through": "2027-01-03"
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=747e9f54-5267-4bd2-89d3-2ddeb1066b5e",
+      "through": "2027-03-21"
     },
     "Lynn Creek|0|12:15": {
       "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=67eace8c-6907-4ee8-b770-b7618f18d4e9",
       "through": "2027-03-21"
     },
     "Lynn Creek|3|09:00": {
-      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=b196a68c-0ebf-4692-8979-7841a9c81c20",
-      "through": "2026-12-30"
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=5a5cb23b-6b5c-4e0f-a786-67e864a77ce3",
+      "through": "2027-03-24"
+    },
+    "Lynn Creek|5|14:00": {
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=d9383bbb-1796-4fe7-bd9c-db720ade0ec3",
+      "through": "2027-03-19"
     },
     "Lynn Creek|6|08:30": {
-      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=a5ea65c4-06e2-44c6-b349-f11ab6daab0b",
-      "through": "2027-01-02"
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=1b9ececa-2609-4712-8291-d14c09f4e611",
+      "through": "2027-03-27"
+    },
+    "Ron Andrews|0|15:00": {
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=6afd33e0-2abc-432e-bf2e-3633f6624824",
+      "through": "2027-03-14"
+    },
+    "Ron Andrews|2|11:00": {
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=ce1b6d3d-2b9d-4e1d-a1aa-3fb46aa84266",
+      "through": "2027-03-09"
+    },
+    "Ron Andrews|4|10:30": {
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=6acd99f3-2c3e-4f5e-a1fc-a851c48a9393",
+      "through": "2027-03-11"
+    },
+    "Ron Andrews|6|08:30": {
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=92d2ee42-d7a2-4844-a578-d692ec1cd5c5",
+      "through": "2027-03-13"
     }
   }
 }
