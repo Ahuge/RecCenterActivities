@@ -775,8 +775,8 @@ published. When the scrape reports a new PDF, update those entries,
 
 West Vancouver Memorial Library's programs come from its events calendar's JSON
 API (`WVML_API` in `scripts/library.mjs`, 90 days ahead). A program is listed
-when its "Audiences" include Adults or Seniors and nothing younger. All-day and
-multi-day entries are left out. The site's Cloudflare check refuses some
+when its "Audiences" include Adults or Seniors and nothing younger. All-day,
+multi-day and zero-length entries are left out. The site's Cloudflare check refuses some
 addresses with HTTP 403: on Dec 31, 2026 it refused an agent pod, while the
 daily GitHub Actions run had read the home page the day before. The challenge is
 not worked around; a refused run keeps the last list and flags the source.

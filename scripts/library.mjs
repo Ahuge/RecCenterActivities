@@ -157,12 +157,13 @@ function wvmlPlace(event) {
   return { venue: [WVML, ...names].join(', ') };
 }
 
-/* One API event as an activity, or null for one without a time on a single day
-   (all-day notices and exhibitions). Times are the library's own local ones. */
+/* One API event as an activity, or null for one without a start and a later end
+   on a single day (all-day notices and exhibitions; validate-data.mjs refuses a
+   zero length). Times are the library's own local ones. */
 export function toWvmlEvent(event, sourceId) {
   const from = String(event.start_date ?? '').match(/^(\d{4}-\d\d-\d\d) (\d\d:\d\d)/);
   const to = String(event.end_date ?? '').match(/^(\d{4}-\d\d-\d\d) (\d\d:\d\d)/);
-  if (event.all_day || !from || !to || from[1] !== to[1]) return null;
+  if (event.all_day || !from || !to || from[1] !== to[1] || from[2] >= to[2]) return null;
   const title = text(event.title);
   const description = text(event.description);
   const categories = (event.categories ?? []).map((c) => text(c.name));

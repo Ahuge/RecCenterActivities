@@ -158,6 +158,7 @@ test('West Vancouver: places elsewhere are not put at the library; all-day event
   assert.equal(at({ venue: 'The Pipe Shop', address: '115 Victory Ship Way', city: 'North Vancouver' }), 'library-offsite');
   assert.equal(toWvmlEvent({ ...base, all_day: true }, 'x'), null);
   assert.equal(toWvmlEvent({ ...base, end_date: '2025-08-18 15:00:00' }, 'x'), null);
+  assert.equal(toWvmlEvent({ ...base, end_date: base.start_date }, 'x'), null);
 });
 
 async function scrapeWvml(events, api) {
