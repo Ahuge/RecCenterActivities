@@ -599,9 +599,11 @@ anything.
   clubs, watched for changes only.
 - **NVCL (North Vancouver City Library)**: Baby Storytime and adult programs.
 - **West Vancouver Memorial Library**: adult and seniors' programs.
-- **North Shore Neighbourhood House (NSNH)**: family playgroups, watched for changes only.
+- **North Shore Neighbourhood House (NSNH)**: family playgroups and its seniors' page,
+  watched for changes only.
 - **Capilano Community Services**: family drop-ins and seniors' programs.
-- **Silver Harbour Seniors' Activity Centre**: programs typed in from its newsletter.
+- **Silver Harbour Seniors' Activity Centre**: its programs page is watched for changes
+  only; programs are typed in by hand from its newsletter.
 - **City of North Vancouver**: community events, from its calendar feed.
 - **District of North Vancouver**: event pages, watched for changes only.
 - **United Strangers**: its events page, watched while its meetup is paused.
