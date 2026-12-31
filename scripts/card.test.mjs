@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 import { before, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
-import { audienceOf, cardHtml, shortPrice, tellApart, withoutPrice } from './card.mjs';
+import { audienceOf, cardHtml, shortPrice, tellApart, venueParts, withoutPrice } from './card.mjs';
 
 const helpers = { esc: (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'), safeUrl: (u) => (/^https?:/.test(u ?? '') ? u : '') };
 const joinWith = (offer) => ({ checked: '2027-01-01', match: [{ title: 'Yoga', offer: 'yoga' }], offers: { yoga: offer } });
@@ -184,6 +184,7 @@ test('the price line takes the activity’s own price and way in where the offer
   const line = (venue, offer) => rowText(render({ ...yoga, venue }, {}, offer));
   const varies = { type: 'drop-in', price: 'Varies by program; shown with each activity' };
   assert.match(line('Hall · $5 drop-in · Membership required', varies), /\$5 · Drop-in · Membership required/);
+  assert.match(line('Hall · By Donation – Drop-ins welcome!', varies), /By Donation · Drop-in/);
   assert.match(line('Hall · Free, pre-register', varies), /Free · Registration required/);
   assert.match(line('Hall · NVRC lists $3.00, $6.02, $8.19', { type: 'either', price: 'Shown with each session where NVRC publishes it' }), /\$3\.00–\$8\.19 · Drop-in or register ahead/);
 });
@@ -192,12 +193,29 @@ test('a note to read before going stays on the row', () => {
   assert.match(rowText(render({ ...yoga, venue: 'Delbrook · $4 · Listed full' })), /Listed full/);
 });
 
+test('a price too long to shorten and naming no amount is not lost', () => {
+  const html = render({ ...yoga, venue: 'MONOVA · Included with admission' }, {}, { type: null, price: 'Included with admission' });
+  assert.match(rowText(html), /Included with admission/);
+});
+
+test('only other places with their hours join the place line', () => {
+  assert.equal(venueParts('City Library · Two sittings 10:15 & 11:15 AM').place, 'City Library');
+  const schools = 'Lynnmour 9:00–11:30 AM · Montroyal 9:30 AM–12:00 PM · Norgate 10:00 AM–12:30 PM';
+  assert.equal(venueParts(`${schools} · Free`).place, schools);
+});
+
+test('the timeline form keeps a warning', () => {
+  assert.match(render({ ...yoga, venue: 'Delbrook · $4 · Listed full' }, { compact: true }), /class="card-meta">.*Listed full/);
+});
+
 test('a session note stays on the row only to tell twins apart', () => {
   const a = { id: 'a', title: 'Swim', start: '10:00', end: '11:00', venue: 'Pool Centre · $2 · Lanes' };
   const b = { ...a, id: 'b', venue: 'Pool Centre · $2 · Quiet session' };
   assert.deepEqual(tellApart(a, [a, b]), ['Lanes']);
   assert.deepEqual(tellApart(a, [a, { ...b, start: '12:00' }]), []);
   assert.match(rowText(render({ ...yoga, venue: a.venue }, { tellApart: ['Lanes'] })), /Lanes/);
+  // A price that sets twins apart is already on the price line.
+  assert.equal(times(rowText(render({ ...yoga, venue: 'Pool Centre · $4' }, { tellApart: ['$4'] })), '$4'), 1);
 });
 
 test('a holiday tag or sign-up time line does not repeat the price line', () => {

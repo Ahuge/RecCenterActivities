@@ -45,7 +45,7 @@ export function audienceOf(activity) {
 const ROOM = /room|gymnasium|multipurpose|arena|\bpool\b|aquatic|lounge|floor|collaboratory|\bhall\b|\brink\b/i;
 const NOT_A_ROOM = /\$|regist|\bfree\b/i;
 // StrongStart lists several schools, each with its hours.
-const ANOTHER_PLACE = /^[A-Z][A-Za-z /]+ \d{1,2}:\d\d.*[AP]M$/;
+const ANOTHER_PLACE = /^[A-Z][A-Za-z /]+ \d{1,2}:\d\d( [AP]M)?–\d{1,2}:\d\d [AP]M$/;
 
 export function venueParts(venue) {
   const [first = '', ...rest] = String(venue ?? '').split(' · ');
@@ -55,7 +55,7 @@ export function venueParts(venue) {
 
 const PRICE_FACT = /\$\d|^(free\b|by donation|pay what you can|included with admission|paid outing)/i;
 // Said after a price, but about getting in, which the price line says itself.
-const HOW_TAIL = /(,? drop-ins?( welcome)?|[.,] (advance |pre-?)?regist.*)\.?$/i;
+const HOW_TAIL = /(,?( –)? drop-ins?( welcome)?|[.,] (advance |pre-?)?regist.*)[.!]?$/i;
 const NOTE_REGISTER = /pre-?register|advance registration|registration required|registered participants/i;
 const NOTE_DROP_IN = /^drop-ins?( welcome)?$|\bdrop-ins welcome\b|\bdrop-in$|^first-come/i;
 const MEMBERSHIP = /^membership required$/i;
@@ -67,7 +67,9 @@ function ownPrice(notes, esc) {
   const facts = notes.filter((f) => PRICE_FACT.test(f) && !WARNING.test(f)).map((f) => f.replace(HOW_TAIL, '')
     // NVRC's list of fees reads as their range.
     .replace(/^NVRC lists (\$[\d.]+)(?:(?:, \$[\d.]+)*, (\$[\d.]+))?$/, (_, low, high) => (high ? `${low}–${high}` : low)));
-  return facts.length ? shortPrice(facts.join(', '), esc) : '';
+  const own = facts.join(', ');
+  // A long one that names no amount ("Included with admission") is kept whole.
+  return own && (shortPrice(own, esc) || `<bdi lang="en">${esc(own)}</bdi>`);
 }
 
 /* The price and drop-in-or-register line. The offer's price gives way to the
@@ -79,7 +81,7 @@ function priceLine(info, notes, esc) {
   const generic = missing || /^(Varies|Shown with)/.test(price);
   // A published price speaks for itself; a missing one needs its label.
   let value = (generic && ownPrice(notes, esc)) || '';
-  if (!value) value = missing ? tr('join.price', { value: esc(price) }) : shortPrice(price, esc);
+  if (!value) value = missing ? tr('join.price', { value: esc(price) }) : shortPrice(price, esc) || ownPrice(notes, esc);
   let how = way ? esc(type) : tr('join.how', { value: esc(type) });
   if (notes.some((f) => NOTE_REGISTER.test(f) && !NOTE_DROP_IN.test(f))) how = tr('join.registration');
   else if ((!way || way === 'either') && notes.some((f) => NOTE_DROP_IN.test(f))) how = tr('join.dropIn');
@@ -178,7 +180,8 @@ export function cardHtml(activity, o, h) {
   const venue = o.venueHtml ?? (place ? published(place) : tr('card.noVenue'));
   const price = o.noJoin ? '' : priceLine(info, notes, esc);
   const priceTag = o.priceTag && !saidBy(price, o.priceTag.text) ? o.priceTag.html : '';
-  const onRow = notes.filter((f) => WARNING.test(f) || o.tellApart?.includes(f));
+  const said = price.replace(/<[^>]*>/g, '').split(' · ');
+  const onRow = notes.filter((f) => WARNING.test(f) || (o.tellApart?.includes(f) && !said.includes(esc(f))));
   const heading = o.heading ?? 'h3';
   const line = (cls, html) => (html ? `<p class="${cls}">${html}</p>` : '');
   const classes = ['card', `t-${colourOf(activity)}`, o.compact && 'card-compact', activity.state && 'card-off', o.picked && 'picked', o.className].filter(Boolean).join(' ');
@@ -190,7 +193,7 @@ export function cardHtml(activity, o, h) {
       <${heading} class="card-title">${title}</${heading}>
       ${o.extraTags ?? ''}
       <p class="card-venue">${o.typeLabel ? `${o.typeLabel} · ` : ''}${venue}</p>
-      <p class="card-meta">${[audience ? `${audience.who ? `<span class="sr-only">${audience.who} </span>` : ''}${band}` : '', price].filter(Boolean).join(' · ')}</p>
+      <p class="card-meta">${[audience ? `${audience.who ? `<span class="sr-only">${audience.who} </span>` : ''}${band}` : '', price, onRow.length ? published(onRow.join(' · ')) : ''].filter(Boolean).join(' · ')}</p>
     </div>${actions}</div>`;
   }
 
@@ -202,7 +205,6 @@ export function cardHtml(activity, o, h) {
     o.extraTags ?? '',
   ].join('');
   // What else the venue line said, unless the row already says it.
-  const said = price.replace(/<[^>]*>/g, '').split(' · ');
   const rest = notes.filter((f) => !onRow.includes(f) && !said.includes(esc(f)));
   const details = `${rest.length ? `<p class="card-notes">${published(rest.join(' · '))}</p>` : ''}${o.details ?? ''}`;
   const summary = tr('card.detailsLabel', { title: activity.title, time: o.timeText ?? '' });
