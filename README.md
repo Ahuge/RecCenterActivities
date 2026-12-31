@@ -225,14 +225,11 @@ morning at 8:00am Pacific and:
    (`node scripts/validate-data.mjs`): sessions and sources must match, dates
    and times must be valid, and every data file must be 2-space pretty-printed.
 2. Runs `node scripts/scrape.mjs`, which
-   - runs every provider in `scripts/providers/`. NVRC's fetches the 20 wired NVRC sessions and reconciles
-     the weekly session dates they list against `data/events.json`
-     (adding/removing `skip` dates and updating `only` dates). A class gets
-     a new PerfectMind ID each term, so `data/sources.json` can list several
-     IDs per session and the scraper merges them. Harry Jerome Toddler & Me
-     is a course with a new ID every week, so it is read from ScoutMySpot's
-     JSON-LD instead. Fetches retry twice on network errors and HTTP
-     429/5xx; 403/404 and blocks are final.
+   - runs every provider in `scripts/providers/`. NVRC's reads the weekly gym
+     sessions from the playtime booking calendar (see "NVRC catalogue") and
+     reconciles their dates and end times in `data/events.json`
+     (adding/removing `skip` dates and updating `only` dates). Fetches retry twice
+     on network errors and HTTP 429/5xx; 403/404 and blocks are final.
    - is polite about *how* it fetches: each host's `robots.txt` is read once
      per run and its `Crawl-delay` honoured (Parkgate asks for 10 s), with at
      most 4 requests in flight per host and other hosts in parallel. A
@@ -408,7 +405,8 @@ sentences.
 ## Camps and teen drop-ins
 
 `data/camps.json` is written by the daily scrape; don't edit it. The booking
-calendars read are listed under `nvrcBooking` in `data/sources.json`.
+calendars read are named under `nvrcBooking` in `data/sources.json` (see
+"NVRC catalogue").
 
 - A camp is one registered program with the dates NVRC lists for it. It is
   shown with its date range, picked as a whole, and listed below the timeline
@@ -773,12 +771,38 @@ published. When the scrape reports a new PDF, update those entries,
 `scripts/providers/libraries.mjs`. NVDPL's event pages and the West Vancouver
 library return HTTP 403, so their other adult programs are not read.
 
-## Adding a new NVRC session
+## NVRC catalogue
 
-Find the class on
-[nvrc.perfectmind.com](https://nvrc.perfectmind.com) and add its
-PerfectMind class ID(s), centre, weekday, and start time to the `nvrc` list
-in `data/sources.json`, plus a matching entry in `data/events.json`'s
-`sessions`. The scraper will then keep its skip dates in sync. If the class
-is a weekly course with a new ID every week (like Toddler & Me), wire it via
-`scoutUrl` + `scoutMatch` against its ScoutMySpot listing instead.
+NVRC's booking system (PerfectMind) lists its calendars by category, such as
+`**Drop-In Schedules` or `School Age`. `scripts/nvrc-catalogue.mjs` reads that
+list, and each entry under `nvrcBooking` in `data/sources.json` names the
+calendars it reads with `select`: `{ "category", "calendar" }` for one, or
+`{ "category", "startsWith" }` for every calendar whose name begins so (the camp
+calendars). A name that no longer matches fails that source and keeps its last
+list.
+
+Read today: playtime, day camps, youth centre drop-ins and arena skates. Swims,
+fitness classes and the other program calendars are in the catalogue but not
+read from it (swims come from the sources listed above, drop-in sports from
+nvrc.ca).
+
+### Weekly gym sessions
+
+`scripts/playtime.mjs` reads every session in the "Indoor Playtime" calendar.
+No class IDs are needed, so a new term is picked up by itself.
+
+- A weekly session in `data/events.json` is matched by centre, weekday and start
+  time. A date it usually runs but the listing leaves out is added to `skip`
+  ("Not listed by source"), up to the last date listed for that centre on that
+  weekday. A different end time goes in `endOverrides`.
+- A listed session that matches no weekly one is published as a dated activity.
+  A holiday session already typed into `specialEvents` is not listed twice.
+- A list that fails, is empty or has an unreadable row changes nothing.
+
+### Adding a new NVRC session
+
+A new weekly playtime shows up as dated activities without any edit. To make it
+a weekly entry, add it to `sessions` in `data/events.json`. Only a session the
+playtime calendar does not have (today Parkgate, and Harry Jerome Toddler & Me)
+also needs an entry in the `nvrc` list in `data/sources.json`: its PerfectMind
+class IDs, or `scoutUrl` + `scoutMatch` for a course with a new ID every week.
