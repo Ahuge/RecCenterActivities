@@ -190,3 +190,39 @@ test('the page posts to the Worker wrangler.toml names, which accepts the old an
   const [, origins] = config.match(/^ALLOWED_ORIGINS = "(.+)"$/m);
   assert.deepEqual(origins.split(','), ['https://alex-hughes.com', 'https://vancouverrec.ca']);
 });
+
+// Runs the page's form script against just enough of a page.
+test('the message of a failed send survives the new spam-check token', async () => {
+  const app = readFileSync(new URL('../site/app.js', import.meta.url), 'utf8');
+  const script = app.slice(app.indexOf('/* ===== REPORT A MISTAKE'), app.indexOf('/* ===== END REPORT A MISTAKE'));
+  const elements = new Map();
+  const element = (id) => {
+    if (!elements.has(id)) {
+      const on = {};
+      elements.set(id, {
+        on, value: 'x', textContent: '', dataset: {}, hidden: false, clientWidth: 320,
+        addEventListener: (type, run) => { on[type] = run; },
+        querySelectorAll: () => [], querySelector: () => element(`${id} field`),
+        setAttribute() {}, removeAttribute() {}, showModal() {}, focus() {}, reset() {},
+      });
+    }
+    return elements.get(id);
+  };
+  const clicks = [];
+  const document = {
+    getElementById: element, createElement: () => ({}),
+    addEventListener: (_type, run) => clicks.push(run),
+    head: { appendChild: (tag) => queueMicrotask(tag.onload) },
+  };
+  let check;
+  const window = { turnstile: { render: (_box, options) => { check = options; return 1; }, reset: () => check.callback('next') } };
+  const FormData = class { *[Symbol.iterator]() {} getAll() { return []; } };
+  new Function('document', 'window', 'fetch', 'FormData', 'REPORT_CONFIG', 'reportForm', 'tr', 'lang', script)(
+    document, window, async () => ({ ok: false, status: 400 }), FormData, {}, true, (key) => key, 'en');
+
+  for (const run of clicks) run({ target: { closest: (selector) => (selector === '#suggestOpen' ? {} : null) } });
+  await new Promise(setImmediate);
+  check.callback('first');
+  await element('suggestForm').on.submit({ preventDefault() {} });
+  assert.equal(element('suggestError').textContent, 'suggest.failed');
+});

@@ -1225,10 +1225,10 @@ function renderPlan(){
   function wire({ name, openers, prepare, missing, body, draft, checkFailed, failed }){
     const dialog=byId(`${name}Dialog`), form=byId(`${name}Form`), done=byId(`${name}Done`);
     const error=byId(`${name}Error`), status=byId(`${name}Status`), send=byId(`${name}Send`);
-    let opener=null, widget=null, loading=false, token="", sending=false;
+    let opener=null, widget=null, loading=false, token="", sending=false, errorKey="";
     byId(`${name}FormRow`).hidden=false;
 
-    const fail=(key)=>{ error.textContent=tr(key); };
+    const fail=(key)=>{ errorKey=key; error.textContent=tr(key); };
     const clearError=()=>{ error.textContent=""; for(const el of form.querySelectorAll("[aria-invalid]")) el.removeAttribute("aria-invalid"); };
     function loadCheck(){
       if(widget!==null || loading) return;
@@ -1240,7 +1240,8 @@ function renderPlan(){
           // The flexible widget is at least 300px wide; a small phone has less.
           size: box.clientWidth < 300 ? "compact" : "flexible",
           language: {fa:"fa", zh:"zh-cn"}[lang] || "en",
-          callback: t=>{ token=t; error.textContent=""; },
+          // A failed send stays on screen: the reset after it brings a new token.
+          callback: t=>{ token=t; if(errorKey!==failed) error.textContent=""; },
           "expired-callback": ()=>{ token=""; },
           "error-callback": ()=>{ token=""; fail(checkFailed); },
         });
