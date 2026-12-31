@@ -1050,7 +1050,8 @@ function renderPlan(){
     const d=parseDateStr(ds);
     // Re-read the day so a pick that has since been cancelled says so. Past
     // picks are left alone: the daily run prunes past dated sessions.
-    const live=Object.fromEntries(getEventsForDate(d, PAGE_EVENTS_CTX).map(e=>[e.id,e]));
+    const day=getEventsForDate(d, PAGE_EVENTS_CTX);
+    const live=Object.fromEntries(day.map(e=>[e.id,e]));
     const card=p=>{
       const e=live[p.id], item=e||p, time=timeText(item), upcoming=(p.endDate||p.dateStr)>=today;
       const gone=!e && upcoming ? `<span class="state-tag">${tr('state.gone')}</span>` : "";
@@ -1060,7 +1061,7 @@ function renderPlan(){
         stateHtml: e ? stateHTML(e) : gone, fresh: e ? freshnessOf(e) : null,
         extraTags: adaptiveTagHTML(p.title),
         addable: !!e && !e.state && upcoming,
-        tellApart: e ? tellApart(e, Object.values(live)) : [],
+        tellApart: e ? tellApart(e, day) : [],
         details: `${joinHTML(item)}${e ? goLinksHTML(e)+venueLinkHTML(e)+reportHTML(e) : ""}`,
       });
     };
