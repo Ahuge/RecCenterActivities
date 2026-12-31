@@ -488,6 +488,7 @@
       <p data-i18n="footer.goodToKnow"></p>
       <p id="reportFormRow" hidden><button type="button" class="ics-btn" id="reportOpen" aria-haspopup="dialog" data-i18n="report.link"></button> — <span data-i18n="footer.reportForm"></span></p>
       <p><a id="reportPage" href="https://github.com/Ahuge/RecCenterActivities/issues/new?title=Mistake%3A+this+page" target="_blank" rel="noopener" data-i18n="report.link"></a> — <span data-i18n="footer.report"></span></p>
+      <p id="suggestFormRow" hidden><button type="button" class="ics-btn" id="suggestOpen" aria-haspopup="dialog" data-i18n="suggest.link"></button> — <span data-i18n="footer.suggestForm"></span></p>
       <p><a id="suggestLink" href="https://github.com/Ahuge/RecCenterActivities/issues/new?template=suggestion.yml" target="_blank" rel="noopener" data-i18n="suggest.link"></a> — <span data-i18n="footer.suggest"></span></p>
       <p><a href="#privacy" data-i18n="privacy.link"></a></p>
       <p class="src-contact"><a href="tel:6049877529"><bdi lang="en">NVRC</bdi> <bdi dir="ltr">604-987-7529</bdi></a></p>
@@ -527,6 +528,47 @@
     <button type="button" class="ics-btn" data-report-close data-i18n="form.close"></button>
   </div>
   <div class="sr-only" id="reportStatus" role="status"></div>
+</dialog>
+
+<!-- SUGGEST AN ACTIVITY OR SOURCE without an account: the same endpoint. -->
+<dialog id="suggestDialog" class="report-dialog" aria-labelledby="suggestHeading">
+  <h2 id="suggestHeading" data-i18n="suggest.link"></h2>
+  <form id="suggestForm" novalidate>
+    <p id="suggestPrivacy" data-i18n="suggest.privacy"></p>
+    <label for="suggestWhat" data-i18n="suggest.what"></label>
+    <textarea id="suggestWhat" name="suggestion" rows="4" maxlength="2000" required aria-describedby="suggestPrivacy"></textarea>
+    <label for="suggestWhere" data-i18n="suggest.where"></label>
+    <input id="suggestWhere" name="where" type="text" maxlength="200" required>
+    <label for="suggestUrl" data-i18n="suggest.url"></label>
+    <input id="suggestUrl" name="link" type="text" inputmode="url" maxlength="500" autocomplete="off" autocapitalize="none">
+    <fieldset>
+      <legend data-i18n="suggest.who"></legend>
+      <label class="report-check"><input type="checkbox" name="who" value="Babies and toddlers" aria-describedby="suggestError"> <span data-i18n="suggest.babies"></span></label>
+      <label class="report-check"><input type="checkbox" name="who" value="Children" aria-describedby="suggestError"> <span data-i18n="suggest.children"></span></label>
+      <label class="report-check"><input type="checkbox" name="who" value="Teens" aria-describedby="suggestError"> <span data-i18n="suggest.teens"></span></label>
+      <label class="report-check"><input type="checkbox" name="who" value="Adults" aria-describedby="suggestError"> <span data-i18n="suggest.adults"></span></label>
+      <label class="report-check"><input type="checkbox" name="who" value="Seniors" aria-describedby="suggestError"> <span data-i18n="suggest.seniors"></span></label>
+      <label class="report-check"><input type="checkbox" name="who" value="Not sure" aria-describedby="suggestError"> <span data-i18n="suggest.notSure"></span></label>
+    </fieldset>
+    <label for="suggestContact" data-i18n="form.contact"></label>
+    <input id="suggestContact" name="contact" type="text" maxlength="200" autocomplete="email" aria-describedby="suggestContactHint">
+    <p id="suggestContactHint" class="report-hint" data-i18n="form.contactHint"></p>
+    <!-- Honeypot: hidden from people, filled in by simple bots. -->
+    <div class="report-trap" aria-hidden="true"><input name="website" type="text" tabindex="-1" autocomplete="off"></div>
+    <p class="report-hint" data-i18n="form.spamCheck"></p>
+    <div id="suggestTurnstile"></div>
+    <p id="suggestError" class="report-error" role="alert"></p>
+    <div class="report-actions">
+      <button type="submit" class="ics-btn" id="suggestSend" data-i18n="suggest.send"></button>
+      <button type="button" class="ics-btn" data-report-close data-i18n="form.close"></button>
+    </div>
+    <p><a id="suggestGithub" href="https://github.com/Ahuge/RecCenterActivities/issues/new?template=suggestion.yml" target="_blank" rel="noopener" data-i18n="suggest.github"></a></p>
+  </form>
+  <div id="suggestDone" hidden>
+    <p id="suggestThanks" tabindex="-1" data-i18n="suggest.thanks"></p>
+    <button type="button" class="ics-btn" data-report-close data-i18n="form.close"></button>
+  </div>
+  <div class="sr-only" id="suggestStatus" role="status"></div>
 </dialog>
 
 <!-- PRINTED WEEKLY SHEET (only shown on paper) -->
