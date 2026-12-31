@@ -7,11 +7,28 @@ one labelled `suggestion`. Both are also labelled `tori-hold` (see
 [The tori-hold label](#the-tori-hold-label)). The forms stay hidden until the two
 values in step 6 are set.
 
-## After a change to this directory
+## Redeploying after a change
 
-Run `npx wrangler deploy` here. Merging does not deploy the Worker. Until a
-Worker that knows suggestions is deployed, sending that form fails and the page
-points to GitHub.
+**A PR that changes `worker/` must be followed by a redeploy**: merging does not
+deploy the Worker. Until a Worker that knows suggestions is deployed, sending
+that form fails and the page points to GitHub.
+
+From an up-to-date `main`, with `CLOUDFLARE_API_TOKEN` and
+`CLOUDFLARE_ACCOUNT_ID` already set in your environment (never commit them):
+
+```sh
+cd worker
+npx wrangler deploy
+```
+
+The Worker also needs the secrets `GITHUB_TOKEN` and `TURNSTILE_SECRET`. They
+stay on the Worker across deploys; to set or replace one, run this in `worker/`
+and paste the value at the prompt:
+
+```sh
+npx wrangler secret put GITHUB_TOKEN
+npx wrangler secret put TURNSTILE_SECRET
+```
 
 ## Setup (once, by a person with the Cloudflare and GitHub accounts)
 
