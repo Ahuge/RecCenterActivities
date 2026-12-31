@@ -588,14 +588,18 @@ anything.
 
 - **NVRC (North Vancouver Recreation & Culture)**: playtime gym sessions, Harry
   Jerome swims, arena skates, drop-in sports, day camps, youth centre drop-ins.
-- **ScoutMySpot**, **SwimScout**: NVRC's Toddler & Me and Karen Magnussen swim listings.
-- **SD44 (North Vancouver School District)**: StrongStart; its times are standing rules.
-- **Thrive Family Centres** (familyservices.bc.ca): the family program calendar.
-- **Parkgate Society**: playgroups, Mother Goose, Baby & Me and seniors' drop-ins.
-- **NVDPL (North Vancouver District Public Library)**: children's programs, book clubs.
+- **ScoutMySpot**: the listing of NVRC's Harry Jerome Toddler & Me sessions.
+- **SwimScout**: Karen Magnussen swims, watched for changes only.
+- **SD44 (North Vancouver School District)**: StrongStart, watched for changes only; its
+  times are standing rules.
+- **Thrive Family Centres**: the family program calendar.
+- **Parkgate Society**: its own pages and program guide are watched for changes only;
+  its seniors' drop-ins are read from NVRC's drop-in calendar.
+- **NVDPL (North Vancouver District Public Library)**: children's programs and book
+  clubs, watched for changes only.
 - **NVCL (North Vancouver City Library)**: Baby Storytime and adult programs.
 - **West Vancouver Memorial Library**: adult and seniors' programs.
-- **North Shore Neighbourhood House (NSNH)**: family playgroups.
+- **North Shore Neighbourhood House (NSNH)**: family playgroups, watched for changes only.
 - **Capilano Community Services**: family drop-ins and seniors' programs.
 - **Silver Harbour Seniors' Activity Centre**: programs typed in from its newsletter.
 - **City of North Vancouver**: community events, from its calendar feed.
