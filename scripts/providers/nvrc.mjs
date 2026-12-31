@@ -1,10 +1,13 @@
-// North Vancouver Recreation & Culture: weekly gym sessions (the `nvrc` list in
-// data/sources.json, plus events.json sessions), pool swims, arena skates,
-// drop-in sports (scripts/sports.mjs), and day camps and youth centre drop-ins
-// (data/camps.json).
+// North Vancouver Recreation & Culture: weekly gym sessions (events.json
+// sessions, from the playtime listing or the `nvrc` list in data/sources.json),
+// pool swims, arena skates, drop-in sports (scripts/sports.mjs), and day camps
+// and youth centre drop-ins (data/camps.json). The booking calendars are found
+// by name in NVRC's catalogue.
+import { fetchCatalogue, selectCalendars } from '../nvrc-catalogue.mjs';
 import { fetchCamps, fetchDropIns, parseRegistration } from '../nvrc-youth.mjs';
 import { fetchSkates, replaceSkates } from '../skating.mjs';
 import { iso, stripHtml, parsePerfectMindRows, parseHarryJeromeSwims, to24 } from '../parsers.mjs';
+import { applyPlaytime, fetchPlaytime } from '../playtime.mjs';
 import { reconcileDated } from '../seniors.mjs';
 import { readSports } from '../sports.mjs';
 
@@ -187,20 +190,53 @@ const parsers = {
   },
 };
 
-// ---- Booking calendars: skates (events.json specialEvents), day camps and
-// youth centre drop-ins (data/camps.json) ----------------------------------
+// ---- Weekly gym sessions from the playtime listing --------------------------
+const wiredKeys = (ctx) => new Set((ctx.sources.nvrc ?? []).map((w) => `${w.centre}|${w.day}|${w.start}`));
+const playtimeSlots = (ctx) => (ctx.events.sessions ?? []).filter((s) => !wiredKeys(ctx).has(`${s.centre}|${s.day}|${s.start}`));
+
+async function checkPlaytime(source, check, options, ctx) {
+  const listed = await fetchPlaytime(ctx.request, options);
+  const unplaced = listed.find((s) => !ctx.hasVenue(s));
+  if (unplaced) throw new Error(`no venue in data/venues.json for ${JSON.stringify(unplaced.venue)}; kept the last list`);
+  const { checks, changes } = applyPlaytime(ctx.events, listed, { wired: wiredKeys(ctx), sourceId: source.id, todayStr: ctx.todayStr });
+  for (const message of changes) ctx.change(message);
+  // Each weekly session links the class page listing its latest date.
+  for (const c of checks.filter((c) => c.url)) {
+    ctx.classPage.seen.push({ key: c.id.slice('nvrc-'.length).replace(/-(\d)-(\d\d:\d\d)$/, '|$1|$2'), url: c.url, through: c.observedDates.at(-1) });
+  }
+  ctx.classPage.text.push(...new Set(listed.map((s) => s.text)));
+  check.status = 'ok';
+  check.observedSessions = listed.length;
+  check.reconciled = true;
+  check.through = listed.map((s) => s.date).sort().at(-1);
+  return checks;
+}
+
+// ---- Booking calendars: playtime (events.json sessions), skates (events.json
+// specialEvents), day camps and youth centre drop-ins (data/camps.json) -----
 // A list is replaced only when it was read in full and every item is at a known
 // venue; otherwise the last one is kept and the source is flagged.
 async function checkBookings(ctx) {
   const data = ctx.camps;
   const before = JSON.stringify(data);
   const checks = [];
+  // Read once, and only if a source names its calendars.
+  let catalogue;
+  const calendarsOf = async (source) => {
+    if (!source.select) return source.calendars;
+    catalogue ??= fetchCatalogue(ctx.request, WIDGET_ID);
+    return selectCalendars(await catalogue, source.select).map((c) => c.id);
+  };
   for (const source of ctx.sources.nvrcBooking ?? []) {
     const check = { id: source.id, name: source.name, url: source.url, kind: 'perfectmind' };
     checks.push(check);
     try {
-      const options = { widgetId: WIDGET_ID, calendars: source.calendars };
+      const options = { widgetId: WIDGET_ID, calendars: await calendarsOf(source) };
       const key = source.list;
+      if (key === 'playtime') {
+        checks.push(...await checkPlaytime(source, check, options, ctx));
+        continue;
+      }
       const skating = key === 'skating';
       const read = { camps: fetchCamps, teen: fetchDropIns, skating: fetchSkates }[key];
       const items = await read(ctx.request, options);
@@ -231,6 +267,10 @@ async function checkBookings(ctx) {
     } catch (err) {
       check.status = 'error';
       check.error = String(err.message ?? err);
+      // The weekly sessions read from this listing were not read either.
+      if (source.list === 'playtime') {
+        checks.push(...playtimeSlots(ctx).map((s) => ({ id: `nvrc-${s.centre}-${s.day}-${s.start}`, name: `NVRC ${s.centre} (day ${s.day}, ${s.start})`, kind: 'perfectmind', status: 'error', error: check.error })));
+      }
     }
   }
   const url = ctx.sources.nvrcRegistrationUrl;

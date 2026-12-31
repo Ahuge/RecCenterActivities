@@ -93,7 +93,7 @@ inject('/*__DATED_NOTES__*/{ notes: [] }', safeJsonForScript(readJsonOrDefault(j
 const sources = readJsonOrDefault(join(root, 'data', 'sources.json'), {});
 const checks = readJsonOrDefault(join(root, 'data', 'source-checks.json'), {}).byId ?? {};
 const sourceStatus = {};
-for (const w of sources.nvrc ?? []) {
+for (const w of events.sessions) {
   const id = `nvrc-${w.centre}-${w.day}-${w.start}`;
   if (checks[id]) sourceStatus[id] = { ...checks[id], centre: w.centre, day: w.day, start: w.start };
 }
