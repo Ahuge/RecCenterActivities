@@ -1,4 +1,4 @@
-// Daily scraper for Parent Participation Gym Times. Each provider fetches and
+// Daily scraper for the site. Each provider fetches and
 // parses its own sources (scripts/providers/); this file runs them and writes
 // the data files.
 // Usage: node scripts/scrape.mjs
@@ -26,8 +26,8 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { stripHtml, vancouverDateString } from './parsers.mjs';
-import { createFetcher } from './lib/utils.mjs';
+import { byDateAndStart, stripHtml, vancouverDateString } from './parsers.mjs';
+import { createFetcher, lostToCalendar } from './lib/utils.mjs';
 import { PROVIDERS } from './providers/index.mjs';
 import { runProviders } from './providers/runtime.mjs';
 import { nextSourceRecord } from './freshness.mjs';
@@ -87,7 +87,8 @@ async function checkJoin() {
   const joinData = JSON.parse(readFileSync(path, 'utf8'));
   const before = JSON.stringify(joinData);
   const fetchPage = async (url) => {
-    const { text } = await fetchOnce(url);
+    const { url: finalUrl, text } = await fetchOnce(url);
+    if (lostToCalendar(url, finalUrl)) throw new Error(`redirected to ${finalUrl}`);
     return { html: text, plain: stripHtml(text) };
   };
   updateClassPages(joinData, classPage.seen);
@@ -112,7 +113,7 @@ async function main() {
   catch (err) { joinUnreadable = [`join refresh failed: ${err.message ?? err}`]; }
   // Only rewrite data files whose content actually changed, and only then
   // move the `updated` stamp forward — a quiet day produces no git diff.
-  events.specialEvents.sort((a, b) => a.date.localeCompare(b.date) || a.start.localeCompare(b.start));
+  events.specialEvents.sort(byDateAndStart);
   const eventsChanged = stripUpdated(events) !== eventsBefore;
   if (eventsChanged) {
     events.updated = todayStr;

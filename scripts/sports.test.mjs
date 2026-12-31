@@ -41,12 +41,12 @@ test('lists sports from at least three centres with the source dates, times, age
   assert.equal(events.find((e) => e.title.startsWith('$3 Badminton 50yrs+')).ages.min, 600);
 });
 
-test('adult filter shows drop-in sports; baby and preschool filters hide them', async () => {
+test('adult filter shows drop-in sports; the 0–5 filter hides them', async () => {
   const { events } = await read();
   const adult = events.filter((e) => ageMatches(e, 'adult'));
   // Only the 10-17 volleyball has no adult ages.
   assert.deepEqual(events.filter((e) => !adult.includes(e)).map((e) => e.title), ['Volleyball 10-17yrs — Lynn Creek']);
-  for (const group of ['under1', 'toddler', 'preschool']) assert.deepEqual(events.filter((e) => ageMatches(e, group)), []);
+  for (const group of ['early']) assert.deepEqual(events.filter((e) => ageMatches(e, group)), []);
 });
 
 test('evening sessions stay for adults; child-only sessions keep the daytime window', async () => {

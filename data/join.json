@@ -20,7 +20,9 @@
       "source": "https://www.nvrc.ca/programs-memberships/find-program/2-parent-participation-playtime-0-5yrs-jbcc-sunday-900am-1100am-0",
       "assistance": "nvrc",
       "classPages": true,
-      "manual": [],
+      "manual": [
+        "booking"
+      ],
       "checked": "2026-12-29",
       "setting": {
         "value": "indoor",
@@ -65,7 +67,11 @@
       },
       "source": "https://www.nvrc.ca/programs-memberships/fitness-memberships-fees",
       "assistance": "nvrc",
-      "manual": [],
+      "manual": [
+        "price",
+        "type",
+        "booking"
+      ],
       "checked": "2026-12-29"
     },
     "toonieSwim": {
@@ -95,7 +101,11 @@
       "source": "https://www.nvrc.ca/notices-events-blog/whats-new/nvrc-holiday-events-activities-2026",
       "assistance": "nvrc",
       "note": "Everyone attending registers, adults too. Limited drop-in spaces.",
-      "manual": [],
+      "manual": [
+        "price",
+        "type",
+        "booking"
+      ],
       "checked": "2026-12-29"
     },
     "enchantedDelbrook": {
@@ -108,7 +118,11 @@
       },
       "source": "https://www.nvrc.ca/notices-events-blog/whats-new/nvrc-holiday-events-activities-2026",
       "assistance": "nvrc",
-      "manual": [],
+      "manual": [
+        "price",
+        "type",
+        "booking"
+      ],
       "checked": "2026-12-29"
     },
     "campDelbrook": {
@@ -324,7 +338,7 @@
       "price": null,
       "type": "drop-in",
       "booking": null,
-      "source": "https://www.nvcl.ca/events/baby-storytime-104",
+      "source": "https://www.nvcl.ca/calendar",
       "manual": [
         "booking"
       ],
@@ -395,7 +409,11 @@
         "url": "https://www.eventbrite.ca/e/new-years-at-noon-tickets-2003674813304"
       },
       "source": "https://www.nvrc.ca/notices-events-blog/events-calendar/new-years-noon-0",
-      "manual": [],
+      "manual": [
+        "price",
+        "type",
+        "booking"
+      ],
       "checked": "2026-12-29"
     },
     "market": {
@@ -516,6 +534,8 @@
       "source": "https://www.nvrc.ca/programs-memberships/fitness-memberships-fees",
       "note": "NVRC says helmets and skates are available to rent.",
       "manual": [
+        "price",
+        "type",
         "booking"
       ],
       "checked": "2026-12-29"
@@ -572,6 +592,34 @@
         "booking"
       ],
       "checked": "2026-12-29"
+    },
+    "nvclPrograms": {
+      "name": "City Library adult programs",
+      "price": null,
+      "type": null,
+      "booking": null,
+      "manual": [],
+      "checked": "2026-12-29",
+      "source": "https://www.nvcl.ca/calendar",
+      "unchecked": [
+        "price",
+        "type",
+        "booking"
+      ]
+    },
+    "nvdplBookClubs": {
+      "name": "NVDPL Books to Talk About",
+      "price": null,
+      "type": null,
+      "booking": null,
+      "manual": [],
+      "checked": "2026-12-29",
+      "source": "https://www.nvdpl.ca/book-clubs",
+      "unchecked": [
+        "price",
+        "type",
+        "booking"
+      ]
     }
   },
   "match": [
@@ -822,6 +870,14 @@
     {
       "title": "Ball Hockey",
       "offer": "nvrcSports"
+    },
+    {
+      "title": "Books to Talk About",
+      "offer": "nvdplBookClubs"
+    },
+    {
+      "title": " — City Library",
+      "offer": "nvclPrograms"
     }
   ],
   "classPages": {

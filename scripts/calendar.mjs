@@ -44,7 +44,7 @@ function gymUrl(ctx, s) {
 
 export function getEventsForDate(date, ctx) {
   const ds = dateStrOf(date), dow = date.getDay(), out = [];
-  const closedDay = ds === '2026-12-25'; // rec centres closed Christmas Day; Jan 1 is handled per-session (only John Braithwaite Fri playtime runs)
+  const closedDay = ctx.closedDays?.includes(ds); // rec centres shut altogether (data/seasons.json); Jan 1 is handled per-session
   // Gym playtime (weekly, with the verified per-date exceptions on each session)
   if (!closedDay) {
     ctx.sessions.filter((s) => s.day === dow).forEach((s) => {
@@ -78,7 +78,7 @@ export function getEventsForDate(date, ctx) {
     }
   }
   for (const e of ctx.specialEvents.filter((e) => e.date === ds)) {
-    out.push({ dateStr: ds, title: e.title, venue: e.venue, start: e.start, end: e.end, ages: e.ages, adultParticipates: e.adultParticipates, kind: e.kind, type: e.type, source: e.source || 'other', url: e.url || ctx.specialUrls[e.title] || '', sourceId: specialSource(e, ctx.specialUrls[e.title] || ''), auto: !!e.auto || e.source === 'capilano', state: e.cancelled ? 'cancelled' : undefined, ...(e.venueIds && { venueIds: e.venueIds }) });
+    out.push({ dateStr: ds, title: e.title, venue: e.venue, start: e.start, end: e.end, ages: e.ages, adultParticipates: e.adultParticipates, ...(e.audience && { audience: e.audience }), kind: e.kind, type: e.type, source: e.source || 'other', url: e.url || ctx.specialUrls[e.title] || '', sourceId: specialSource(e, ctx.specialUrls[e.title] || ''), auto: !!e.auto || e.source === 'capilano', state: e.cancelled ? 'cancelled' : undefined, ...(e.venueIds && { venueIds: e.venueIds }), ...(e.timeLabel && { timeLabel: e.timeLabel, unclearTimes: true }), ...(e.offer && { offer: e.offer }) });
   }
   if (ctx.camps) out.push(...ctx.campEventsOn(ds, ctx.camps));
   if (ctx.teen) out.push(...ctx.teenEventsOn(ds, ctx.teen));

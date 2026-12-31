@@ -1,0 +1,13 @@
+# See README.md in this directory. Secrets (GITHUB_TOKEN, TURNSTILE_SECRET) are
+# set with `npx wrangler secret put`, never written here.
+name = "vancouverrec-report"
+main = "report.mjs"
+compatibility_date = "2026-12-01"
+
+[vars]
+GITHUB_REPO = "Ahuge/RecCenterActivities"
+ALLOWED_ORIGINS = "https://alex-hughes.com,https://vancouverrec.ca"
+
+[[kv_namespaces]]
+binding = "REPORT_CONTACTS"
+id = "9af89f69357c48c082b29802704fef0b"

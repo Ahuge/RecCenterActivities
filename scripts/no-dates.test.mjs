@@ -13,7 +13,7 @@ const TODAY = '2026-12-29';
 const thriveHtml = readFileSync(new URL('./fixtures/thrive-calendar-2026-12-29.html', import.meta.url), 'utf8');
 
 const { rules } = JSON.parse(readFileSync(new URL('../data/standing-rules.json', import.meta.url), 'utf8'));
-const OWNER = { thrive: 'thrive', capilano: 'capilano', nvcl: 'libraries', nsnh: 'nsnh', 'harry-jerome-swims': 'nvrc', 'parkgate-seniors': 'seniors', 'capilano-seniors': 'seniors' };
+const OWNER = { thrive: 'thrive', capilano: 'capilano', nvcl: 'libraries', 'nvcl-programs': 'libraries', nsnh: 'nsnh', 'harry-jerome-swims': 'nvrc', 'parkgate-seniors': 'seniors', 'capilano-seniors': 'seniors' };
 
 // One source, read by its real provider from a canned response.
 async function run(parser, html, standingRules = rules) {

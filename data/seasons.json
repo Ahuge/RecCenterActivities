@@ -1,0 +1,117 @@
+{
+  "showDaysBefore": 21,
+  "periods": [
+    {
+      "id": "winter-break-2026",
+      "kind": "school-break",
+      "start": "2026-12-18",
+      "end": "2027-01-05",
+      "area": "north-vancouver",
+      "district": "SD44",
+      "source": "https://www.sd44.ca/district/calendar/",
+      "checked": "2026-12-30",
+      "name": {
+        "en": "Winter break",
+        "fa": "تعطیلات زمستانی",
+        "zh": "寒假"
+      },
+      "note": {
+        "en": "Most regular children’s programs pause over winter break; Dec 18–21 and Jan 4–5 are their busiest days.",
+        "fa": "بیشتر برنامه‌های همیشگی کودکان در تعطیلات زمستانی متوقف می‌شوند؛ 18 تا 21 دسامبر و 4 تا 5 ژانویه پربرنامه‌ترین روزهای آن‌هاست.",
+        "zh": "多数常规儿童项目在寒假期间暂停；12月18日至21日和1月4日至5日是最忙的几天。"
+      },
+      "links": [
+        {
+          "title": "Thrive program calendar",
+          "url": "https://www.familyservices.bc.ca/find-support/thrive-family-program-calendar/"
+        },
+        {
+          "title": "NVDPL — December at the Library",
+          "url": "https://www.nvdpl.ca/post/december-at-the-library"
+        },
+        {
+          "title": "NVRC",
+          "url": "https://www.nvrc.ca/"
+        }
+      ],
+      "recCentresClosed": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "id": "pro-d-2027-02",
+      "kind": "pro-d",
+      "start": "2027-02-12",
+      "end": "2027-02-12",
+      "area": "north-vancouver",
+      "district": "SD44",
+      "source": "https://www.sd44.ca/district/calendar/",
+      "checked": "2026-12-30",
+      "name": {
+        "en": "Pro-D day",
+        "fa": "روز Pro-D",
+        "zh": "教师专业发展日（Pro-D）"
+      }
+    },
+    {
+      "id": "family-day-2027",
+      "kind": "stat-holiday",
+      "start": "2027-02-15",
+      "end": "2027-02-15",
+      "area": "north-vancouver",
+      "district": "SD44",
+      "source": "https://www.sd44.ca/district/calendar/",
+      "checked": "2026-12-30",
+      "name": {
+        "en": "Family Day",
+        "fa": "روز خانواده (Family Day)",
+        "zh": "家庭日"
+      }
+    },
+    {
+      "id": "spring-break-2027",
+      "kind": "school-break",
+      "start": "2027-03-15",
+      "end": "2027-03-29",
+      "area": "north-vancouver",
+      "district": "SD44",
+      "source": "https://www.sd44.ca/district/calendar/",
+      "checked": "2026-12-30",
+      "name": {
+        "en": "Spring break",
+        "fa": "تعطیلات بهاری",
+        "zh": "春假"
+      }
+    },
+    {
+      "id": "pro-d-2027-04",
+      "kind": "pro-d",
+      "start": "2027-04-26",
+      "end": "2027-04-26",
+      "area": "north-vancouver",
+      "district": "SD44",
+      "source": "https://www.sd44.ca/district/calendar/",
+      "checked": "2026-12-30",
+      "name": {
+        "en": "Pro-D day",
+        "fa": "روز Pro-D",
+        "zh": "教师专业发展日（Pro-D）"
+      }
+    },
+    {
+      "id": "victoria-day-2027",
+      "kind": "stat-holiday",
+      "start": "2027-05-24",
+      "end": "2027-05-24",
+      "area": "north-vancouver",
+      "district": "SD44",
+      "source": "https://www.sd44.ca/district/calendar/",
+      "checked": "2026-12-30",
+      "name": {
+        "en": "Victoria Day",
+        "fa": "روز ویکتوریا",
+        "zh": "维多利亚日"
+      }
+    }
+  ]
+}

@@ -3,7 +3,8 @@
 
 const text = (v) => (typeof v === 'string' ? v : '');
 // An imported file must not be able to ask for any string on the page.
-const campKey = (v) => (/^camps\.[\w.]+$/.test(v) ? v : '');
+const offerKey = (v) => (/^(camps|community)\.[\w.]+$/.test(v) ? v : '');
+const OFFER_FIELDS = ['price', 'type', 'booking'];
 const bound = (v) => v === null || (Number.isInteger(v) && v >= 0);
 const validAges = (a) => !!a && bound(a.min) && bound(a.max);
 
@@ -36,6 +37,7 @@ export function upgradePick(raw, current = []) {
   if (validAges(known.ages)) {
     pick.ages = { min: known.ages.min, max: known.ages.max };
     pick.adultParticipates = known.adultParticipates === true;
+    if (known.audience === 'adult') pick.audience = 'adult';
   }
   const last = known.dates?.at?.(-1) ?? raw.endDate;
   if (/^\d{4}-\d{2}-\d{2}$/.test(last)) pick.endDate = last;
@@ -46,11 +48,12 @@ export function upgradePick(raw, current = []) {
     pick.offer = {
       price: text(offer.price) || null,
       type: text(offer.type),
-      noteKey: campKey(offer.noteKey),
+      noteKey: offerKey(offer.noteKey),
       source: text(offer.source),
       assistance: text(offer.assistance),
-      booking: offer.booking ? { labelKey: campKey(offer.booking.labelKey), url: text(offer.booking.url) } : null,
+      booking: offer.booking ? { labelKey: offerKey(offer.booking.labelKey), url: text(offer.booking.url) } : null,
       manual: [],
+      ...(Array.isArray(offer.unchecked) && { unchecked: offer.unchecked.filter((f) => OFFER_FIELDS.includes(f)) }),
     };
   }
   return pick;

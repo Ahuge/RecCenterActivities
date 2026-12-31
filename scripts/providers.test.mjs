@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { areaMatches, areasFor, areasWithActivities, currentActivities } from './areas.mjs';
 import { getEventsForDate } from './calendar.mjs';
-import { PROVIDERS, providerFilters, providerStrings, sourceChipsHtml } from './providers/index.mjs';
+import { PROVIDERS, providerFilters, providerStrings, sourceOptionsHtml } from './providers/index.mjs';
 import { runProviders } from './providers/runtime.mjs';
 import { ruleApplies } from './rules.mjs';
 import { filtersFromQuery, viewLink } from './share.mjs';
@@ -74,7 +74,7 @@ test('a new provider and area come through the common interface and filter corre
   assert.ok(providerFilters([...PROVIDERS, demo]).some((p) => p.id === 'demo'));
   const strings = providerStrings([demo], {});
   assert.deepEqual(strings, { 'source.demo': 'Demo Rec', 'hint.demo': 'Demo only' });
-  assert.match(sourceChipsHtml([demo], strings), /data-source-filter="demo"[^>]*data-i18n="source.demo"/);
+  assert.match(sourceOptionsHtml([demo], strings), /data-filter="source" value="demo"><span data-i18n="source.demo"/);
 
   const all = currentActivities({ ...e.events, standingRules: rules, ...highlights }, TODAY);
   assert.ok(areasWithActivities(all, e.venues, [...areas, demoArea]).some((a) => a.id === demoArea.id));
@@ -119,8 +119,8 @@ test('the area filter travels in links like the other filters', () => {
   const link = viewLink('https://x/', { area: 'west-vancouver' });
   assert.equal(link, 'https://x/?area=west-vancouver');
   const keys = areas.map((a) => a.id);
-  assert.equal(filtersFromQuery(new URL(link).search, [], [], keys).area, 'west-vancouver');
-  assert.equal(filtersFromQuery('?area=all', [], [], keys).area, 'all');
+  assert.deepEqual(filtersFromQuery(new URL(link).search, [], [], keys).area, ['west-vancouver']);
+  assert.deepEqual(filtersFromQuery('?area=all', [], [], keys).area, []);
   // No or unknown area: left to the visitor's remembered choice.
   assert.ok(!('area' in filtersFromQuery('?area=mars', [], [], keys)));
 });

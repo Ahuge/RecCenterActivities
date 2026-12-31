@@ -1,6 +1,6 @@
 // What is on now and what is still to come today (issue #11). Pure: no DOM, no
-// network. Not wired into the page yet: the start view waits on the age filter
-// (issue #4). Dependency-free, so build.mjs can inline it like calendar.mjs.
+// network. Dependency-free, so build.mjs inlines it into the page like
+// calendar.mjs.
 
 /* The date and minute of day in North Vancouver for an instant, whatever time
    zone the visitor's device is set to. */

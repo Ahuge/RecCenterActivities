@@ -1,5 +1,5 @@
 name: Suggest an activity or source
-description: An activity, or a place that lists activities, that the site should include.
+description: An activity, or a place that lists activities, that VancouverRec should include.
 title: "Suggestion: "
 labels: ["suggestion"]
 body:

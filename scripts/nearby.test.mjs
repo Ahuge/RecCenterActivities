@@ -52,8 +52,16 @@ test('venue cards show addresses and links, and sort by distance when asked', ()
 test('location is asked for only on a click, and never stored or sent', () => {
   const app = readFileSync(new URL('../site/app.js', import.meta.url), 'utf8');
   assert.equal(app.match(/getCurrentPosition/g).length, 1);
-  assert.doesNotMatch(app, /watchPosition|sendBeacon|XMLHttpRequest|\bfetch\(/);
+  assert.doesNotMatch(app, /watchPosition|sendBeacon|XMLHttpRequest/);
+  // The page makes two requests: the usage count (scripts/stats.test.mjs) and the
+  // report form. Neither sees the position.
+  const report = app.slice(app.indexOf('/* ===== REPORT A MISTAKE'), app.indexOf('/* ===== END REPORT A MISTAKE'));
+  assert.equal(app.replace(report, '').match(/\bfetch\(/g).length, 1);
+  assert.doesNotMatch(report, /\bhere\b|nearMe|coords|sendCount|countActivity/);
+  const counting = app.slice(app.indexOf('/* ===== USAGE COUNTS'), app.indexOf('const countActivity'));
+  assert.match(counting, /\bfetch\(countUrl\(STATS_CODE, path, event\)/);
+  assert.doesNotMatch(counting, /\bhere\b/);
   const block = app.slice(app.indexOf('/* ===== NEAR ME'), app.indexOf('/* ===== END NEAR ME'));
   assert.match(block, /getCurrentPosition/);
-  assert.doesNotMatch(block, /localStorage|sessionStorage|history\.|location\.(href|search|hash)/);
+  assert.doesNotMatch(block, /localStorage|sessionStorage|history\.|location\.(href|search|hash)|sendCount|countActivity/);
 });

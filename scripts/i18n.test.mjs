@@ -9,8 +9,9 @@ import { PROVIDERS, providerFilters } from './providers/index.mjs';
 import { fillNames } from './site-names.mjs';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
-const json = (code) => JSON.parse(read(`site/i18n/${code}.json`));
-const en = fillNames(json('en'), JSON.parse(read('data/site.json')));
+const site = JSON.parse(read('data/site.json'));
+const json = (code) => fillNames(JSON.parse(read(`site/i18n/${code}.json`)), site);
+const en = json('en');
 const others = Object.keys(LANGS).filter((code) => code !== 'en');
 for (const code of others) addDictionary(code, json(code));
 afterEach(() => setLang('en'));
@@ -111,4 +112,21 @@ test('Farsi is right-to-left and its arrow keys follow the grid', () => {
   assert.equal(LANGS.fa.dir, 'rtl');
   assert.equal(calendarKeyTarget('2026-12-29', 'ArrowLeft', true), '2026-12-30');
   assert.equal(calendarKeyTarget('2026-12-29', 'ArrowRight', true), '2026-12-28');
+});
+
+test('the interface wording has no emoji', () => {
+  // Arrows and ticks are text symbols, not pictures.
+  for (const code of ['en', ...others]) {
+    for (const [key, value] of Object.entries(json(code))) {
+      if (key !== '_meta') assert.doesNotMatch(forms(value).join(' ').replace(/[↗↓✓✕]/g, ''), /\p{Extended_Pictographic}/u, `${code} ${key}`);
+    }
+  }
+});
+
+test('the copy-day-link name starts with the words on its button', () => {
+  // WCAG 2.5.3: voice control users say what they see.
+  for (const code of ['en', ...others]) {
+    const words = json(code);
+    assert.ok(words['day.copy'].startsWith(words['day.copyShort']), code);
+  }
 });

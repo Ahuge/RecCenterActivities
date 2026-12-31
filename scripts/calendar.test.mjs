@@ -100,7 +100,7 @@ test('getEventsForDate applies an endOverride', () => {
 });
 
 test('getEventsForDate shows nothing gym or swim on Christmas Day, but rules and specials still run', () => {
-  const ctx = ctxFixture({ specialEvents: [{ title: 'Christmas Special', venue: 'Somewhere', date: '2026-12-25', start: '10:00', end: '11:00', ages: { min: 12, max: null }, adultParticipates: false, kind: 'Special', source: 'other' }] });
+  const ctx = ctxFixture({ closedDays: ['2026-12-25'], specialEvents: [{ title: 'Christmas Special', venue: 'Somewhere', date: '2026-12-25', start: '10:00', end: '11:00', ages: { min: 12, max: null }, adultParticipates: false, kind: 'Special', source: 'other' }] });
   const evs = getEventsForDate(d('2026-12-25'), ctx);
   assert.equal(evs.filter((e) => e.kind === 'Gym playtime' || e.kind === 'Pool swim').length, 0);
   assert.equal(evs.filter((e) => e.title === 'Christmas Special').length, 1);

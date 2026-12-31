@@ -2,53 +2,65 @@
 // build inlines this file into the page script (stripping the exports); its
 // dependencies are scripts/i18n.mjs and scripts/filters.mjs.
 
-import { NO_EXTRA_FILTERS, SETTINGS, TIMES } from './filters.mjs';
+import { chosen, SETTINGS, TIMES } from './filters.mjs';
 import { tr } from './i18n.mjs';
+import { ACTIVITY_TYPES } from './types.mjs';
 
-const FILTER_PARAMS = ['age', 'adult', 'source', 'days', 'time', 'free', 'dropin', 'setting', 'area'];
+// Age groups that links and saved filters used before; 6–18 now spans two
+// groups, so it falls back to everything.
+const OLD_AGES = { under1: 'early', toddler: 'early', preschool: 'early' };
+
+const FILTER_PARAMS = ['age', 'type', 'adult', 'source', 'days', 'time', 'free', 'dropin', 'setting', 'area'];
 
 // Enough for months of picks, and a bound on what a pasted link can ask for.
 const MAX_SHARED_PICKS = 100;
 
 /* A link to one day with the current filters. `base` is the page address
-   without its query or fragment. */
-export function viewLink(base, { day, age = 'any', adult = false, source = 'all', area, days = [], times = [], free = false, dropin = false, setting = '' }) {
+   without its query or fragment. Each filter is a value or a list of them,
+   written with commas. */
+export function viewLink(base, { day, age, type, adult = false, source, area, days, times, free = false, dropin = false, setting }) {
   const params = new URLSearchParams();
+  const set = (name, value) => { if (chosen(value).length) params.set(name, chosen(value).join(',')); };
   if (day) params.set('day', day.replaceAll('-', ''));
-  if (age !== 'any') params.set('age', age);
+  set('age', age);
+  set('type', type);
   if (adult) params.set('adult', '1');
-  if (source !== 'all') params.set('source', source);
-  if (days.length) params.set('days', days.join(','));
-  if (times.length) params.set('time', times.join(','));
+  set('source', source);
+  set('days', days);
+  set('time', times);
   if (free) params.set('free', '1');
   if (dropin) params.set('dropin', '1');
-  if (setting) params.set('setting', setting);
+  set('setting', setting);
   // Passed only while the area filter is shown; "all" too, so that it wins
   // over the area the recipient last chose.
-  if (area) params.set('area', area);
+  if (area === 'all') params.set('area', 'all');
+  else set('area', area);
   // Commas are safe in a query, and a shared link reads better with them.
   const query = params.toString().replaceAll('%2C', ',');
   return query ? `${base}?${query}` : base;
 }
 
-/* The filters a link asks for; anything unknown falls back to showing all. */
+/* The filters a link asks for, each as a list; anything unknown is dropped, so
+   a filter with nothing left shows all. */
 export function filtersFromQuery(search, ageKeys, sourceKeys, areaKeys = [], settingKeys = SETTINGS) {
   const params = new URLSearchParams(search);
-  const age = params.get('age'), source = params.get('source'), area = params.get('area'), setting = params.get('setting');
   const list = (key) => (params.get(key) ?? '').split(',');
-  const days = list('days'), times = list('time');
+  // In the order of `keys`, so the same choice always reads the same.
+  const pick = (values, keys) => keys.filter((k) => values.includes(String(k)));
+  const ages = list('age').map((a) => (Object.hasOwn(OLD_AGES, a) ? OLD_AGES[a] : a));
+  const area = params.get('area'), areas = pick(list('area'), areaKeys);
   return {
-    ...NO_EXTRA_FILTERS,
-    days: [0, 1, 2, 3, 4, 5, 6].filter((d) => days.includes(String(d))),
-    times: TIMES.filter((t) => times.includes(t)),
+    days: pick(list('days'), [0, 1, 2, 3, 4, 5, 6]),
+    times: pick(list('time'), TIMES),
     free: params.get('free') === '1',
     dropin: params.get('dropin') === '1',
-    setting: settingKeys.includes(setting) ? setting : '',
-    age: ageKeys.includes(age) ? age : 'any',
+    setting: pick(list('setting'), settingKeys),
+    age: chosen(pick(ages, ageKeys)),
+    type: pick(list('type'), ACTIVITY_TYPES),
     adult: params.get('adult') === '1',
-    source: sourceKeys.includes(source) ? source : 'all',
+    source: pick(list('source'), sourceKeys),
     // Absent unless the link asks, so a remembered choice can apply.
-    ...((area === 'all' || areaKeys.includes(area)) && { area }),
+    ...((area === 'all' || areas.length > 0) && { area: areas }),
   };
 }
 
