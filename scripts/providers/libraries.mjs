@@ -27,7 +27,8 @@ async function calendarCards(check, first, ctx) {
 
 // Publish one source's programs in place of what it listed before.
 function replaceSource(check, found, ctx) {
-  const mine = () => JSON.stringify(ctx.activities().filter((e) => e.sourceId === check.id));
+  // Compared without order: the file's is byDateAndStart's, not the listing's.
+  const mine = () => JSON.stringify(ctx.activities().filter((e) => e.sourceId === check.id).map((e) => JSON.stringify(e)).sort());
   const before = mine();
   ctx.replaceActivities([...ctx.activities().filter((e) => e.sourceId !== check.id), ...found]);
   check.reconciled = true;
