@@ -20,6 +20,8 @@ Open `dist/index.html` or `index.html` in a browser to preview.
 
 ## Tests and data validation
 
+Run `npm run validate` (data validation) before opening a pull request.
+
 ```sh
 npm test          # unit and parser tests (node --test scripts/*.test.mjs)
 npm run validate  # validate data/*.json integrity and 2-space formatting
