@@ -1,0 +1,184 @@
+{
+ "events": [
+  {
+   "title": "Movie Matinée: Love, Simon",
+   "url": "https://westvanlibrary.ca/event/movie-matinee-love-simon/",
+   "all_day": false,
+   "start_date": "2025-08-16 14:00:00",
+   "end_date": "2025-08-16 16:00:00",
+   "cost": "",
+   "is_virtual": false,
+   "description": "<p>Everyone deserves a great love story, but for 17-year-old Simon Spier it&#8217;s a little more complicated. He hasn&#8217;t told his family or friends that he&#8217;s gay, and he doesn&#8217;t know the identity of the anonymous classmate that he&#8217;s fallen for online. Resolving both issues proves hilarious, terrifying, and life-changing.</p>\n<p><a href=\"https://www.youtube.com/watch?v=ykHeG",
+   "categories": [
+    {
+     "name": "Movies"
+    }
+   ],
+   "venue": {
+    "venue": "Welsh Hall"
+   },
+   "custom_fields": {
+    "_ecp_custom_4": {
+     "label": "Audiences",
+     "value": "Teens|Adults|Newcomers"
+    }
+   }
+  },
+  {
+   "title": "Family Build and Play | Ages 4+ with caregiver",
+   "url": "https://westvanlibrary.ca/event/family-build-and-play-ages-4-with-caregiver/",
+   "all_day": false,
+   "start_date": "2025-08-16 14:30:00",
+   "end_date": "2025-08-16 16:00:00",
+   "cost": "Free",
+   "is_virtual": false,
+   "description": "<p><span data-contrast=\"auto\">​</span><span aria-label=\"Rich text content control paragraph\"><span data-contrast=\"auto\">​</span><span data-contrast=\"none\">Come hang out in The Lab and play together with the Library’s awesome collection of building tools and toys!</span><span data-contrast=\"auto\">​</span></span><span data-ccp-props=\"{}\"> </span></p>\n<p><span data-contrast=\"auto\">Please submit only ",
+   "categories": [
+    {
+     "name": "Kids' Learning"
+    },
+    {
+     "name": "Summer Reading Club"
+    }
+   ],
+   "venue": {
+    "venue": "The Lab"
+   },
+   "custom_fields": {
+    "_ecp_custom_4": {
+     "label": "Audiences",
+     "value": "Early Years|Kids"
+    }
+   }
+  },
+  {
+   "title": "Tech Talk: The Silent Disco Project",
+   "url": "https://westvanlibrary.ca/event/tech-talk-the-silent-disco-project/",
+   "all_day": false,
+   "start_date": "2025-08-17 14:00:00",
+   "end_date": "2025-08-17 15:00:00",
+   "cost": "Free",
+   "is_virtual": false,
+   "description": "<p>Curious about what a Silent Disco is? Come find out! Put on a pair of headphones, turn up the tunes, and hit the dance floor!</p>\n<p><span style=\"color: black;\">The Silent Disco Project is an exploratory mixed-method study aimed at examining how silent disco parties can enhance happiness and well-being for residents in long-term care. Learn about the project, then experience it!</span></p>\n<p><",
+   "categories": [
+    {
+     "name": "Tech Talks"
+    }
+   ],
+   "venue": {
+    "venue": "Welsh Hall"
+   },
+   "custom_fields": {
+    "_ecp_custom_4": {
+     "label": "Audiences",
+     "value": "Adults"
+    }
+   }
+  },
+  {
+   "title": "Connect with Confidence: iPhones and iPads",
+   "url": "https://westvanlibrary.ca/event/connect-with-confidence-iphones-and-ipads-11/",
+   "all_day": false,
+   "start_date": "2025-08-17 15:30:00",
+   "end_date": "2025-08-17 16:30:00",
+   "cost": "Free",
+   "is_virtual": false,
+   "description": "<p><strong>Welcome to Connect with Confidence, our in-group learning sessions exclusively tailored for iPhones and iPads.</strong></p>\n<p>Bring along your Apple device and an idea of what you would like to accomplish, and collaborate with our talented staff members and fellow participants to explore the full potential of your iPhone or iPad in a classroom setting! We will delve into how your Apple",
+   "categories": [
+    {
+     "name": "Digital Skills"
+    }
+   ],
+   "venue": {
+    "venue": "The Lab"
+   },
+   "custom_fields": {
+    "_ecp_custom_4": {
+     "label": "Audiences",
+     "value": "Adults"
+    }
+   }
+  },
+  {
+   "title": "Tales for Twos | 2 Year Olds",
+   "url": "https://westvanlibrary.ca/event/tales-for-twos-2-year-olds-4/2025-08-19/",
+   "all_day": false,
+   "start_date": "2025-08-19 10:30:00",
+   "end_date": "2025-08-19 11:00:00",
+   "cost": "",
+   "is_virtual": false,
+   "description": "<p>Join us for a half-hour of high-action rhymes, songs, fingerplays, and short stories designed to keep your toddler engaged and happy while building important pre-reading skills and learning that books are fun! A parent or caregiver must accompany all children.</p>\n<p><em><span class=\"TextRun SCXW51642733 BCX8\" lang=\"EN-CA\" xml:lang=\"EN-CA\" data-contrast=\"auto\"><span class=\"NormalTextRun SCXW516",
+   "categories": [
+    {
+     "name": "Storytime"
+    }
+   ],
+   "venue": {
+    "venue": "Storyhouse"
+   },
+   "custom_fields": {
+    "_ecp_custom_4": {
+     "label": "Audiences",
+     "value": "Early Years"
+    }
+   }
+  },
+  {
+   "title": "Adult Summer Reading Club: Biweekly Book Chat",
+   "url": "https://westvanlibrary.ca/event/adult-summer-reading-club-biweekly-book-chat/2025-08-19/",
+   "all_day": false,
+   "start_date": "2025-08-19 14:30:00",
+   "end_date": "2025-08-19 15:30:00",
+   "cost": "",
+   "is_virtual": false,
+   "description": "<p>Have you joined our <a href=\"http://wvml.ca/adultsrc\">Adult Summer Reading Club?</a> Not sure where to start? Want some ideas?</p>\n<p>Join us every two weeks to chat about books!</p>\n<p>This book chat is a judgement-free discussion group. Haven&#8217;t read any books yet? No problem. You&#8217;ll still get to enjoy snacks, connect with other people, and get book recommendations.</p>\n<p>No regis",
+   "categories": [
+    {
+     "name": "Books, Reading &amp; Writing"
+    }
+   ],
+   "venue": {
+    "venue": "McDonald Creek Meeting Room"
+   },
+   "custom_fields": {
+    "_ecp_custom_4": {
+     "label": "Audiences",
+     "value": "Adults|Newcomers"
+    }
+   }
+  },
+  {
+   "title": "West Vancouver Library Stories – Writing Session",
+   "url": "https://westvanlibrary.ca/event/west-vancouver-library-stories-writing-session/2025-07-15/",
+   "all_day": false,
+   "start_date": "2025-07-15 18:00:00",
+   "end_date": "2025-07-15 19:30:00",
+   "cost": "Free",
+   "is_virtual": false,
+   "description": "<p><span data-contrast=\"auto\">Do you remember the first book you ever checked out at the West Vancouver Memorial Library? Do you have any special memories or events tied to WVML, like storytime, book clubs, or community gatherings? Is there a particular corner or reading nook in the library you always find yourself drawn to? Or have you made a friend, or even fallen in love, at the library?</span>",
+   "categories": [
+    {
+     "name": "75th Anniversary"
+    },
+    {
+     "name": "Books, Reading &amp; Writing"
+    }
+   ],
+   "venue": [
+    {
+     "venue": "Swáy̓wi Temíxw (rooftop garden)"
+    },
+    {
+     "venue": "Welsh Hall"
+    }
+   ],
+   "custom_fields": {
+    "_ecp_custom_4": {
+     "label": "Audiences",
+     "value": "Adults"
+    }
+   }
+  }
+ ],
+ "total_pages": 1
+}

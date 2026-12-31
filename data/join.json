@@ -607,6 +607,20 @@
         "booking"
       ]
     },
+    "wvmlPrograms": {
+      "name": "West Vancouver Library adult programs",
+      "price": null,
+      "type": null,
+      "booking": null,
+      "manual": [],
+      "checked": "2026-12-31",
+      "source": "https://westvanlibrary.ca",
+      "unchecked": [
+        "price",
+        "type",
+        "booking"
+      ]
+    },
     "nvdplBookClubs": {
       "name": "NVDPL Books to Talk About",
       "price": null,
@@ -874,6 +888,10 @@
     {
       "title": "Books to Talk About",
       "offer": "nvdplBookClubs"
+    },
+    {
+      "title": " — West Vancouver Library",
+      "offer": "wvmlPrograms"
     },
     {
       "title": " — City Library",
