@@ -132,6 +132,48 @@ Schedule sources for West Vancouver and Burnaby rec centres are in
 The page and the other providers need no change. An "About the sources" tab and
 the official-site link in `site/index.html` are hand-written copy to add too.
 
+## Adding a school break or holiday
+
+No code change is needed. The break section on Camps & breaks (its heading,
+badge, intro and the dates under the tab) is about the period in
+`data/seasons.json` that is running today, else the next one starting within
+`showDaysBefore` days. With neither, the section is hidden.
+
+1. Add a period to `data/seasons.json`:
+
+   ```json
+   {
+     "id": "spring-break-2028",
+     "kind": "school-break",
+     "start": "2028-03-13",
+     "end": "2028-03-24",
+     "area": "north-vancouver",
+     "district": "SD44",
+     "source": "https://www.sd44.ca/district/calendar/",
+     "checked": "2027-06-01",
+     "name": { "en": "Spring break", "fa": "تعطیلات بهاری", "zh": "春假" }
+   }
+   ```
+
+   `kind` is `school-break`, `stat-holiday`, `pro-d` or `summer`; without a
+   `name` the kind's own name is used. Periods in one area must not overlap, so
+   a holiday inside a break gets no period of its own. Optional: `note` (a
+   sentence in `en`, `fa` and `zh` after the intro), `links` (more sources,
+   `{ "title", "url" }`) and `recCentresClosed` (days with no NVRC gym times or
+   swims).
+2. Closures: add them to `data/notices.json` with the published source. The
+   section lists those that fall in the period, and the calendar marks the
+   sessions they match. A `strongStart` notice is also listed under "About the
+   sources". Dates a weekly program never runs go in its `excludeRanges` or
+   `excludeDates` in `data/standing-rules.json`.
+3. Highlights: add items to `holidays` in `data/highlights.json` with
+   `"period": "<id>"`. Remove a past period's items; `npm run validate` warns
+   until you do.
+4. Other dated sentences (a term's dates, a holiday schedule) go in
+   `data/dated-notes.json`, not in `site/i18n/`: `at` is the translation key the
+   sentence follows, `until` the last day it shows, `text` has `en`, `fa`, `zh`.
+5. Run `npm run validate` and `npm test`.
+
 ## Design
 
 It should read like a timetable someone keeps by hand, not an app template.
@@ -217,7 +259,8 @@ morning at 8:00am Pacific and:
      (`data/last-checked.json`) are never committed.
 3. Runs `node scripts/build.mjs`, which injects `data/events.json`,
    `data/rule-exceptions.json`, `data/standing-rules.json`,
-   `data/highlights.json` and `data/venues.json` into `site/app.js`, inlines `site/styles.css`
+   `data/highlights.json`, `data/seasons.json`, `data/dated-notes.json` and
+   `data/venues.json` into `site/app.js`, inlines `site/styles.css`
    and `site/app.js` into `site/index.html`, and writes one
    self-contained `dist/index.html` (plus `index.html` at the repo root
    for local preview). The build stamps the visible "Schedules last
@@ -333,6 +376,9 @@ says "Age not listed"). Take ages from the source; never guess them.
   on a button press, held in memory, and never saved, sent or put in a URL.
 - `scripts/venues.mjs` — matches events to venues and renders the venue
   cards, shared by the tests and inlined into the page by the build.
+- `data/seasons.json`, `data/dated-notes.json`, `scripts/seasons.mjs` — school
+  breaks, holidays and dated source notes (see "Adding a school break or
+  holiday").
 - `data/highlights.json` — the seasonal holiday list and sign-up cards,
   with `expiresAfter` dates so stale items hide themselves.
 
