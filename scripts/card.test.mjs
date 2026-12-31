@@ -65,10 +65,12 @@ test('a card is plain text: no emoji, and the time leads', () => {
 const DAY = '2027-01-05';
 const ages = { min: 0, max: 71 };
 const PICK = `family-event-${DAY}-fixture-party-10:00`;
+const TWINS = `family-event-${DAY}-fixture-twins-13:00`;
 const FIXTURES = {
   SESSIONS: [{ day: 2, centre: 'Delbrook', label: 'Playtime', full: 'Delbrook Community Recreation Centre', start: '09:00', end: '10:00', ages, adultParticipates: true }],
   SWIM_SESSIONS: [], STANDING_RULES: [], NOTICES: [], RULE_EXCEPTIONS: {},
-  SPECIAL_EVENTS: [{ date: DAY, title: 'Fixture Party', venue: 'Delbrook', start: '10:00', end: '11:00', ages, adultParticipates: true, kind: 'Family event' },
+  SPECIAL_EVENTS: [...['Twin lanes', 'Twin quiet'].map((note) => ({ date: DAY, title: 'Fixture Twins', venue: `Delbrook · ${note}`, start: '13:00', end: '14:00', ages, adultParticipates: true, kind: 'Family event' })),
+    { date: DAY, title: 'Fixture Party', venue: 'Delbrook', start: '10:00', end: '11:00', ages, adultParticipates: true, kind: 'Family event' },
     { date: DAY, title: 'Fixture Fair', venue: 'Delbrook', timeLabel: 'All day', ages: { min: null, max: null }, adultParticipates: false, kind: 'Community event', offer: { price: null, type: 'registration', booking: { labelKey: 'community.more', url: 'https://example.org/f' }, manual: [], unchecked: ['price'] } }],
   CAMPS: { registration: null, teen: [], camps: [{ id: 'c1', title: 'Fixture Camp', venue: 'Delbrook', dates: [DAY], start: '09:00', end: '12:00', ages: { min: 72, max: 131 }, price: '$10', url: 'https://example.org/c', status: 'open' }] },
   SEASONS: { periods: [{ id: 'zz', kind: 'school-break', start: DAY, end: DAY, area: 'north-vancouver', source: 'https://example.org/', checked: DAY }] },
@@ -97,7 +99,10 @@ before(() => {
   });
   const byId = {};
   const getElementById = (id) => { byId[id] ??= element(); return byId[id]; };
-  const stored = { 'vancouverrec-picks-v1': JSON.stringify([{ id: PICK, dateStr: DAY, title: 'Fixture Party', venue: 'Delbrook' }]) };
+  const stored = { 'vancouverrec-picks-v1': JSON.stringify([
+    { id: PICK, dateStr: DAY, title: 'Fixture Party', venue: 'Delbrook' },
+    { id: TWINS, dateStr: DAY, title: 'Fixture Twins', venue: 'Delbrook' },
+  ]) };
   class FixedDate extends Date {
     constructor(...args) { super(...(args.length ? args : [2027, 0, 4, 8, 0])); }
   }
@@ -128,6 +133,14 @@ test('every view renders the same card', () => {
       assert.match(card, /card-(price|meta)/, view);
       assert.match(card, /0–5 yrs|6–10 yrs/, view);
     }
+  }
+});
+
+test('twins on a day keep the note that tells them apart on the row', () => {
+  for (const [view, count] of Object.entries({ dayDetail: 2, planList: 1 })) {
+    const found = cards(page[view]).filter((c) => c.includes('Fixture Twins') && !/card-compact/.test(c));
+    assert.equal(found.length, count, view);
+    for (const card of found) assert.match(rowText(card), /Twin (lanes|quiet)/, view);
   }
 });
 
@@ -214,6 +227,8 @@ test('a session note stays on the row only to tell twins apart', () => {
   const b = { ...a, id: 'b', venue: 'Pool Centre · $2 · Quiet session' };
   assert.deepEqual(tellApart(a, [a, b]), ['Lanes']);
   assert.deepEqual(tellApart(a, [a, { ...b, start: '12:00' }]), []);
+  // The page gives twins the same id.
+  assert.deepEqual(tellApart(a, [a, { ...b, id: a.id }]), ['Lanes']);
   assert.match(rowText(render({ ...yoga, venue: a.venue }, { tellApart: ['Lanes'] })), /Lanes/);
   // A price that sets twins apart is already on the price line.
   assert.equal(times(rowText(render({ ...yoga, venue: 'Pool Centre · $4' }, { tellApart: ['$4'] })), '$4'), 1);
@@ -223,6 +238,11 @@ test('a holiday tag or sign-up time line does not repeat the price line', () => 
   const tag = { text: '$4', html: '<span class="tag">$4</span>' };
   assert.equal(times(rowText(render(yoga, { priceTag: tag })), '$4'), 1);
   assert.match(render(yoga, { priceTag: { text: 'Paid', html: '<span class="tag">Paid</span>' } }), />Paid</);
+  const signUp = { text: 'Register · $68.94', html: '<span class="tag">Register · $68.94</span>' };
+  const camp = { type: 'registration', price: '$68.94 for Dec 28–30' };
+  assert.equal(times(rowText(render(yoga, { priceTag: signUp }, camp)), '$68.94'), 1);
+  // A tag that says something the price line does not stays.
+  assert.match(render(yoga, { priceTag: signUp }, { type: 'drop-in', price: '$68.94' }), />Register · \$68\.94</);
   assert.equal(withoutPrice('Registered · $68.94 total · Mon · Delbrook', '$68.94 for Dec 28–30'), 'Registered · Mon · Delbrook');
   assert.equal(withoutPrice('Free drop-in · Mondays', 'Free'), 'Mondays');
   assert.equal(withoutPrice('Registered · $8 child / $15 adult · Sat', '$8 to $15'), 'Registered · Sat');

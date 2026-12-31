@@ -93,7 +93,11 @@ function priceLine(info, notes, esc) {
 // Whether the price line already says what a holiday's price tag says.
 function saidBy(line, tag) {
   const plain = (s) => s.replace(/<[^>]*>/g, '').replaceAll('-', ' ').toLowerCase();
-  return plain(line).split(' · ').includes(plain(tag));
+  const said = plain(line).split(' · ');
+  // "Register · $68.94" is said by "$68.94 for Dec 28–30 · Registration required".
+  return plain(tag).split(' · ').every((part) => said.includes(part)
+    || (part === 'register' && said.includes(plain(tr('join.registration'))))
+    || (/^\$[\d.]+$/.test(part) && said.some((s) => s.startsWith(`${part} `))));
 }
 
 const registers = (info) => info.length === 1 && (info[0].way === 'registration' || info[0].way === 'either');
@@ -102,7 +106,9 @@ const registers = (info) => info.length === 1 && (info[0].way === 'registration'
    notes that set this one apart; otherwise none. */
 export function tellApart(event, sameDay) {
   const key = (e) => [e.title, e.start, e.end, e.timeLabel, venueParts(e.venue).place].join('|');
-  const twins = sameDay.filter((e) => e.id !== event.id && key(e) === key(event)).map((e) => venueParts(e.venue).notes);
+  // Not by id: the page builds ids from title, date and start, which twins
+  // share. The row itself can stay in: it has all of its own notes.
+  const twins = sameDay.filter((e) => key(e) === key(event)).map((e) => venueParts(e.venue).notes);
   return venueParts(event.venue).notes.filter((note) => twins.some((notes) => !notes.includes(note)));
 }
 
