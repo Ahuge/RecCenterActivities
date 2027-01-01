@@ -23,7 +23,7 @@ export function areaMatches(activity, area, venues) {
 
 /* Everything that can still happen on or after `today`, in the shape
    areasFor reads. */
-export function currentActivities({ sessions = [], swimSessions = [], specialEvents = [], standingRules = [], holidays = [], signups = [], camps = [], teen = [] }, today) {
+export function currentActivities({ sessions = [], swimSessions = [], specialEvents = [], standingRules = [], holidays = [], signups = [], camps = [], teen = [], lessons = [] }, today) {
   const live = (item) => !item.expiresAfter || today <= item.expiresAfter;
   return [
     ...[...sessions, ...swimSessions.filter((s) => !s.dates || s.dates.some((d) => d >= today))]
@@ -34,6 +34,7 @@ export function currentActivities({ sessions = [], swimSessions = [], specialEve
     ...signups.filter(live),
     ...camps.filter((c) => c.dates.some((d) => d >= today)),
     ...teen.filter((s) => s.date >= today),
+    ...lessons.filter((c) => c.dates.some((d) => d >= today)),
   ];
 }
 

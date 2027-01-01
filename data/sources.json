@@ -1,5 +1,5 @@
 {
-  "notes": "Source registry for the daily scraper. NVRC weekly gym sessions are read from the Indoor Playtime booking calendar (nvrcBooking, list `playtime`), so no class IDs are needed. The `nvrc` list holds only the ones that calendar does not have: Parkgate (PerfectMind class page) and Harry Jerome Toddler & Me (ScoutMySpot listing, whose course changes every week). nvrcBooking names calendars by their category and name in NVRC's catalogue. Thrive, NSNH, Capilano, NVCL and Harry Jerome public swims are parsed structurally too (dated events merged into events.json, rule exceptions into rule-exceptions.json). Every other source is fetched, hashed, and keyword-scanned so a change is flagged even when its layout cannot be parsed yet. Exclusions that must never be added: NSNH ballet/yoga, Capilano Move With Me, and United Strangers while paused. Known fetch blocks: Capilano redirects non-browser requests to google.com (the scraper records it as blocked and keeps the last verified dates); NVDPL's December post is a JS-rendered Wix page whose text shifts on every fetch, so its hash is skipped (skipHash) and only its RSS feed is watched for a new post; the West Vancouver library and NVDPL's event site answer some requests with a Cloudflare challenge (HTTP 403), which is not worked around. Seniors' (55+) sources: Parkgate seniors drop-ins (NVRC drop-in calendar, ages and fees from each program page) and Capilano seniors (iCal feed) are parsed by scripts/seniors.mjs; Silver Harbour is entered by hand from its monthly newsletter PDF into standing-rules.json and its programs page is watched; NSNH seniors and Parkgate's social page are watched only. NVRC drop-in sports (all centres, ages and fees from each session's program page) are parsed by scripts/sports.mjs. City of North Vancouver community events (its Trumba calendar feed) are parsed by scripts/community.mjs; the District of North Vancouver publishes no feed, so its event pages are only watched. Libraries' adult programs: the NVCL calendar is parsed daily (scripts/library.mjs); NVDPL's Books to Talk About dates are typed in by hand from the schedule PDF linked on its book clubs page. NVDPL's event pages (mylibrary.digital) return 403, so its other adult programs are not read. West Vancouver library's adult and seniors' programs are read from its events calendar API when the request is let in.",
+  "notes": "Source registry for the daily scraper. NVRC weekly gym sessions are read from the Indoor Playtime booking calendar (nvrcBooking, list `playtime`), so no class IDs are needed. The `nvrc` list holds only the ones that calendar does not have: Parkgate (PerfectMind class page) and Harry Jerome Toddler & Me (ScoutMySpot listing, whose course changes every week). nvrcBooking names calendars by their category and name in NVRC's catalogue. Thrive, NSNH, Capilano, NVCL and NVRC's pool drop-ins and swim courses are parsed structurally too (dated events merged into events.json, rule exceptions into rule-exceptions.json). Every other source is fetched, hashed, and keyword-scanned so a change is flagged even when its layout cannot be parsed yet. Exclusions that must never be added: NSNH ballet/yoga, Capilano Move With Me, and United Strangers while paused. Known fetch blocks: Capilano redirects non-browser requests to google.com (the scraper records it as blocked and keeps the last verified dates); NVDPL's December post is a JS-rendered Wix page whose text shifts on every fetch, so its hash is skipped (skipHash) and only its RSS feed is watched for a new post; the West Vancouver library and NVDPL's event site answer some requests with a Cloudflare challenge (HTTP 403), which is not worked around. Seniors' (55+) sources: Parkgate seniors drop-ins (NVRC drop-in calendar, ages and fees from each program page) and Capilano seniors (iCal feed) are parsed by scripts/seniors.mjs; Silver Harbour is entered by hand from its monthly newsletter PDF into standing-rules.json and its programs page is watched; NSNH seniors and Parkgate's social page are watched only. NVRC drop-in sports (all centres, ages and fees from each session's program page) are parsed by scripts/sports.mjs. City of North Vancouver community events (its Trumba calendar feed) are parsed by scripts/community.mjs; the District of North Vancouver publishes no feed, so its event pages are only watched. Libraries' adult programs: the NVCL calendar is parsed daily (scripts/library.mjs); NVDPL's Books to Talk About dates are typed in by hand from the schedule PDF linked on its book clubs page. NVDPL's event pages (mylibrary.digital) return 403, so its other adult programs are not read. West Vancouver library's adult and seniors' programs are read from its events calendar API when the request is let in.",
   "nvrc": [
     {
       "centre": "Harry Jerome",
@@ -29,25 +29,26 @@
       "provider": "nvrc"
     },
     {
-      "id": "nvrc-karen-magnussen-swims",
+      "id": "nvrc-swims",
       "keywords": [
-        "Early Years",
-        "Public Swim"
+        "Public Swim",
+        "Lane Swim"
       ],
-      "name": "Karen Magnussen swims (SwimScout mirror)",
-      "url": "https://swimscout.ca/bc/north-vancouver/pools/karen-magnussen-community-recreation-centre/",
+      "name": "NVRC pool drop-ins (swim schedule)",
+      "url": "https://www.nvrc.ca/drop-in-schedules?activity=512&location=All&service=All",
+      "parser": "nvrc-swims",
+      "skipHash": true,
       "provider": "nvrc"
     },
     {
-      "id": "nvrc-harry-jerome-swims",
+      "id": "nvrc-aquafit",
       "keywords": [
-        "Public Swim Leisure Pool",
-        "Public Swim Whole Pool"
+        "Aquafit"
       ],
-      "name": "Harry Jerome public swims (NVRC drop-in calendar)",
-      "url": "https://www.nvrc.ca/drop-in-schedules?activity=512&location=1922&service=All",
-      "parser": "harry-jerome-swims",
-      "handVerified": "2026-12-26",
+      "name": "NVRC aquafit and masters swims (fitness schedule)",
+      "url": "https://www.nvrc.ca/drop-in-schedules?activity=563&location=All&service=All",
+      "parser": "nvrc-aquafit",
+      "skipHash": true,
       "provider": "nvrc"
     },
     {
@@ -344,6 +345,34 @@
         {
           "category": "**Drop-In Schedules",
           "calendar": "Skate Schedules"
+        }
+      ]
+    },
+    {
+      "id": "nvrc-swim-lessons",
+      "name": "NVRC swim lessons and courses",
+      "list": "lessons",
+      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a",
+      "select": [
+        {
+          "category": "Adult",
+          "startsWith": "Swimming"
+        },
+        {
+          "category": "Early Years: On My Own",
+          "startsWith": "Swimming"
+        },
+        {
+          "category": "Early Years: Parent Participation",
+          "startsWith": "Swimming"
+        },
+        {
+          "category": "School Age",
+          "startsWith": "Swimming"
+        },
+        {
+          "category": "Youth",
+          "startsWith": "Swimming"
         }
       ]
     }

@@ -203,6 +203,16 @@ test('the price line takes the activity’s own price and way in where the offer
   assert.match(line('Hall · NVRC lists $3.00, $6.02, $8.19', { type: 'either', price: 'Shown with each session where NVRC publishes it' }), /\$3\.00–\$8\.19 · Drop-in or register ahead/);
 });
 
+test('the facts to scan for are pills; a gap in the record is plain words', () => {
+  const free = render(yoga, { typeLabel: 'Social' }, { type: 'drop-in', price: 'Free' });
+  assert.match(free, /<span class="pill pill-free"><bdi lang="en">Free<\/bdi><\/span>/);
+  assert.match(free, /<span class="pill">Drop-in<\/span>/);
+  assert.match(free, /<span class="card-tag card-kind">Social<\/span>/);
+  assert.match(render(yoga), /<span class="fact-price"><bdi lang="en">\$4<\/bdi><\/span>/);
+  assert.doesNotMatch(render(yoga, {}, { type: null, price: null }), /class="pill/);
+  assert.match(render({ ...yoga, venue: 'Delbrook · Listed full' }), /class="card-note card-full"/);
+});
+
 test('a note to read before going stays on the row', () => {
   assert.match(rowText(render({ ...yoga, venue: 'Delbrook · $4 · Listed full' })), /Listed full/);
 });
