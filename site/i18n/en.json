@@ -484,6 +484,8 @@
   "today.check": "Check the times",
   "today.none": "Nothing left today.",
   "today.noneTimed": "Nothing with a set start and end time is on now or later today. Check the times below.",
+  "today.hidden": "Your filters are hiding some of today’s activities.",
+  "today.tomorrow": "See tomorrow in the Calendar",
   "follow.heading": "Following",
   "follow.startChanges": {
     "one": "{n} change to what you follow",

@@ -203,57 +203,68 @@ html:is([data-view="calendar"],[data-view="camps"],[data-view="signups"]) #moreF
 .notice-box p{margin:6px 0 0;font-size:.875rem;color:var(--muted)}
 .hidden{display:none !important}
 
-/* ACTIVITY ROW (scripts/card.mjs): the same everywhere an activity is listed.
-   Time, then what, where, how much and for whom. Words carry state; the accent
-   only adds to them. The time column drops above the rest when text is large. */
-/* A list of rows is one panel on the canvas; the rows stay rows. */
+/* ACTIVITY CARD (scripts/card.mjs): the same everywhere an activity is listed.
+   Time, then what, where, how much and for whom, with the buttons at the end.
+   Words carry state; the accent only adds to them. The time column drops above
+   the rest when text is large or the screen is very narrow. */
 .card-list{list-style:none;margin:0;padding:0}
-:where(.card-list,#nextBody,#holidayList,#signupGrid){background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm)}
+:where(.card-list,#nextBody,#holidayList,#signupGrid){display:flex;flex-direction:column;gap:8px}
 :where(.card-list,#nextBody,#holidayList,#signupGrid):empty{display:none}
-:where(.card-list,#nextBody,#holidayList,#signupGrid)>:first-child{border-start-start-radius:11px;border-start-end-radius:11px}
-:where(.card-list,#nextBody,#holidayList,#signupGrid)>:last-child{border-end-start-radius:11px;border-end-end-radius:11px}
-:where(.card-list,#nextBody,#holidayList,#signupGrid)>.card:last-child{border-bottom:0}
-.card-list>.src{padding:0 12px}
+.card-list>.src{padding:0 12px;margin:0}
 #nextBody{margin-top:8px}
-/* A message in place of rows keeps clear of the panel’s border. */
+.card,#nextBody>p,#signupGrid>.empty,.today-empty{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm)}
+/* A message in place of cards looks like one. */
 #nextBody>p,#signupGrid>.empty{margin:0;padding:12px 14px}
-.card{display:flex;flex-wrap:wrap;gap:4px 12px;border-bottom:1px solid var(--line);border-inline-start:4px solid var(--type, transparent);padding-block:12px;padding-inline:10px;min-width:0;overflow-wrap:anywhere;text-align:start}
-.card.picked{background:var(--tint)}
+.card{position:relative;display:grid;grid-template-columns:6.5rem minmax(0,1fr) auto;grid-template-areas:"time body actions" "time more more";grid-template-rows:auto 1fr;align-content:start;column-gap:12px;padding-block:14px;padding-inline:18px 14px;min-width:0;overflow-wrap:anywhere;text-align:start}
+/* The kind's colour, a rounded bar on the starting edge. */
+.card:not(.tl-ev)::before{content:"";position:absolute;inset-inline-start:0;top:12px;bottom:12px;width:5px;border-start-end-radius:5px;border-end-end-radius:5px;background:var(--type, transparent);print-color-adjust:exact}
+@media (hover: hover){
+  .card:not(.tl-ev):hover{border-color:color-mix(in srgb, var(--brand) 45%, var(--line));box-shadow:var(--shadow-md)}
+}
+.card.picked{background:var(--tint);border-color:var(--brand)}
 .card.closed{color:var(--muted)}
-.card>.card-time{flex:0 0 6.5rem;margin:0;font-weight:700;font-size:.9375rem}
-.card-body{flex:1 1 13rem;min-width:0}
+.card>.card-time{grid-area:time;margin:0;font-weight:700;font-size:.9375rem;line-height:1.3}
+.card-body{grid-area:body;min-width:0}
 /* A sign-up's "when" is a sentence, not a time: it gets the whole line. */
-#signupGrid .card>.card-time{flex-basis:100%}
+#signupGrid .card{grid-template-areas:"time time time" "body body actions" "more more more";grid-template-rows:auto auto auto}
+#signupGrid .card>.card-time{margin-bottom:6px}
 .card-off>.card-time,.card-off.card-compact .card-title{text-decoration:line-through}
 .card-title{font-size:1rem;font-weight:700}
 .card-title a:is(:hover,:focus-visible){text-decoration:underline}
 .card-title a{color:var(--brand);text-decoration:none;display:inline-block;min-height:2.75rem;padding:0 0 1.2rem;margin-bottom:-1.2rem;vertical-align:top}
-.card-venue,.card-price{margin:2px 0 0;font-size:.9375rem}
-.card-tags{display:flex;flex-wrap:wrap;column-gap:6px;margin:2px 0 0;font-size:.8125rem;color:var(--muted)}
-.card-tags:empty{display:none}
-.card-tags>*:not(:last-child)::after{content:" ·"}
+.card-venue{margin:2px 0 0;font-size:.9375rem;color:var(--muted)}
+/* The facts to scan for, as quiet tonal pills; a gap in the record stays plain. */
+.card-facts{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;font-size:.8125rem}
+.card-price,.card-tags{display:contents}
+.card-price>span:not([class]),.card-tags>.source-tag{color:var(--muted)}
+.fact-price{font-weight:700;font-size:.9375rem}
+.pill,.card-tags>.card-tag,.card-tags>.tag{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:2px 9px;border:1px solid transparent;border-radius:999px;background:var(--surface-2);color:var(--text);line-height:1.5}
+.pill-free,.card-tags>.tag-free{background:var(--tint);color:var(--brand);border-color:color-mix(in srgb, var(--brand) 30%, transparent);font-weight:700}
+.card.picked :is(.pill,.card-tag,.tag){background:var(--surface)}
+.card-kind::before{content:"";flex:0 0 auto;width:.5rem;height:.5rem;border-radius:50%;background:var(--type, var(--muted));print-color-adjust:exact}
 .tag,.source-tag{font-weight:600}
 .card-datebox>*{display:block}
 .card-note,.card-blurb{margin:6px 0 0;font-size:.9375rem}
 .card-full{color:var(--warn);font-weight:700}
 .fresh{display:block;font-size:.8125rem;color:var(--muted);margin:2px 0 0}
 .fresh-warn{color:var(--warn);font-weight:700}
-.card-foot{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:flex-start;margin-top:8px}
-.card-foot:not(:has(*)){display:none}
-.card-actions{display:flex;flex-wrap:wrap;gap:6px}
+.card-actions{grid-area:actions;align-self:start;display:flex;flex-direction:column;align-items:stretch;gap:6px;max-width:12rem}
 .card-btn{gap:4px}
 .card-primary{border-color:var(--brand);color:var(--brand)}
 .card-btn.picked{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
-.card-more[open]{flex-basis:100%}
-.card-more summary{display:flex;align-items:center;gap:6px;min-height:2.75rem;font-size:.875rem;font-weight:600;cursor:pointer}
-.card-more summary::before{content:"▸";display:inline-block}
-.card-more[open] summary::before{content:"▾"}
-[dir="rtl"] .card-more:not([open]) summary::before{content:"◂"}
+.card-more{grid-area:more;min-width:0;margin-top:4px}
+.card-more summary{display:inline-flex;align-items:center;gap:8px;min-height:2.75rem;padding-inline:2px 10px;border-radius:var(--radius);color:var(--muted);font-size:.875rem;font-weight:600;list-style:none;cursor:pointer}
+.card-more summary::-webkit-details-marker{display:none}
+.card-more summary::before{content:"";width:.4em;height:.4em;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(-45deg)}
+[dir="rtl"] .card-more summary::before{transform:rotate(135deg)}
+.card-more[open] summary{color:var(--text)}
+.card-more[open] summary::before{transform:rotate(45deg)}
+.card-more-body{border-top:1px solid var(--line);padding-top:4px}
 .card-day-link,.join-links a{display:inline-flex;align-items:center;min-height:2.75rem}
 .join{margin-top:6px;font-size:.875rem;overflow-wrap:anywhere}
 .join b{display:block}
 .report-link{display:flex;align-items:center;min-height:2.75rem;font-size:.8125rem}
-.state-tag{display:inline-block;margin-inline-end:6px;color:var(--warn);font-size:.8125rem;font-weight:700;text-decoration:none}
+.state-tag{display:inline-block;margin-inline-end:6px;padding:0 8px;border:1px solid var(--warn);border-radius:999px;color:var(--warn);font-size:.8125rem;font-weight:700;text-decoration:none}
 .ics-btn{margin-top:6px;margin-inline-end:6px}
 .follow-btn[aria-pressed="true"]{border-color:var(--text);border-width:2px}
 .venue-go,.venue-link{display:block;font-size:.8125rem}
@@ -263,8 +274,14 @@ a.venue-link{display:flex}
 /* TODAY: the tab the page opens on. */
 #today{margin-top:14px}
 #today h2{margin-bottom:8px}
-#today h3{margin:18px 0 8px;padding:7px 10px;font-size:1rem;font-weight:800;background:var(--tint);border-radius:var(--radius)}
-.today-empty{font-weight:700;margin:12px 0}
+#today h3{display:flex;align-items:center;gap:8px;margin:22px 0 10px;font-size:1.125rem;font-weight:800}
+.today-now::before{content:"";flex:0 0 auto;width:.5rem;height:.5rem;margin-inline-end:2px;border-radius:50%;background:var(--brand);outline:3px solid color-mix(in srgb, var(--brand) 22%, transparent);print-color-adjust:exact}
+.today-count{min-width:1.7em;padding:0 .5em;border-radius:999px;background:var(--surface-2);color:var(--muted);font-size:.8125rem;font-weight:700;line-height:1.7em;text-align:center}
+.today-empty{margin:12px 0;padding:18px}
+.today-empty p{margin:0}
+.today-empty p+p{margin-top:4px;color:var(--muted);font-size:.9375rem}
+.today-empty strong{font-size:1.0625rem}
+.today-empty-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .near-me{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:8px 0;font-size:.8125rem;color:var(--muted)}
 
 /* CALENDAR */
@@ -342,13 +359,14 @@ a.venue-link{display:flex}
 /* Collapsed, not display:none: a hidden live region may not be announced. */
 .plan-status:empty{margin:0;padding:0}
 .shared-plan{margin:12px 0;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm)}
-.shared-plan .card-list{box-shadow:none}
+.shared-plan .card{box-shadow:none}
 .shared-plan ul{margin:8px 0}
 #followBody summary{padding-block:12px;cursor:pointer;font-weight:700}
 .follow-list{list-style:none;padding:0}
 .follow-list li{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:4px 0}
 .follow-list .ics-btn{flex:0 0 auto;margin:0}
 .camp-break{border-bottom:1px solid var(--line)}
+.camp-break[open]{padding-bottom:10px}
 .camp-break summary{cursor:pointer;min-height:2.75rem;display:flex;align-items:center;font-weight:700}
 .venue{border-bottom:1px solid var(--line);padding:6px 0;scroll-margin-top:12px}
 .venue summary{cursor:pointer;min-height:2.75rem}
@@ -406,6 +424,23 @@ html[data-hatch-size="medium"] .widget-list div:nth-child(n+2){display:none}
 html[data-hatch-size="small"] .widget h1{font-size:1.125rem}
 html[data-hatch-size="watch_round"] .widget{border-radius:50%;text-align:center;align-items:center;justify-content:center;padding:18px}
 
+/* Phones: the buttons and Details share a row of their own under the words;
+   opened, Details takes a whole line. */
+@media(max-width:640px){
+  .card:not(.tl-ev){display:flex;flex-wrap:wrap;align-content:flex-start;column-gap:10px;padding-inline:16px 12px}
+  .card>.card-time{flex:0 0 5.5rem}
+  .card-body{flex:1 1 calc(100% - 5.5rem - 10px)}
+  .card-actions{flex-direction:row;flex-wrap:wrap;max-width:100%;margin-top:10px}
+  .card-more{margin-top:10px}
+  .card-more[open]{flex-basis:100%}
+  #signupGrid .card>.card-time{flex-basis:100%}
+  #signupGrid .card>.card-body{flex-basis:100%}
+}
+/* In em, so a larger browser font counts too. */
+@media(max-width:22.5em){
+  .card>.card-time{flex-basis:100%;margin-bottom:4px}
+  .card-body{flex-basis:100%}
+}
 @media(max-width:640px){
   .cal-cell{min-height:56px;padding:4px 2px;align-items:center}
   .cal-ev,.cal-camps,.cal-more,.cal-picked-word,.cal-off-word{display:none}
@@ -416,6 +451,12 @@ html[data-hatch-size="watch_round"] .widget{border-radius:50%;text-align:center;
 /* ============ ACCESSIBILITY ============ */
 /* Text size control. Percentages build on the browser's own font size. */
 html[data-text-size="large"]{font-size:125%}
+/* Large text: the time goes above the title. */
+html[data-text-size]:not([data-text-size="normal"]) .card:not(.tl-ev){grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"time time" "body actions" "more more";grid-template-rows:auto}
+html[data-text-size]:not([data-text-size="normal"]) .card>.card-time{margin-bottom:4px}
+@media(max-width:640px){
+  html[data-text-size]:not([data-text-size="normal"]) .card:not(.tl-ev)>:is(.card-time,.card-body){flex-basis:100%}
+}
 /* Calendar cells are too narrow for previews once text is enlarged. */
 html[data-text-size]:not([data-text-size="normal"]) :is(.cal-ev,.cal-camps,.cal-more,.cal-picked-word,.cal-off-word){display:none}
 html[data-text-size]:not([data-text-size="normal"]) :is(.cal-count,.cal-legend){display:block}
@@ -467,7 +508,8 @@ button.report-link{padding:0;border:0;background:none;color:inherit;font:inherit
   html,body{background:#fff !important;color:#000 !important}
   :root{--bg:#fff;--surface:#fff;--surface-2:#fff;--text:#000;--muted:#333;--line:#999;--warn:#000;--on-warn:#fff;--brand:#000;--on-brand:#fff;--tint:#fff}
   body>*:not(#app-view,#printSheet){display:none !important}
-  .card-list,.cal-wrap,.card.tl-ev,.shared-plan,#nextBody,#holidayList,#signupGrid{box-shadow:none}
+  .card,.cal-wrap,.card.tl-ev,.shared-plan{box-shadow:none}
+  .card{break-inside:avoid}
   html[data-view="calendar"] #app-view, html:not([data-view="calendar"]) #printSheet{display:none !important}
   .wrap>:not(main), .hero, .audience, .tabs, main button, .take-along, #filters{display:none !important}
   html[data-view="calendar"] #printSheet{display:block;font-size:.75rem;line-height:1.3}

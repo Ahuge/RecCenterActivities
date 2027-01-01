@@ -153,7 +153,10 @@ const todayAt = (time, search = '') => {
 };
 const groups = (page) => {
   const out = {};
-  for (const part of page.html('todayList').split('<h3>').slice(1)) out[part.slice(0, part.indexOf('</h3>'))] = ALL.filter((t) => part.includes(t));
+  for (const part of page.html('todayList').split('<h3 ').slice(1)) {
+    const heading = part.slice(part.indexOf('>') + 1, part.indexOf(' <span'));
+    out[heading] = ALL.filter((t) => part.includes(t));
+  }
   return out;
 };
 const TIMED = [...ACTIVITIES.map((a) => a[0]), 'zz-school-camp'];
@@ -169,6 +172,24 @@ test('the start view says when nothing is left today', () => {
   const page = todayAt('15:00');
   assert.deepEqual(groups(page), {});
   assert.match(page.html('todayList'), /Nothing left today/);
+});
+
+test('each group on the start view counts its activities', () => {
+  const html = todayAt('09:30').html('todayList');
+  assert.match(html, /class="today-now">On now <span class="today-count" aria-hidden="true">1<\/span><span class="sr-only">\(1 activity\)/);
+  assert.match(html, new RegExp(`Later today <span class="today-count" aria-hidden="true">${TIMED.length - 1}<`));
+});
+
+test('the empty start view links to tomorrow, and offers to clear only filters that hide something', () => {
+  const done = todayAt('15:00').html('todayList');
+  assert.match(done, /href="\?day=20270112#calendar" data-open-day="2027-01-12"/);
+  assert.doesNotMatch(done, /todayClear/);
+  // Nothing is left for anyone at 15:00, so clearing would not help.
+  assert.doesNotMatch(todayAt('15:00', '?age=senior').html('todayList'), /todayClear/);
+  const page = todayAt('10:30', '?age=senior&type=swim');
+  assert.match(page.html('todayList'), /id="todayClear"/);
+  page.run('clearTodayFilters()');
+  assert.deepEqual(groups(page), { 'On now': TIMED });
 });
 
 test('the start view follows the age, activity and cost choices, and no other filter', () => {

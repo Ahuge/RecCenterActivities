@@ -507,13 +507,32 @@ function renderToday(){
   const {now, next, checkTimes}=nowAndNext(events, clock.minutes);
   const near=document.getElementById("todayNear"), nearHtml=events.length ? nearMeHTML('today') : "";
   if(near.dataset.html!==nearHtml){ near.dataset.html=nearHtml; near.innerHTML=nearHtml; }
-  const group=(key, items)=>items.length ? `<h3>${tr(key)}</h3><ul class="card-list">${sortByDistance(items, here, e=>venueOf(e)?.location).map(e=>eventCard(e, {context:'today', heading:'h4'})).join("")}</ul>` : "";
-  const empty=now.length||next.length ? "" : `<p class="today-empty">${tr(checkTimes.length ? 'today.noneTimed' : 'today.none')}</p>`;
+  const group=(key, items)=>items.length ? `<h3 class="${key==='today.now' ? 'today-now' : 'today-group'}">${tr(key)} <span class="today-count" aria-hidden="true">${items.length}</span><span class="sr-only">(${tr('cal.activities',{n:items.length})})</span></h3><ul class="card-list">${sortByDistance(items, here, e=>venueOf(e)?.location).map(e=>eventCard(e, {context:'today', heading:'h4'})).join("")}</ul>` : "";
+  const empty=now.length||next.length ? "" : todayEmptyHtml(date, clock, checkTimes);
   const html=empty+group('today.now', now)+group('today.next', next)+group('today.check', checkTimes);
   // Rewritten only when it changes: this runs every minute.
   if(list.dataset.html===html) return;
   list.dataset.html=html;
   keepFocus(()=>{ list.innerHTML=html; });
+}
+/* Nothing on now or later: say so, and offer somewhere to go. "Clear filters"
+   shows only while the Age, Activity or Cost choice is hiding something. */
+function todayEmptyHtml(date, clock, checkTimes){
+  const all=nowAndNext(getEventsForDate(date, PAGE_EVENTS_CTX), clock.minutes);
+  const hidden=all.now.length+all.next.length>0 || all.checkTimes.length>checkTimes.length;
+  const tomorrow=new Date(date.getFullYear(), date.getMonth(), date.getDate()+1);
+  const day=dateStrOf(tomorrow);
+  return `<div class="today-empty"><p><strong>${tr(checkTimes.length ? 'today.noneTimed' : 'today.none')}</strong></p>${hidden ? `<p>${tr('today.hidden')}</p>` : ""}<div class="today-empty-actions">${hidden ? `<button type="button" class="btn-solid" id="todayClear">${tr('filters.clear')}</button>` : ""}<a class="btn" id="todayTomorrow" href="?day=${day.replaceAll('-','')}#calendar" data-open-day="${day}">${tr('today.tomorrow')}</a></div></div>`;
+}
+// Only the choices this view has a control for.
+function clearTodayFilters(){
+  for(const key of ['age','adult','type','cost']) if(filterValues(key).length) setFilter(key, []);
+  document.getElementById("todayHeading").focus();
+}
+function openDay(day){
+  selectedDateStr=day; calFocusStr=day;
+  const d=parseDateStr(day); calCursor={y:d.getFullYear(),m:d.getMonth()};
+  syncDayInUrl(); renderCalendar(); chooseTab('calendar');
 }
 function followAddress(){
   const tab=tabFor(location.search, location.hash);
@@ -1188,6 +1207,9 @@ function renderPlan(){
       announce(tr('day.showing',{day:cell.getAttribute("aria-label")}));
       return;
     }
+    if(e.target.closest("#todayClear")){ clearTodayFilters(); return; }
+    const dayLink=e.target.closest("[data-open-day]");
+    if(dayLink && !(e.button || e.metaKey || e.ctrlKey || e.shiftKey)){ e.preventDefault(); openDay(dayLink.getAttribute("data-open-day")); return; }
     const pick=e.target.closest("[data-pick-id]");
     if(pick){ keepFocus(()=>togglePick(pick.getAttribute("data-pick-id"))); return; }
     const rem=e.target.closest("[data-remove-id]");
