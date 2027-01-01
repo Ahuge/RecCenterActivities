@@ -76,7 +76,7 @@
         "label": "NVRC public swim calendar",
         "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4BookingPages/Classes?calendarId=fabf60eb-7cf3-40c3-8004-79e50fdc6db0&widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&embed=False"
       },
-      "source": "https://www.nvrc.ca/drop-in-schedules?activity=512&location=1922&service=All",
+      "source": "https://www.nvrc.ca/drop-in-schedules?activity=512&location=All&service=All",
       "assistance": "nvrc",
       "manual": [
         "price",
@@ -411,22 +411,6 @@
       ],
       "manual": []
     },
-    "toonieSwimKaren": {
-      "name": "NVRC $2 swim",
-      "price": "$2",
-      "type": "drop-in",
-      "booking": {
-        "label": "NVRC public swim calendar",
-        "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4BookingPages/Classes?calendarId=fabf60eb-7cf3-40c3-8004-79e50fdc6db0&widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&embed=False"
-      },
-      "source": "https://swimscout.ca/bc/north-vancouver/pools/karen-magnussen-community-recreation-centre/",
-      "assistance": "nvrc",
-      "manual": [
-        "price",
-        "type",
-        "booking"
-      ]
-    },
     "silverHarbour": {
       "name": "Silver Harbour",
       "price": "Varies by program; shown with each activity. Membership is $35 a year where required",
@@ -668,10 +652,6 @@
     {
       "title": "Extended Holiday Playtime",
       "offer": "playtime"
-    },
-    {
-      "title": "Karen Magnussen Pool — $2",
-      "offer": "toonieSwimKaren"
     },
     {
       "title": "Pool — $2",

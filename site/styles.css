@@ -368,6 +368,7 @@ a.venue-link{display:flex}
 .camp-break{border-bottom:1px solid var(--line)}
 .camp-break[open]{padding-bottom:10px}
 .camp-break summary{cursor:pointer;min-height:2.75rem;display:flex;align-items:center;font-weight:700}
+.day-courses>summary{cursor:pointer;min-height:2.75rem;display:flex;align-items:center;font-weight:700;margin-top:12px}
 .venue{border-bottom:1px solid var(--line);padding:6px 0;scroll-margin-top:12px}
 .venue summary{cursor:pointer;min-height:2.75rem}
 .venue summary span{display:block;font-size:.8125rem;color:var(--muted)}

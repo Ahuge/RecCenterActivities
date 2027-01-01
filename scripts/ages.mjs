@@ -10,6 +10,7 @@
 //     months is stored as is ("0–18 mo" is max 18). Both null means the source
 //     publishes no age.
 //   adultParticipates: true when an adult takes part with the child.
+//   adultsToo: true (optional) when adults may also come without one.
 //   audience: 'adult' (optional) marks a program listed for grown-ups. With no
 //     published age it matches only "Adults" and "Seniors" (and "Everything").
 
@@ -47,6 +48,8 @@ export function ageMatches(activity, groups, withAdultOnly = false) {
   const groupKey = groups;
   if (withAdultOnly && !activity.adultParticipates) return false;
   const grownUp = GROWN_UP.includes(groupKey);
+  // "Adult / Early Years" swims are for grown-ups on their own as well.
+  if (grownUp && activity.adultsToo) return true;
   if (grownUp && activity.adultParticipates) return false;
   const group = AGE_GROUPS[groupKey];
   if (!group || groupKey === 'any') return true;

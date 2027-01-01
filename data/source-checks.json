@@ -124,18 +124,6 @@
       "status": "ok",
       "lastRead": "2026-12-31"
     },
-    "nvrc-karen-magnussen-swims": {
-      "hash": "e17df5c71f3ed9d6dec4262207ec9090bc545be72cd150be9529983de8b5cdae",
-      "status": "ok",
-      "lastRead": "2026-12-31"
-    },
-    "nvrc-harry-jerome-swims": {
-      "hash": "6a79532aa512b6e35f84962ac914a6d4b15087e9aac49b9174d3a08600f33092",
-      "status": "ok",
-      "lastRead": "2026-12-31",
-      "lastVerified": "2026-12-31",
-      "through": "2027-01-13"
-    },
     "sd44-strongstart": {
       "hash": "e1faee0665e700d658096df4d1a1c00f2622163740f1c4e828178ae36397f56c",
       "status": "ok",
@@ -290,6 +278,26 @@
       "lastRead": "2026-12-31",
       "lastVerified": "2026-12-31",
       "through": "2027-03-25"
+    },
+    "nvrc-swims": {
+      "status": "ok",
+      "hash": null,
+      "lastRead": "2026-12-31",
+      "lastVerified": "2026-12-31",
+      "through": "2027-01-13"
+    },
+    "nvrc-aquafit": {
+      "status": "ok",
+      "hash": null,
+      "lastRead": "2026-12-31",
+      "lastVerified": "2026-12-31",
+      "through": "2027-01-13"
+    },
+    "nvrc-swim-lessons": {
+      "status": "ok",
+      "lastRead": "2026-12-31",
+      "lastVerified": "2026-12-31",
+      "through": "2027-03-21"
     }
   }
 }
