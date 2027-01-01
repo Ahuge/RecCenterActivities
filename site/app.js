@@ -1063,8 +1063,11 @@ function renderPlan(){
   const badge=document.getElementById("planBadge");
   badge.textContent=picks.length ? String(picks.length) : "";
   badge.classList.toggle("hidden", !picks.length);
+  // Only what has something to act on is offered; importing always is.
+  for(const id of ['planIcs','planShare','planDownload','planExport','planClear']) document.getElementById(id).classList.toggle("hidden", !picks.length);
+  document.getElementById("planUtility").classList.toggle("empty-plan", !picks.length);
   if(!picks.length){
-    list.innerHTML=`<p class="plan-empty">${tr('plan.empty')}</p>`;
+    list.innerHTML=`<div class="plan-empty"><p><strong>${tr('plan.emptyTitle')}</strong></p><p>${tr('plan.empty')}</p><div class="today-empty-actions"><a class="btn-solid" href="#today">${tr('plan.browseToday')}</a><a class="btn" href="#calendar">${tr('plan.browseCalendar')}</a></div></div>`;
     return;
   }
   const groups={};
@@ -1102,10 +1105,10 @@ function renderPlan(){
   if(next) next.onclick=()=>{ calCursor.m++; if(calCursor.m>11){calCursor.m=0;calCursor.y++;} calFocusStr=null; renderCalendar(); };
   if(today) today.onclick=()=>{ const n=new Date(); calCursor={y:n.getFullYear(),m:n.getMonth()}; selectedDateStr=dateStrOf(n); calFocusStr=selectedDateStr; syncDayInUrl(); renderCalendar(); renderDayDetail(); };
   const clear=document.getElementById("planClear");
-  if(clear) clear.onclick=()=>{ picks=[]; savePicks(); render(); showPlanStatus(tr('plan.cleared')); };
+  // The button hides with the last pick, so focus moves to the heading.
+  if(clear) clear.onclick=()=>{ picks=[]; savePicks(); render(); document.getElementById("planHeading").focus(); showPlanStatus(tr('plan.cleared')); };
   const dl=document.getElementById("planDownload");
   if(dl) dl.onclick=()=>{
-    if(!picks.length){ showPlanStatus(tr('plan.nothingDownload')); return; }
     const lines=[tr('plan.fileTitle'),""];
     let last="";
     picks.forEach(p=>{ const d=parseDateStr(p.dateStr); const h=fmtDate(d,'dayYear'); if(h!==last){ lines.push(h); last=h; } const live=getEventsForDate(d, PAGE_EVENTS_CTX).find(e=>e.id===p.id); lines.push(`  • ${timeText(live||p)} — ${p.title}`); lines.push(`    ${p.venue}`); if(p.url) lines.push(`    ${p.url}`); for(const t of joinText(joinInfo(p, JOIN_DATA))) lines.push(`    ${t}`); });
@@ -1113,7 +1116,6 @@ function renderPlan(){
   };
   const ics=document.getElementById("planIcs");
   if(ics) ics.onclick=()=>{
-    if(!picks.length){ showPlanStatus(tr('plan.nothingIcs')); return; }
     // Only what is still coming up and still running, as the schedule has it now.
     const today=dateStrOf(new Date());
     const live=picks.filter(p=>(p.endDate||p.dateStr)>=today)
@@ -1142,7 +1144,6 @@ function renderPlan(){
   window.addEventListener("hashchange", ()=>{ if(location.hash.startsWith("#plan=") && renderSharedPlan()) document.getElementById("sharedHeading").focus(); });
   const ex=document.getElementById("planExport");
   if(ex) ex.onclick=()=>{
-    if(!picks.length){ showPlanStatus(tr('plan.nothingExport')); return; }
     downloadFile(`${tr('page.title').toLowerCase()}-picks.json`, JSON.stringify(picks,null,2), "application/json");
   };
   const im=document.getElementById("planImport"), imFile=document.getElementById("planImportFile");

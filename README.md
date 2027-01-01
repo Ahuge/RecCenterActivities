@@ -185,8 +185,8 @@ with each activity on a card that can be scanned at a glance.
   and the Your plan tab, and the Settings button in the header.
 - A warm coastal palette: a mist canvas (`--bg`) under white surfaces and slate
   ink in light mode, deep harbour slate in dark mode.
-- Depth is restrained. Activity cards, the calendar and banners sit on the
-  canvas (`--shadow-sm`); a card under the pointer lifts, and popovers, menus and dialogs sit higher
+- Depth is restrained. Activity cards, the calendar, the day heading, the Info
+  sections and banners sit on the canvas (`--shadow-sm`); a card under the pointer lifts, and popovers, menus and dialogs sit higher
   (`--shadow-md`). Corners: 12px containers (`--radius-lg`), 10px popovers
   (`--radius-md`), 8px buttons and controls (`--radius`).
 - Controls ease between colours in 150ms, and not at all when the reader asks
@@ -194,7 +194,7 @@ with each activity on a card that can be scanned at a glance.
 - Harbour blue (`--brand`, and `--band` behind the name) is the site's colour:
   header (where the mark and the "Rec" in the name are warm sand,
   `--band-accent`), links, activity titles, the Pick button, the open tab, a filter in
-  use. `--tint`, a pale shade of it, marks day headings and the chosen day.
+  use. `--tint`, a pale shade of it, marks today and the chosen day.
 - Red (`--warn`) is for warnings only: cancelled, not confirmed, full, out of
   date.
 - Each activity card has a rounded bar in its kind's colour on its starting
@@ -210,6 +210,9 @@ with each activity on a card that can be scanned at a glance.
   is plain words, not a pill.
 - No emoji in the page's own words, no taglines, and labels that say what
   things are.
+- Your plan has one solid button (Add to calendar); export, import and clear
+  are quiet links. With nothing picked it shows only an invitation to browse,
+  and Import.
 - Settings (language, text size, install) are in the one menu at the top.
 
 ## Tabs

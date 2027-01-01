@@ -95,6 +95,7 @@
   "panel.united.title": "United Strangers Coffee",
   "panel.united.0": "位于 2740 Mt Seymour Pkwy 的咖啡店，曾在周二上午举办 <strong>Parenthood Meetup</strong>——家长带着小朋友来喝咖啡、交流。该活动<strong>目前暂停</strong>，正在寻找新的协调人，因此不在日历中，也无可筛选的内容——如果恢复，会作为周二选项重新加入。想帮忙重启？请发电邮给 Christine：<a href=\"mailto:christine@unitedstrangerscoffee.com\">christine@unitedstrangerscoffee.com</a>。",
   "footer.goodToKnow": "<strong>价格和报名规则各不相同。</strong>请查看每项活动。NVRC 体育馆游戏时间 $2 随到随玩，需成人陪同。",
+  "footer.sources": "官方来源",
   "report.link": "报告错误",
   "footer.report": "公开，在 GitHub 上提交（需账号）。请勿填写个人信息。",
   "suggest.link": "推荐活动或信息来源",
@@ -296,7 +297,10 @@
   "venue.support": "支援人员与照顾者",
   "venue.generalPrograms": "未注明场地的适应性项目",
   "plan.count": "已选{n}项",
-  "plan.empty": "尚未选择。点击活动上的<strong>+ 选择</strong>。",
+  "plan.emptyTitle": "从这里开始安排您的一周",
+  "plan.empty": "尚未选择。点击活动上的<strong>+ 选择</strong>，即可保存在这里。",
+  "plan.browseToday": "浏览今天的活动",
+  "plan.browseCalendar": "打开日历",
   "plan.remove": "移除 {title}，{time}",
   "plan.added": "已加入计划：{title}",
   "plan.removed": "已从计划移除：{title}",
@@ -305,8 +309,6 @@
   "plan.readError": "无法读取已保存的选择——从空计划开始。",
   "plan.saveError": "无法保存您的选择——此浏览器阻止了存储，刷新后将丢失。",
   "plan.cleared": "您的计划为空。",
-  "plan.nothingDownload": "尚未选择任何项目，没有可下载的内容。",
-  "plan.nothingExport": "尚未选择任何项目，没有可导出的内容。",
   "plan.fileTitle": "我的计划——__SITE_NAME__",
   "plan.noNew": "该文件中没有新的项目——都已在您的计划中。",
   "plan.imported": {
@@ -332,7 +334,6 @@
   "ics.times": "公布的时间原文：{time}",
   "ics.note": "添加时从时间表复制。之后的更改和取消不会更新此条目；出发前请向主办方确认。",
   "plan.share": "分享我的计划",
-  "plan.nothingIcs": "尚未选择任何活动，没有可添加的内容。",
   "plan.leftOut": {
     "one": "已略去 {n} 项（已过期、取消、关闭或不再列出）。",
     "other": "已略去 {n} 项（已过期、取消、关闭或不再列出）。"
