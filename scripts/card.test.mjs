@@ -95,7 +95,7 @@ before(() => {
     innerHTML: '', textContent: '', dataset: {}, style: {},
     classList: { add() {}, remove() {}, toggle() {}, contains: () => false },
     setAttribute() {}, getAttribute: () => null, hasAttribute: () => false, removeAttribute() {},
-    querySelector: () => null, querySelectorAll: () => [], addEventListener() {}, contains: () => false, closest: () => null, focus() {}, scrollIntoView() {},
+    querySelector: () => null, querySelectorAll: () => [], addEventListener() {}, appendChild() {}, contains: () => false, closest: () => null, focus() {}, scrollIntoView() {},
   });
   const byId = {};
   const getElementById = (id) => { byId[id] ??= element(); return byId[id]; };

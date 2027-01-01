@@ -7,7 +7,7 @@
 import { formatAges } from './ages.mjs';
 import { tr } from './i18n.mjs';
 import { joinInfo } from './join.mjs';
-import { colourOf, typesOf } from './types.mjs';
+import { colourOf } from './types.mjs';
 
 // A row has room for a price only this long; Details has the publisher's own.
 const SHORT_PRICE = 20;
@@ -145,11 +145,11 @@ function actionsHtml(activity, info, o, h) {
   const { esc, safeUrl } = h;
   const about = { title: activity.title, time: o.timeText ?? '' };
   const button = (cls, attrs, label, text) => `<button type="button" class="${cls}" ${attrs} aria-label="${esc(label)}">${text}</button>`;
-  const link = (cls, { href, label, external, translated }, attrs = '') => {
+  const link = (cls, { href, label, external, translated }) => {
     const url = external ? safeUrl(href) : href;
     if (!url) return '';
     const text = translated ? esc(label) : `<bdi lang="en">${esc(label)}</bdi>`;
-    return `<a class="${cls}" href="${esc(url)}"${external ? ' target="_blank" rel="noopener"' : ''} aria-label="${esc(tr('card.bookLabel', { label, title: activity.title }))}"${attrs}>${text}${external ? ' ↗' : ''}</a>`;
+    return `<a class="${cls}" href="${esc(url)}"${external ? ' target="_blank" rel="noopener"' : ''} aria-label="${esc(tr('card.bookLabel', { label, title: activity.title }))}">${text}${external ? ' ↗' : ''}</a>`;
   };
   if (o.context === 'shared') return '';
   if (o.context === 'plan') {
@@ -159,7 +159,7 @@ function actionsHtml(activity, info, o, h) {
   // Camps say when registration has closed: the link stays, in the details.
   const closed = activity.offer?.noteKey === 'camps.status.closed';
   const booking = !activity.state && !closed && registers(info) && info[0].booking?.url;
-  const book = (cls) => (booking ? link(cls, { href: info[0].booking.url, label: info[0].booking.label, translated: info[0].booking.translated, external: true }, ` data-book="${typesOf(activity).join(' ')}"`) : '');
+  const book = (cls) => (booking ? link(cls, { href: info[0].booking.url, label: info[0].booking.label, translated: info[0].booking.translated, external: true }) : '');
   // The timeline has room for one button: saving. Booking is on the full card.
   const booked = o.compact ? '' : book('card-btn card-primary');
   if (o.pickable) {
