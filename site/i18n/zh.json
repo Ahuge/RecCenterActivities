@@ -18,6 +18,7 @@
   "textSize.normal": "标准",
   "textSize.large": "大",
   "hero.title": "__SITE_HEADING__",
+  "hero.place": "北岸",
   "nav.calendar": "日历",
   "nav.plan": "我的计划",
   "nav.signups": "报名",
@@ -475,6 +476,8 @@
   "today.check": "请核对时间",
   "today.none": "今天没有剩下的活动了。",
   "today.noneTimed": "现在和今天稍后没有起止时间明确的活动。请核对下面的时间。",
+  "today.hidden": "您的筛选条件隐藏了今天的部分活动。",
+  "today.tomorrow": "在日历中查看明天",
   "follow.heading": "关注",
   "follow.startChanges": {
     "one": "您关注的内容有 {n} 项变化",

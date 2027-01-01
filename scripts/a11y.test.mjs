@@ -59,6 +59,7 @@ for (const [name, theme] of [['light', light], ['dark', dark]]) {
       [theme.bg, theme.text, 'bg on text (chosen chips and buttons)'],
       [theme['on-brand'], theme.brand, 'on-brand on brand'],
       [theme['on-band'], theme.band, 'on-band on band'],
+      [theme['band-accent'], theme.band, 'band-accent on band'],
       [theme['on-warn'], theme.warn, 'on-warn on warn'],
     ];
     for (const [fg, bg, label] of pairs) assert.ok(ratio(fg, bg) >= 4.5, `${label} is ${ratio(fg, bg).toFixed(2)}:1`);
