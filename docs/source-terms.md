@@ -166,8 +166,9 @@ times are reused; the others are extra requests, spaced by each host's
 - Scraper: fetches the home page and the events calendar's JSON API
   (`/wp-json/tribe/events/v1/events`, 90 days, 50 events a page) daily. A 403 is
   final: it is not retried or worked around.
-- The API's format was taken from the library's responses kept by
-  web.archive.org (June and September 2025); it was not reachable live.
+- The daily run of December 31 read the API (195 adult and seniors' program
+  dates through March 31, 2027). The same day, and again on January 1, 2027,
+  an agent pod got HTTP 403.
 - The BiblioCommons catalogue says it has no events feature, and the RSS feed of
   `westvanlibrary.libcal.com` listed nothing on December 31.
 
@@ -286,7 +287,7 @@ a web search, which does not show that none exists.
 
 - NVDPL's event pages on a third-party platform, linked from library sessions.
 - **Terms and robots.txt not read**: every request, including `/robots.txt`,
-  returned HTTP 403 (bot challenge), again on December 31.
+  returned HTTP 403 (bot challenge), again on December 31 and January 1, 2027.
 - The scraper does not fetch it. No iCal or RSS feed turned up, and the
   nvdpl.ca blog feed carries posts, not events.
 
