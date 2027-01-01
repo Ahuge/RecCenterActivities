@@ -67,8 +67,8 @@ times are reused; the others are extra requests, spaced by each host's
 - robots.txt: `User-agent: *` disallows admin, search, user and Drupal system
   paths. The program and drop-in schedule pages used here are not disallowed.
 - Also daily: the swim schedule for all pools and the fitness schedule, and
-  the page of each pool program on them (a page already read is not fetched
-  again).
+  the page of each pool program on them (fetched again only when the schedule
+  lists a new date for it).
 - Scraper: fetches the program, drop-in schedule, accessibility, fees and
   holiday event pages daily, and the page of each program on the Parkgate
   seniors schedule, and the Sports drop-in schedule with the page of each

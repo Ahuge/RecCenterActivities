@@ -659,7 +659,8 @@ Standing rules carried over from the original page:
   dated swim schedule for all pools, plus the aquafit and masters sessions on its
   fitness schedule. Each list reaches about two weeks ahead and is replaced
   daily. Ages come from the session's name when it states one (the program page
-  says "0+" even for "Adult 19yrs+"), else from its program page.
+  says "0+" even for "Adult 19yrs+"), else from its program page. NVRC keeps one
+  page for a weekly slot, so it is read again when a new date is listed for it.
 - **Courses** (`camps.json` `lessons`): the Swimming calendars of NVRC's booking
   catalogue, with age, fee, status and "Advance registration required". The page
   folds them away under each day and leaves them off the Today tab.

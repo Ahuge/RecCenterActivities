@@ -165,6 +165,13 @@ test('the start view moves activities from later today to on now to gone', () =>
   assert.deepEqual(groups(todayAt('11:00')), { 'On now': ['zz-school-camp'] });
 });
 
+test('swim courses are on their day, not on the start view', () => {
+  const page = todayAt('10:30', '?type=swim');
+  page.run(`CAMPS.lessons.push(${JSON.stringify({ id: '2', title: 'zz-course', venue: 'Hall', dates: [DAY], start: '10:00', end: '11:00', price: '$1', status: 'open', url: 'https://example.org/', ...SCHOOL })}); render();`);
+  assert.doesNotMatch(page.html('todayList'), /zz-course/);
+  assert.match(page.html('dayDetail'), /zz-course/);
+});
+
 test('the start view says when nothing is left today', () => {
   const page = todayAt('15:00');
   assert.deepEqual(groups(page), {});

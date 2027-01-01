@@ -82,6 +82,19 @@ test('a page is read once, and one that failed is tried again', async () => {
   assert.deepEqual(again.sessions[0], first.sessions[0]);
 });
 
+test('a new date has the page read again, and a failed read keeps the last one', async () => {
+  const on = (date) => event('Aquafit Deep', date, '09:00', '10:00', 'aquafit');
+  const first = await read([on('2027-01-04')]);
+  const asked = [];
+  const next = await read([on('2027-01-04'), on('2027-01-11')], {
+    previous: first.sessions,
+    fetchText: async (url) => { asked.push(url); throw new Error('HTTP 503'); },
+  });
+  assert.equal(asked.length, 1);
+  assert.equal(next.failed.length, 1);
+  assert.deepEqual(next.sessions.map((s) => [s.fees, s.ages, s.unread]), Array(2).fill([first.sessions[0].fees, first.sessions[0].ages, undefined]));
+});
+
 test('course ages given in months alone are kept', () => {
   assert.deepEqual(parseAges({ MinAge: null, MinAgeMonths: 6, MaxAge: null, MaxAgeMonths: 18 }), { min: 6, max: 18 });
   assert.deepEqual(parseAges({ MinAge: null, MaxAge: null }), { min: null, max: null });

@@ -72,9 +72,11 @@ export function toSwimSession(s, program, sourceId) {
   };
 }
 
-// The sessions a schedule page lists from `today` on. A program page already in
-// `previous` is not fetched again. One that cannot be read leaves its session
-// listed with only the age its name states, and is tried again next run.
+// The sessions a schedule page lists from `today` on. NVRC keeps one program
+// page for a weekly slot, so a page is fetched again when it lists a date not in
+// `previous`, and a changed fee or age is picked up. A page that cannot be read
+// keeps what `previous` had; with nothing there, its session is listed with only
+// the age its name states, and is tried again next run.
 export async function readSwims(html, { fetchText, previous = [], sourceId, today, only = null }) {
   const listed = parseNvrcDropIns(html).filter((s) => s.date >= today && (!only || only.test(s.title)));
   // Where the name states the age, it wins again over these in toSwimSession.
@@ -84,6 +86,7 @@ export async function readSwims(html, { fetchText, previous = [], sourceId, toda
     fees: s.fees ?? null,
     registration: s.registration ?? null,
   }]));
+  const known = new Set(previous.filter((s) => !s.unread).map((s) => `${s.url}|${s.dates[0]}`));
   const failed = [];
   const read = async (url) => {
     try {
@@ -94,8 +97,11 @@ export async function readSwims(html, { fetchText, previous = [], sourceId, toda
       return { read: false, ages: null, fees: null, registration: null };
     }
   };
-  const wanted = [...new Set(listed.map((s) => s.url))].filter((url) => !pages.has(url));
-  await Promise.all(wanted.map(async (url) => pages.set(url, await read(url))));
+  const wanted = new Set(listed.filter((s) => !known.has(`${s.url}|${s.date}`)).map((s) => s.url));
+  await Promise.all([...wanted].map(async (url) => {
+    const program = await read(url);
+    if (program.read || !pages.has(url)) pages.set(url, program);
+  }));
   return { sessions: listed.map((s) => toSwimSession(s, pages.get(s.url), sourceId)), failed };
 }
 
