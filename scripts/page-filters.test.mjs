@@ -171,14 +171,50 @@ test('the start view says when nothing is left today', () => {
   assert.match(page.html('todayList'), /Nothing left today/);
 });
 
-test('the start view follows the age choice, and no other filter', () => {
+test('the start view follows the age, activity and cost choices, and no other filter', () => {
   assert.deepEqual(groups(todayAt('10:30', '?age=senior')), { 'On now': ['zz-senior-programs'] });
-  assert.deepEqual(groups(todayAt('10:30', '?type=swim&source=sd44')), { 'On now': TIMED });
+  assert.deepEqual(groups(todayAt('10:30', '?type=swim')), { 'On now': ['zz-school-swim', 'zz-adult-swim'] });
+  assert.deepEqual(groups(todayAt('10:30', '?age=school&type=swim')), { 'On now': ['zz-school-swim'] });
+  assert.deepEqual(groups(todayAt('10:30', '?source=sd44&days=0&time=evening&setting=outdoor')), { 'On now': TIMED });
   // "With an adult" sits in the Age menu, so it applies here too.
   assert.deepEqual(groups(todayAt('10:30', '?adult=1')), {});
   const page = todayAt('10:30');
   page.run('setFilter("age", ["teen"]);');
   assert.deepEqual(groups(page), { 'On now': ['zz-teen-fitness'] });
+  page.run('setFilter("age", []); setFilter("type", ["fitness"]);');
+  assert.deepEqual(groups(page), { 'On now': ['zz-teen-fitness'] });
+});
+
+test('the start view keeps only what is published as free or drop-in', () => {
+  // Offers by title, so the result does not depend on data/join.json.
+  const offers = `
+    JOIN_DATA.offers['zz-free'] = { type: 'drop-in', price: 'Free' };
+    JOIN_DATA.offers['zz-paid'] = { type: 'drop-in', price: '$5' };
+    JOIN_DATA.offers['zz-book'] = { type: 'registration', price: 'Free' };
+    JOIN_DATA.match.unshift({ title: 'zz-early-gym', offer: 'zz-free' }, { title: 'zz-school-swim', offer: 'zz-paid' }, { title: 'zz-teen-fitness', offer: 'zz-book' });
+    render();`;
+  const on = (search) => {
+    const page = todayAt('10:30', search);
+    page.run(offers);
+    return groups(page)['On now'] ?? [];
+  };
+  assert.deepEqual(on('?free=1'), ['zz-early-gym', 'zz-teen-fitness']);
+  assert.deepEqual(on('?dropin=1').filter((t) => /early|school-swim|teen/.test(t)), ['zz-early-gym', 'zz-school-swim']);
+  assert.deepEqual(on('?free=1&dropin=1'), ['zz-early-gym']);
+  // The choice comes back on the next visit.
+  const first = loadPage('');
+  first.run('setFilter("cost", ["free"]);');
+  assert.equal(loadPage('', Object.fromEntries(first.store)).run('extra.free'), true);
+});
+
+test('the Your plan tab counts the saved picks', () => {
+  const badge = (page) => [page.run('document.getElementById("planBadge").textContent'), page.run('document.getElementById("planBadge").classList.contains("hidden")')];
+  const page = todayAt('10:30');
+  assert.deepEqual(badge(page), ['', true]);
+  page.run('togglePick(Object.keys(EVENT_REGISTRY)[0]);');
+  assert.deepEqual(badge(page), ['1', false]);
+  page.run('togglePick(picks[0].id);');
+  assert.deepEqual(badge(page), ['', true]);
 });
 
 test('the start view lists the nearest first once the visitor shares a position', () => {

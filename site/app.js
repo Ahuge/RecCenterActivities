@@ -460,8 +460,8 @@ function renderUpNext(){
 }
 /* ===== TODAY: THE START VIEW =====
    A plain visit opens on who it is for, then what is on now and later today
-   (scripts/now-next.mjs). Only the Age menu applies here ("With an adult"
-   included): the other filters have no control on this view. */
+   (scripts/now-next.mjs). The Age ("With an adult" included), Activity and
+   Cost menus apply here: the other filters have no control on this view. */
 /* ===== TABS =====
    One view at a time, each with its own #name (scripts/tabs.mjs says which tab
    an address opens), so links, bookmarks and Back work. */
@@ -490,7 +490,7 @@ function goTo(tab){
   // At once: a smooth scroll from the foot of a long view takes seconds.
   if(section) section.scrollIntoView({block:'start', behavior:'instant'});
   // Scrolled well down the last view: start the new one at its top.
-  else if(bar.getBoundingClientRect?.().top<=0) target.scrollIntoView({block:'start', behavior:'instant'});
+  else if(bar.getBoundingClientRect?.().top<=0) document.getElementById('filters').scrollIntoView({block:'start', behavior:'instant'});
 }
 function openTab(tab){
   showTab(tab);
@@ -502,7 +502,8 @@ function renderToday(){
   const clock=vancouverClock(new Date());
   const date=parseDateStr(clock.dateStr);
   document.getElementById("todayHeading").textContent=tr('today.heading',{date:fmtDate(date,'day')});
-  const events=getEventsForDate(date, PAGE_EVENTS_CTX).filter(e=>!e.course).filter(ageFilterMatch);
+  const cost={...NO_EXTRA_FILTERS, free:extra.free, dropin:extra.dropin};
+  const events=getEventsForDate(date, PAGE_EVENTS_CTX).filter(e=>!e.course && ageFilterMatch(e) && typeMatches(e, activeTypes) && extraFiltersMatch(e, cost, JOIN_DATA));
   const {now, next, checkTimes}=nowAndNext(events, clock.minutes);
   const near=document.getElementById("todayNear"), nearHtml=events.length ? nearMeHTML('today') : "";
   if(near.dataset.html!==nearHtml){ near.dataset.html=nearHtml; near.innerHTML=nearHtml; }
@@ -1049,6 +1050,9 @@ function fitTimeline(){
 function renderPlan(){
   const list=document.getElementById("planList"), count=document.getElementById("planCount"); if(!list||!count) return;
   count.textContent=tr('plan.count',{n:picks.length});
+  const badge=document.getElementById("planBadge");
+  badge.textContent=picks.length ? String(picks.length) : "";
+  badge.classList.toggle("hidden", !picks.length);
   if(!picks.length){
     list.innerHTML=`<p class="plan-empty">${tr('plan.empty')}</p>`;
     return;

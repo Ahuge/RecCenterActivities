@@ -30,7 +30,18 @@
   <a class="skip-link" id="skipLink" href="#main" data-i18n="skip"></a>
   <header class="hero">
     <div class="topbar">
-      <h1 data-i18n="hero.title"></h1>
+      <div class="brand">
+        <!-- Sun over water. Drawn inline, so it needs no request and works offline. -->
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect class="mark-frame" x="1" y="1" width="30" height="30" rx="8"/>
+          <circle class="mark-sun" cx="16" cy="12" r="5"/>
+          <path class="mark-water" d="M7 21q2.25-2 4.5 0t4.5 0t4.5 0t4.5 0M10 25.5q2-1.8 4 0t4 0t4 0"/>
+        </svg>
+        <div>
+          <h1 data-i18n="hero.title"></h1>
+          <p class="hero-place" data-i18n="hero.place"></p>
+        </div>
+      </div>
       <details class="menu" id="menu">
         <summary><span data-i18n="menu.label"></span> <span class="menu-langs"><span lang="fa" dir="rtl">فا</span> <span lang="zh-Hans">中文</span></span></summary>
         <div class="menu-panel">
@@ -50,6 +61,14 @@
     </div>
   </header>
   <div class="wrap">
+    <div class="tabs" id="tabs" role="tablist" data-i18n-label="nav.label">
+      <button type="button" role="tab" id="tab-today" data-tab="today" aria-controls="panel-today" aria-selected="true" data-i18n="nav.today"></button>
+      <button type="button" role="tab" id="tab-calendar" data-tab="calendar" aria-controls="panel-calendar" aria-selected="false" tabindex="-1" data-i18n="nav.calendar"></button>
+      <button type="button" role="tab" id="tab-my-plan" data-tab="my-plan" aria-controls="panel-my-plan" aria-selected="false" tabindex="-1"><span data-i18n="nav.plan"></span><span class="tab-badge hidden" id="planBadge"></span></button>
+      <button type="button" role="tab" id="tab-camps" data-tab="camps" aria-controls="panel-camps" aria-selected="false" tabindex="-1" data-i18n="tab.breaks"></button>
+      <button type="button" role="tab" id="tab-signups" data-tab="signups" aria-controls="panel-signups" aria-selected="false" tabindex="-1" data-i18n="nav.signups"></button>
+      <button type="button" role="tab" id="tab-info" data-tab="info" aria-controls="panel-info" aria-selected="false" tabindex="-1" data-i18n="tab.info"></button>
+    </div>
     <div class="install-backdrop hidden" id="installBackdrop"></div>
     <div class="install-banner hidden" id="installBanner" role="region" data-i18n-label="install.label">
       <div>
@@ -87,7 +106,7 @@
             </div>
           </div>
         </div>
-        <div class="dd filter-narrow" data-dd="type">
+        <div class="dd filter-narrow filter-today" data-dd="type">
           <button type="button" class="dd-btn" id="dd-type" aria-expanded="false" aria-controls="pop-type"><span class="dd-label" id="dd-label-type"></span></button>
           <button type="button" class="dd-clear hidden" data-dd-clear="type">×</button>
           <div class="dd-scrim" data-dd-close></div>
@@ -176,7 +195,7 @@
             </div>
           </div>
         </div>
-        <div class="dd filter-narrow" data-dd="cost">
+        <div class="dd filter-narrow filter-today" data-dd="cost">
           <button type="button" class="dd-btn" id="dd-cost" aria-expanded="false" aria-controls="pop-cost"><span class="dd-label" id="dd-label-cost"></span></button>
           <button type="button" class="dd-clear hidden" data-dd-clear="cost">×</button>
           <div class="dd-scrim" data-dd-close></div>
@@ -218,14 +237,6 @@
       </div>
       <span id="filterCount" class="sr-only" role="status"></span>
       <p class="sr-only" id="filterHint" role="status"></p>
-    </div>
-    <div class="tabs" id="tabs" role="tablist" data-i18n-label="nav.label">
-      <button type="button" role="tab" id="tab-today" data-tab="today" aria-controls="panel-today" aria-selected="true" data-i18n="nav.today"></button>
-      <button type="button" role="tab" id="tab-calendar" data-tab="calendar" aria-controls="panel-calendar" aria-selected="false" tabindex="-1" data-i18n="nav.calendar"></button>
-      <button type="button" role="tab" id="tab-my-plan" data-tab="my-plan" aria-controls="panel-my-plan" aria-selected="false" tabindex="-1" data-i18n="nav.plan"></button>
-      <button type="button" role="tab" id="tab-camps" data-tab="camps" aria-controls="panel-camps" aria-selected="false" tabindex="-1" data-i18n="tab.breaks"></button>
-      <button type="button" role="tab" id="tab-signups" data-tab="signups" aria-controls="panel-signups" aria-selected="false" tabindex="-1" data-i18n="nav.signups"></button>
-      <button type="button" role="tab" id="tab-info" data-tab="info" aria-controls="panel-info" aria-selected="false" tabindex="-1" data-i18n="tab.info"></button>
     </div>
     <div role="tabpanel" id="panel-today" aria-labelledby="tab-today" tabindex="-1">
     <section class="section" id="today" aria-labelledby="todayHeading">
