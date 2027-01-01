@@ -5,145 +5,6 @@
   },
   "camps": [
     {
-      "id": "00461087",
-      "title": "Art Exploration Camp 6-8yrs",
-      "venue": "Parkgate Community Centre",
-      "dates": [
-        "2026-12-28",
-        "2026-12-30",
-        "2026-12-31"
-      ],
-      "start": "09:00",
-      "end": "11:30",
-      "ages": {
-        "min": 72,
-        "max": 107
-      },
-      "price": "$100.62",
-      "status": "closed",
-      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=6163a254-d7fd-40eb-9931-b986812c0873"
-    },
-    {
-      "id": "00444038",
-      "title": "Camp Delbrook Winter Break 7yrs-12yrs",
-      "venue": "Delbrook Community Recreation Centre",
-      "dates": [
-        "2026-12-28",
-        "2026-12-29",
-        "2026-12-30",
-        "2026-12-31"
-      ],
-      "start": "08:45",
-      "end": "16:15",
-      "ages": {
-        "min": 84,
-        "max": 155
-      },
-      "price": "$237.28",
-      "status": "closed",
-      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=1abed569-f038-4c10-bee5-ef9971c62ff4"
-    },
-    {
-      "id": "00471995",
-      "title": "Camp Harry Jerome 6-9yrs",
-      "venue": "Harry Jerome Community Recreation Centre",
-      "dates": [
-        "2026-12-28",
-        "2026-12-29",
-        "2026-12-30",
-        "2026-12-31"
-      ],
-      "start": "08:45",
-      "end": "16:15",
-      "ages": {
-        "min": 72,
-        "max": 119
-      },
-      "price": "$237.28",
-      "status": "waitlist",
-      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=7f9675c7-45fd-4165-b6bb-f6d2d29a7897"
-    },
-    {
-      "id": "00461032",
-      "title": "Camp Harry Jerome Little Campers 3-5yrs",
-      "venue": "Harry Jerome Community Recreation Centre",
-      "dates": [
-        "2026-12-28",
-        "2026-12-29",
-        "2026-12-30",
-        "2026-12-31"
-      ],
-      "start": "09:15",
-      "end": "11:15",
-      "ages": {
-        "min": 36,
-        "max": 71
-      },
-      "price": "$91.92",
-      "status": "closed",
-      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=635bb49b-c3ac-4989-bada-f7e5e5dbb2b4"
-    },
-    {
-      "id": "00461034",
-      "title": "Camp Harry Jerome Little Campers 3-5yrs",
-      "venue": "Harry Jerome Community Recreation Centre",
-      "dates": [
-        "2026-12-28",
-        "2026-12-29",
-        "2026-12-30",
-        "2026-12-31"
-      ],
-      "start": "11:45",
-      "end": "13:45",
-      "ages": {
-        "min": 36,
-        "max": 71
-      },
-      "price": "$91.92",
-      "status": "closed",
-      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=d1ea34f4-1280-43f1-a03c-48e27c8b1178"
-    },
-    {
-      "id": "00442486",
-      "title": "Camp Lions Gate Winter Break School Age 5-7yrs",
-      "venue": "Lions Gate Community Recreation Centre",
-      "dates": [
-        "2026-12-28",
-        "2026-12-29",
-        "2026-12-30",
-        "2026-12-31"
-      ],
-      "start": "08:45",
-      "end": "16:15",
-      "ages": {
-        "min": 60,
-        "max": 95
-      },
-      "price": "$237.28",
-      "status": "waitlist",
-      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=db963b59-5f40-41f9-80a1-a9e67b157afa"
-    },
-    {
-      "id": "00441393",
-      "title": "Camp Lynn Creek Winter Break 7-12yrs",
-      "venue": "Lynn Creek Community Recreation Centre",
-      "dates": [
-        "2026-12-28",
-        "2026-12-29",
-        "2026-12-30",
-        "2026-12-31"
-      ],
-      "start": "08:45",
-      "end": "16:15",
-      "ages": {
-        "min": 84,
-        "max": 155
-      },
-      "price": "$237.28",
-      "status": "closed",
-      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=82c984a1-3c01-464f-843d-93d003bf3f55"
-    },
-    {
       "id": "00468178",
       "title": "Camp Delbrook Professional Day 5yrs-12yrs",
       "venue": "Delbrook Community Recreation Centre",
@@ -883,20 +744,6 @@
       },
       "price": "No fee",
       "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=a7a35ec0-29d9-490a-886e-b4a346e7198e&occurrenceDate=20270104"
-    },
-    {
-      "title": "Harry Jerome Youth Centre Gymnasium (Grades 4+) Monday 6:00-7:30pm",
-      "venue": "Harry Jerome Community Recreation Centre",
-      "date": "2027-01-04",
-      "start": "18:00",
-      "end": "19:30",
-      "grades": "Grades 4+",
-      "ages": {
-        "min": 108,
-        "max": 227
-      },
-      "price": "No fee",
-      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=c380d625-1136-469c-a8d9-68fcbbed1149&occurrenceDate=20270104"
     },
     {
       "title": "Lynn Creek Youth Centre Tuesday 3:30pm-5:30pm (Grade 4-7)",
@@ -6602,7 +6449,7 @@
         "max": null
       },
       "price": "$176.40",
-      "status": "open",
+      "status": "waitlist",
       "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=bd41ad3a-3339-4210-b843-e6651d790044"
     },
     {
@@ -7659,7 +7506,7 @@
         "max": 83
       },
       "price": "$93.50",
-      "status": "open",
+      "status": "waitlist",
       "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=1cfce1c0-b547-41af-9788-ef0b16ebd733"
     },
     {
@@ -9846,7 +9693,7 @@
         "max": 83
       },
       "price": "$93.50",
-      "status": "open",
+      "status": "waitlist",
       "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=b2060ccc-909f-4786-8acc-dbe606a71462"
     },
     {
@@ -12395,7 +12242,7 @@
         "max": 215
       },
       "price": "$67.10",
-      "status": "open",
+      "status": "waitlist",
       "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=f7df4cca-b4eb-419d-8078-73c9b66f335a"
     },
     {
@@ -14139,7 +13986,7 @@
         "max": 83
       },
       "price": "$93.50",
-      "status": "open",
+      "status": "waitlist",
       "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=c787199a-827c-4e52-a020-f798e362c0b1"
     },
     {
@@ -16409,7 +16256,7 @@
         "max": 83
       },
       "price": "$80.48",
-      "status": "open",
+      "status": "waitlist",
       "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=1795f049-322c-48fa-a373-621ef1965217"
     },
     {
@@ -17493,7 +17340,7 @@
         "max": 155
       },
       "price": "$107.28",
-      "status": "open",
+      "status": "waitlist",
       "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=e65c285c-91e1-4784-8c04-b7bc91b04a9f"
     },
     {
@@ -21319,7 +21166,7 @@
         "max": null
       },
       "price": "$176.40",
-      "status": "open",
+      "status": "waitlist",
       "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/CoursesLandingPage?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&courseId=367b5c8a-fd73-4c3b-8e30-4e1484b2ee59"
     },
     {

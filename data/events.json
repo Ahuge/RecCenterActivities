@@ -1,7 +1,7 @@
 {
   "version": 1,
   "generatedFrom": "Muse artifact parent-participation-gym-times, exported 2026-12-07",
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "sessions": [
     {
       "day": 0,
@@ -168,10 +168,7 @@
         "min": 0,
         "max": 71
       },
-      "adultParticipates": true,
-      "skip": [
-        "2026-12-31"
-      ]
+      "adultParticipates": true
     },
     {
       "day": 5,
@@ -301,501 +298,6 @@
       "dates": [
         "2027-01-01"
       ],
-      "start": "07:00",
-      "end": "07:45",
-      "ages": {
-        "min": 96,
-        "max": null
-      },
-      "adultParticipates": false,
-      "note": "6 Lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-friday-700-745am",
-      "sourceId": "nvrc-swims"
-    },
-    {
-      "centre": "Delbrook",
-      "full": "Delbrook Community Recreation Centre",
-      "label": "Public Swim Leisure Pool",
-      "dates": [
-        "2027-01-01"
-      ],
-      "start": "07:00",
-      "end": "13:30",
-      "ages": {
-        "min": 0,
-        "max": null
-      },
-      "adultParticipates": false,
-      "note": "Leisure Pool Games",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-delbrook-leisure-pool-friday-700-130pm",
-      "sourceId": "nvrc-swims"
-    },
-    {
-      "centre": "Delbrook",
-      "full": "Delbrook Community Recreation Centre",
-      "label": "Water Walking",
-      "dates": [
-        "2027-01-01"
-      ],
-      "start": "07:00",
-      "end": "13:30",
-      "ages": {
-        "min": 192,
-        "max": null
-      },
-      "adultParticipates": false,
-      "note": "Current Channel",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/water-walking-delbrook-friday-700-130pm",
-      "sourceId": "nvrc-swims"
-    },
-    {
-      "centre": "Harry Jerome",
-      "full": "Harry Jerome Community Recreation Centre",
-      "label": "Lane Swim",
-      "dates": [
-        "2027-01-01"
-      ],
-      "start": "07:00",
-      "end": "09:00",
-      "ages": {
-        "min": 96,
-        "max": null
-      },
-      "adultParticipates": false,
-      "note": "3 Lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-harry-jerome-friday-1130am-700pm",
-      "sourceId": "nvrc-swims"
-    },
-    {
-      "centre": "Harry Jerome",
-      "full": "Harry Jerome Community Recreation Centre",
-      "label": "Masters Swim",
-      "dates": [
-        "2027-01-01"
-      ],
-      "start": "07:00",
-      "end": "09:00",
-      "ages": {
-        "min": 156,
-        "max": null
-      },
-      "adultParticipates": false,
-      "note": "5 Lanes · NVRC lists $0.00, $3.82, $4.84, $5.86, $7.80",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/masters-swim-harry-jerome-friday-700-900am",
-      "sourceId": "nvrc-aquafit",
-      "fees": "$0.00, $3.82, $4.84, $5.86, $7.80"
-    },
-    {
-      "centre": "Harry Jerome",
-      "full": "Harry Jerome Community Recreation Centre",
-      "label": "Public Swim Leisure Pool",
-      "dates": [
-        "2027-01-01"
-      ],
-      "start": "07:00",
-      "end": "12:00",
-      "ages": {
-        "min": 0,
-        "max": null
-      },
-      "adultParticipates": false,
-      "note": "Leisure Pool",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-harry-jerome-leisure-pool-friday-700am-1200pm",
-      "sourceId": "nvrc-swims"
-    },
-    {
-      "centre": "Delbrook",
-      "full": "Delbrook Community Recreation Centre",
-      "label": "Lane Swim",
-      "dates": [
-        "2027-01-01"
-      ],
-      "start": "07:45",
-      "end": "10:15",
-      "ages": {
-        "min": 96,
-        "max": null
-      },
-      "adultParticipates": false,
-      "note": "2 Lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-friday-745-1015am",
-      "sourceId": "nvrc-swims"
-    },
-    {
-      "centre": "Delbrook",
-      "full": "Delbrook Community Recreation Centre",
-      "label": "Masters Swim",
-      "dates": [
-        "2027-01-01"
-      ],
-      "start": "07:45",
-      "end": "09:00",
-      "ages": {
-        "min": 156,
-        "max": null
-      },
-      "adultParticipates": false,
-      "note": "4 Lanes · NVRC lists $0.00, $3.82, $4.84, $5.86, $7.80",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/masters-swim-delbrook-friday-745-900am-0",
-      "sourceId": "nvrc-aquafit",
-      "fees": "$0.00, $3.82, $4.84, $5.86, $7.80"
-    },
-    {
-      "centre": "Ron Andrews",
-      "full": "Ron Andrews Community Recreation Centre",
-      "label": "Aquafit Deep",
-      "dates": [
-        "2027-01-01"
-      ],
-      "start": "08:00",
-      "end": "09:00",
-      "ages": {
-        "min": 156,
-        "max": null
-      },
-      "adultParticipates": false,
-      "note": "4 Lanes · NVRC lists $0.00, $4.84, $5.86, $7.80",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/aquafit-deep-ron-andrews-friday-800-900am",
-      "sourceId": "nvrc-aquafit",
-      "fees": "$0.00, $4.84, $5.86, $7.80"
-    },
-    {
-      "centre": "Ron Andrews",
-      "full": "Ron Andrews Community Recreation Centre",
-      "label": "Aquafit Shallow",
-      "dates": [
-        "2027-01-01"
-      ],
-      "start": "08:00",
-      "end": "09:00",
-      "ages": {
-        "min": 156,
-        "max": null
-      },
-      "adultParticipates": false,
-      "note": "Tank Shallow · NVRC lists $0.00, $4.84, $5.86, $7.80",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/aquafit-shallow-ron-andrews-friday-800-900am-0",
-      "sourceId": "nvrc-aquafit",
-      "fees": "$0.00, $4.84, $5.86, $7.80"
-    },
-    {
-      "centre": "Ron Andrews",
-      "full": "Ron Andrews Community Recreation Centre",
-      "label": "Lane Swim",
-      "dates": [
-        "2027-01-01"
-      ],
-      "start": "08:00",
-      "end": "09:00",
-      "ages": {
-        "min": 96,
-        "max": null
-      },
-      "adultParticipates": false,
-      "note": "3 Lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-ron-andrews-friday-800-900am",
-      "sourceId": "nvrc-swims"
-    },
-    {
-      "centre": "Harry Jerome",
-      "full": "Harry Jerome Community Recreation Centre",
-      "label": "Lane Swim",
-      "dates": [
-        "2027-01-01"
-      ],
-      "start": "09:00",
-      "end": "11:30",
-      "ages": {
-        "min": 96,
-        "max": null
-      },
-      "adultParticipates": false,
-      "note": "10 lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-harry-jerome-friday-1000-1130am",
-      "sourceId": "nvrc-swims"
-    },
-    {
-      "centre": "Karen Magnussen",
-      "full": "Karen Magnussen Community Recreation Centre",
-      "label": "Public Swim",
-      "dates": [
-        "2027-01-01"
-      ],
-      "start": "09:00",
-      "end": "17:00",
-      "ages": {
-        "min": 0,
-        "max": null
-      },
-      "adultParticipates": false,
-      "note": "Pool",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-karen-magnussen-friday-900am-500pm",
-      "sourceId": "nvrc-swims"
-    },
-    {
-      "centre": "Ron Andrews",
-      "full": "Ron Andrews Community Recreation Centre",
-      "label": "Lane Swim",
-      "dates": [
-        "2027-01-01"
-      ],
-      "start": "09:00",
-      "end": "10:00",
-      "ages": {
-        "min": 96,
-        "max": null
-      },
-      "adultParticipates": false,
-      "note": "5 Lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-ron-andrews-friday-900-1000am-0",
-      "sourceId": "nvrc-swims"
-    },
-    {
-      "centre": "Ron Andrews",
-      "full": "Ron Andrews Community Recreation Centre",
-      "label": "Leisure Lane",
-      "dates": [
-        "2027-01-01"
-      ],
-      "start": "09:00",
-      "end": "10:00",
-      "ages": {
-        "min": 96,
-        "max": null
-      },
-      "adultParticipates": false,
-      "note": "Lane 6 · Registration: NVRC offers online booking, check whether you must reserve",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/leisure-lane-ron-andrews-friday-900-1000am-0",
-      "sourceId": "nvrc-swims",
-      "registration": "Registration: NVRC offers online booking, check whether you must reserve"
-    },
-    {
-      "centre": "Ron Andrews",
-      "full": "Ron Andrews Community Recreation Centre",
-      "label": "Water Walking",
-      "dates": [
-        "2027-01-01"
-      ],
-      "start": "09:00",
-      "end": "11:30",
-      "ages": {
-        "min": 192,
-        "max": null
-      },
-      "adultParticipates": false,
-      "note": "Tank Shallow",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/water-walking-ron-andrews-friday-900-1130pm",
-      "sourceId": "nvrc-swims"
-    },
-    {
-      "centre": "Delbrook",
-      "full": "Delbrook Community Recreation Centre",
-      "label": "Aquafit Deep",
-      "dates": [
-        "2027-01-01"
-      ],
-      "start": "09:45",
-      "end": "10:45",
-      "ages": {
-        "min": 156,
-        "max": null
-      },
-      "adultParticipates": false,
-      "note": "Main Pool · NVRC lists $0.00, $4.84, $5.86, $7.80",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/aquafit-deep-delbrook-friday-945-1045am",
-      "sourceId": "nvrc-aquafit",
-      "fees": "$0.00, $4.84, $5.86, $7.80"
-    },
-    {
-      "centre": "Ron Andrews",
-      "full": "Ron Andrews Community Recreation Centre",
-      "label": "Lane Swim",
-      "dates": [
-        "2027-01-01"
-      ],
-      "start": "10:00",
-      "end": "13:00",
-      "ages": {
-        "min": 96,
-        "max": null
-      },
-      "adultParticipates": false,
-      "note": "2 Lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-ron-andrews-friday-1000am-100pm",
-      "sourceId": "nvrc-swims"
-    },
-    {
-      "centre": "Ron Andrews",
-      "full": "Ron Andrews Community Recreation Centre",
-      "label": "Masters Swim SELF-DIRECTED",
-      "dates": [
-        "2027-01-01"
-      ],
-      "start": "10:00",
-      "end": "11:15",
-      "ages": {
-        "min": 156,
-        "max": null
-      },
-      "adultParticipates": false,
-      "note": "4 Lanes · NVRC lists $0.00, $3.82, $4.84, $5.86, $7.80",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/masters-swim-ron-andrews-friday-1000-1115am-self-directed",
-      "sourceId": "nvrc-aquafit",
-      "fees": "$0.00, $3.82, $4.84, $5.86, $7.80"
-    },
-    {
-      "centre": "Delbrook",
-      "full": "Delbrook Community Recreation Centre",
-      "label": "Lane Swim",
-      "dates": [
-        "2027-01-01"
-      ],
-      "start": "10:15",
-      "end": "13:30",
-      "ages": {
-        "min": 96,
-        "max": null
-      },
-      "adultParticipates": false,
-      "note": "6 Lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-friday-1015-130pm",
-      "sourceId": "nvrc-swims"
-    },
-    {
-      "centre": "Delbrook",
-      "full": "Delbrook Community Recreation Centre",
-      "label": "Aquafit Deep",
-      "dates": [
-        "2027-01-01"
-      ],
-      "start": "10:45",
-      "end": "11:45",
-      "ages": {
-        "min": 156,
-        "max": null
-      },
-      "adultParticipates": false,
-      "note": "4 Lanes · NVRC lists $0.00, $4.84, $5.86, $7.80",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/aquafit-deep-delbrook-friday-1045-1145am",
-      "sourceId": "nvrc-aquafit",
-      "fees": "$0.00, $4.84, $5.86, $7.80"
-    },
-    {
-      "centre": "Harry Jerome",
-      "full": "Harry Jerome Community Recreation Centre",
-      "label": "Lane Swim",
-      "dates": [
-        "2027-01-01"
-      ],
-      "start": "11:30",
-      "end": "16:30",
-      "ages": {
-        "min": 96,
-        "max": null
-      },
-      "adultParticipates": false,
-      "note": "3 Lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-harry-jerome-friday-1130am-200pm",
-      "sourceId": "nvrc-swims"
-    },
-    {
-      "centre": "Ron Andrews",
-      "full": "Ron Andrews Community Recreation Centre",
-      "label": "Public Swim",
-      "dates": [
-        "2027-01-01"
-      ],
-      "start": "11:30",
-      "end": "13:00",
-      "ages": {
-        "min": 0,
-        "max": null
-      },
-      "adultParticipates": false,
-      "note": "4 Lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-ron-andrews-friday-1130am-100pm",
-      "sourceId": "nvrc-swims"
-    },
-    {
-      "centre": "Harry Jerome",
-      "full": "Harry Jerome Community Recreation Centre",
-      "label": "Public Swim Whole Pool",
-      "dates": [
-        "2027-01-01"
-      ],
-      "start": "12:00",
-      "end": "16:00",
-      "ages": {
-        "min": 0,
-        "max": null
-      },
-      "adultParticipates": false,
-      "note": "Aquatic Space",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-harry-jerome-whole-pool-friday-600-745pm",
-      "sourceId": "nvrc-swims"
-    },
-    {
-      "centre": "Ron Andrews",
-      "full": "Ron Andrews Community Recreation Centre",
-      "label": "Lane Swim",
-      "dates": [
-        "2027-01-01"
-      ],
-      "start": "13:00",
-      "end": "15:00",
-      "ages": {
-        "min": 96,
-        "max": null
-      },
-      "adultParticipates": false,
-      "note": "5 Lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-ron-andrews-friday-100-300pm",
-      "sourceId": "nvrc-swims"
-    },
-    {
-      "centre": "Ron Andrews",
-      "full": "Ron Andrews Community Recreation Centre",
-      "label": "Leisure Lane",
-      "dates": [
-        "2027-01-01"
-      ],
-      "start": "13:00",
-      "end": "15:00",
-      "ages": {
-        "min": 96,
-        "max": null
-      },
-      "adultParticipates": false,
-      "note": "Lane 6 · Registration: NVRC offers online booking, check whether you must reserve",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/leisure-lane-ron-andrews-friday-100-300pm",
-      "sourceId": "nvrc-swims",
-      "registration": "Registration: NVRC offers online booking, check whether you must reserve"
-    },
-    {
-      "centre": "Ron Andrews",
-      "full": "Ron Andrews Community Recreation Centre",
-      "label": "Water Walking",
-      "dates": [
-        "2027-01-01"
-      ],
-      "start": "13:00",
-      "end": "15:00",
-      "ages": {
-        "min": 192,
-        "max": null
-      },
-      "adultParticipates": false,
-      "note": "Tank Shallow",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/water-walking-ron-andrews-friday-100-300pm",
-      "sourceId": "nvrc-swims"
-    },
-    {
-      "centre": "Delbrook",
-      "full": "Delbrook Community Recreation Centre",
-      "label": "Lane Swim",
-      "dates": [
-        "2027-01-01"
-      ],
       "start": "13:30",
       "end": "16:00",
       "ages": {
@@ -804,7 +306,7 @@
       },
       "adultParticipates": false,
       "note": "2 Lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-friday-130-400pm-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-friday-130-400pm",
       "sourceId": "nvrc-swims"
     },
     {
@@ -1458,7 +960,7 @@
       },
       "adultParticipates": false,
       "note": "Leisure Pool Games",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-delbrook-leisure-pool-saturday-400-700pm-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-delbrook-leisure-pool-saturday-400-700pm-0",
       "sourceId": "nvrc-swims"
     },
     {
@@ -2095,7 +1597,7 @@
       },
       "adultParticipates": false,
       "note": "Tank Shallow",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/water-walking-ron-andrews-sunday-300-630pm-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/water-walking-ron-andrews-sunday-300-630pm",
       "sourceId": "nvrc-swims"
     },
     {
@@ -2276,7 +1778,7 @@
       },
       "adultParticipates": false,
       "note": "Pool",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/2-womens-only-swim-12yrs-ron-andrews-sunday-815-945pm-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/2-womens-only-swim-12yrs-ron-andrews-sunday-815-945pm-0",
       "sourceId": "nvrc-swims"
     },
     {
@@ -2457,7 +1959,7 @@
       },
       "adultParticipates": false,
       "note": "5 Lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-harry-jerome-monday-600-830am-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-harry-jerome-monday-600-830am",
       "sourceId": "nvrc-swims"
     },
     {
@@ -2494,7 +1996,7 @@
       },
       "adultParticipates": false,
       "note": "2 Lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-monday-615-900am-3",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-monday-615-900am-0",
       "sourceId": "nvrc-swims"
     },
     {
@@ -2604,7 +2106,7 @@
       },
       "adultParticipates": false,
       "note": "Pool",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/adult-19yrs-swim-karen-magnussen-monday-800-900am-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/adult-19yrs-swim-karen-magnussen-monday-800-900am",
       "sourceId": "nvrc-swims"
     },
     {
@@ -2659,7 +2161,7 @@
       },
       "adultParticipates": false,
       "note": "6 Lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-monday-900-940am-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-monday-900-940am",
       "sourceId": "nvrc-swims"
     },
     {
@@ -2697,7 +2199,7 @@
       "adultParticipates": true,
       "adultsToo": true,
       "note": "Pool · Adults, and early years children with an adult",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/adult-early-years-0-6years-swim-karen-magnussen-monday-900am-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/adult-early-years-0-6years-swim-karen-magnussen-monday-900am",
       "sourceId": "nvrc-swims"
     },
     {
@@ -2827,7 +2329,7 @@
       },
       "adultParticipates": false,
       "note": "2 Lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-monday-1045-1145am-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-monday-1045-1145am",
       "sourceId": "nvrc-swims"
     },
     {
@@ -2918,7 +2420,7 @@
       },
       "adultParticipates": false,
       "note": "6 Lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-monday-1145-130pm-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-monday-1145-130pm",
       "sourceId": "nvrc-swims"
     },
     {
@@ -2955,7 +2457,7 @@
       },
       "adultParticipates": false,
       "note": "Pool",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-karen-magnussen-monday-1215-600pm-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-karen-magnussen-monday-1215-600pm",
       "sourceId": "nvrc-swims"
     },
     {
@@ -3064,7 +2566,7 @@
       },
       "adultParticipates": false,
       "note": "2 Lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-monday-130-600pm-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-monday-130-600pm",
       "sourceId": "nvrc-swims"
     },
     {
@@ -3136,7 +2638,7 @@
       },
       "adultParticipates": false,
       "note": "Pool",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-low-sensory-swim-karen-magnussen-monday-600-900pm-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-low-sensory-swim-karen-magnussen-monday-600-900pm",
       "sourceId": "nvrc-swims"
     },
     {
@@ -3153,7 +2655,7 @@
         "max": null
       },
       "adultParticipates": false,
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-monday-630-730pm-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-monday-630-730pm",
       "sourceId": "nvrc-swims"
     },
     {
@@ -3171,7 +2673,7 @@
       },
       "adultParticipates": false,
       "note": "Aquatic Space",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-delbrook-whole-pool-monday-730-900pm-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-delbrook-whole-pool-monday-730-900pm",
       "sourceId": "nvrc-swims"
     },
     {
@@ -3207,7 +2709,7 @@
       },
       "adultParticipates": false,
       "note": "6 Lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-harry-jerome-monday-800-945pm-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-harry-jerome-monday-800-945pm",
       "sourceId": "nvrc-swims"
     },
     {
@@ -3316,7 +2818,7 @@
       },
       "adultParticipates": false,
       "note": "4 Lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-19yrs-delbrook-monday-900-1000pm-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-19yrs-delbrook-monday-900-1000pm",
       "sourceId": "nvrc-swims"
     },
     {
@@ -3461,7 +2963,7 @@
       },
       "adultParticipates": false,
       "note": "10 lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-harry-jerome-tuesday-530-600am-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-harry-jerome-tuesday-530-600am",
       "sourceId": "nvrc-swims"
     },
     {
@@ -3570,7 +3072,7 @@
       },
       "adultParticipates": false,
       "note": "2 Lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-tuesday-615-745am-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-tuesday-615-745am",
       "sourceId": "nvrc-swims"
     },
     {
@@ -3644,7 +3146,7 @@
       },
       "adultParticipates": false,
       "note": "Pool",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/adult-19yrs-swim-karen-magnussen-tuesday-800-900am-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/adult-19yrs-swim-karen-magnussen-tuesday-800-900am",
       "sourceId": "nvrc-swims"
     },
     {
@@ -3737,7 +3239,7 @@
       "adultParticipates": true,
       "adultsToo": true,
       "note": "Pool · Adults, and early years children with an adult",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/adult-early-years-0-6years-swim-karen-magnussen-tuesday-900am-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/adult-early-years-0-6years-swim-karen-magnussen-tuesday-900am",
       "sourceId": "nvrc-swims"
     },
     {
@@ -3793,7 +3295,7 @@
       },
       "adultParticipates": false,
       "note": "Main Pool · NVRC lists $0.00, $4.94, $5.98, $7.96",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/aquafit-deep-delbrook-tuesday-930-1030am-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/aquafit-deep-delbrook-tuesday-930-1030am",
       "sourceId": "nvrc-aquafit",
       "fees": "$0.00, $4.94, $5.98, $7.96"
     },
@@ -4049,7 +3551,7 @@
       },
       "adultParticipates": false,
       "note": "6 Lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/2-lane-swim-delbrook-tuesday-100pm-330pm-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/2-lane-swim-delbrook-tuesday-100pm-330pm",
       "sourceId": "nvrc-swims"
     },
     {
@@ -4103,7 +3605,7 @@
       },
       "adultParticipates": false,
       "note": "Pool",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-karen-magnussen-tuesday-115-330pm-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-karen-magnussen-tuesday-115-330pm",
       "sourceId": "nvrc-swims"
     },
     {
@@ -4139,7 +3641,7 @@
       },
       "adultParticipates": false,
       "note": "Pool",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/adult-19yr-hot-tub-steam-karen-magnussen-tuesday-330-645pm-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/adult-19yr-hot-tub-steam-karen-magnussen-tuesday-330-645pm",
       "sourceId": "nvrc-swims"
     },
     {
@@ -4211,7 +3713,7 @@
       },
       "adultParticipates": false,
       "note": "Pool",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/2-public-swim-karen-magnussen-tuesday-645-900pm-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/2-public-swim-karen-magnussen-tuesday-645-900pm",
       "sourceId": "nvrc-swims"
     },
     {
@@ -4247,7 +3749,7 @@
       },
       "adultParticipates": false,
       "note": "Aquatic Space",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/2-public-swim-delbrook-whole-pool-tuesday-745-900pm-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/2-public-swim-delbrook-whole-pool-tuesday-745-900pm",
       "sourceId": "nvrc-swims"
     },
     {
@@ -4429,7 +3931,7 @@
       },
       "adultParticipates": false,
       "note": "6 Lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-wednesday-530-615am-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-wednesday-530-615am",
       "sourceId": "nvrc-swims"
     },
     {
@@ -4703,7 +4205,7 @@
       },
       "adultParticipates": false,
       "note": "Pool",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/adult-19yrs-swim-karen-magnussen-wednesday-800-900am-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/adult-19yrs-swim-karen-magnussen-wednesday-800-900am",
       "sourceId": "nvrc-swims"
     },
     {
@@ -4759,7 +4261,7 @@
       },
       "adultParticipates": false,
       "note": "Tank Shallow · NVRC lists $0.00, $4.94, $5.98, $7.96",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/aquafit-shallow-ron-andrews-wednesday-800-900am-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/aquafit-shallow-ron-andrews-wednesday-800-900am",
       "sourceId": "nvrc-aquafit",
       "fees": "$0.00, $4.94, $5.98, $7.96"
     },
@@ -4814,7 +4316,7 @@
       },
       "adultParticipates": false,
       "note": "6 Lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-wednesday-900-940am-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-wednesday-900-940am",
       "sourceId": "nvrc-swims"
     },
     {
@@ -4871,7 +4373,7 @@
       "adultParticipates": true,
       "adultsToo": true,
       "note": "Pool · Adults, and early years children with an adult",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/adult-early-years-0-6years-swim-karen-magnussen-wednesday-900am-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/adult-early-years-0-6years-swim-karen-magnussen-wednesday-900am",
       "sourceId": "nvrc-swims"
     },
     {
@@ -5019,7 +4521,7 @@
       },
       "adultParticipates": false,
       "note": "2 Lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-wednesday-1045-1145am-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-wednesday-1045-1145am",
       "sourceId": "nvrc-swims"
     },
     {
@@ -5111,7 +4613,7 @@
       },
       "adultParticipates": false,
       "note": "6 Lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-wednesday-1145am-100pm-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-wednesday-1145am-100pm",
       "sourceId": "nvrc-swims"
     },
     {
@@ -5165,7 +4667,7 @@
       },
       "adultParticipates": false,
       "note": "2 Lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-wednesday-100pm-330pm-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-wednesday-100pm-330pm",
       "sourceId": "nvrc-swims"
     },
     {
@@ -5183,7 +4685,7 @@
       },
       "adultParticipates": false,
       "note": "Pool",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-karen-magnussen-wednesday-115-330pm-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-karen-magnussen-wednesday-115-330pm",
       "sourceId": "nvrc-swims"
     },
     {
@@ -5219,7 +4721,7 @@
       },
       "adultParticipates": false,
       "note": "2 Lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-wednesday-330-900pm-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-wednesday-330-900pm",
       "sourceId": "nvrc-swims"
     },
     {
@@ -5237,7 +4739,7 @@
       },
       "adultParticipates": false,
       "note": "Pool",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/adult-19yr-hot-tub-steam-karen-magnussen-wednesday-330-730pm-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/adult-19yr-hot-tub-steam-karen-magnussen-wednesday-330-730pm",
       "sourceId": "nvrc-swims"
     },
     {
@@ -5309,7 +4811,7 @@
       },
       "adultParticipates": false,
       "note": "Pool",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/2-public-swim-karen-magnussen-wednesday-730-900pm-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/2-public-swim-karen-magnussen-wednesday-730-900pm",
       "sourceId": "nvrc-swims"
     },
     {
@@ -5363,7 +4865,7 @@
       },
       "adultParticipates": false,
       "note": "4 Lanes · NVRC lists $0.00, $3.98, $4.94, $5.98, $7.96",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/masters-swim-ron-andrews-wednesday-830-930pm-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/masters-swim-ron-andrews-wednesday-830-930pm",
       "sourceId": "nvrc-aquafit",
       "fees": "$0.00, $3.98, $4.94, $5.98, $7.96"
     },
@@ -5382,7 +4884,7 @@
       },
       "adultParticipates": false,
       "note": "Tank Shallow",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/water-walking-ron-andrews-wednesday-830-1000pm-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/water-walking-ron-andrews-wednesday-830-1000pm",
       "sourceId": "nvrc-swims"
     },
     {
@@ -5418,7 +4920,7 @@
       },
       "adultParticipates": false,
       "note": "6 Lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-19yrs-delbrook-wednesday-900-1000pm-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-19yrs-delbrook-wednesday-900-1000pm",
       "sourceId": "nvrc-swims"
     },
     {
@@ -5436,7 +4938,7 @@
       },
       "adultParticipates": false,
       "note": "6 Lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-ron-andrews-wednesday-930-1000pm-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-ron-andrews-wednesday-930-1000pm",
       "sourceId": "nvrc-swims"
     },
     {
@@ -5509,7 +5011,7 @@
       },
       "adultParticipates": false,
       "note": "6 Lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-thursday-530-615am-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-thursday-530-615am",
       "sourceId": "nvrc-swims"
     },
     {
@@ -5635,7 +5137,7 @@
       },
       "adultParticipates": false,
       "note": "6 Lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-harry-jerome-thursday-600-815am-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-harry-jerome-thursday-600-815am",
       "sourceId": "nvrc-swims"
     },
     {
@@ -5672,7 +5174,7 @@
       },
       "adultParticipates": false,
       "note": "2 Lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-thursday-615-745am-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-thursday-615-745am",
       "sourceId": "nvrc-swims"
     },
     {
@@ -5764,7 +5266,7 @@
       },
       "adultParticipates": false,
       "note": "Pool",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/adult-19yrs-swim-karen-magnussen-thursday-800-900am-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/adult-19yrs-swim-karen-magnussen-thursday-800-900am",
       "sourceId": "nvrc-swims"
     },
     {
@@ -5782,7 +5284,7 @@
       },
       "adultParticipates": false,
       "note": "Wave Pool · NVRC lists $0.00, $4.84, $5.86, $7.80",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/aquafit-deep-and-shallow-karen-magnussen-thursday-800-900am-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/aquafit-deep-and-shallow-karen-magnussen-thursday-800-900am",
       "sourceId": "nvrc-aquafit",
       "fees": "$0.00, $4.84, $5.86, $7.80"
     },
@@ -5801,7 +5303,7 @@
       },
       "adultParticipates": false,
       "note": "4 Lanes · NVRC lists $0.00, $4.94, $5.98, $7.96",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/aquafit-deep-ron-andrews-thursday-800-900am-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/aquafit-deep-ron-andrews-thursday-800-900am",
       "sourceId": "nvrc-aquafit",
       "fees": "$0.00, $4.94, $5.98, $7.96"
     },
@@ -5820,7 +5322,7 @@
       },
       "adultParticipates": false,
       "note": "2 Lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-ron-andrews-thursday-800-1015am-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-ron-andrews-thursday-800-1015am",
       "sourceId": "nvrc-swims"
     },
     {
@@ -5875,7 +5377,7 @@
       "adultParticipates": true,
       "adultsToo": true,
       "note": "Pool · Adults, and early years children with an adult",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/adult-early-years-0-6years-swim-karen-magnussen-thursday-900am-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/adult-early-years-0-6years-swim-karen-magnussen-thursday-900am",
       "sourceId": "nvrc-swims"
     },
     {
@@ -5931,7 +5433,7 @@
       },
       "adultParticipates": false,
       "note": "Main Pool · NVRC lists $0.00, $4.94, $5.98, $7.96",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/aquafit-deep-delbrook-thursday-930-1030am-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/aquafit-deep-delbrook-thursday-930-1030am",
       "sourceId": "nvrc-aquafit",
       "fees": "$0.00, $4.94, $5.98, $7.96"
     },
@@ -6006,7 +5508,7 @@
       },
       "adultParticipates": false,
       "note": "4 Lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-thursday-1030-130pm-2",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-thursday-1030-130pm",
       "sourceId": "nvrc-swims"
     },
     {
@@ -6133,7 +5635,7 @@
       },
       "adultParticipates": false,
       "note": "Tank Shallow",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-ron-andrews-thursday-1130am-100pm-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-ron-andrews-thursday-1130am-100pm",
       "sourceId": "nvrc-swims"
     },
     {
@@ -6206,7 +5708,7 @@
       },
       "adultParticipates": false,
       "note": "Pool",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-karen-magnussen-thursday-115-330pm-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-karen-magnussen-thursday-115-330pm",
       "sourceId": "nvrc-swims"
     },
     {
@@ -6332,7 +5834,7 @@
       },
       "adultParticipates": false,
       "note": "Pool",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-big-wave-karen-magnussen-thursday-330-730pm-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-big-wave-karen-magnussen-thursday-330-730pm",
       "sourceId": "nvrc-swims"
     },
     {
@@ -6422,7 +5924,7 @@
       },
       "adultParticipates": false,
       "note": "Pool",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/adult-19yrs-swim-karen-magnussen-thursday-730-900pm-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/adult-19yrs-swim-karen-magnussen-thursday-730-900pm",
       "sourceId": "nvrc-swims"
     },
     {
@@ -6440,7 +5942,7 @@
       },
       "adultParticipates": false,
       "note": "2 Lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-thursday-745-900pm-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-thursday-745-900pm",
       "sourceId": "nvrc-swims"
     },
     {
@@ -6549,7 +6051,7 @@
       },
       "adultParticipates": false,
       "note": "6 Lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-thursday-900-1000pm-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-thursday-900-1000pm",
       "sourceId": "nvrc-swims"
     },
     {
@@ -6658,7 +6160,7 @@
       },
       "adultParticipates": false,
       "note": "6 Lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-friday-530-615am-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-friday-530-615am",
       "sourceId": "nvrc-swims"
     },
     {
@@ -6840,7 +6342,7 @@
       },
       "adultParticipates": false,
       "note": "2 Lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-friday-615am-900am-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-friday-615am-900am",
       "sourceId": "nvrc-swims"
     },
     {
@@ -6896,7 +6398,7 @@
       },
       "adultParticipates": false,
       "note": "Pool",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/adult-19yrs-swim-karen-magnussen-friday-800-900am-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/adult-19yrs-swim-karen-magnussen-friday-800-900am",
       "sourceId": "nvrc-swims"
     },
     {
@@ -6914,7 +6416,7 @@
       },
       "adultParticipates": false,
       "note": "4 Lanes · NVRC lists $0.00, $4.94, $5.98, $7.96",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/aquafit-deep-ron-andrews-friday-800-900am-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/aquafit-deep-ron-andrews-friday-800-900am",
       "sourceId": "nvrc-aquafit",
       "fees": "$0.00, $4.94, $5.98, $7.96"
     },
@@ -6988,7 +6490,7 @@
       },
       "adultParticipates": false,
       "note": "6 Lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-friday-900-940am-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-friday-900-940am",
       "sourceId": "nvrc-swims"
     },
     {
@@ -7026,7 +6528,7 @@
       "adultParticipates": true,
       "adultsToo": true,
       "note": "Pool · Adults, and early years children with an adult",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/adult-early-years-0-6years-swim-karen-magnussen-friday-900am-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/adult-early-years-0-6years-swim-karen-magnussen-friday-900am",
       "sourceId": "nvrc-swims"
     },
     {
@@ -7156,7 +6658,7 @@
       },
       "adultParticipates": false,
       "note": "2 Lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-friday-1045-1145am-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-friday-1045-1145am",
       "sourceId": "nvrc-swims"
     },
     {
@@ -7248,7 +6750,7 @@
       },
       "adultParticipates": false,
       "note": "6 Lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-friday-1145-200pm-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-friday-1145-200pm",
       "sourceId": "nvrc-swims"
     },
     {
@@ -7284,7 +6786,7 @@
       },
       "adultParticipates": false,
       "note": "10 lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-harry-jerome-friday-1245-315pm-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-harry-jerome-friday-1245-315pm",
       "sourceId": "nvrc-swims"
     },
     {
@@ -7302,7 +6804,7 @@
       },
       "adultParticipates": false,
       "note": "Pool",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-karen-magnussen-friday-115-330pm-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-karen-magnussen-friday-115-330pm",
       "sourceId": "nvrc-swims"
     },
     {
@@ -7446,7 +6948,7 @@
       },
       "adultParticipates": false,
       "note": "Pool",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/2-public-swim-karen-magnussen-friday-330-900pm-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/2-public-swim-karen-magnussen-friday-330-900pm",
       "sourceId": "nvrc-swims"
     },
     {
@@ -7881,7 +7383,7 @@
       },
       "adultParticipates": false,
       "note": "Pool",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/adult-19yr-hot-tub-steam-karen-magnussen-saturday-900am-100pm-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/adult-19yr-hot-tub-steam-karen-magnussen-saturday-900am-100pm",
       "sourceId": "nvrc-swims"
     },
     {
@@ -7936,7 +7438,7 @@
       },
       "adultParticipates": false,
       "note": "Pool",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-karen-magnussen-saturday-100-600pm-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-karen-magnussen-saturday-100-600pm",
       "sourceId": "nvrc-swims"
     },
     {
@@ -8333,7 +7835,7 @@
       },
       "adultParticipates": false,
       "note": "Pool",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/adult-19yrs-swim-karen-magnussen-sunday-800-900am-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/adult-19yrs-swim-karen-magnussen-sunday-800-900am",
       "sourceId": "nvrc-swims"
     },
     {
@@ -8479,7 +7981,7 @@
       },
       "adultParticipates": false,
       "note": "Pool",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/adult-19yr-hot-tub-steam-karen-magnussen-sunday-900am-100pm-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/adult-19yr-hot-tub-steam-karen-magnussen-sunday-900am-100pm",
       "sourceId": "nvrc-swims"
     },
     {
@@ -8516,7 +8018,7 @@
       },
       "adultParticipates": false,
       "note": "Pool",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-karen-magnussen-sunday-100-800pm-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-karen-magnussen-sunday-100-800pm",
       "sourceId": "nvrc-swims"
     },
     {
@@ -8733,7 +8235,7 @@
       },
       "adultParticipates": false,
       "note": "Pool",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/2-womens-only-swim-12yrs-ron-andrews-sunday-815-945pm-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/2-womens-only-swim-12yrs-ron-andrews-sunday-815-945pm-0",
       "sourceId": "nvrc-swims"
     },
     {
@@ -8769,7 +8271,7 @@
       },
       "adultParticipates": false,
       "note": "4 Lanes · NVRC lists $0.00, $3.98, $4.94, $5.98, $7.96",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/masters-swim-ron-andrews-monday-500-615am-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/masters-swim-ron-andrews-monday-500-615am-0",
       "sourceId": "nvrc-aquafit",
       "fees": "$0.00, $3.98, $4.94, $5.98, $7.96"
     },
@@ -8914,7 +8416,7 @@
       },
       "adultParticipates": false,
       "note": "5 Lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-harry-jerome-monday-600-830am-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-harry-jerome-monday-600-830am",
       "sourceId": "nvrc-swims"
     },
     {
@@ -8932,7 +8434,7 @@
       },
       "adultParticipates": false,
       "note": "5 Lanes · NVRC lists $0.00, $4.94, $5.98, $7.96",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/masters-swim-harry-jerome-monday-600-715am-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/masters-swim-harry-jerome-monday-600-715am-0",
       "sourceId": "nvrc-aquafit",
       "fees": "$0.00, $4.94, $5.98, $7.96"
     },
@@ -8951,7 +8453,7 @@
       },
       "adultParticipates": false,
       "note": "2 Lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-monday-615-900am-3",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-monday-615-900am-0",
       "sourceId": "nvrc-swims"
     },
     {
@@ -9023,7 +8525,7 @@
       },
       "adultParticipates": false,
       "note": "5 Lanes · NVRC lists $0.00, $4.94, $5.98, $7.96",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/masters-swim-harry-jerome-monday-730-830am-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/masters-swim-harry-jerome-monday-730-830am-0",
       "sourceId": "nvrc-aquafit",
       "fees": "$0.00, $4.94, $5.98, $7.96"
     },
@@ -9042,7 +8544,7 @@
       },
       "adultParticipates": false,
       "note": "4 Lanes · NVRC lists $0.00, $3.98, $4.94, $5.98, $7.96",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/masters-swim-delbrook-monday-745-900am-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/masters-swim-delbrook-monday-745-900am-0",
       "sourceId": "nvrc-aquafit",
       "fees": "$0.00, $3.98, $4.94, $5.98, $7.96"
     },
@@ -9061,7 +8563,7 @@
       },
       "adultParticipates": false,
       "note": "Pool",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/adult-19yrs-swim-karen-magnussen-monday-800-900am-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/adult-19yrs-swim-karen-magnussen-monday-800-900am",
       "sourceId": "nvrc-swims"
     },
     {
@@ -9079,7 +8581,7 @@
       },
       "adultParticipates": false,
       "note": "Tank Shallow · NVRC lists $0.00, $4.94, $5.98, $7.96",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/aquafit-shallow-ron-andrews-monday-800-900am-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/aquafit-shallow-ron-andrews-monday-800-900am-0",
       "sourceId": "nvrc-aquafit",
       "fees": "$0.00, $4.94, $5.98, $7.96"
     },
@@ -9116,7 +8618,7 @@
       },
       "adultParticipates": false,
       "note": "6 Lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-monday-900-940am-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-monday-900-940am",
       "sourceId": "nvrc-swims"
     },
     {
@@ -9154,7 +8656,7 @@
       "adultParticipates": true,
       "adultsToo": true,
       "note": "Pool · Adults, and early years children with an adult",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/adult-early-years-0-6years-swim-karen-magnussen-monday-900am-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/adult-early-years-0-6years-swim-karen-magnussen-monday-900am",
       "sourceId": "nvrc-swims"
     },
     {
@@ -9209,7 +8711,7 @@
       },
       "adultParticipates": false,
       "note": "Main Pool · NVRC lists $0.00, $4.94, $5.98, $7.96",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/aquafit-deep-delbrook-monday-945-1045am-2",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/aquafit-deep-delbrook-monday-945-1045am-1",
       "sourceId": "nvrc-aquafit",
       "fees": "$0.00, $4.94, $5.98, $7.96"
     },
@@ -9265,7 +8767,7 @@
       },
       "adultParticipates": false,
       "note": "4 Lanes · NVRC lists $0.00, $4.94, $5.98, $7.96",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/aquafit-deep-delbrook-monday-1045-1145am-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/aquafit-deep-delbrook-monday-1045-1145am-0",
       "sourceId": "nvrc-aquafit",
       "fees": "$0.00, $4.94, $5.98, $7.96"
     },
@@ -9284,7 +8786,7 @@
       },
       "adultParticipates": false,
       "note": "2 Lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-monday-1045-1145am-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-monday-1045-1145am",
       "sourceId": "nvrc-swims"
     },
     {
@@ -9375,7 +8877,7 @@
       },
       "adultParticipates": false,
       "note": "6 Lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-monday-1145-130pm-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-monday-1145-130pm",
       "sourceId": "nvrc-swims"
     },
     {
@@ -9412,7 +8914,7 @@
       },
       "adultParticipates": false,
       "note": "Pool",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-karen-magnussen-monday-1215-600pm-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-karen-magnussen-monday-1215-600pm",
       "sourceId": "nvrc-swims"
     },
     {
@@ -9521,7 +9023,7 @@
       },
       "adultParticipates": false,
       "note": "2 Lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-monday-130-600pm-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-monday-130-600pm",
       "sourceId": "nvrc-swims"
     },
     {
@@ -9593,7 +9095,7 @@
       },
       "adultParticipates": false,
       "note": "Pool",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-low-sensory-swim-karen-magnussen-monday-600-900pm-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-low-sensory-swim-karen-magnussen-monday-600-900pm",
       "sourceId": "nvrc-swims"
     },
     {
@@ -9610,7 +9112,7 @@
         "max": null
       },
       "adultParticipates": false,
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-monday-630-730pm-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-monday-630-730pm",
       "sourceId": "nvrc-swims"
     },
     {
@@ -9628,7 +9130,7 @@
       },
       "adultParticipates": false,
       "note": "Aquatic Space",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-delbrook-whole-pool-monday-730-900pm-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-delbrook-whole-pool-monday-730-900pm",
       "sourceId": "nvrc-swims"
     },
     {
@@ -9664,7 +9166,7 @@
       },
       "adultParticipates": false,
       "note": "6 Lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-harry-jerome-monday-800-945pm-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-harry-jerome-monday-800-945pm",
       "sourceId": "nvrc-swims"
     },
     {
@@ -9773,7 +9275,7 @@
       },
       "adultParticipates": false,
       "note": "4 Lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-19yrs-delbrook-monday-900-1000pm-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-19yrs-delbrook-monday-900-1000pm",
       "sourceId": "nvrc-swims"
     },
     {
@@ -9918,7 +9420,7 @@
       },
       "adultParticipates": false,
       "note": "10 lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-harry-jerome-tuesday-530-600am-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-harry-jerome-tuesday-530-600am",
       "sourceId": "nvrc-swims"
     },
     {
@@ -10008,7 +9510,7 @@
       },
       "adultParticipates": false,
       "note": "4 Lanes · NVRC lists $0.00, $4.94, $5.98, $7.96",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/masters-swim-harry-jerome-tuesday-600-700am-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/masters-swim-harry-jerome-tuesday-600-700am-0",
       "sourceId": "nvrc-aquafit",
       "fees": "$0.00, $4.94, $5.98, $7.96"
     },
@@ -10027,7 +9529,7 @@
       },
       "adultParticipates": false,
       "note": "2 Lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-tuesday-615-745am-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-tuesday-615-745am",
       "sourceId": "nvrc-swims"
     },
     {
@@ -10064,7 +9566,7 @@
       },
       "adultParticipates": false,
       "note": "4 Lanes · NVRC lists $0.00, $4.94, $5.98, $7.96",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/masters-swim-harry-jerome-tuesday-715-815am-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/masters-swim-harry-jerome-tuesday-715-815am-0",
       "sourceId": "nvrc-aquafit",
       "fees": "$0.00, $4.94, $5.98, $7.96"
     },
@@ -10101,7 +9603,7 @@
       },
       "adultParticipates": false,
       "note": "Pool",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/adult-19yrs-swim-karen-magnussen-tuesday-800-900am-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/adult-19yrs-swim-karen-magnussen-tuesday-800-900am",
       "sourceId": "nvrc-swims"
     },
     {
@@ -10138,7 +9640,7 @@
       },
       "adultParticipates": false,
       "note": "4 Lanes · NVRC lists $0.00, $4.94, $5.98, $7.96",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/aquafit-deep-ron-andrews-tuesday-800-900am-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/aquafit-deep-ron-andrews-tuesday-800-900am-0",
       "sourceId": "nvrc-aquafit",
       "fees": "$0.00, $4.94, $5.98, $7.96"
     },
@@ -10194,7 +9696,7 @@
       "adultParticipates": true,
       "adultsToo": true,
       "note": "Pool · Adults, and early years children with an adult",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/adult-early-years-0-6years-swim-karen-magnussen-tuesday-900am-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/adult-early-years-0-6years-swim-karen-magnussen-tuesday-900am",
       "sourceId": "nvrc-swims"
     },
     {
@@ -10231,7 +9733,7 @@
       },
       "adultParticipates": false,
       "note": "4 Lanes · NVRC lists $0.00, $3.98, $4.94, $5.98, $7.96",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/masters-swim-ron-andrews-tuesday-915-1015am-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/masters-swim-ron-andrews-tuesday-915-1015am-0",
       "sourceId": "nvrc-aquafit",
       "fees": "$0.00, $3.98, $4.94, $5.98, $7.96"
     },
@@ -10250,7 +9752,7 @@
       },
       "adultParticipates": false,
       "note": "Main Pool · NVRC lists $0.00, $4.94, $5.98, $7.96",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/aquafit-deep-delbrook-tuesday-930-1030am-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/aquafit-deep-delbrook-tuesday-930-1030am-0",
       "sourceId": "nvrc-aquafit",
       "fees": "$0.00, $4.94, $5.98, $7.96"
     },
@@ -10506,7 +10008,7 @@
       },
       "adultParticipates": false,
       "note": "6 Lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/2-lane-swim-delbrook-tuesday-100pm-330pm-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/2-lane-swim-delbrook-tuesday-100pm-330pm",
       "sourceId": "nvrc-swims"
     },
     {
@@ -10560,7 +10062,7 @@
       },
       "adultParticipates": false,
       "note": "Pool",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-karen-magnussen-tuesday-115-330pm-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-karen-magnussen-tuesday-115-330pm",
       "sourceId": "nvrc-swims"
     },
     {
@@ -10596,7 +10098,7 @@
       },
       "adultParticipates": false,
       "note": "Pool",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/adult-19yr-hot-tub-steam-karen-magnussen-tuesday-330-645pm-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/adult-19yr-hot-tub-steam-karen-magnussen-tuesday-330-645pm",
       "sourceId": "nvrc-swims"
     },
     {
@@ -10668,7 +10170,7 @@
       },
       "adultParticipates": false,
       "note": "Pool",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/2-public-swim-karen-magnussen-tuesday-645-900pm-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/2-public-swim-karen-magnussen-tuesday-645-900pm",
       "sourceId": "nvrc-swims"
     },
     {
@@ -10704,7 +10206,7 @@
       },
       "adultParticipates": false,
       "note": "Aquatic Space",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/2-public-swim-delbrook-whole-pool-tuesday-745-900pm-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/2-public-swim-delbrook-whole-pool-tuesday-745-900pm",
       "sourceId": "nvrc-swims"
     },
     {
@@ -10849,7 +10351,7 @@
       },
       "adultParticipates": false,
       "note": "4 Lanes · NVRC lists $0.00, $3.98, $4.94, $5.98, $7.96",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/masters-swim-ron-andrews-wednesday-500-615am-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/masters-swim-ron-andrews-wednesday-500-615am-0",
       "sourceId": "nvrc-aquafit",
       "fees": "$0.00, $3.98, $4.94, $5.98, $7.96"
     },
@@ -10886,7 +10388,7 @@
       },
       "adultParticipates": false,
       "note": "6 Lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-wednesday-530-615am-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-wednesday-530-615am",
       "sourceId": "nvrc-swims"
     },
     {
@@ -11123,7 +10625,7 @@
       },
       "adultParticipates": false,
       "note": "4 Lanes · NVRC lists $0.00, $3.98, $4.94, $5.98, $7.96",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/masters-swim-delbrook-wednesday-745-900am-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/masters-swim-delbrook-wednesday-745-900am-0",
       "sourceId": "nvrc-aquafit",
       "fees": "$0.00, $3.98, $4.94, $5.98, $7.96"
     },
@@ -11160,7 +10662,7 @@
       },
       "adultParticipates": false,
       "note": "Pool",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/adult-19yrs-swim-karen-magnussen-wednesday-800-900am-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/adult-19yrs-swim-karen-magnussen-wednesday-800-900am",
       "sourceId": "nvrc-swims"
     },
     {
@@ -11178,7 +10680,7 @@
       },
       "adultParticipates": false,
       "note": "Wave Pool · NVRC lists $0.00, $4.84, $5.86, $7.80",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/aquafit-deep-and-shallow-karen-magnussen-wednesday-800-900am-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/aquafit-deep-and-shallow-karen-magnussen-wednesday-800-900am-0",
       "sourceId": "nvrc-aquafit",
       "fees": "$0.00, $4.84, $5.86, $7.80"
     },
@@ -11216,7 +10718,7 @@
       },
       "adultParticipates": false,
       "note": "Tank Shallow · NVRC lists $0.00, $4.94, $5.98, $7.96",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/aquafit-shallow-ron-andrews-wednesday-800-900am-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/aquafit-shallow-ron-andrews-wednesday-800-900am-0",
       "sourceId": "nvrc-aquafit",
       "fees": "$0.00, $4.94, $5.98, $7.96"
     },
@@ -11271,7 +10773,7 @@
       },
       "adultParticipates": false,
       "note": "6 Lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-wednesday-900-940am-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-wednesday-900-940am",
       "sourceId": "nvrc-swims"
     },
     {
@@ -11328,7 +10830,7 @@
       "adultParticipates": true,
       "adultsToo": true,
       "note": "Pool · Adults, and early years children with an adult",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/adult-early-years-0-6years-swim-karen-magnussen-wednesday-900am-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/adult-early-years-0-6years-swim-karen-magnussen-wednesday-900am",
       "sourceId": "nvrc-swims"
     },
     {
@@ -11382,7 +10884,7 @@
       },
       "adultParticipates": false,
       "note": "Main Pool · NVRC lists $0.00, $4.94, $5.98, $7.96",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/aquafit-deep-delbrook-wednesday-945-1045am-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/aquafit-deep-delbrook-wednesday-945-1045am",
       "sourceId": "nvrc-aquafit",
       "fees": "$0.00, $4.94, $5.98, $7.96"
     },
@@ -11457,7 +10959,7 @@
       },
       "adultParticipates": false,
       "note": "4 Lanes · NVRC lists $0.00, $4.94, $5.98, $7.96",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/aquafit-deep-delbrook-wednesday-1045-1145am-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/aquafit-deep-delbrook-wednesday-1045-1145am-0",
       "sourceId": "nvrc-aquafit",
       "fees": "$0.00, $4.94, $5.98, $7.96"
     },
@@ -11476,7 +10978,7 @@
       },
       "adultParticipates": false,
       "note": "2 Lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-wednesday-1045-1145am-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-wednesday-1045-1145am",
       "sourceId": "nvrc-swims"
     },
     {
@@ -11568,7 +11070,7 @@
       },
       "adultParticipates": false,
       "note": "6 Lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-wednesday-1145am-100pm-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-wednesday-1145am-100pm",
       "sourceId": "nvrc-swims"
     },
     {
@@ -11622,7 +11124,7 @@
       },
       "adultParticipates": false,
       "note": "2 Lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-wednesday-100pm-330pm-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-wednesday-100pm-330pm",
       "sourceId": "nvrc-swims"
     },
     {
@@ -11640,7 +11142,7 @@
       },
       "adultParticipates": false,
       "note": "Pool",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-karen-magnussen-wednesday-115-330pm-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-karen-magnussen-wednesday-115-330pm",
       "sourceId": "nvrc-swims"
     },
     {
@@ -11676,7 +11178,7 @@
       },
       "adultParticipates": false,
       "note": "2 Lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-wednesday-330-900pm-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-wednesday-330-900pm",
       "sourceId": "nvrc-swims"
     },
     {
@@ -11694,7 +11196,7 @@
       },
       "adultParticipates": false,
       "note": "Pool",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/adult-19yr-hot-tub-steam-karen-magnussen-wednesday-330-730pm-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/adult-19yr-hot-tub-steam-karen-magnussen-wednesday-330-730pm",
       "sourceId": "nvrc-swims"
     },
     {
@@ -11766,7 +11268,7 @@
       },
       "adultParticipates": false,
       "note": "Pool",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/2-public-swim-karen-magnussen-wednesday-730-900pm-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/2-public-swim-karen-magnussen-wednesday-730-900pm",
       "sourceId": "nvrc-swims"
     },
     {
@@ -11839,7 +11341,7 @@
       },
       "adultParticipates": false,
       "note": "Tank Shallow",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/water-walking-ron-andrews-wednesday-830-1000pm-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/water-walking-ron-andrews-wednesday-830-1000pm",
       "sourceId": "nvrc-swims"
     },
     {
@@ -11875,7 +11377,7 @@
       },
       "adultParticipates": false,
       "note": "6 Lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-19yrs-delbrook-wednesday-900-1000pm-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-19yrs-delbrook-wednesday-900-1000pm",
       "sourceId": "nvrc-swims"
     },
     {
@@ -11893,7 +11395,867 @@
       },
       "adultParticipates": false,
       "note": "6 Lanes",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-ron-andrews-wednesday-930-1000pm-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-ron-andrews-wednesday-930-1000pm",
+      "sourceId": "nvrc-swims"
+    },
+    {
+      "centre": "Ron Andrews",
+      "full": "Ron Andrews Community Recreation Centre",
+      "label": "Lane Swim",
+      "dates": [
+        "2027-01-14"
+      ],
+      "start": "05:00",
+      "end": "05:30",
+      "ages": {
+        "min": 96,
+        "max": null
+      },
+      "adultParticipates": false,
+      "note": "5 Lanes",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-ron-andrews-thursday-500-530am",
+      "sourceId": "nvrc-swims"
+    },
+    {
+      "centre": "Ron Andrews",
+      "full": "Ron Andrews Community Recreation Centre",
+      "label": "Leisure Lane",
+      "dates": [
+        "2027-01-14"
+      ],
+      "start": "05:00",
+      "end": "05:30",
+      "ages": {
+        "min": 96,
+        "max": null
+      },
+      "adultParticipates": false,
+      "note": "Lane 6 · Registration: NVRC offers online booking, check whether you must reserve",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/leisure-lane-ron-andrews-thursday-500-530am",
+      "sourceId": "nvrc-swims",
+      "registration": "Registration: NVRC offers online booking, check whether you must reserve"
+    },
+    {
+      "centre": "Ron Andrews",
+      "full": "Ron Andrews Community Recreation Centre",
+      "label": "Water Walking",
+      "dates": [
+        "2027-01-14"
+      ],
+      "start": "05:00",
+      "end": "10:00",
+      "ages": {
+        "min": 192,
+        "max": null
+      },
+      "adultParticipates": false,
+      "note": "Tank Shallow",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/water-walking-ron-andrews-thursday-500-1000am",
+      "sourceId": "nvrc-swims"
+    },
+    {
+      "centre": "Delbrook",
+      "full": "Delbrook Community Recreation Centre",
+      "label": "Lane Swim",
+      "dates": [
+        "2027-01-14"
+      ],
+      "start": "05:30",
+      "end": "06:15",
+      "ages": {
+        "min": 96,
+        "max": null
+      },
+      "adultParticipates": false,
+      "note": "6 Lanes",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-thursday-530-615am",
+      "sourceId": "nvrc-swims"
+    },
+    {
+      "centre": "Delbrook",
+      "full": "Delbrook Community Recreation Centre",
+      "label": "Public Swim Leisure Pool",
+      "dates": [
+        "2027-01-14"
+      ],
+      "start": "05:30",
+      "end": "09:00",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "note": "Leisure Pool Games",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-delbrook-leisure-pool-thursday-530-900am",
+      "sourceId": "nvrc-swims"
+    },
+    {
+      "centre": "Delbrook",
+      "full": "Delbrook Community Recreation Centre",
+      "label": "Water Walking",
+      "dates": [
+        "2027-01-14"
+      ],
+      "start": "05:30",
+      "end": "10:30",
+      "ages": {
+        "min": 192,
+        "max": null
+      },
+      "adultParticipates": false,
+      "note": "Current Channel",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/water-walking-delbrook-thursday-530-1030am",
+      "sourceId": "nvrc-swims"
+    },
+    {
+      "centre": "Harry Jerome",
+      "full": "Harry Jerome Community Recreation Centre",
+      "label": "Lane Swim",
+      "dates": [
+        "2027-01-14"
+      ],
+      "start": "05:30",
+      "end": "06:00",
+      "ages": {
+        "min": 96,
+        "max": null
+      },
+      "adultParticipates": false,
+      "note": "10 lanes",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-harry-jerome-thursday-530-600am-0",
+      "sourceId": "nvrc-swims"
+    },
+    {
+      "centre": "Harry Jerome",
+      "full": "Harry Jerome Community Recreation Centre",
+      "label": "Public Swim Leisure Pool",
+      "dates": [
+        "2027-01-14"
+      ],
+      "start": "05:30",
+      "end": "08:45",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "note": "Leisure Pool - Games",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-harry-jerome-leisure-pool-thursday-530-845am",
+      "sourceId": "nvrc-swims"
+    },
+    {
+      "centre": "Harry Jerome",
+      "full": "Harry Jerome Community Recreation Centre",
+      "label": "Water Walking",
+      "dates": [
+        "2027-01-14"
+      ],
+      "start": "05:30",
+      "end": "08:45",
+      "ages": {
+        "min": 192,
+        "max": null
+      },
+      "adultParticipates": false,
+      "note": "Leisure Pool - Current Loop",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/water-walking-harry-jerome-thursday-530-845am",
+      "sourceId": "nvrc-swims"
+    },
+    {
+      "centre": "Ron Andrews",
+      "full": "Ron Andrews Community Recreation Centre",
+      "label": "Lane Swim",
+      "dates": [
+        "2027-01-14"
+      ],
+      "start": "05:30",
+      "end": "07:00",
+      "ages": {
+        "min": 96,
+        "max": null
+      },
+      "adultParticipates": false,
+      "note": "2 Lanes",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-ron-andrews-thursday-530-700am",
+      "sourceId": "nvrc-swims"
+    },
+    {
+      "centre": "Harry Jerome",
+      "full": "Harry Jerome Community Recreation Centre",
+      "label": "Lane Swim",
+      "dates": [
+        "2027-01-14"
+      ],
+      "start": "06:00",
+      "end": "08:15",
+      "ages": {
+        "min": 96,
+        "max": null
+      },
+      "adultParticipates": false,
+      "note": "6 Lanes",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-harry-jerome-thursday-600-815am",
+      "sourceId": "nvrc-swims"
+    },
+    {
+      "centre": "Harry Jerome",
+      "full": "Harry Jerome Community Recreation Centre",
+      "label": "Masters Swim",
+      "dates": [
+        "2027-01-14"
+      ],
+      "start": "06:00",
+      "end": "07:00",
+      "ages": {
+        "min": 156,
+        "max": null
+      },
+      "adultParticipates": false,
+      "note": "4 Lanes · NVRC lists $0.00, $4.94, $5.98, $7.96",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/masters-swim-harry-jerome-thursday-600-700am-0",
+      "sourceId": "nvrc-aquafit",
+      "fees": "$0.00, $4.94, $5.98, $7.96"
+    },
+    {
+      "centre": "Delbrook",
+      "full": "Delbrook Community Recreation Centre",
+      "label": "Lane Swim",
+      "dates": [
+        "2027-01-14"
+      ],
+      "start": "06:15",
+      "end": "07:45",
+      "ages": {
+        "min": 96,
+        "max": null
+      },
+      "adultParticipates": false,
+      "note": "2 Lanes",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-thursday-615-745am",
+      "sourceId": "nvrc-swims"
+    },
+    {
+      "centre": "Ron Andrews",
+      "full": "Ron Andrews Community Recreation Centre",
+      "label": "Lane Swim",
+      "dates": [
+        "2027-01-14"
+      ],
+      "start": "07:00",
+      "end": "08:00",
+      "ages": {
+        "min": 96,
+        "max": null
+      },
+      "adultParticipates": false,
+      "note": "3 Lanes",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-ron-andrews-thursday-700-800am",
+      "sourceId": "nvrc-swims"
+    },
+    {
+      "centre": "Ron Andrews",
+      "full": "Ron Andrews Community Recreation Centre",
+      "label": "Leisure Lane",
+      "dates": [
+        "2027-01-14"
+      ],
+      "start": "07:00",
+      "end": "08:00",
+      "ages": {
+        "min": 96,
+        "max": null
+      },
+      "adultParticipates": false,
+      "note": "Lane 6 · Registration: NVRC offers online booking, check whether you must reserve",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/leisure-lane-ron-andrews-thursday-700-800am",
+      "sourceId": "nvrc-swims",
+      "registration": "Registration: NVRC offers online booking, check whether you must reserve"
+    },
+    {
+      "centre": "Harry Jerome",
+      "full": "Harry Jerome Community Recreation Centre",
+      "label": "Masters Swim",
+      "dates": [
+        "2027-01-14"
+      ],
+      "start": "07:15",
+      "end": "08:15",
+      "ages": {
+        "min": 156,
+        "max": null
+      },
+      "adultParticipates": false,
+      "note": "4 Lanes · NVRC lists $0.00, $4.94, $5.98, $7.96",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/masters-swim-harry-jerome-thursday-715-815am-0",
+      "sourceId": "nvrc-aquafit",
+      "fees": "$0.00, $4.94, $5.98, $7.96"
+    },
+    {
+      "centre": "Delbrook",
+      "full": "Delbrook Community Recreation Centre",
+      "label": "Lane Swim",
+      "dates": [
+        "2027-01-14"
+      ],
+      "start": "07:45",
+      "end": "09:15",
+      "ages": {
+        "min": 96,
+        "max": null
+      },
+      "adultParticipates": false,
+      "note": "6 Lanes",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-thursday-745-915am",
+      "sourceId": "nvrc-swims"
+    },
+    {
+      "centre": "Karen Magnussen",
+      "full": "Karen Magnussen Community Recreation Centre",
+      "label": "Adult 19yrs+ Swim",
+      "dates": [
+        "2027-01-14"
+      ],
+      "start": "08:00",
+      "end": "09:00",
+      "ages": {
+        "min": 228,
+        "max": null
+      },
+      "adultParticipates": false,
+      "note": "Pool",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/adult-19yrs-swim-karen-magnussen-thursday-800-900am",
+      "sourceId": "nvrc-swims"
+    },
+    {
+      "centre": "Karen Magnussen",
+      "full": "Karen Magnussen Community Recreation Centre",
+      "label": "Aquafit Deep and Shallow",
+      "dates": [
+        "2027-01-14"
+      ],
+      "start": "08:00",
+      "end": "09:00",
+      "ages": {
+        "min": 156,
+        "max": null
+      },
+      "adultParticipates": false,
+      "note": "Wave Pool · NVRC lists $0.00, $4.84, $5.86, $7.80",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/aquafit-deep-and-shallow-karen-magnussen-thursday-800-900am-0",
+      "sourceId": "nvrc-aquafit",
+      "fees": "$0.00, $4.84, $5.86, $7.80"
+    },
+    {
+      "centre": "Ron Andrews",
+      "full": "Ron Andrews Community Recreation Centre",
+      "label": "Aquafit Deep",
+      "dates": [
+        "2027-01-14"
+      ],
+      "start": "08:00",
+      "end": "09:00",
+      "ages": {
+        "min": 156,
+        "max": null
+      },
+      "adultParticipates": false,
+      "note": "4 Lanes · NVRC lists $0.00, $4.94, $5.98, $7.96",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/aquafit-deep-ron-andrews-thursday-800-900am-0",
+      "sourceId": "nvrc-aquafit",
+      "fees": "$0.00, $4.94, $5.98, $7.96"
+    },
+    {
+      "centre": "Ron Andrews",
+      "full": "Ron Andrews Community Recreation Centre",
+      "label": "Lane Swim",
+      "dates": [
+        "2027-01-14"
+      ],
+      "start": "08:00",
+      "end": "10:15",
+      "ages": {
+        "min": 96,
+        "max": null
+      },
+      "adultParticipates": false,
+      "note": "2 Lanes",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-ron-andrews-thursday-800-1015am",
+      "sourceId": "nvrc-swims"
+    },
+    {
+      "centre": "Harry Jerome",
+      "full": "Harry Jerome Community Recreation Centre",
+      "label": "Lane Swim",
+      "dates": [
+        "2027-01-14"
+      ],
+      "start": "08:15",
+      "end": "09:00",
+      "ages": {
+        "min": 96,
+        "max": null
+      },
+      "adultParticipates": false,
+      "note": "10 lanes",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-harry-jerome-thursday-815-900am",
+      "sourceId": "nvrc-swims"
+    },
+    {
+      "centre": "Harry Jerome",
+      "full": "Harry Jerome Community Recreation Centre",
+      "label": "Lane Swim",
+      "dates": [
+        "2027-01-14"
+      ],
+      "start": "09:00",
+      "end": "11:00",
+      "ages": {
+        "min": 96,
+        "max": null
+      },
+      "adultParticipates": false,
+      "note": "6 Lanes",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-harry-jerome-thursday-900-1100am",
+      "sourceId": "nvrc-swims"
+    },
+    {
+      "centre": "Karen Magnussen",
+      "full": "Karen Magnussen Community Recreation Centre",
+      "label": "Adult / Early Years (0-6years) Swim",
+      "dates": [
+        "2027-01-14"
+      ],
+      "start": "09:00",
+      "end": "13:15",
+      "ages": {
+        "min": 0,
+        "max": 83
+      },
+      "adultParticipates": true,
+      "adultsToo": true,
+      "note": "Pool · Adults, and early years children with an adult",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/adult-early-years-0-6years-swim-karen-magnussen-thursday-900am",
+      "sourceId": "nvrc-swims"
+    },
+    {
+      "centre": "Karen Magnussen",
+      "full": "Karen Magnussen Community Recreation Centre",
+      "label": "Aquafit Deep and Shallow",
+      "dates": [
+        "2027-01-14"
+      ],
+      "start": "09:00",
+      "end": "10:00",
+      "ages": {
+        "min": 156,
+        "max": null
+      },
+      "adultParticipates": false,
+      "note": "Wave Pool · NVRC lists $0.00, $4.84, $5.86, $7.80",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/aquafit-deep-and-shallow-karen-magnussen-thursday-900-1000am-0",
+      "sourceId": "nvrc-aquafit",
+      "fees": "$0.00, $4.84, $5.86, $7.80"
+    },
+    {
+      "centre": "Ron Andrews",
+      "full": "Ron Andrews Community Recreation Centre",
+      "label": "Masters Swim",
+      "dates": [
+        "2027-01-14"
+      ],
+      "start": "09:15",
+      "end": "10:15",
+      "ages": {
+        "min": 156,
+        "max": null
+      },
+      "adultParticipates": false,
+      "note": "4 Lanes · NVRC lists $0.00, $3.98, $4.94, $5.98, $7.96",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/masters-swim-ron-andrews-thursday-915-1015am-0",
+      "sourceId": "nvrc-aquafit",
+      "fees": "$0.00, $3.98, $4.94, $5.98, $7.96"
+    },
+    {
+      "centre": "Delbrook",
+      "full": "Delbrook Community Recreation Centre",
+      "label": "Aquafit Deep",
+      "dates": [
+        "2027-01-14"
+      ],
+      "start": "09:30",
+      "end": "10:30",
+      "ages": {
+        "min": 156,
+        "max": null
+      },
+      "adultParticipates": false,
+      "note": "Main Pool · NVRC lists $0.00, $4.94, $5.98, $7.96",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/aquafit-deep-delbrook-thursday-930-1030am-0",
+      "sourceId": "nvrc-aquafit",
+      "fees": "$0.00, $4.94, $5.98, $7.96"
+    },
+    {
+      "centre": "Harry Jerome",
+      "full": "Harry Jerome Community Recreation Centre",
+      "label": "Aquafit Shallow",
+      "dates": [
+        "2027-01-14"
+      ],
+      "start": "09:30",
+      "end": "10:30",
+      "ages": {
+        "min": 156,
+        "max": null
+      },
+      "adultParticipates": false,
+      "note": "4 Lanes · NVRC lists $0.00, $4.94, $5.98, $7.96",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/aquafit-shallow-harry-jerome-thursday-930-1030am-0",
+      "sourceId": "nvrc-aquafit",
+      "fees": "$0.00, $4.94, $5.98, $7.96"
+    },
+    {
+      "centre": "Ron Andrews",
+      "full": "Ron Andrews Community Recreation Centre",
+      "label": "Lane Swim",
+      "dates": [
+        "2027-01-14"
+      ],
+      "start": "10:15",
+      "end": "11:15",
+      "ages": {
+        "min": 96,
+        "max": null
+      },
+      "adultParticipates": false,
+      "note": "3 Lanes",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-ron-andrews-thursday-1015-1115am",
+      "sourceId": "nvrc-swims"
+    },
+    {
+      "centre": "Delbrook",
+      "full": "Delbrook Community Recreation Centre",
+      "label": "$2 Aquafit Adapted",
+      "dates": [
+        "2027-01-14"
+      ],
+      "start": "10:30",
+      "end": "11:15",
+      "ages": {
+        "min": 156,
+        "max": null
+      },
+      "adultParticipates": false,
+      "note": "Leisure Pool Games · NVRC lists $0.00, $2.00",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/2-aquafit-adapted-delbrook-thursday-1030-1115am",
+      "sourceId": "nvrc-aquafit",
+      "fees": "$0.00, $2.00"
+    },
+    {
+      "centre": "Delbrook",
+      "full": "Delbrook Community Recreation Centre",
+      "label": "Lane Swim",
+      "dates": [
+        "2027-01-14"
+      ],
+      "start": "10:30",
+      "end": "13:30",
+      "ages": {
+        "min": 96,
+        "max": null
+      },
+      "adultParticipates": false,
+      "note": "4 Lanes",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-thursday-1030-130pm",
+      "sourceId": "nvrc-swims"
+    },
+    {
+      "centre": "Ron Andrews",
+      "full": "Ron Andrews Community Recreation Centre",
+      "label": "Water Walking",
+      "dates": [
+        "2027-01-14"
+      ],
+      "start": "10:30",
+      "end": "11:30",
+      "ages": {
+        "min": 192,
+        "max": null
+      },
+      "adultParticipates": false,
+      "note": "Tank Shallow",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/water-walking-ron-andrews-thursday-1030-1130am",
+      "sourceId": "nvrc-swims"
+    },
+    {
+      "centre": "Harry Jerome",
+      "full": "Harry Jerome Community Recreation Centre",
+      "label": "Lane Swim",
+      "dates": [
+        "2027-01-14"
+      ],
+      "start": "11:00",
+      "end": "11:45",
+      "ages": {
+        "min": 96,
+        "max": null
+      },
+      "adultParticipates": false,
+      "note": "8 Lanes",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-harry-jerome-thursday-1100-1145am",
+      "sourceId": "nvrc-swims"
+    },
+    {
+      "centre": "Harry Jerome",
+      "full": "Harry Jerome Community Recreation Centre",
+      "label": "Public Swim Leisure Pool",
+      "dates": [
+        "2027-01-14"
+      ],
+      "start": "11:00",
+      "end": "13:00",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "note": "Leisure Pool",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-harry-jerome-leisure-pool-thursday-1100am-100pm",
+      "sourceId": "nvrc-swims"
+    },
+    {
+      "centre": "Delbrook",
+      "full": "Delbrook Community Recreation Centre",
+      "label": "Public Swim Leisure Pool",
+      "dates": [
+        "2027-01-14"
+      ],
+      "start": "11:15",
+      "end": "12:00",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "note": "Leisure Pool Games",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-delbrook-leisure-pool-thursday-1115am-1200pm",
+      "sourceId": "nvrc-swims"
+    },
+    {
+      "centre": "Ron Andrews",
+      "full": "Ron Andrews Community Recreation Centre",
+      "label": "Lane Swim",
+      "dates": [
+        "2027-01-14"
+      ],
+      "start": "11:15",
+      "end": "15:45",
+      "ages": {
+        "min": 96,
+        "max": null
+      },
+      "adultParticipates": false,
+      "note": "5 Lanes",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-ron-andrews-thursday-1115am-345pm",
+      "sourceId": "nvrc-swims"
+    },
+    {
+      "centre": "Ron Andrews",
+      "full": "Ron Andrews Community Recreation Centre",
+      "label": "Leisure Lane",
+      "dates": [
+        "2027-01-14"
+      ],
+      "start": "11:15",
+      "end": "15:45",
+      "ages": {
+        "min": 96,
+        "max": null
+      },
+      "adultParticipates": false,
+      "note": "Lane 6 · Registration: NVRC offers online booking, check whether you must reserve",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/leisure-lane-ron-andrews-thursday-1115am-345pm",
+      "sourceId": "nvrc-swims",
+      "registration": "Registration: NVRC offers online booking, check whether you must reserve"
+    },
+    {
+      "centre": "Ron Andrews",
+      "full": "Ron Andrews Community Recreation Centre",
+      "label": "Public Swim",
+      "dates": [
+        "2027-01-14"
+      ],
+      "start": "11:30",
+      "end": "13:00",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "note": "Tank Shallow",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-ron-andrews-thursday-1130am-100pm",
+      "sourceId": "nvrc-swims"
+    },
+    {
+      "centre": "Delbrook",
+      "full": "Delbrook Community Recreation Centre",
+      "label": "Water Walking",
+      "dates": [
+        "2027-01-14"
+      ],
+      "start": "11:45",
+      "end": "15:45",
+      "ages": {
+        "min": 192,
+        "max": null
+      },
+      "adultParticipates": false,
+      "note": "Current Channel",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/water-walking-delbrook-thursday-1115am-345pm",
+      "sourceId": "nvrc-swims"
+    },
+    {
+      "centre": "Harry Jerome",
+      "full": "Harry Jerome Community Recreation Centre",
+      "label": "Lane Swim",
+      "dates": [
+        "2027-01-14"
+      ],
+      "start": "11:45",
+      "end": "13:30",
+      "ages": {
+        "min": 96,
+        "max": null
+      },
+      "adultParticipates": false,
+      "note": "6 Lanes",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-harry-jerome-thursday-1145am-130pm",
+      "sourceId": "nvrc-swims"
+    },
+    {
+      "centre": "Harry Jerome",
+      "full": "Harry Jerome Community Recreation Centre",
+      "label": "Aquafit Deep",
+      "dates": [
+        "2027-01-14"
+      ],
+      "start": "12:00",
+      "end": "13:00",
+      "ages": {
+        "min": 156,
+        "max": null
+      },
+      "adultParticipates": false,
+      "note": "4 Lanes · NVRC lists $0.00, $4.94, $5.98, $7.96",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/aquafit-deep-harry-jerome-thursday-1200-100pm-0",
+      "sourceId": "nvrc-aquafit",
+      "fees": "$0.00, $4.94, $5.98, $7.96"
+    },
+    {
+      "centre": "Karen Magnussen",
+      "full": "Karen Magnussen Community Recreation Centre",
+      "label": "Public Swim",
+      "dates": [
+        "2027-01-14"
+      ],
+      "start": "13:15",
+      "end": "15:30",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "note": "Pool",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-karen-magnussen-thursday-115-330pm",
+      "sourceId": "nvrc-swims"
+    },
+    {
+      "centre": "Delbrook",
+      "full": "Delbrook Community Recreation Centre",
+      "label": "Lane Swim",
+      "dates": [
+        "2027-01-14"
+      ],
+      "start": "13:30",
+      "end": "15:30",
+      "ages": {
+        "min": 96,
+        "max": null
+      },
+      "adultParticipates": false,
+      "note": "2 Lanes",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-delbrook-thursday-130-330pm",
+      "sourceId": "nvrc-swims"
+    },
+    {
+      "centre": "Harry Jerome",
+      "full": "Harry Jerome Community Recreation Centre",
+      "label": "Lane Swim",
+      "dates": [
+        "2027-01-14"
+      ],
+      "start": "13:30",
+      "end": "15:30",
+      "ages": {
+        "min": 96,
+        "max": null
+      },
+      "adultParticipates": false,
+      "note": "10 lanes",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lane-swim-harry-jerome-thursday-130-330pm",
+      "sourceId": "nvrc-swims"
+    },
+    {
+      "centre": "Delbrook",
+      "full": "Delbrook Community Recreation Centre",
+      "label": "Public Swim Leisure Pool",
+      "dates": [
+        "2027-01-14"
+      ],
+      "start": "14:00",
+      "end": "15:40",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "note": "Leisure Pool Games",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-delbrook-leisure-pool-thursday-200pm-340pm",
+      "sourceId": "nvrc-swims"
+    },
+    {
+      "centre": "Harry Jerome",
+      "full": "Harry Jerome Community Recreation Centre",
+      "label": "Public Swim Leisure Pool",
+      "dates": [
+        "2027-01-14"
+      ],
+      "start": "14:00",
+      "end": "16:00",
+      "ages": {
+        "min": 0,
+        "max": null
+      },
+      "adultParticipates": false,
+      "note": "Leisure Pool",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/public-swim-harry-jerome-leisure-pool-thursday-200-400pm",
+      "sourceId": "nvrc-swims"
+    },
+    {
+      "centre": "Ron Andrews",
+      "full": "Ron Andrews Community Recreation Centre",
+      "label": "Water Walking",
+      "dates": [
+        "2027-01-14"
+      ],
+      "start": "14:00",
+      "end": "15:30",
+      "ages": {
+        "min": 192,
+        "max": null
+      },
+      "adultParticipates": false,
+      "note": "Tank Shallow",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/water-walking-ron-andrews-thursday-200-330pm",
       "sourceId": "nvrc-swims"
     }
   ],
@@ -12375,33 +12737,6 @@
       "source": "nvrc"
     },
     {
-      "title": "New Years at Noon",
-      "date": "2026-12-31",
-      "start": "10:00",
-      "end": "13:00",
-      "venue": "MONOVA, 115 Esplanade West · Pay what you can",
-      "ages": {
-        "min": 0,
-        "max": null
-      },
-      "adultParticipates": false,
-      "kind": "Community event",
-      "sourceId": "cnv-community-events",
-      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D213350466",
-      "auto": true,
-      "offer": {
-        "price": "Pay what you can",
-        "type": "drop-in",
-        "booking": {
-          "labelKey": "community.more",
-          "url": "https://www.eventbrite.ca/e/new-years-at-noon-tickets-2003674813304"
-        },
-        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D213350466",
-        "manual": []
-      },
-      "source": "community"
-    },
-    {
       "date": "2026-12-31",
       "title": "New Years at Noon — MONOVA",
       "venue": "MONOVA: Museum of North Vancouver · Pay-what-you-can · Register on Eventbrite, drop-ins welcome",
@@ -12430,158 +12765,6 @@
       "source": "capilano"
     },
     {
-      "title": "$3 Badminton 16yrs+ — Lions Gate",
-      "date": "2026-12-31",
-      "start": "13:00",
-      "end": "15:00",
-      "venue": "Lions Gate Community Recreation Centre · Gymnasium · NVRC lists $3.00",
-      "ages": {
-        "min": 192,
-        "max": null
-      },
-      "adultParticipates": false,
-      "kind": "Drop-in sport",
-      "type": "sports",
-      "source": "nvrc",
-      "sourceId": "nvrc-drop-in-sports",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/3-badminton-16yrs-lions-gate-thursday-100-300pm-1",
-      "auto": true,
-      "fees": "$3.00"
-    },
-    {
-      "title": "Pickleball 19yrs+ JBCC — John Braithwaite",
-      "date": "2026-12-31",
-      "start": "13:15",
-      "end": "15:15",
-      "venue": "John Braithwaite Community Centre · Gymnasium · NVRC lists $6.02, $8.19",
-      "ages": {
-        "min": 228,
-        "max": null
-      },
-      "adultParticipates": false,
-      "kind": "Drop-in sport",
-      "type": "sports",
-      "source": "nvrc",
-      "sourceId": "nvrc-drop-in-sports",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/pickleball-19yrs-jbcc-thursday-115-315pm",
-      "auto": true,
-      "fees": "$6.02, $8.19"
-    },
-    {
-      "title": "Public Skate — Harry Jerome",
-      "date": "2026-12-31",
-      "start": "13:45",
-      "end": "15:15",
-      "venue": "Harry Jerome Community Recreation Centre · Arena",
-      "ages": {
-        "min": 24,
-        "max": 1199
-      },
-      "adultParticipates": false,
-      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=75af66dc-8503-4d42-bfd2-b3952e0cf671&occurrenceDate=20261231",
-      "kind": "Skating",
-      "type": "skating",
-      "source": "nvrc",
-      "sourceId": "nvrc-skating",
-      "auto": true
-    },
-    {
-      "title": "Public Skate — Karen Magnussen",
-      "date": "2026-12-31",
-      "start": "13:45",
-      "end": "15:15",
-      "venue": "Karen Magnussen Community Recreation Centre · Arena",
-      "ages": {
-        "min": 0,
-        "max": null
-      },
-      "adultParticipates": false,
-      "url": "https://nvrc.perfectmind.com/23734/Clients/BookMe4LandingPages/Class?widgetId=a28b2c65-61af-407f-80d1-eaa58f30a94a&classId=14463413-3967-477a-8f3b-2f2eccddba23&occurrenceDate=20261231",
-      "kind": "Skating",
-      "type": "skating",
-      "source": "nvrc",
-      "sourceId": "nvrc-skating",
-      "auto": true
-    },
-    {
-      "title": "Pickleball 19yrs+ pm — Lynn Creek",
-      "date": "2026-12-31",
-      "start": "15:15",
-      "end": "16:45",
-      "venue": "Lynn Creek Community Recreation Centre · Gymnasium · Advance registration required · NVRC lists $3.00, $6.02, $8.19",
-      "ages": {
-        "min": 228,
-        "max": null
-      },
-      "adultParticipates": false,
-      "kind": "Drop-in sport",
-      "type": "sports",
-      "source": "nvrc",
-      "sourceId": "nvrc-drop-in-sports",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/pickleball-19yrs-lynn-creek-thursday-315-445-pm",
-      "auto": true,
-      "fees": "$3.00, $6.02, $8.19",
-      "registration": "Advance registration required"
-    },
-    {
-      "title": "Join Us for New Year’s Eve at The Shipyards",
-      "date": "2026-12-31",
-      "start": "16:00",
-      "end": "21:15",
-      "venue": "The Shipyards, 125 Victory Ship Way, North Vancouver",
-      "ages": {
-        "min": null,
-        "max": null
-      },
-      "adultParticipates": false,
-      "kind": "Community event",
-      "sourceId": "cnv-community-events",
-      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D214888126",
-      "auto": true,
-      "offer": {
-        "price": null,
-        "type": null,
-        "booking": {
-          "labelKey": "community.more",
-          "url": "https://www.cnv.org/TheShipyards"
-        },
-        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D214888126",
-        "manual": [],
-        "unchecked": [
-          "price",
-          "type"
-        ]
-      },
-      "source": "community"
-    },
-    {
-      "title": "After Hours Thursdays",
-      "date": "2026-12-31",
-      "start": "17:00",
-      "end": "20:00",
-      "venue": "MONOVA, North Vancouver · Pay what you can",
-      "ages": {
-        "min": 0,
-        "max": null
-      },
-      "adultParticipates": false,
-      "kind": "Community event",
-      "sourceId": "cnv-community-events",
-      "url": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D204791249",
-      "auto": true,
-      "offer": {
-        "price": "Pay what you can",
-        "type": "drop-in",
-        "booking": null,
-        "source": "https://www.cnv.org/Parks-Recreation-and-Culture/Community-Events?trumbaEmbed=view%3Devent%26eventid%3D204791249",
-        "manual": [],
-        "unchecked": [
-          "booking"
-        ]
-      },
-      "source": "community"
-    },
-    {
       "date": "2027-01-01",
       "title": "Extended Holiday Playtime — Ron Andrews",
       "venue": "Ron Andrews Rec Centre · $2 · Extended holiday session",
@@ -12594,40 +12777,6 @@
       "adultParticipates": true,
       "kind": "Gym playtime",
       "source": "nvrc"
-    },
-    {
-      "title": "Friday Morning Community Breakfast — Capilano seniors",
-      "date": "2027-01-01",
-      "start": "09:00",
-      "end": "10:00",
-      "venue": "Lions Gate Community Recreation Centre (1733 Lions Gate Lane) · Free. Registration required. · Listed on a holiday; confirm before going",
-      "ages": {
-        "min": 660,
-        "max": null
-      },
-      "adultParticipates": false,
-      "kind": "Social",
-      "source": "seniors",
-      "sourceId": "capilano-seniors",
-      "url": "https://www.capservices.ca/event/friday-morning-community-breakfast-2/2027-01-01/",
-      "auto": true
-    },
-    {
-      "title": "Backgammon — Capilano seniors",
-      "date": "2027-01-01",
-      "start": "10:00",
-      "end": "12:30",
-      "venue": "Canyon Room (1733 Lions Gate Lane) · By Donation – Drop-ins welcome! · Listed on a holiday; confirm before going",
-      "ages": {
-        "min": 660,
-        "max": null
-      },
-      "adultParticipates": false,
-      "kind": "Social",
-      "source": "seniors",
-      "sourceId": "capilano-seniors",
-      "url": "https://www.capservices.ca/event/backgammon/2027-01-01/",
-      "auto": true
     },
     {
       "title": "Campfire Storytime",
@@ -12658,100 +12807,6 @@
         ]
       },
       "source": "community"
-    },
-    {
-      "title": "$3 Table Tennis 16yrs+ JBCC — John Braithwaite",
-      "date": "2027-01-01",
-      "start": "12:00",
-      "end": "14:00",
-      "venue": "John Braithwaite Community Centre · Anchor Room · NVRC lists $0.00, $3.00",
-      "ages": {
-        "min": 192,
-        "max": null
-      },
-      "adultParticipates": false,
-      "kind": "Drop-in sport",
-      "type": "sports",
-      "source": "nvrc",
-      "sourceId": "nvrc-drop-in-sports",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/3-table-tennis-16yrs-jbcc-friday-1200-200pm",
-      "auto": true,
-      "fees": "$0.00, $3.00"
-    },
-    {
-      "title": "Pickleball Beginners Play 16yrs+ — Parkgate",
-      "date": "2027-01-01",
-      "start": "12:15",
-      "end": "14:15",
-      "venue": "Parkgate Community Centre · Gymnasium · Advance registration required · NVRC lists $6.02, $8.19",
-      "ages": {
-        "min": 216,
-        "max": null
-      },
-      "adultParticipates": false,
-      "kind": "Drop-in sport",
-      "type": "sports",
-      "source": "nvrc",
-      "sourceId": "nvrc-drop-in-sports",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/pickleball-beginners-play-16yrs-parkgate-friday-1215-215pm",
-      "auto": true,
-      "fees": "$6.02, $8.19",
-      "registration": "Advance registration required"
-    },
-    {
-      "title": "$3 Badminton 8yrs+ JBCC — John Braithwaite",
-      "date": "2027-01-01",
-      "start": "12:30",
-      "end": "14:30",
-      "venue": "John Braithwaite Community Centre · Gymnasium · NVRC lists $3.00",
-      "ages": {
-        "min": 96,
-        "max": null
-      },
-      "adultParticipates": false,
-      "kind": "Drop-in sport",
-      "type": "sports",
-      "source": "nvrc",
-      "sourceId": "nvrc-drop-in-sports",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/3-badminton-8yrs-jbcc-monday-1230-230pm",
-      "auto": true,
-      "fees": "$3.00"
-    },
-    {
-      "title": "Badminton 16yrs + — Harry Jerome",
-      "date": "2027-01-01",
-      "start": "12:30",
-      "end": "14:30",
-      "venue": "Harry Jerome Community Recreation Centre · Gymnasium - 1041 · NVRC lists $6.02, $8.19",
-      "ages": {
-        "min": 192,
-        "max": null
-      },
-      "adultParticipates": false,
-      "kind": "Drop-in sport",
-      "type": "sports",
-      "source": "nvrc",
-      "sourceId": "nvrc-drop-in-sports",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/badminton-16yrs-harry-jerome-friday-1230-230pm",
-      "auto": true,
-      "fees": "$6.02, $8.19"
-    },
-    {
-      "title": "Bridge — Capilano seniors",
-      "date": "2027-01-01",
-      "start": "13:00",
-      "end": "15:45",
-      "venue": "Canyon Room (1733 Lions Gate Lane) · By Donation – Drop-ins welcome! · Listed on a holiday; confirm before going",
-      "ages": {
-        "min": 660,
-        "max": null
-      },
-      "adultParticipates": false,
-      "kind": "Social",
-      "source": "seniors",
-      "sourceId": "capilano-seniors",
-      "url": "https://www.capservices.ca/event/bridge/2027-01-01/",
-      "auto": true
     },
     {
       "title": "Family Skate — Harry Jerome",
@@ -13504,7 +13559,7 @@
       "kind": "Social",
       "source": "seniors",
       "sourceId": "parkgate-seniors",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/cardiac-coffee-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/cardiac-coffee",
       "auto": true
     },
     {
@@ -13535,7 +13590,7 @@
       "kind": "Social",
       "source": "seniors",
       "sourceId": "parkgate-seniors",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/open-games-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/open-games",
       "auto": true
     },
     {
@@ -13623,7 +13678,7 @@
       "kind": "Social",
       "source": "seniors",
       "sourceId": "parkgate-seniors",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/duplicate-bridge-drop-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/duplicate-bridge-drop",
       "auto": true
     },
     {
@@ -13673,7 +13728,7 @@
       "kind": "Social",
       "source": "seniors",
       "sourceId": "parkgate-seniors",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/open-lounge-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/open-lounge",
       "auto": true
     },
     {
@@ -13845,7 +13900,7 @@
       "type": "sports",
       "source": "nvrc",
       "sourceId": "nvrc-drop-in-sports",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/3-basketball-19yrs-parkgate-monday-830-1000pm-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/3-basketball-19yrs-parkgate-monday-830-1000pm-0",
       "auto": true,
       "fees": "$3.00",
       "registration": "Advance registration required"
@@ -13934,7 +13989,7 @@
       "kind": "Social",
       "source": "seniors",
       "sourceId": "parkgate-seniors",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/mah-jong-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/mah-jong",
       "auto": true
     },
     {
@@ -13952,7 +14007,7 @@
       "type": "sports",
       "source": "nvrc",
       "sourceId": "nvrc-drop-in-sports",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/pickleball-16yrs-lions-gate-tuesday-1000am-1200pm-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/pickleball-16yrs-lions-gate-tuesday-1000am-1200pm-0",
       "auto": true,
       "fees": "$6.02, $8.19",
       "registration": "See NVRC registration note"
@@ -13971,7 +14026,7 @@
       "kind": "Arts",
       "source": "seniors",
       "sourceId": "parkgate-seniors",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/craft-circle-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/craft-circle",
       "auto": true
     },
     {
@@ -13988,7 +14043,7 @@
       "kind": "Social",
       "source": "seniors",
       "sourceId": "parkgate-seniors",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/mens-walking-and-talking-club-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/mens-walking-and-talking-club",
       "auto": true
     },
     {
@@ -14109,7 +14164,7 @@
       "kind": "Social",
       "source": "seniors",
       "sourceId": "parkgate-seniors",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/eye-connect-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/eye-connect",
       "auto": true
     },
     {
@@ -14147,7 +14202,7 @@
       "type": "sports",
       "source": "nvrc",
       "sourceId": "nvrc-drop-in-sports",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/basketball-19yrs-lions-gate-tuesday-645pm-845pm-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/basketball-19yrs-lions-gate-tuesday-645pm-845pm",
       "auto": true,
       "fees": "$6.02, $8.19"
     },
@@ -14204,7 +14259,7 @@
       "type": "sports",
       "source": "nvrc",
       "sourceId": "nvrc-drop-in-sports",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/3-table-tennis-16yrs-delbrook-tuesday-715-915pm-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/3-table-tennis-16yrs-delbrook-tuesday-715-915pm",
       "auto": true,
       "fees": "$0.00, $3.00"
     },
@@ -14403,7 +14458,7 @@
       "kind": "Social",
       "source": "seniors",
       "sourceId": "parkgate-seniors",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/speaker-series-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/speaker-series",
       "auto": true
     },
     {
@@ -14434,7 +14489,7 @@
       "kind": "Social",
       "source": "seniors",
       "sourceId": "parkgate-seniors",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/meal-service-dine-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/meal-service-dine",
       "auto": true
     },
     {
@@ -14471,7 +14526,7 @@
       "type": "sports",
       "source": "nvrc",
       "sourceId": "nvrc-drop-in-sports",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/pickleball-16yrs-parkgate-wednesday-1045am-1245pm-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/pickleball-16yrs-parkgate-wednesday-1045am-1245pm-0",
       "auto": true,
       "fees": "$6.02, $8.09"
     },
@@ -14527,7 +14582,7 @@
       "type": "sports",
       "source": "nvrc",
       "sourceId": "nvrc-drop-in-sports",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/3-pickleball-beginners-play-16yrs-parkgate-wednesday-100-300pm-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/3-pickleball-beginners-play-16yrs-parkgate-wednesday-100-300pm",
       "auto": true,
       "fees": "$3.00",
       "registration": "Advance registration required"
@@ -14546,7 +14601,7 @@
       "kind": "Social",
       "source": "seniors",
       "sourceId": "parkgate-seniors",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/mah-jong-2",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/mah-jong-0",
       "auto": true
     },
     {
@@ -14580,7 +14635,7 @@
       "kind": "Social",
       "source": "seniors",
       "sourceId": "parkgate-seniors",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/contract-bridge-drop-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/contract-bridge-drop",
       "auto": true
     },
     {
@@ -14767,7 +14822,7 @@
       "type": "sports",
       "source": "nvrc",
       "sourceId": "nvrc-drop-in-sports",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/pickleball-16yrs-lions-gate-wednesday-700pm-900pm-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/pickleball-16yrs-lions-gate-wednesday-700pm-900pm",
       "auto": true,
       "fees": "$6.02, $8.19",
       "registration": "See NVRC registration note"
@@ -14787,7 +14842,7 @@
       "type": "sports",
       "source": "nvrc",
       "sourceId": "nvrc-drop-in-sports",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/soccer-30yrs-lynn-creek-wednesday-700-900pm-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/soccer-30yrs-lynn-creek-wednesday-700-900pm",
       "auto": true,
       "fees": "$6.02, $8.19"
     },
@@ -14825,7 +14880,7 @@
       "type": "sports",
       "source": "nvrc",
       "sourceId": "nvrc-drop-in-sports",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/badminton-16yrs-jbcc-wednesday-800-1000pm-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/badminton-16yrs-jbcc-wednesday-800-1000pm",
       "auto": true,
       "fees": "$6.02, $8.19"
     },
@@ -14844,7 +14899,7 @@
       "type": "sports",
       "source": "nvrc",
       "sourceId": "nvrc-drop-in-sports",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/basketball-19yrs-delbrook-wednesday-800pm-1000pm-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/basketball-19yrs-delbrook-wednesday-800pm-1000pm",
       "auto": true,
       "fees": "$6.02, $8.19"
     },
@@ -14933,7 +14988,7 @@
       "type": "sports",
       "source": "nvrc",
       "sourceId": "nvrc-drop-in-sports",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/3-badminton-50yrs-parkgate-thursday-1000am-1200pm-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/3-badminton-50yrs-parkgate-thursday-1000am-1200pm",
       "auto": true,
       "fees": "$3.00"
     },
@@ -14951,7 +15006,7 @@
       "kind": "Social",
       "source": "seniors",
       "sourceId": "parkgate-seniors",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/ipad-club-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/ipad-club",
       "auto": true
     },
     {
@@ -15141,7 +15196,7 @@
       "type": "sports",
       "source": "nvrc",
       "sourceId": "nvrc-drop-in-sports",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/pickleball-19yrs-jbcc-thursday-115-315pm-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/pickleball-19yrs-jbcc-thursday-115-315pm",
       "auto": true,
       "fees": "$6.02, $8.19"
     },
@@ -15473,7 +15528,7 @@
       "kind": "Social",
       "source": "seniors",
       "sourceId": "parkgate-seniors",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/open-lounge-2",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/open-lounge-0",
       "auto": true
     },
     {
@@ -15686,7 +15741,7 @@
       "kind": "Social",
       "source": "seniors",
       "sourceId": "parkgate-seniors",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/movies-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/movies",
       "auto": true
     },
     {
@@ -16407,7 +16462,7 @@
       "type": "sports",
       "source": "nvrc",
       "sourceId": "nvrc-drop-in-sports",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/3-pickleball-16yrs-delbrook-monday-630am-830am-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/3-pickleball-16yrs-delbrook-monday-630am-830am-0",
       "auto": true,
       "fees": "$3.00",
       "registration": "See NVRC registration note"
@@ -16426,7 +16481,7 @@
       "kind": "Social",
       "source": "seniors",
       "sourceId": "parkgate-seniors",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/cardiac-coffee-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/cardiac-coffee",
       "auto": true
     },
     {
@@ -16443,7 +16498,7 @@
       "kind": "Social",
       "source": "seniors",
       "sourceId": "parkgate-seniors",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/open-games-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/open-games",
       "auto": true
     },
     {
@@ -16493,7 +16548,7 @@
       "type": "sports",
       "source": "nvrc",
       "sourceId": "nvrc-drop-in-sports",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/pickleball-19yrs-lynn-creek-monday-1100am-100pm-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/pickleball-19yrs-lynn-creek-monday-1100am-100pm-0",
       "auto": true,
       "fees": "$6.02, $8.19",
       "registration": "Advance registration required"
@@ -16513,7 +16568,7 @@
       "type": "sports",
       "source": "nvrc",
       "sourceId": "nvrc-drop-in-sports",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/3-badminton-16yrs-delbrook-monday-1130am-130pm-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/3-badminton-16yrs-delbrook-monday-1130am-130pm-0",
       "auto": true,
       "fees": "$3.00"
     },
@@ -16531,7 +16586,7 @@
       "kind": "Social",
       "source": "seniors",
       "sourceId": "parkgate-seniors",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/duplicate-bridge-drop-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/duplicate-bridge-drop",
       "auto": true
     },
     {
@@ -16567,7 +16622,7 @@
       "kind": "Social",
       "source": "seniors",
       "sourceId": "parkgate-seniors",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/open-lounge-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/open-lounge",
       "auto": true
     },
     {
@@ -16604,7 +16659,7 @@
       "type": "sports",
       "source": "nvrc",
       "sourceId": "nvrc-drop-in-sports",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/pickleball-16yrs-delbrook-monday-330-530pm-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/pickleball-16yrs-delbrook-monday-330-530pm-0",
       "auto": true,
       "fees": "$6.02, $8.19",
       "registration": "See NVRC registration note"
@@ -16662,7 +16717,7 @@
       "type": "sports",
       "source": "nvrc",
       "sourceId": "nvrc-drop-in-sports",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/3-table-tennis-8yrs-delbrook-monday-700-830pm-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/3-table-tennis-8yrs-delbrook-monday-700-830pm-0",
       "auto": true,
       "fees": "$0.00, $3.00"
     },
@@ -16681,7 +16736,7 @@
       "type": "sports",
       "source": "nvrc",
       "sourceId": "nvrc-drop-in-sports",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/volleyball-all-levels-16yrs-lynn-creek-monday-700-900pm-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/volleyball-all-levels-16yrs-lynn-creek-monday-700-900pm-0",
       "auto": true,
       "fees": "$6.02, $8.19"
     },
@@ -16700,7 +16755,7 @@
       "type": "sports",
       "source": "nvrc",
       "sourceId": "nvrc-drop-in-sports",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/badminton-advanced-19yrs-jbcc-monday-800-1000pm-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/badminton-advanced-19yrs-jbcc-monday-800-1000pm-0",
       "auto": true,
       "fees": "$6.02, $8.19"
     },
@@ -16738,7 +16793,7 @@
       "type": "sports",
       "source": "nvrc",
       "sourceId": "nvrc-drop-in-sports",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/soccer-30yrs-delbrook-mondays-800-1000pm-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/soccer-30yrs-delbrook-mondays-800-1000pm-0",
       "auto": true,
       "fees": "$6.02, $8.19",
       "registration": "See NVRC registration note"
@@ -16778,7 +16833,7 @@
       "type": "sports",
       "source": "nvrc",
       "sourceId": "nvrc-drop-in-sports",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/3-table-tennis-16yrs-delbrook-monday-830-1000pm-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/3-table-tennis-16yrs-delbrook-monday-830-1000pm-0",
       "auto": true,
       "fees": "$0.00, $3.00"
     },
@@ -16833,7 +16888,7 @@
       "kind": "Social",
       "source": "seniors",
       "sourceId": "parkgate-seniors",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/mah-jong-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/mah-jong",
       "auto": true
     },
     {
@@ -16908,7 +16963,7 @@
       "kind": "Arts",
       "source": "seniors",
       "sourceId": "parkgate-seniors",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/craft-circle-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/craft-circle",
       "auto": true
     },
     {
@@ -16925,7 +16980,7 @@
       "kind": "Social",
       "source": "seniors",
       "sourceId": "parkgate-seniors",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/mens-walking-and-talking-club-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/mens-walking-and-talking-club",
       "auto": true
     },
     {
@@ -16994,7 +17049,7 @@
       "kind": "Social",
       "source": "seniors",
       "sourceId": "parkgate-seniors",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/caregiver-support-group-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/caregiver-support-group",
       "auto": true
     },
     {
@@ -17142,7 +17197,7 @@
       "kind": "Social",
       "source": "seniors",
       "sourceId": "parkgate-seniors",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/eye-connect-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/eye-connect",
       "auto": true
     },
     {
@@ -17180,7 +17235,7 @@
       "type": "sports",
       "source": "nvrc",
       "sourceId": "nvrc-drop-in-sports",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/basketball-19yrs-lions-gate-tuesday-645pm-845pm-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/basketball-19yrs-lions-gate-tuesday-645pm-845pm-0",
       "auto": true,
       "fees": "$6.02, $8.19"
     },
@@ -17218,7 +17273,7 @@
       "type": "sports",
       "source": "nvrc",
       "sourceId": "nvrc-drop-in-sports",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/volleyball-advanced-19yrs-lynn-creek-tuesday-700-900pm-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/volleyball-advanced-19yrs-lynn-creek-tuesday-700-900pm-0",
       "auto": true,
       "fees": "$6.02, $8.19"
     },
@@ -17237,7 +17292,7 @@
       "type": "sports",
       "source": "nvrc",
       "sourceId": "nvrc-drop-in-sports",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/3-table-tennis-16yrs-delbrook-tuesday-715-915pm-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/3-table-tennis-16yrs-delbrook-tuesday-715-915pm-0",
       "auto": true,
       "fees": "$0.00, $3.00"
     },
@@ -17290,7 +17345,7 @@
       "type": "sports",
       "source": "nvrc",
       "sourceId": "nvrc-drop-in-sports",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/badminton-16yrs-delbrook-tuesday-800pm-1000pm-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/badminton-16yrs-delbrook-tuesday-800pm-1000pm-0",
       "auto": true,
       "fees": "$6.02, $8.19"
     },
@@ -17309,7 +17364,7 @@
       "type": "sports",
       "source": "nvrc",
       "sourceId": "nvrc-drop-in-sports",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/ball-hockey-adult-19yrs-jbcc-tuesday-800-1000pm-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/ball-hockey-adult-19yrs-jbcc-tuesday-800-1000pm-0",
       "auto": true,
       "fees": "$6.02, $8.19"
     },
@@ -17366,7 +17421,7 @@
       "type": "sports",
       "source": "nvrc",
       "sourceId": "nvrc-drop-in-sports",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/3-pickleball-16yrs-delbrook-wednesday-630am-830am-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/3-pickleball-16yrs-delbrook-wednesday-630am-830am-0",
       "auto": true,
       "fees": "$3.00",
       "registration": "See NVRC registration note"
@@ -17422,7 +17477,7 @@
       "kind": "Social",
       "source": "seniors",
       "sourceId": "parkgate-seniors",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/speaker-series-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/speaker-series",
       "auto": true
     },
     {
@@ -17453,7 +17508,7 @@
       "kind": "Social",
       "source": "seniors",
       "sourceId": "parkgate-seniors",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/meal-service-dine-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/meal-service-dine",
       "auto": true
     },
     {
@@ -17527,7 +17582,7 @@
       "type": "sports",
       "source": "nvrc",
       "sourceId": "nvrc-drop-in-sports",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/3-badminton-16yrs-delbrook-wednesday-1130am-130pm-1",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/3-badminton-16yrs-delbrook-wednesday-1130am-130pm-0",
       "auto": true,
       "fees": "$3.00"
     },
@@ -17565,7 +17620,7 @@
       "kind": "Social",
       "source": "seniors",
       "sourceId": "parkgate-seniors",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/mah-jong-2",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/mah-jong-0",
       "auto": true
     },
     {
@@ -17619,7 +17674,7 @@
       "kind": "Social",
       "source": "seniors",
       "sourceId": "parkgate-seniors",
-      "url": "https://www.nvrc.ca/programs-memberships/find-program/contract-bridge-drop-0",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/contract-bridge-drop",
       "auto": true
     },
     {
@@ -17680,6 +17735,26 @@
       "source": "libraries"
     },
     {
+      "title": "Pickleball 16yrs+ — Delbrook",
+      "date": "2027-01-13",
+      "start": "15:30",
+      "end": "17:30",
+      "venue": "Delbrook Community Recreation Centre · Gymnasium · See NVRC registration note · NVRC lists $6.02, $8.19",
+      "ages": {
+        "min": 192,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Drop-in sport",
+      "type": "sports",
+      "source": "nvrc",
+      "sourceId": "nvrc-drop-in-sports",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/pickleball-16yrs-delbrook-wednesday-330-530pm",
+      "auto": true,
+      "fees": "$6.02, $8.19",
+      "registration": "See NVRC registration note"
+    },
+    {
       "title": "$2 Family Skate — Karen Magnussen",
       "date": "2027-01-13",
       "start": "15:45",
@@ -17714,6 +17789,44 @@
       "source": "nvrc",
       "sourceId": "nvrc-skating",
       "auto": true
+    },
+    {
+      "title": "$3 Table Tennis 16yrs+ JBCC — John Braithwaite",
+      "date": "2027-01-13",
+      "start": "17:45",
+      "end": "19:45",
+      "venue": "John Braithwaite Community Centre · Anchor Room · NVRC lists $0.00, $3.00",
+      "ages": {
+        "min": 192,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Drop-in sport",
+      "type": "sports",
+      "source": "nvrc",
+      "sourceId": "nvrc-drop-in-sports",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/3-table-tennis-16yrs-jbcc-wednesday-545-745pm-0",
+      "auto": true,
+      "fees": "$0.00, $3.00"
+    },
+    {
+      "title": "Basketball 8yrs+ — Delbrook",
+      "date": "2027-01-13",
+      "start": "17:50",
+      "end": "19:50",
+      "venue": "Delbrook Community Recreation Centre · Gymnasium · NVRC lists $3.61, $6.02, $8.19",
+      "ages": {
+        "min": 96,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Drop-in sport",
+      "type": "sports",
+      "source": "nvrc",
+      "sourceId": "nvrc-drop-in-sports",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/basketball-8yrs-delbrook-wednesday-550-750pm-0",
+      "auto": true,
+      "fees": "$3.61, $6.02, $8.19"
     },
     {
       "title": "Mason Bee Cocoon Washing Demonstration — West Vancouver Library",
@@ -17791,6 +17904,122 @@
       "url": "https://www.nvdpl.ca/book-clubs"
     },
     {
+      "title": "Pickleball 16yrs+ — Lions Gate",
+      "date": "2027-01-13",
+      "start": "19:00",
+      "end": "21:00",
+      "venue": "Lions Gate Community Recreation Centre · Gymnasium · See NVRC registration note · NVRC lists $6.02, $8.19",
+      "ages": {
+        "min": 192,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Drop-in sport",
+      "type": "sports",
+      "source": "nvrc",
+      "sourceId": "nvrc-drop-in-sports",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/pickleball-16yrs-lions-gate-wednesday-700pm-900pm-0",
+      "auto": true,
+      "fees": "$6.02, $8.19",
+      "registration": "See NVRC registration note"
+    },
+    {
+      "title": "Soccer 30yrs+ — Lynn Creek",
+      "date": "2027-01-13",
+      "start": "19:00",
+      "end": "21:00",
+      "venue": "Lynn Creek Community Recreation Centre · Gymnasium · NVRC lists $6.02, $8.19",
+      "ages": {
+        "min": 360,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Drop-in sport",
+      "type": "sports",
+      "source": "nvrc",
+      "sourceId": "nvrc-drop-in-sports",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/soccer-30yrs-lynn-creek-wednesday-700-900pm-0",
+      "auto": true,
+      "fees": "$6.02, $8.19"
+    },
+    {
+      "title": "$3 Table Tennis 16yrs+ — Delbrook",
+      "date": "2027-01-13",
+      "start": "19:15",
+      "end": "21:15",
+      "venue": "Delbrook Community Recreation Centre · Ash Room · NVRC lists $0.00, $3.00",
+      "ages": {
+        "min": 192,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Drop-in sport",
+      "type": "sports",
+      "source": "nvrc",
+      "sourceId": "nvrc-drop-in-sports",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/3-table-tennis-16yrs-delbrook-wednesday-715-915pm-0",
+      "auto": true,
+      "fees": "$0.00, $3.00"
+    },
+    {
+      "title": "Badminton 16yrs+ JBCC — John Braithwaite",
+      "date": "2027-01-13",
+      "start": "20:00",
+      "end": "22:00",
+      "venue": "John Braithwaite Community Centre · Gymnasium · NVRC lists $6.02, $8.19",
+      "ages": {
+        "min": 192,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Drop-in sport",
+      "type": "sports",
+      "source": "nvrc",
+      "sourceId": "nvrc-drop-in-sports",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/badminton-16yrs-jbcc-wednesday-800-1000pm-0",
+      "auto": true,
+      "fees": "$6.02, $8.19"
+    },
+    {
+      "title": "Basketball 19yrs+ — Delbrook",
+      "date": "2027-01-13",
+      "start": "20:00",
+      "end": "22:00",
+      "venue": "Delbrook Community Recreation Centre · Gymnasium · NVRC lists $6.02, $8.19",
+      "ages": {
+        "min": 228,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Drop-in sport",
+      "type": "sports",
+      "source": "nvrc",
+      "sourceId": "nvrc-drop-in-sports",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/basketball-19yrs-delbrook-wednesday-800pm-1000pm-0",
+      "auto": true,
+      "fees": "$6.02, $8.19"
+    },
+    {
+      "title": "Volleyball 16yrs+ — Parkgate",
+      "date": "2027-01-13",
+      "start": "20:15",
+      "end": "22:15",
+      "venue": "Parkgate Community Centre · Gymnasium · Advance registration required · NVRC lists $6.02, $8.19",
+      "ages": {
+        "min": 192,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Drop-in sport",
+      "type": "sports",
+      "source": "nvrc",
+      "sourceId": "nvrc-drop-in-sports",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/volleyball-16yrs-parkgate-wednesday-815-1015pm-0",
+      "auto": true,
+      "fees": "$6.02, $8.19",
+      "registration": "Advance registration required"
+    },
+    {
       "title": "Family Skate — Harry Jerome",
       "date": "2027-01-14",
       "start": "09:00",
@@ -17824,6 +18053,42 @@
       "type": "skating",
       "source": "nvrc",
       "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "$3 Badminton 50yrs+ — Parkgate",
+      "date": "2027-01-14",
+      "start": "10:00",
+      "end": "12:00",
+      "venue": "Parkgate Community Centre · Gymnasium · NVRC lists $3.00",
+      "ages": {
+        "min": 600,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Drop-in sport",
+      "type": "sports",
+      "source": "nvrc",
+      "sourceId": "nvrc-drop-in-sports",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/3-badminton-50yrs-parkgate-thursday-1000am-1200pm-0",
+      "auto": true,
+      "fees": "$3.00"
+    },
+    {
+      "title": "iPad Club — Parkgate seniors",
+      "date": "2027-01-14",
+      "start": "10:00",
+      "end": "12:00",
+      "venue": "Parkgate Community Centre · Seniors Multipurpose 07/08 · $10.00 · Membership required",
+      "ages": {
+        "min": 600,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "parkgate-seniors",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/ipad-club",
       "auto": true
     },
     {
@@ -17949,6 +18214,42 @@
       "source": "community"
     },
     {
+      "title": "$3 Badminton 16yrs+ — Lions Gate",
+      "date": "2027-01-14",
+      "start": "13:00",
+      "end": "15:00",
+      "venue": "Lions Gate Community Recreation Centre · Gymnasium · NVRC lists $3.00",
+      "ages": {
+        "min": 192,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Drop-in sport",
+      "type": "sports",
+      "source": "nvrc",
+      "sourceId": "nvrc-drop-in-sports",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/3-badminton-16yrs-lions-gate-thursday-100-300pm",
+      "auto": true,
+      "fees": "$3.00"
+    },
+    {
+      "title": "Lounge Lads — Parkgate seniors",
+      "date": "2027-01-14",
+      "start": "13:00",
+      "end": "14:00",
+      "venue": "Parkgate Community Centre · Seniors Lounge",
+      "ages": {
+        "min": 600,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "parkgate-seniors",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/lounge-lads",
+      "auto": true
+    },
+    {
       "title": "Device Clinic — West Vancouver Library",
       "date": "2027-01-14",
       "start": "13:15",
@@ -17966,6 +18267,25 @@
       "url": "https://westvanlibrary.ca/event/device-clinic-8/2027-01-14/",
       "auto": true,
       "source": "libraries"
+    },
+    {
+      "title": "Pickleball 19yrs+ JBCC — John Braithwaite",
+      "date": "2027-01-14",
+      "start": "13:15",
+      "end": "15:15",
+      "venue": "John Braithwaite Community Centre · Gymnasium · NVRC lists $6.02, $8.19",
+      "ages": {
+        "min": 228,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Drop-in sport",
+      "type": "sports",
+      "source": "nvrc",
+      "sourceId": "nvrc-drop-in-sports",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/pickleball-19yrs-jbcc-thursday-115-315pm-0",
+      "auto": true,
+      "fees": "$6.02, $8.19"
     },
     {
       "title": "North Shore Men’s Shed — Capilano seniors",
@@ -18019,6 +18339,25 @@
       "sourceId": "capilano-seniors",
       "url": "https://www.capservices.ca/event/the-senior-social/2027-01-14/",
       "auto": true
+    },
+    {
+      "title": "Walking Soccer 30yrs+ — Harry Jerome",
+      "date": "2027-01-14",
+      "start": "14:00",
+      "end": "15:30",
+      "venue": "Harry Jerome Community Recreation Centre · Gymnasium - 1041 · NVRC lists $3.00, $6.02, $8.19",
+      "ages": {
+        "min": 360,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Drop-in sport",
+      "type": "sports",
+      "source": "nvrc",
+      "sourceId": "nvrc-drop-in-sports",
+      "url": "https://www.nvrc.ca/programs-memberships/find-program/walking-soccer-30yrs-harry-jerome-thursdays-200-330pm-0",
+      "auto": true,
+      "fees": "$3.00, $6.02, $8.19"
     },
     {
       "title": "Family Lap Skate — Canlan Sports",
@@ -20435,6 +20774,23 @@
       "source": "capilano"
     },
     {
+      "title": "English Language Learners (ELL) Class — Capilano seniors",
+      "date": "2027-01-26",
+      "start": "11:00",
+      "end": "12:30",
+      "venue": "Marine Room (1733 Lions Gate Lane) · By Donation",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "capilano-seniors",
+      "url": "https://www.capservices.ca/event/english-language-learners-ell-class/2027-01-26/",
+      "auto": true
+    },
+    {
       "title": "Public Skate — Harry Jerome",
       "date": "2027-01-26",
       "start": "11:00",
@@ -20470,6 +20826,23 @@
       "url": "https://www.nvcl.ca/events/drop-technology-help-29",
       "auto": true,
       "source": "libraries"
+    },
+    {
+      "title": "Persian Community Circle — Capilano seniors",
+      "date": "2027-01-26",
+      "start": "13:00",
+      "end": "15:30",
+      "venue": "Canyon Room (1733 Lions Gate Lane) · By Donation · The listing text says 1:00 PM to 3:00 PM; confirm the time",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "capilano-seniors",
+      "url": "https://www.capservices.ca/event/persian-community-circle-2/2027-01-26/",
+      "auto": true
     },
     {
       "title": "Seniors Learning Circle (Beginner/Basic Level) — City Library",
@@ -20652,6 +21025,23 @@
       "type": "skating",
       "source": "nvrc",
       "sourceId": "nvrc-skating",
+      "auto": true
+    },
+    {
+      "title": "Coffee Mates (City of North Vancouver) — Capilano seniors",
+      "date": "2027-01-27",
+      "start": "13:30",
+      "end": "15:30",
+      "venue": "Various Coffee Shops (City of North Vancouver) · Free (Attendees Purchase Their Own Coffee)",
+      "ages": {
+        "min": 660,
+        "max": null
+      },
+      "adultParticipates": false,
+      "kind": "Social",
+      "source": "seniors",
+      "sourceId": "capilano-seniors",
+      "url": "https://www.capservices.ca/event/coffee-mates-city-of-north-vancouver/2027-01-27/",
       "auto": true
     },
     {
@@ -29056,6 +29446,44 @@
         "community-offsite"
       ],
       "source": "community"
+    },
+    {
+      "title": "English Conversation Online [Virtual] — West Vancouver Library",
+      "date": "2027-04-01",
+      "start": "11:00",
+      "end": "12:00",
+      "venue": "West Vancouver Memorial Library, Virtual · Free",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Library program",
+      "type": "programs",
+      "sourceId": "westvan-library",
+      "url": "https://westvanlibrary.ca/event/english-conversation-online-virtual-3/2027-04-01/",
+      "auto": true,
+      "source": "libraries"
+    },
+    {
+      "title": "North Shore knitters — City Library",
+      "date": "2027-04-01",
+      "start": "19:00",
+      "end": "20:30",
+      "venue": "North Vancouver City Library · 1st floor program room (Thursdays), 2nd floor boardroom (Sundays) · Drop-in",
+      "ages": {
+        "min": null,
+        "max": null
+      },
+      "adultParticipates": false,
+      "audience": "adult",
+      "kind": "Club",
+      "type": "clubs",
+      "sourceId": "nvcl-programs",
+      "url": "https://www.nvcl.ca/events/north-shore-knitters-59",
+      "auto": true,
+      "source": "libraries"
     },
     {
       "title": "Anything Goes",
