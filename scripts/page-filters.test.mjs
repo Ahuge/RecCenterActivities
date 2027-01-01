@@ -38,11 +38,23 @@ function loadPage(search, saved = {}, now = NOW) {
     constructor(...args) { super(...(args.length ? args : [now])); }
     static now() { return now; }
   }
-  const context = vm.createContext({
+  // The history entries, so a test can see what Back would return to.
+  const entries = [url.href];
+  let context;
+  const go = (to) => {
+    const next = new URL(to, context.location.href);
+    Object.assign(context.location, { href: next.href, search: next.search, hash: next.hash });
+    return next.href;
+  };
+  context = vm.createContext({
     Date: FakeDate, URL, URLSearchParams, Intl, console,
     setTimeout: () => 0, clearTimeout() {}, setInterval: () => 0,
     location: { href: url.href, search: url.search, hash: '', origin: url.origin, pathname: url.pathname, protocol: 'file:' },
-    history: { replaceState() {} },
+    history: {
+      replaceState: (_s, _t, to) => { entries[entries.length - 1] = go(to); },
+      pushState: (_s, _t, to) => { entries.push(go(to)); },
+    },
+    scrollTo() {},
     localStorage: { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v), removeItem: (k) => store.delete(k) },
     navigator: { userAgent: '' },
     getComputedStyle: () => ({ fontSize: '16px' }),
@@ -54,7 +66,7 @@ function loadPage(search, saved = {}, now = NOW) {
   });
   context.window = Object.assign(context, { innerWidth: 390, addEventListener() {}, matchMedia: () => ({ matches: false }) });
   vm.runInContext(script, context);
-  return { run: (code) => vm.runInContext(code, context), html: (id) => context.document.getElementById(id).innerHTML, store };
+  return { run: (code) => vm.runInContext(code, context), html: (id) => context.document.getElementById(id).innerHTML, store, entries };
 }
 
 const DAY = '2027-01-11';
@@ -267,4 +279,17 @@ test('a filter button names one choice and counts several', () => {
   assert.equal(label('age'), 'Age · 2');
   assert.equal(label('type'), 'Activity: Swim');
   assert.equal(page.run('currentViewLink()').includes('age=early,teen&type=swim'), true);
+});
+
+test('a course left today is not something the filters are hiding', () => {
+  const page = todayAt('15:00');
+  page.run(`CAMPS.lessons.push(${JSON.stringify({ id: '2', title: 'zz-course', venue: 'Hall', dates: [DAY], start: '16:00', end: '17:00', price: '$1', status: 'open', url: 'https://example.org/', ...SCHOOL })}); render();`);
+  assert.match(page.html('todayList'), /Nothing left today/);
+  assert.doesNotMatch(page.html('todayList'), /todayClear/);
+});
+
+test('opening tomorrow leaves Today behind it for Back', () => {
+  const page = todayAt('15:00');
+  page.run('openDay("2027-01-12")');
+  assert.deepEqual(page.entries.map((href) => href.replace('https://example.org/', '')), ['', '?day=20270112#calendar']);
 });

@@ -518,7 +518,7 @@ function renderToday(){
 /* Nothing on now or later: say so, and offer somewhere to go. "Clear filters"
    shows only while the Age, Activity or Cost choice is hiding something. */
 function todayEmptyHtml(date, clock, checkTimes){
-  const all=nowAndNext(getEventsForDate(date, PAGE_EVENTS_CTX), clock.minutes);
+  const all=nowAndNext(getEventsForDate(date, PAGE_EVENTS_CTX).filter(e=>!e.course), clock.minutes);
   const hidden=all.now.length+all.next.length>0 || all.checkTimes.length>checkTimes.length;
   const tomorrow=new Date(date.getFullYear(), date.getMonth(), date.getDate()+1);
   const day=dateStrOf(tomorrow);
@@ -532,7 +532,9 @@ function clearTodayFilters(){
 function openDay(day){
   selectedDateStr=day; calFocusStr=day;
   const d=parseDateStr(day); calCursor={y:d.getFullYear(),m:d.getMonth()};
-  syncDayInUrl(); renderCalendar(); chooseTab('calendar');
+  renderCalendar(); chooseTab('calendar');
+  // Last, so the day goes on the Calendar's entry and Back still opens Today.
+  syncDayInUrl();
 }
 function followAddress(){
   const tab=tabFor(location.search, location.hash);
