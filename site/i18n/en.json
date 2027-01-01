@@ -93,6 +93,7 @@
   "panel.united.title": "United Strangers Coffee",
   "panel.united.0": "The coffee shop at 2740 Mt Seymour Pkwy ran a Tuesday-morning <strong>Parenthood Meetup</strong> — parents bring their littles, have a coffee and be in community. It's <strong>currently on pause</strong> while they look for new people to help coordinate it, so it's not in the calendar and there's nothing to filter to — if it restarts, it'll be added back as a Tuesday option. Want to help restart it? Email Christine at <a href=\"mailto:christine@unitedstrangerscoffee.com\">christine@unitedstrangerscoffee.com</a>.",
   "footer.goodToKnow": "<strong>Prices and sign-up rules differ.</strong> Check each activity. NVRC gym playtime is $2 drop-in, with an adult.",
+  "footer.sources": "Official sources",
   "report.link": "Report a mistake",
   "footer.report": "public, on GitHub (account needed). No personal details.",
   "suggest.link": "Suggest an activity or source",
@@ -297,7 +298,10 @@
   "venue.support": "Support workers and caregivers",
   "venue.generalPrograms": "Adaptive programs listed without a venue",
   "plan.count": "{n} picked",
-  "plan.empty": "Nothing picked yet. Tap <strong>+ Pick</strong> on an activity.",
+  "plan.emptyTitle": "Your week starts here",
+  "plan.empty": "Nothing picked yet. Tap <strong>+ Pick</strong> on an activity to save it here.",
+  "plan.browseToday": "Browse today",
+  "plan.browseCalendar": "Open the calendar",
   "plan.remove": "Remove {title}, {time}",
   "plan.added": "Added to your plan: {title}",
   "plan.removed": "Removed from your plan: {title}",
@@ -306,8 +310,6 @@
   "plan.readError": "Couldn't read saved picks — starting with an empty plan.",
   "plan.saveError": "Couldn't save your picks — this browser is blocking storage, so they won't survive a reload.",
   "plan.cleared": "Your plan is empty.",
-  "plan.nothingDownload": "Nothing picked yet, so there is nothing to download.",
-  "plan.nothingExport": "Nothing picked yet, so there is nothing to export.",
   "plan.fileTitle": "My plan — __SITE_NAME__",
   "plan.noNew": "No new picks in that file — they are already in your plan.",
   "plan.imported": {
@@ -334,7 +336,6 @@
   "ics.times": "Times as published: {time}",
   "ics.note": "Copied from the schedule when you added it. Later changes and cancellations will not update this entry; confirm with the provider before you go.",
   "plan.share": "Share my plan",
-  "plan.nothingIcs": "Nothing picked yet, so there is nothing to add.",
   "plan.leftOut": {
     "one": " Left out {n} that is past, cancelled, closed or no longer listed.",
     "other": " Left out {n} that are past, cancelled, closed or no longer listed."

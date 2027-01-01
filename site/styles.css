@@ -176,10 +176,16 @@ html:is([data-view="calendar"],[data-view="camps"],[data-view="signups"]) #moreF
 
 /* HOVER: a control that is not already on tints under the pointer. */
 @media (hover: hover){
-  :is(.chip,.btn,.btn-outline,.cal-nav button,.day-link-btn,.ics-btn,.card-btn,.install-actions button,.dd-btn,.dd-clear,.dd-foot button,.dd-link):not(.active,.picked,.btn-solid,[aria-pressed="true"]):hover{background:var(--surface-2)}
+  :is(.chip,.btn,.btn-outline,.cal-nav button,.day-link-btn,.ics-btn,.card-btn,.install-actions button,.dd-btn,.dd-clear,.dd-foot button,.dd-link,.plan-utility button):not(.active,.picked,.btn-solid,[aria-pressed="true"]):hover{background:var(--surface-2)}
   .tabs button:hover{color:var(--text);background:var(--surface-2)}
   .menu>summary:hover{background:rgb(255 255 255 / .16)}
-  .cal-cell:not(.outside,.today,.selected):hover,.cal-cell:not(.outside,.today,.selected):hover .cal-ev b{background:var(--surface-2)}
+  .cal-cell:not(.outside,.today,.selected):hover{background:var(--surface-2)}
+  .cal-cell:not(.outside,.today,.selected):hover .cal-ev[class*="t-"]{background:var(--surface)}
+  .cal-cell:is(.outside,.today):not(.selected,:focus-visible):hover{outline:1px solid var(--muted);outline-offset:-1px}
+  .card.tl-ev:hover{border-block-color:color-mix(in srgb, var(--brand) 45%, var(--line));border-inline-end-color:color-mix(in srgb, var(--brand) 45%, var(--line));box-shadow:var(--shadow-md)}
+  .venue summary:hover,.src-tab:hover{background:var(--surface-2)}
+  .src-tab:hover{color:var(--text)}
+  .footer-actions :is(.ics-btn,.footer-phone a):hover{border-color:var(--brand)}
 }
 /* MOTION: colour changes ease in, only for readers who have not asked for less. */
 @media (prefers-reduced-motion: no-preference){
@@ -212,7 +218,7 @@ html:is([data-view="calendar"],[data-view="camps"],[data-view="signups"]) #moreF
 :where(.card-list,#nextBody,#holidayList,#signupGrid):empty{display:none}
 .card-list>.src{padding:0 12px;margin:0}
 #nextBody{margin-top:8px}
-.card,#nextBody>p,#signupGrid>.empty,.today-empty{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm)}
+.card,#nextBody>p,#signupGrid>.empty,.today-empty,.plan-empty{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm)}
 /* A message in place of cards looks like one. */
 #nextBody>p,#signupGrid>.empty{margin:0;padding:12px 14px}
 .card{position:relative;display:grid;grid-template-columns:6.5rem minmax(0,1fr) auto;grid-template-areas:"time body actions" "time more more";grid-template-rows:auto 1fr;align-content:start;column-gap:12px;padding-block:14px;padding-inline:18px 14px;min-width:0;overflow-wrap:anywhere;text-align:start}
@@ -286,7 +292,7 @@ a.venue-link{display:flex}
 
 /* CALENDAR */
 .cal-wrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);overflow:hidden}
-.cal-toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px 12px;padding:8px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.cal-toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px 12px;padding:12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .cal-toolbar h3{font-size:1.125rem}
 .cal-nav{display:flex;flex-wrap:wrap;gap:6px}
 .cal-row,.cal-dow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
@@ -295,23 +301,27 @@ a.venue-link{display:flex}
 .cal-slot{display:flex;min-width:0}
 .cal-cell{border:0;border-inline-end:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface);padding:4px 5px 6px;min-height:88px;width:100%;max-width:100%;display:flex;flex-direction:column;align-items:flex-start;text-align:start;cursor:pointer;min-width:0;overflow:hidden}
 .cal-slot:last-child .cal-cell{border-inline-end:0}
-.cal-cell.outside,.cal-cell.outside .cal-ev b,.cal-cell.outside .cal-more{background:var(--surface-2);color:var(--muted)}
-.cal-cell.today,.cal-cell.selected,.cal-cell.today .cal-ev b,.cal-cell.selected .cal-ev b{background:var(--tint)}
+.cal-cell.outside,.cal-cell.outside .cal-more{background:var(--surface-2);color:var(--muted)}
+.cal-cell.today,.cal-cell.selected{background:var(--tint)}
 .cal-cell.today .cal-num{background:var(--brand);color:var(--on-brand);font-weight:800}
 .cal-cell.selected{box-shadow:inset 0 0 0 2px var(--brand)}
-.cal-num{display:inline-grid;place-items:center;min-width:1.9em;height:1.9em;font-weight:600;font-size:min(.8125rem,6vw)}
+.cal-num{display:inline-grid;place-items:center;min-width:1.9em;height:1.9em;border-radius:999px;font-weight:600;font-size:min(.8125rem,6vw)}
 .cal-ev,.cal-camps,.cal-more{display:block;max-width:100%;font-size:.75rem;line-height:1.3;margin-top:3px;color:var(--muted)}
 .cal-ev{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Previews are small chips: a tonal surface, the kind's colour on the start edge. */
+.cal-ev[class*="t-"],.cal-camps{align-self:stretch;border-radius:4px;padding-block:1px;background:var(--surface-2)}
+.cal-cell:is(.today,.selected,.outside) :is(.cal-ev[class*="t-"],.cal-camps){background:var(--surface)}
 .cal-ev b,.cal-more,.cal-camps{color:var(--text)}
-.cal-picked{display:inline-block;font-size:min(.8125rem,6vw);font-weight:700;background:var(--brand);color:var(--on-brand);border-radius:2px;padding:1px 4px;margin-top:2px}
+.cal-picked{display:inline-block;font-size:min(.8125rem,6vw);font-weight:700;background:var(--brand);color:var(--on-brand);border-radius:999px;padding:1px 6px;margin-top:2px}
 .cal-count,.cal-legend{display:none}
 .cal-count{font-size:min(.8125rem,6vw);font-weight:700;margin-top:2px;align-self:center}
 .cal-off{font-size:min(.75rem,5vw);font-weight:700;white-space:nowrap;color:var(--warn)}
+.cal-dots i{border-radius:50% !important}
 .cal-legend{margin:0;padding:6px 8px;font-size:.8125rem;color:var(--muted)}
 .cal-note{font-size:.8125rem;color:var(--muted);margin:8px 0 0}
 .cal-coverage summary{min-height:2.75rem;display:flex;align-items:center;cursor:pointer;font-size:.875rem;font-weight:600}
 .day-detail{margin-top:20px}
-.day-detail-head{display:flex;justify-content:space-between;align-items:center;gap:6px 12px;flex-wrap:wrap;padding:7px 10px;margin-bottom:8px;background:var(--tint);border-radius:var(--radius)}
+.day-detail-head{display:flex;justify-content:space-between;align-items:center;gap:6px 12px;flex-wrap:wrap;padding:10px 14px;margin-bottom:8px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm)}
 .day-title{display:flex;flex-wrap:wrap;align-items:center;gap:8px;max-width:100%}
 .day-title h3{font-size:1.25rem;min-width:0}
 .badge{font-size:.875rem;font-weight:600;color:var(--muted)}
@@ -331,6 +341,7 @@ a.venue-link{display:flex}
 .tl-hour-half{border-top-style:dashed;opacity:.55}
 .tl-hour-label{position:absolute;inset-inline-start:-3.75rem;top:-9px;width:3.25rem;text-align:end;font-size:.75rem;color:var(--muted)}
 .tl-now{position:absolute;left:0;right:0;border-top:2px solid var(--brand);z-index:6;pointer-events:none}
+.tl-now::before{content:"";position:absolute;inset-inline-start:-5px;top:-6px;width:10px;height:10px;border-radius:50%;background:var(--brand);print-color-adjust:exact}
 .card.tl-ev{position:absolute;overflow:auto;display:flex;flex-direction:column;flex-wrap:nowrap;align-items:flex-start;gap:5px;padding-block:5px;padding-inline:8px;background:var(--surface);border:1px solid var(--line);border-inline-start:4px solid var(--type, var(--text));border-radius:var(--radius);box-shadow:var(--shadow-sm);z-index:3}
 .card.tl-ev.picked{background:var(--tint);border-color:var(--brand);border-inline-start-color:var(--type);z-index:4}
 .card.tl-ev.card-off{border-style:dashed}
@@ -352,7 +363,14 @@ a.venue-link{display:flex}
 .plan-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .plan-count{font-size:.875rem;font-weight:600;color:var(--muted);margin-inline-start:6px}
 .plan-blurb{color:var(--muted);font-size:.875rem;margin:8px 0 0}
-.plan-empty{color:var(--muted);font-size:.9375rem;margin:12px 0 0}
+.plan-empty{margin-top:12px;padding:24px 18px;text-align:center}
+.plan-empty p{margin:0}
+.plan-empty p+p{margin-top:6px;color:var(--muted)}
+.plan-empty .today-empty-actions{justify-content:center;margin-top:16px}
+/* Quiet actions: import, export and clear do not compete with the plan's own. */
+.plan-utility{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:0 8px;margin-top:6px}
+.plan-utility button{padding:4px 8px;border:0;border-radius:var(--radius);background:none;color:var(--muted);font-size:.875rem;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.plan-utility.empty-plan{justify-content:center}
 .plan-group{margin-top:16px}
 .plan-group h3,#followBody h3{font-size:.9375rem;margin:16px 0 4px}
 .plan-status{margin:10px 0;padding:8px 12px;background:var(--surface-2);border-radius:var(--radius);font-size:.875rem;font-weight:600}
@@ -370,7 +388,12 @@ a.venue-link{display:flex}
 .camp-break summary{cursor:pointer;min-height:2.75rem;display:flex;align-items:center;font-weight:700}
 .day-courses>summary{cursor:pointer;min-height:2.75rem;display:flex;align-items:center;font-weight:700;margin-top:12px}
 .venue{border-bottom:1px solid var(--line);padding:6px 0;scroll-margin-top:12px}
-.venue summary{cursor:pointer;min-height:2.75rem}
+.venue summary{position:relative;cursor:pointer;min-height:2.75rem;padding:4px 6px;padding-inline-start:22px;border-radius:var(--radius);list-style:none}
+.venue summary::-webkit-details-marker{display:none}
+/* The same chevron as an activity's Details. */
+.venue summary::before{content:"";position:absolute;inset-inline-start:6px;top:.85em;width:.4em;height:.4em;border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:rotate(-45deg)}
+[dir="rtl"] .venue summary::before{transform:rotate(135deg)}
+.venue[open] summary::before{transform:rotate(45deg)}
 .venue summary span{display:block;font-size:.8125rem;color:var(--muted)}
 .venue summary .venue-far{color:var(--text)}
 .venue h3{font-size:.875rem;margin:14px 0 4px}
@@ -383,21 +406,43 @@ a.venue-link{display:flex}
 .take-along p{flex-basis:100%;margin:0;color:var(--muted)}
 
 /* SOURCES TABS */
-.src-tabs{display:flex;column-gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
-.src-tab{border:0;border-bottom:3px solid transparent;background:none;padding:6px 0;font-weight:600;font-size:.875rem;cursor:pointer}
-.src-tab.active{border-bottom-color:var(--brand);font-weight:800}
+.src-tabs{display:flex;column-gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.src-tab{border:0;border-bottom:3px solid transparent;border-radius:var(--radius) var(--radius) 0 0;background:none;padding:6px 8px;color:var(--muted);font-weight:600;font-size:.875rem;cursor:pointer}
+.src-tab.active{color:var(--text);border-bottom-color:var(--brand);font-weight:800}
 .src-panel{padding-top:14px}
 .src-panel h3{font-size:1rem;margin-bottom:6px}
 .src-panel p{margin:0 0 10px;font-size:.875rem;color:var(--muted)}
 .src-panel a{font-weight:700}
 .src-panel strong{color:var(--text)}
 
-/* FOOTER: small and quiet. */
-.footer{margin-top:48px;border-top:1px solid var(--line);padding-top:8px;font-size:.8125rem;color:var(--muted)}
+/* INFO: each subject is a card of its own. */
+#panel-info>.section{margin-top:16px;padding:20px 18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm)}
+#panel-info .section-head h2{margin-top:0}
+#panel-info>.section>:last-child,#panel-info .src-panel:not(.hidden)>:last-child{margin-bottom:0}
+#feeHelp p:first-child{margin-top:0}
+.venue-list>.venue:last-child{border-bottom:0}
+
+/* FOOTER: small and quiet, in three parts: the notice, what you can do, credits. */
+.footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;font-size:.8125rem;color:var(--muted)}
 .footer p{margin:8px 0}
 .footer strong{color:var(--text)}
 .footer a{color:var(--brand)}
-.footer .credit{margin:4px 0;font-size:.75rem}
+.not-official>p{margin-top:4px}
+.source-directory summary{min-height:2.75rem;padding-inline-start:3px;display:flex;align-items:center;gap:8px;cursor:pointer;color:var(--text);font-weight:600;list-style:none}
+.source-directory summary::-webkit-details-marker{display:none}
+.source-directory summary::before{content:"";width:.4em;height:.4em;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(-45deg)}
+[dir="rtl"] .source-directory summary::before{transform:rotate(135deg)}
+.source-directory[open] summary::before{transform:rotate(45deg)}
+.source-directory ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(15rem,100%),1fr));gap:0 16px;margin:0;padding:0;list-style:none}
+.source-directory a{display:inline-flex;align-items:center;min-height:2.75rem}
+.footer-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(14rem,100%),1fr));align-items:start;gap:16px;margin:16px 0;padding:16px 0;border-block:1px solid var(--line)}
+.footer-actions p{margin:0 0 8px}
+.footer-actions p[hidden]{display:none}
+.footer-actions p>span{display:block}
+/* The short forms and the phone are buttons; the other ways stay plain links. */
+.footer-actions :is(.ics-btn,.footer-phone a){display:inline-flex;align-items:center;gap:.4em;min-height:2.75rem;margin:0 0 2px;padding:6px 12px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--brand);font-size:.875rem;font-weight:600;text-decoration:none}
+.footer-actions p:not(.footer-phone)>a{display:inline-flex;align-items:center;min-height:2.75rem;font-weight:600}
+.footer .credit{margin:4px 0;font-size:.75rem;text-align:center}
 
 /* INSTALL */
 .install-banner{margin-top:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);padding:12px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
@@ -472,8 +517,7 @@ html[data-text-size]:not([data-text-size="normal"]) .cal-cell{align-items:center
 /* Tap targets: controls and stand-alone links are 44px tall. Links inside a
    sentence stay as text. Timeline titles are shorter so blocks stay readable;
    the full row under the timeline is the same activity at full size. */
-:is(.src,.src-contact,.link-row) a{display:inline-flex;align-items:center;min-height:2.75rem}
-.src-contact a{gap:.4em}
+:is(.src,.link-row) a{display:inline-flex;align-items:center;min-height:2.75rem}
 @media (prefers-reduced-motion: reduce){
   html{ scroll-behavior:auto }
 }
@@ -509,7 +553,8 @@ button.report-link{padding:0;border:0;background:none;color:inherit;font:inherit
   html,body{background:#fff !important;color:#000 !important}
   :root{--bg:#fff;--surface:#fff;--surface-2:#fff;--text:#000;--muted:#333;--line:#999;--warn:#000;--on-warn:#fff;--brand:#000;--on-brand:#fff;--tint:#fff}
   body>*:not(#app-view,#printSheet){display:none !important}
-  .card,.cal-wrap,.card.tl-ev,.shared-plan{box-shadow:none}
+  .card,.cal-wrap,.card.tl-ev,.shared-plan,.day-detail-head{box-shadow:none}
+  .plan-empty .today-empty-actions{display:none}
   .card{break-inside:avoid}
   html[data-view="calendar"] #app-view, html:not([data-view="calendar"]) #printSheet{display:none !important}
   .wrap>:not(main), .hero, .audience, .tabs, main button, .take-along, #filters{display:none !important}
