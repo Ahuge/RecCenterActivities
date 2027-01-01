@@ -179,7 +179,8 @@ badge, intro and the dates under the tab) is about the period in
 It should read like a timetable someone keeps by hand, not an app template.
 
 - One system font stack: no web fonts. Hierarchy comes from size, weight and
-  hairline rules (`--line`) between rows, not pills.
+  hairline rules (`--line`) between rows, not pills. The exceptions are the
+  Settings button in the header and the count on the Your plan tab.
 - A warm coastal palette: a mist canvas (`--bg`) under white surfaces and slate
   ink in light mode, deep harbour slate in dark mode.
 - Depth is restrained. A list of rows, the calendar and banners are panels on
@@ -189,7 +190,8 @@ It should read like a timetable someone keeps by hand, not an app template.
 - Controls ease between colours in 150ms, and not at all when the reader asks
   for reduced motion.
 - Harbour blue (`--brand`, and `--band` behind the name) is the site's colour:
-  header, links, activity titles, the Pick button, the open tab, a filter in
+  header (where the mark and the "Rec" in the name are warm sand,
+  `--band-accent`), links, activity titles, the Pick button, the open tab, a filter in
   use. `--tint`, a pale shade of it, marks day headings and the chosen day.
 - Red (`--warn`) is for warnings only: cancelled, not confirmed, full, out of
   date.
@@ -208,13 +210,14 @@ It should read like a timetable someone keeps by hand, not an app template.
 
 The page shows one view at a time: **Today**, **Calendar**, **Your plan** (with
 Following), **Camps & breaks** (camps and holidays), **Sign-ups** and **Info**
-(fees, venues, sources, privacy). The filter row sits above the tab bar, which
-stays at the top while scrolling. Age is always in it; the other filters join it
-in the views they narrow (Calendar, Camps & breaks, Sign-ups).
+(fees, venues, sources, privacy). The tab bar sits under the header and stays at
+the top while scrolling; the filter row is below it, above the open view. Age is
+always in it; Today adds Activity and Cost, and Calendar, Camps & breaks and
+Sign-ups have all the filters. The Your plan tab counts the saved picks.
 
 A plain visit opens on Today: what is on now and later today in North Vancouver
-time, with activities whose hours need checking listed separately. Only the Age
-menu applies there ("With an adult" included). Each tab has its own `#name`; a link to a section
+time, with activities whose hours need checking listed separately. The Age ("With
+an adult" included), Activity and Cost menus apply there. Each tab has its own `#name`; a link to a section
 (`#holidays`, `#venue-…`, `#privacy`) opens the tab that holds it, `#plan=…`
 opens Your plan, and a shared day (`?day=`) opens the calendar.
 `scripts/tabs.mjs` holds that table: add any new section to it.
