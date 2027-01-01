@@ -74,10 +74,27 @@ for (const [name, theme] of [['light', light], ['dark', dark]]) {
   });
 }
 
-test('only theme colours and no decoration: no gradients, web fonts, or shadows but under a popover (and the chosen day’s ring)', () => {
+test('only theme colours and no decoration: no gradients, web fonts, or shadows but the elevation tokens (and the chosen day’s ring)', () => {
   const colours = new Set([...css.slice(0, css.indexOf('#printSheet')).matchAll(/#[0-9A-Fa-f]{3,6}\b/g)].map((m) => m[0]));
   for (const hex of colours) assert.ok(Object.values(light).includes(hex) || Object.values(dark).includes(hex), `${hex} is not a theme token`);
-  assert.doesNotMatch(css, /gradient|backdrop-filter/);
-  assert.deepEqual(css.match(/box-shadow:[^;}]*/g), ['box-shadow:0 8px 24px rgb(0 0 0 / .12)', 'box-shadow:inset 0 0 0 2px var(--brand)']);
+  assert.doesNotMatch(css, /gradient|backdrop-filter|drop-shadow|text-shadow/);
+  const allowed = ['var(--shadow-sm)', 'var(--shadow-md)', 'none', 'inset 0 0 0 2px var(--brand)'];
+  for (const [, value] of css.matchAll(/box-shadow:([^;}]*)/g)) assert.ok(allowed.includes(value), `box-shadow:${value} is not an elevation token`);
+  for (const name of ['--shadow-sm', '--shadow-md']) assert.equal(css.split(`${name}:`).length, 3, `${name} is defined for light and dark`);
   assert.doesNotMatch(readFileSync(new URL('../site/index.html', import.meta.url), 'utf8'), /fonts\.g/);
+});
+
+test('transitions run only for readers who have not asked for less motion', () => {
+  const motion = css.match(/@media \(prefers-reduced-motion: no-preference\)\{\n[^\n]*\n\}/);
+  assert.ok(motion);
+  assert.doesNotMatch(css.replace(motion[0], ''), /transition|animation/);
+});
+
+test('the browser chrome matches the palette', () => {
+  const html = readFileSync(new URL('../site/index.html', import.meta.url), 'utf8');
+  const manifest = JSON.parse(readFileSync(new URL('../site/manifest.webmanifest', import.meta.url), 'utf8'));
+  assert.ok(html.includes(`content="${light.band}" media="(prefers-color-scheme: light)"`));
+  assert.ok(html.includes(`content="${dark.band}" media="(prefers-color-scheme: dark)"`));
+  assert.equal(manifest.theme_color, light.band);
+  assert.equal(manifest.background_color, light.bg);
 });

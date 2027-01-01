@@ -179,8 +179,15 @@ badge, intro and the dates under the tab) is about the period in
 It should read like a timetable someone keeps by hand, not an app template.
 
 - One system font stack: no web fonts. Hierarchy comes from size, weight and
-  rules between rows, not boxes or pills. Buttons have 8px corners, popovers
-  10px, and only a popover has a shadow.
+  hairline rules (`--line`) between rows, not pills.
+- A warm coastal palette: a mist canvas (`--bg`) under white surfaces and slate
+  ink in light mode, deep harbour slate in dark mode.
+- Depth is restrained. A list of rows, the calendar and banners are panels on
+  the canvas (`--shadow-sm`); popovers, menus and dialogs sit higher
+  (`--shadow-md`). Corners: 12px containers (`--radius-lg`), 10px popovers
+  (`--radius-md`), 8px buttons and controls (`--radius`).
+- Controls ease between colours in 150ms, and not at all when the reader asks
+  for reduced motion.
 - Harbour blue (`--brand`, and `--band` behind the name) is the site's colour:
   header, links, activity titles, the Pick button, the open tab, a filter in
   use. `--tint`, a pale shade of it, marks day headings and the chosen day.
@@ -190,7 +197,7 @@ It should read like a timetable someone keeps by hand, not an app template.
   `colourOf` in `scripts/types.mjs`); the calendar and the Activity filter use
   the same colours. The words beside them always say the same.
 - `scripts/a11y.test.mjs` checks contrast, and fails on a colour outside these
-  tokens, a gradient, another shadow or a web font.
+  tokens, a gradient, a shadow that is not one of them or a web font.
 - Schedules are rows: time, activity, place, price, audience. A long published
   price is cut to its amount (`shortPrice`); Details has it in full.
 - No emoji in the page's own words, no taglines, and labels that say what
