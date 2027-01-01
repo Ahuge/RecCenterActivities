@@ -113,7 +113,7 @@ inject('/*__VENUES__*/{ checked: "", sources: {}, general: { support: [], progra
 inject('/*__SITE_AREAS__*/[]', safeJsonForScript(site.areas));
 inject('/*__HOME_AREA__*/""', safeJsonForScript(site.homeArea));
 inject("/*__REPORT__*/{ endpoint: '', turnstileSiteKey: '' }", safeJsonForScript({ endpoint: '', turnstileSiteKey: '', ...site.report }));
-inject('/*__STATS_CODE__*/""', safeJsonForScript(site.goatcounter ?? ''));
+inject('/*__ANALYTICS_TOKEN__*/""', safeJsonForScript(site.cloudflareAnalyticsToken ?? ''));
 inject('/*__PROVIDERS__*/[]', safeJsonForScript(providerFilters(PROVIDERS).map((pr) => pr.id)));
 const venuesSrc = ['nearby.mjs', 'venues.mjs'].map(inlined).join('\n');
 inject('/*__VENUES_LIB__*/', venuesSrc);
@@ -123,7 +123,7 @@ inject('/*__CAMPS__*/{ registration: null, camps: [], teen: [] }', safeJsonForSc
 inject('/*__CAMPS_LIB__*/', inlined('camps.mjs'));
 inject('/*__CARD_LIB__*/', inlined('card.mjs'));
 // Age filtering, saved-pick loading, calendar files and share links, shared with the tests the same way.
-for (const [token, file] of [['/*__AGES__*/', 'ages.mjs'], ['/*__PICKS__*/', 'picks.mjs'], ['/*__FILTERS__*/', 'filters.mjs'], ['/*__TYPES__*/', 'types.mjs'], ['/*__ICS__*/', 'ics.mjs'], ['/*__SHARE__*/', 'share.mjs'], ['/*__STATS__*/', 'stats.mjs'], ['/*__AREAS__*/', 'areas.mjs'], ['/*__FOLLOW__*/', 'follow.mjs']]) {
+for (const [token, file] of [['/*__AGES__*/', 'ages.mjs'], ['/*__PICKS__*/', 'picks.mjs'], ['/*__FILTERS__*/', 'filters.mjs'], ['/*__TYPES__*/', 'types.mjs'], ['/*__ICS__*/', 'ics.mjs'], ['/*__SHARE__*/', 'share.mjs'], ['/*__AREAS__*/', 'areas.mjs'], ['/*__FOLLOW__*/', 'follow.mjs']]) {
   inject(token, inlined(file));
 }
 const ruleExceptions = readJsonOrDefault(join(root, 'data', 'rule-exceptions.json'), {});

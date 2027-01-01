@@ -11,7 +11,7 @@
     "endpoint": "https://vancouverrec-report.ahughesalex.workers.dev",
     "turnstileSiteKey": "0x4AAAAAAHJsKqIo3w48caC-"
   },
-  "goatcounter": "",
+  "cloudflareAnalyticsToken": "06436038214847f188ad2caffa605c8b",
   "areas": [
     {
       "id": "north-vancouver",

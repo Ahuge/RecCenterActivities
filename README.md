@@ -655,22 +655,25 @@ Standing rules carried over from the original page:
 
 ## Usage counts
 
-Cookieless totals through [GoatCounter](https://www.goatcounter.com/), to learn
-which audiences and filters people use. **Off until `goatcounter` in
-`data/site.json` holds the site's code** (the `<code>` in
-`<code>.goatcounter.com`; free for reasonable public use). To switch it on,
-create the site there, set the code, and leave "individual pageviews" off.
+[Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/) (free),
+cookieless, with Cloudflare as the processor. The beacon token (public by design)
+is `cloudflareAnalyticsToken` in `data/site.json`; **empty or absent turns
+counting off**. The page adds Cloudflare's script itself, and not with Do Not
+Track or Global Privacy Control, or from `localhost` or a file.
 
-- Counted: page loads (`/`, `/widget`), `filter/...` (age, type, source, area,
-  day, time, adult, free, drop-in, setting, clear), and by activity type
-  `save/`, `calendar/` and `book/` (names in `scripts/stats.mjs`). Importing a
-  picks file and adding the whole plan to a calendar are not counted.
-- GoatCounter's "Sessions" setting is on by default: a visitor's repeat of the
-  same event within 8 hours then counts once. Leave it on to count visits.
-- Never sent: titles, venues, picks, location, the page address or referrer.
-  Nothing is sent with Do Not Track or Global Privacy Control, or from
-  `localhost` or a file.
-- The note on the page (`privacy.*` in `site/i18n/`) lists what is counted.
+- The token belongs to the host `vancouverrec.ca`. Cloudflare refuses counts from
+  another hostname, so nothing is recorded while the site is served from
+  `alex-hughes.com` (see [Switching to vancouverrec.ca](#switching-to-vancouverrecca)).
+- Measured: page views and visits, with path, referrer, country, browser,
+  operating system, device type and page performance timings (which can name the
+  page element that was slowest to appear or respond, by its tag, id or class).
+- **Not measured:** which age, activity or other filters people use, which tabs
+  they open, what they save, add to a calendar or book, the language, and widget
+  versus page. Web Analytics has no custom events, and it drops the query and
+  fragment from addresses, which is where this page keeps all of that. Its
+  single-page tracking is off (`"spa": false`): a tab change would only count as
+  another view of the same path.
+- The note on the page (`privacy.*` in `site/i18n/`) says what is counted.
   Change it when the counting changes.
 
 ## Languages

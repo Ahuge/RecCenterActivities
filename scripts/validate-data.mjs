@@ -46,8 +46,8 @@ function checkSite(root, err) {
   const { endpoint = '', turnstileSiteKey = '' } = site.report ?? {};
   if (!endpoint !== !turnstileSiteKey) err('data/site.json report', 'set both endpoint and turnstileSiteKey, or neither');
   if (endpoint && !String(endpoint).startsWith('https://')) err('data/site.json report', 'endpoint must be an https:// address');
-  // Empty or absent turns usage counting off; it becomes a host name.
-  if (!/^([a-z0-9][a-z0-9-]*)?$/.test(site.goatcounter ?? '')) err('data/site.json', 'goatcounter must be the site code alone, as in <code>.goatcounter.com');
+  // Empty or absent turns usage counting off.
+  if (!/^([0-9a-f]{32})?$/.test(site.cloudflareAnalyticsToken ?? '')) err('data/site.json', 'cloudflareAnalyticsToken must be the 32-character Web Analytics beacon token alone, not the snippet');
   const ids = new Set((site.areas ?? []).map((a) => a.id));
   for (const a of site.areas ?? []) if (!a.id || !a.name) err('data/site.json areas', 'each area needs an id and a name');
   if (!ids.has(site.homeArea)) err('data/site.json', `homeArea ${JSON.stringify(site.homeArea)} is not one of the areas`);
