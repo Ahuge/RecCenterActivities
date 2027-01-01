@@ -176,15 +176,17 @@ badge, intro and the dates under the tab) is about the period in
 
 ## Design
 
-It should read like a timetable someone keeps by hand, not an app template.
+It should read like a timetable someone keeps by hand, not an app template,
+with each activity on a card that can be scanned at a glance.
 
 - One system font stack: no web fonts. Hierarchy comes from size, weight and
-  hairline rules (`--line`) between rows, not pills. The exceptions are the
-  Settings button in the header and the count on the Your plan tab.
+  space. Pills are quiet and tonal: the facts to scan for on a card (free,
+  drop-in or registration, kind, audience), the counts on the Today headings
+  and the Your plan tab, and the Settings button in the header.
 - A warm coastal palette: a mist canvas (`--bg`) under white surfaces and slate
   ink in light mode, deep harbour slate in dark mode.
-- Depth is restrained. A list of rows, the calendar and banners are panels on
-  the canvas (`--shadow-sm`); popovers, menus and dialogs sit higher
+- Depth is restrained. Activity cards, the calendar and banners sit on the
+  canvas (`--shadow-sm`); a card under the pointer lifts, and popovers, menus and dialogs sit higher
   (`--shadow-md`). Corners: 12px containers (`--radius-lg`), 10px popovers
   (`--radius-md`), 8px buttons and controls (`--radius`).
 - Controls ease between colours in 150ms, and not at all when the reader asks
@@ -195,13 +197,17 @@ It should read like a timetable someone keeps by hand, not an app template.
   use. `--tint`, a pale shade of it, marks day headings and the chosen day.
 - Red (`--warn`) is for warnings only: cancelled, not confirmed, full, out of
   date.
-- Each activity row starts with a bar in its kind's colour (`--type-*`,
+- Each activity card has a rounded bar in its kind's colour on its starting
+  edge, and a dot of it in the kind's pill (`--type-*`,
   `colourOf` in `scripts/types.mjs`); the calendar and the Activity filter use
   the same colours. The words beside them always say the same.
 - `scripts/a11y.test.mjs` checks contrast, and fails on a colour outside these
   tokens, a gradient, a shadow that is not one of them or a web font.
-- Schedules are rows: time, activity, place, price, audience. A long published
-  price is cut to its amount (`shortPrice`); Details has it in full.
+- A card reads: time, activity, place, price, audience, with its buttons at the
+  end (their own row on phones). The time goes above the title with large text
+  or a very narrow screen. A long published price is cut to its amount
+  (`shortPrice`); Details has it in full. A gap in the record ("not published")
+  is plain words, not a pill.
 - No emoji in the page's own words, no taglines, and labels that say what
   things are.
 - Settings (language, text size, install) are in the one menu at the top.
@@ -216,7 +222,9 @@ always in it; Today adds Activity and Cost, and Calendar, Camps & breaks and
 Sign-ups have all the filters. The Your plan tab counts the saved picks.
 
 A plain visit opens on Today: what is on now and later today in North Vancouver
-time, with activities whose hours need checking listed separately. The Age ("With
+time, with activities whose hours need checking listed separately. When nothing is on
+or later, a card links to tomorrow in the Calendar, and offers to clear the
+filters if they are hiding something. The Age ("With
 an adult" included), Activity and Cost menus apply there. Each tab has its own `#name`; a link to a section
 (`#holidays`, `#venue-…`, `#privacy`) opens the tab that holds it, `#plan=…`
 opens Your plan, and a shared day (`?day=`) opens the calendar.
