@@ -180,7 +180,7 @@ html:is([data-view="calendar"],[data-view="camps"],[data-view="signups"]) #moreF
   .tabs button:hover{color:var(--text);background:var(--surface-2)}
   .menu>summary:hover{background:rgb(255 255 255 / .16)}
   .cal-cell:not(.outside,.today,.selected):hover{background:var(--surface-2)}
-  .cal-cell:not(.outside,.today,.selected):hover .cal-ev[class*="t-"]{background:var(--surface)}
+  .cal-cell:not(.outside,.today,.selected):hover :is(.cal-ev[class*="t-"],.cal-camps){background:var(--surface)}
   .cal-cell:is(.outside,.today):not(.selected,:focus-visible):hover{outline:1px solid var(--muted);outline-offset:-1px}
   .card.tl-ev:hover{border-block-color:color-mix(in srgb, var(--brand) 45%, var(--line));border-inline-end-color:color-mix(in srgb, var(--brand) 45%, var(--line));box-shadow:var(--shadow-md)}
   .venue summary:hover,.src-tab:hover{background:var(--surface-2)}
@@ -189,7 +189,7 @@ html:is([data-view="calendar"],[data-view="camps"],[data-view="signups"]) #moreF
 }
 /* MOTION: colour changes ease in, only for readers who have not asked for less. */
 @media (prefers-reduced-motion: no-preference){
-  button,a,summary,input,textarea,.dd-option,.cal-cell,.cal-ev b,.card{transition-property:background-color,border-color,color,box-shadow;transition-duration:150ms;transition-timing-function:ease}
+  button,a,summary,input,textarea,.dd-option,.cal-cell,.cal-ev,.cal-camps,.card{transition-property:background-color,border-color,color,box-shadow;transition-duration:150ms;transition-timing-function:ease}
 }
 
 /* SECTIONS: a rule and a heading, not a box. */
@@ -316,7 +316,7 @@ a.venue-link{display:flex}
 .cal-count,.cal-legend{display:none}
 .cal-count{font-size:min(.8125rem,6vw);font-weight:700;margin-top:2px;align-self:center}
 .cal-off{font-size:min(.75rem,5vw);font-weight:700;white-space:nowrap;color:var(--warn)}
-.cal-dots i{border-radius:50% !important}
+.cal-dots i{border-radius:50%}
 .cal-legend{margin:0;padding:6px 8px;font-size:.8125rem;color:var(--muted)}
 .cal-note{font-size:.8125rem;color:var(--muted);margin:8px 0 0}
 .cal-coverage summary{min-height:2.75rem;display:flex;align-items:center;cursor:pointer;font-size:.875rem;font-weight:600}
@@ -553,7 +553,7 @@ button.report-link{padding:0;border:0;background:none;color:inherit;font:inherit
   html,body{background:#fff !important;color:#000 !important}
   :root{--bg:#fff;--surface:#fff;--surface-2:#fff;--text:#000;--muted:#333;--line:#999;--warn:#000;--on-warn:#fff;--brand:#000;--on-brand:#fff;--tint:#fff}
   body>*:not(#app-view,#printSheet){display:none !important}
-  .card,.cal-wrap,.card.tl-ev,.shared-plan,.day-detail-head{box-shadow:none}
+  .card,.cal-wrap,.card.tl-ev,.shared-plan,.day-detail-head,.plan-empty,#panel-info>.section{box-shadow:none}
   .plan-empty .today-empty-actions{display:none}
   .card{break-inside:avoid}
   html[data-view="calendar"] #app-view, html:not([data-view="calendar"]) #printSheet{display:none !important}
