@@ -98,19 +98,26 @@ const CAMPS = /*__CAMPS__*/{ registration: null, camps: [], teen: [] };
 /*__TYPES__*/
 /*__SHARE__*/
 /*__FOLLOW__*/
-/*__STATS__*/
 /* ===== USAGE COUNTS =====
-   Cookieless totals (scripts/stats.mjs). Nothing is sent without a GoatCounter
-   name in data/site.json, from a local preview, or when the browser asks not
-   to be tracked. No cookies or referrer go with a count. */
-const STATS_CODE = /*__STATS_CODE__*/"";
-const countingOn = () => !!STATS_CODE && location.protocol.startsWith('http') && !["localhost","127.0.0.1","[::1]"].includes(location.hostname) && !trackingRefused(navigator, window);
-function sendCount(path, event=true){
-  if(!countingOn()) return;
-  // A count that fails (offline, blocked) must never disturb the page.
-  try { fetch(countUrl(STATS_CODE, path, event), {mode:'no-cors', credentials:'omit', referrerPolicy:'no-referrer', cache:'no-store', keepalive:true}).catch(()=>{}); } catch (_e) {}
-}
-const countActivity = (action, activity) => activityEvents(action, activity).forEach(name=>{ sendCount(name); });
+   Cloudflare Web Analytics: page views only, as it has no custom events. Its
+   beacon is not loaded without a token in data/site.json, from a local preview,
+   or when the browser asks not to be tracked. It reports the address without
+   the query or fragment, so filters, tabs and shared plans are not in it. */
+const ANALYTICS_TOKEN = /*__ANALYTICS_TOKEN__*/"";
+(function loadAnalytics(){
+  const local = !location.protocol.startsWith('http') || ["localhost","127.0.0.1","[::1]"].includes(location.hostname);
+  // Do Not Track, and its successor Global Privacy Control.
+  const refused = navigator.globalPrivacyControl === true || [navigator.doNotTrack, navigator.msDoNotTrack, window.doNotTrack].some(v=>v==='1' || v==='yes');
+  if(!ANALYTICS_TOKEN || local || refused) return;
+  const beacon = document.createElement('script');
+  beacon.defer = true;
+  beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  // Single-page tracking is off: tabs differ only by fragment, which the beacon
+  // drops, so each tab change would count as one more view of the same page.
+  beacon.setAttribute('data-cf-beacon', JSON.stringify({ token: ANALYTICS_TOKEN, spa: false }));
+  document.body.appendChild(beacon);
+})();
+/* ===== END USAGE COUNTS ===== */
 /* How to join: price, drop-in or registration, booking (data/join.json). */
 const JOIN_DATA = /*__JOIN__*/{ offers: {}, match: [], assistance: {} };
 // "Near me" state (see NEAR ME below); declared here for the first render.
@@ -167,12 +174,7 @@ function syncFiltersInUrl(){
   const area = activeAreas.length ? activeAreas : storedAreas.length ? "all" : "";
   try { history.replaceState(null, '', withFilters(location.href, {...currentFilters(), area})); } catch (_e) {}
 }
-// The filters as last counted, so only what a visitor changes is sent.
-let countedFilters;
-function filtersChanged(quiet){
-  const now=currentFilters();
-  if(!quiet) filterEvents(countedFilters, now).forEach(name=>{ sendCount(name); });
-  countedFilters=now;
+function filtersChanged(){
   try { localStorage.setItem(FILTERS_KEY, new URL(viewLink('http://x/', currentFilters())).search); } catch (_e) {}
   syncFiltersInUrl();
   render();
@@ -184,8 +186,6 @@ function filtersChanged(quiet){
   try { if(!document.documentElement.hasAttribute('data-hatch-view')) saved = localStorage.getItem(FILTERS_KEY) ?? ""; } catch (_e) {}
   useFilters(filtersFromQuery(startingQuery(location.search, saved), Object.keys(AGE_GROUPS), SOURCE_IDS, AREAS.map(a=>a.id), statedSettings(JOIN_DATA)));
   if(saved) syncFiltersInUrl();
-  countedFilters = currentFilters();
-  sendCount(document.documentElement.hasAttribute('data-hatch-view') ? '/widget' : '/', false);
 })();
 const extraMatch = (activity) => extraFiltersMatch(activity, extra, JOIN_DATA);
 // Age, type, source and area: cards without a date check the rest their own way.
@@ -233,7 +233,7 @@ function filterValues(key){
   return extra[key].map(String);
 }
 // The one way a filter changes, whether from a checkbox, "Select all" or "Clear".
-function setFilter(key, values, quiet){
+function setFilter(key, values){
   if(key==='age') activeAges=values;
   else if(key==='type') activeTypes=values;
   else if(key==='source') activeSources=values;
@@ -241,11 +241,10 @@ function setFilter(key, values, quiet){
   else if(key==='cost') extra={...extra, free:values.includes('free'), dropin:values.includes('dropin')};
   else if(key==='days') extra={...extra, days:values.map(Number).sort()};
   else if(key==='area'){
-    if(!quiet) values.filter(v=>!currentAreas().includes(v)).forEach(v=>{ sendCount(`filter/area/${v}`); });
     activeAreas=storedAreas=values;
     try { localStorage.setItem(AREA_KEY, values.join(",") || "all"); } catch (_e) {}
   } else extra={...extra, [key]:values};
-  filtersChanged(quiet);
+  filtersChanged();
 }
 // The words on a menu's button for one chosen value.
 function filterValueName(key, value){
@@ -321,8 +320,7 @@ function renderFilterMenus(){
       const key=keysOf(all.dataset.ddAll)[0];
       const values=[...all.closest('.dd').querySelectorAll(`[data-filter="${key}"]`)]
         .filter(b=>b.checked || !b.closest('.dd-option').classList.contains('hidden')).map(b=>b.value);
-      // Choosing everything says nothing about what people look for: not counted.
-      setFilter(key, values, true); return;
+      setFilter(key, values); return;
     }
     const none=t.closest('[data-dd-none]');
     if(none){ clearMenu(none.dataset.ddNone); return; }
@@ -365,9 +363,6 @@ function renderFilterMenus(){
     useFilters({age:[], type:[], adult:false, source:[], area:[], ...NO_EXTRA_FILTERS});
     storedAreas=[];
     try { localStorage.removeItem(AREA_KEY); } catch (_e) {}
-    // One "cleared" count, not one per filter going back to "all".
-    countedFilters=currentFilters();
-    sendCount('filter/clear');
     filtersChanged();
     // The button has just gone: keep keyboard focus in the filters.
     document.getElementById('dd-age').focus();
@@ -603,11 +598,11 @@ function registerEvent(ev){
 }
 /*__RULES_EVAL__*/
 /*__JOIN_EVAL__*/
-function extLink(url, label, attrs=""){
+function extLink(url, label){
   const safe=safeUrl(url);
-  return safe?`<a href="${escapeHtml(safe)}" target="_blank" rel="noopener"${attrs}>${escapeHtml(label)}</a>`:"";
+  return safe?`<a href="${escapeHtml(safe)}" target="_blank" rel="noopener">${escapeHtml(label)}</a>`:"";
 }
-function bookingLink(b, attrs){ const link=extLink(b.url, b.label, attrs); return b.translated ? link : `<bdi lang="en">${link}</bdi>`; }
+function bookingLink(b){ const link=extLink(b.url, b.label); return b.translated ? link : `<bdi lang="en">${link}</bdi>`; }
 function joinHTML(activity){
   const info=joinInfo(activity, JOIN_DATA);
   return info.map(i=>{
@@ -615,7 +610,7 @@ function joinHTML(activity){
     return `<div class="join">${info.length>1?`<b>${published(i.name)}</b>`:""}
       <div>${tr('join.price',{value:[tr('join.notPublished'),tr('join.notChecked')].includes(i.price)?escapeHtml(i.price):published(i.price)})}</div>
       <div>${tr('join.how',{value:escapeHtml(i.type)})}${i.note?`. ${i.noteTranslated?escapeHtml(i.note):published(i.note)}`:""}</div>
-      <div>${tr('join.booking',{value:i.booking?bookingLink(i.booking, i.way==='registration'||i.way==='either' ? ` data-book="${typesOf(activity).join(' ')}"` : ""):escapeHtml(i.bookingMissing)})}</div>
+      <div>${tr('join.booking',{value:i.booking?bookingLink(i.booking):escapeHtml(i.bookingMissing)})}</div>
       ${i.provenance?`<div>${escapeHtml(i.provenance)}</div>`:""}
       <div class="join-links">${[extLink(i.source,tr('join.source')), extLink(i.also,tr('join.secondSource')), help?extLink(help.url,tr('join.feeHelp')):""].filter(Boolean).join(" · ")}</div></div>`;
   }).join("");
@@ -677,7 +672,7 @@ function togglePick(id){
   const title=EVENT_REGISTRY[id]?.title || tr('plan.activity');
   announce(tr(isPicked(id) ? 'plan.removed' : 'plan.added', {title}));
   if(isPicked(id)){ picks=picks.filter(p=>p.id!==id); }
-  else { const ev=EVENT_REGISTRY[id]; if(!ev) return; picks.push(upgradePick(ev)); countActivity('save', ev); }
+  else { const ev=EVENT_REGISTRY[id]; if(!ev) return; picks.push(upgradePick(ev)); }
   picks.sort(byDayAndTime);
   savePicks(); render();
 }
@@ -828,7 +823,6 @@ function renderSharedPlan(){
   if(add) add.onclick=()=>{
     const fresh=found.filter(e=>!isPicked(e.id));
     picks.push(...fresh.map(e=>upgradePick(e)));
-    fresh.forEach(e=>{ countActivity('save', e); });
     picks.sort(byDayAndTime);
     savePicks(); render();
     close(fresh.length ? tr('shared.added',{n:fresh.length}) : tr('shared.already'));
@@ -1194,8 +1188,6 @@ function renderPlan(){
       more?.querySelector("summary").focus({preventScroll:true});
       return;
     }
-    const bookLink=e.target.closest("[data-book]");
-    if(bookLink){ bookLink.getAttribute("data-book").split(" ").forEach(type=>{ sendCount(`book/${type}`); }); return; }
     const copyBtn=e.target.closest("#copyDayLink");
     if(copyBtn){
       const ok=await copyText(currentViewLink());
@@ -1207,7 +1199,7 @@ function renderPlan(){
     const icsBtn=e.target.closest("[data-ics-id]");
     if(icsBtn){
       const ev=EVENT_REGISTRY[icsBtn.getAttribute("data-ics-id")];
-      if(ev){ countActivity('calendar', ev); downloadIcs(`${slugify(ev.title)}-${ev.dateStr}.ics`, [ev]); announce(tr('ics.downloaded',{title:ev.title})); }
+      if(ev){ downloadIcs(`${slugify(ev.title)}-${ev.dateStr}.ics`, [ev]); announce(tr('ics.downloaded',{title:ev.title})); }
       return;
     }
     const cell=e.target.closest("[data-cal-date]");
@@ -1777,8 +1769,8 @@ function applyLanguage(){
   document.querySelectorAll('[data-lang-choice]').forEach(b=>{ const on=b.dataset.langChoice===lang; b.classList.toggle('active',on); b.setAttribute('aria-pressed',String(on)); });
   const review=document.getElementById('mtNotice');
   review.classList.toggle('hidden', !needsReview());
-  // Says so while no GoatCounter name is set, so the note is never ahead of the page.
-  document.getElementById('statsOff').classList.toggle('hidden', !!STATS_CODE);
+  // Says so while no analytics token is set, so the note is never ahead of the page.
+  document.getElementById('statsOff').classList.toggle('hidden', !!ANALYTICS_TOKEN);
   review.innerHTML=needsReview() ? `<details><summary>${tr('review.short')}</summary><p>${tr('review.notice')}</p><p>${tr('review.english')}</p><p lang="en" dir="ltr">Machine translation, not yet reviewed by a fluent reader.</p></details>` : '';
   // 2026-12-27 was a Sunday: the grid's first column.
   document.getElementById('dayOptions').innerHTML=Array.from({length:7},(_,i)=>optionHTML('days', i, fmtDate(new Date(2026,11,27+i),'weekday'))).join('');
