@@ -49,7 +49,7 @@ export function toSwimSession(s, program, sourceId) {
   const { min = null, max = null, adultParticipates = false, adultsToo = false } = stated ?? program.ages ?? {};
   // NVRC's booking system offers "Book Now" for a Leisure Lane, which the
   // program page does not mention.
-  const registration = program.registration ?? (label === 'Leisure Lane' ? 'Advance registration may be needed (NVRC offers online booking)' : null);
+  const registration = program.registration ?? (label === 'Leisure Lane' ? 'Registration: NVRC offers online booking, check whether you must reserve' : null);
   const note = [s.room, adultsToo && 'Adults, and early years children with an adult', registration, program.fees && `NVRC lists ${program.fees}`].filter(Boolean).join(' · ');
   return {
     centre: s.location.replace(/ Community (Recreation )?Centre$/, ''),
