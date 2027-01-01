@@ -7,8 +7,9 @@
 // feed it small fixtures instead of the whole data set:
 //   { sessions, swimSessions, specialEvents, specialUrls, standingRules,
 //     ruleExceptions, gymUrls, gymFallbackUrl, swimUrl, register, ruleApplies,
-//     notices, noticeApplies, camps, teen, campEventsOn, teenEventsOn }
-// The last four are day camps and teen drop-ins (scripts/camps.mjs).
+//     notices, noticeApplies, camps, teen, lessons, campEventsOn, teenEventsOn,
+//     lessonEventsOn }
+// The last six are day camps, teen drop-ins and swim courses (scripts/camps.mjs).
 // Activities that are cancelled, closed or missing from the source schedule
 // are returned with a `state` (and are not running), not dropped.
 
@@ -66,7 +67,7 @@ export function getEventsForDate(date, ctx) {
     }).forEach((s) => {
       const centre = s.centre || 'Karen Magnussen';
       const full = s.full || 'Karen Magnussen Community Recreation Centre';
-      out.push({ dateStr: ds, title: `${centre} Pool — ${s.label}`, venue: `${full} · Pool${s.note ? ` · ${s.note}` : ''}`, start: s.start, end: s.end, ages: s.ages, adultParticipates: s.adultParticipates, kind: 'Pool swim', source: 'nvrc', url: s.url || ctx.swimUrl, centre, label: s.label, sourceId: centre === 'Harry Jerome' ? 'nvrc-harry-jerome-swims' : 'nvrc-karen-magnussen-swims', auto: centre === 'Harry Jerome' && !!s.dates, state: s.cancelled ? 'cancelled' : undefined });
+      out.push({ dateStr: ds, title: `${centre} Pool — ${s.label}`, venue: `${full} · Pool${s.note ? ` · ${s.note}` : ''}`, start: s.start, end: s.end, ages: s.ages, adultParticipates: s.adultParticipates, kind: 'Pool swim', source: 'nvrc', url: s.url || ctx.swimUrl, centre, label: s.label, sourceId: s.sourceId, auto: !!s.sourceId, ...(s.adultsToo && { adultsToo: true }), state: s.cancelled ? 'cancelled' : undefined });
     });
   }
   // Standing weekly rules from data/standing-rules.json (shared with the
@@ -82,6 +83,7 @@ export function getEventsForDate(date, ctx) {
   }
   if (ctx.camps) out.push(...ctx.campEventsOn(ds, ctx.camps));
   if (ctx.teen) out.push(...ctx.teenEventsOn(ds, ctx.teen));
+  if (ctx.lessons) out.push(...ctx.lessonEventsOn(ds, ctx.lessons));
   const inForce = (ctx.notices ?? []).filter((n) => ds >= n.from && ds <= n.to);
   for (const ev of out) {
     const notice = inForce.find((n) => ctx.noticeApplies(n, ev));

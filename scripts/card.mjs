@@ -72,10 +72,12 @@ function ownPrice(notes, esc) {
   return own && (shortPrice(own, esc) || `<bdi lang="en">${esc(own)}</bdi>`);
 }
 
-/* The price and drop-in-or-register line. The offer's price gives way to the
+/* The facts of the price and drop-in-or-register line, each with the look it
+   gets on a row ('' for plain words). The offer's price gives way to the
    activity's own where the offer names none for it. */
-function priceLine(info, notes, esc) {
-  if (info.length > 1) return tr('card.joinInDetails');
+function priceFacts(info, notes, esc) {
+  if (!info.length) return [];
+  if (info.length > 1) return [{ html: tr('card.joinInDetails'), look: '' }];
   const [{ price, type, way }] = info;
   const missing = [tr('join.notPublished'), tr('join.notChecked')].includes(price);
   const generic = missing || /^(Varies|Shown with)/.test(price);
@@ -87,8 +89,18 @@ function priceLine(info, notes, esc) {
   else if ((!way || way === 'either') && notes.some((f) => NOTE_DROP_IN.test(f))) how = tr('join.dropIn');
   else if (!way && notes.some((f) => /^registration recommended$/i.test(f))) how = '<bdi lang="en">Registration recommended</bdi>';
   const membership = notes.some((f) => MEMBERSHIP.test(f)) ? '<bdi lang="en">Membership required</bdi>' : '';
-  return [value, how, membership].filter(Boolean).join(' · ');
+  const free = /^free\b/i.test(value.replace(/<[^>]*>/g, ''));
+  // "How to join: not published" is a gap in the record, not a status.
+  const known = how !== tr('join.how', { value: esc(type) }) || (way && !missing);
+  return [
+    { html: value, look: free ? 'pill pill-free' : /\$\d/.test(value) && !missing ? 'fact-price' : '' },
+    { html: how, look: known ? 'pill' : '' },
+    { html: membership, look: 'pill' },
+  ].filter((fact) => fact.html);
 }
+
+// Facts as pills. The separators are still there to be read and copied.
+const factsHtml = (facts) => facts.map((f) => `<span${f.look ? ` class="${f.look}"` : ''}>${f.html}</span>`).join('<span class="sr-only"> · </span>');
 
 // Whether the price line already says what a holiday's price tag says.
 function saidBy(line, tag) {
@@ -184,7 +196,8 @@ export function cardHtml(activity, o, h) {
   const published = (text) => `<bdi lang="en">${esc(text)}</bdi>`;
   const { place, notes } = venueParts(activity.venue);
   const venue = o.venueHtml ?? (place ? published(place) : tr('card.noVenue'));
-  const price = o.noJoin ? '' : priceLine(info, notes, esc);
+  const facts = priceFacts(info, notes, esc);
+  const price = facts.map((f) => f.html).join(' · ');
   const priceTag = o.priceTag && !saidBy(price, o.priceTag.text) ? o.priceTag.html : '';
   const said = price.replace(/<[^>]*>/g, '').split(' · ');
   const onRow = notes.filter((f) => WARNING.test(f) || (o.tellApart?.includes(f) && !said.includes(esc(f))));
@@ -205,7 +218,7 @@ export function cardHtml(activity, o, h) {
 
   // A row read like a timetable: when, then what, where, how much and for whom.
   const tags = [
-    o.typeLabel ? `<span class="card-tag">${o.typeLabel}</span>` : '',
+    o.typeLabel ? `<span class="card-tag card-kind">${o.typeLabel}</span>` : '',
     who ? `<span class="card-tag card-audience">${who}</span>` : '',
     priceTag,
     o.extraTags ?? '',
@@ -219,15 +232,15 @@ export function cardHtml(activity, o, h) {
     <div class="card-body">
     <${heading} class="card-title">${o.stateHtml ?? ''}${title}</${heading}>
     ${line('card-venue', `${venue}${o.far ? ` · ${esc(o.far)}` : ''}`)}
-    ${line('card-price', price)}
+    <div class="card-facts">
+    ${line('card-price', factsHtml(facts))}
     <p class="card-tags">${tags}</p>
-    ${line('card-note', onRow.length ? published(onRow.join(' · ')) : '')}
+    </div>
+    ${line(onRow.some((f) => WARNING.test(f)) ? 'card-note card-full' : 'card-note', onRow.length ? published(onRow.join(' · ')) : '')}
     ${o.noteHtml ?? ''}
     ${o.fresh ? `<p class="fresh ${o.fresh.warn ? 'fresh-warn' : ''}">${esc(o.fresh.text)}</p>` : ''}
-    <div class="card-foot">
+    </div>
     ${actions ? `<div class="card-actions">${actions}</div>` : ''}
-    ${details ? `<details class="card-more" data-card="${esc(anchor)}"${o.open ? ' open' : ''}><summary aria-label="${esc(summary)}">${tr('card.details')}</summary>${details}</details>` : ''}
-    </div>
-    </div>
+    ${details ? `<details class="card-more" data-card="${esc(anchor)}"${o.open ? ' open' : ''}><summary aria-label="${esc(summary)}">${tr('card.details')}</summary><div class="card-more-body">${details}</div></details>` : ''}
   </${tag}>`;
 }

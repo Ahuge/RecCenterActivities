@@ -6,7 +6,6 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { LANGS } from './i18n.mjs';
 import { joinOfferIds } from './join.mjs';
-import { overlapsWindow } from './parsers.mjs';
 import { PROVIDERS } from './providers/index.mjs';
 import { PERIOD_KINDS } from './seasons.mjs';
 import { ACTIVITY_TYPES } from './types.mjs';
@@ -98,8 +97,8 @@ function checkVenues(root, events, rules, highlights, areas, err) {
   }
   // Day camps and teen drop-ins need a venue too (validateData checks their shape).
   try {
-    const { camps = [], teen = [] } = JSON.parse(readFileSync(join(root, 'data', 'camps.json'), 'utf8'));
-    listed.push(...camps, ...teen);
+    const { camps = [], teen = [], lessons = [] } = JSON.parse(readFileSync(join(root, 'data', 'camps.json'), 'utf8'));
+    listed.push(...camps, ...teen, ...lessons);
   } catch {}
   const unmatched = new Set([...listed, ...items].filter((e) => !venueFor(e, data.venues)).map((e) => e.venue ?? e.title));
   for (const venue of unmatched) err('data/venues.json', `no venue entry for ${JSON.stringify(venue)}`);
@@ -222,9 +221,6 @@ export function validateData(root, { today = new Date().toISOString().slice(0, 1
     for (const range of s.skipRanges ?? []) {
       if (!isRealDate(range.from) || !isRealDate(range.to) || range.from > range.to) err(where, `bad skipRange ${JSON.stringify(range)}`);
     }
-    if (TIME_RE.test(s.start ?? '') && TIME_RE.test(s.end ?? '') && !overlapsWindow(s)) {
-      err(where, 'swim does not overlap the 8:00am-5:00pm window');
-    }
   }
   for (const [i, e] of (events.specialEvents ?? []).entries()) {
     const where = `data/events.json specialEvents[${i}] (${e.title ?? '?'})`;
@@ -329,7 +325,7 @@ export function validateData(root, { today = new Date().toISOString().slice(0, 1
 
   // Day camps and teen drop-ins (data/camps.json, written by the scraper).
   try {
-    const { camps, teen } = JSON.parse(readFileSync(join(root, 'data', 'camps.json'), 'utf8'));
+    const { camps, teen, lessons = [] } = JSON.parse(readFileSync(join(root, 'data', 'camps.json'), 'utf8'));
     const ids = new Set();
     const checkItem = (where, item) => {
       if (!item.title || !item.venue) err(where, 'missing title or venue');
@@ -337,8 +333,8 @@ export function validateData(root, { today = new Date().toISOString().slice(0, 1
       checkAges(where, { ages: item.ages, adultParticipates: false });
       if (!/^https:\/\//.test(item.url ?? '')) err(where, 'url must be https');
     };
-    for (const [i, c] of camps.entries()) {
-      const where = `data/camps.json camps[${i}] (${c.title ?? '?'})`;
+    for (const [i, c] of [...camps.entries(), ...lessons.entries()].map(([, c], n) => [n, c])) {
+      const where = `data/camps.json ${i < camps.length ? `camps[${i}]` : `lessons[${i - camps.length}]`} (${c.title ?? '?'})`;
       checkItem(where, c);
       if (!c.id || ids.has(c.id)) err(where, `missing or duplicate id ${c.id}`);
       ids.add(c.id);

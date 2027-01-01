@@ -53,7 +53,7 @@
   "cal.next": "بعدی<span class=\"sr-only\"> (ماه)</span>",
   "cal.help": "با کلیدهای جهت‌نما بین روزها حرکت کنید، با Home و End به آغاز و پایان هفته بروید، با Page Up و Page Down ماه را عوض کنید و با Enter یک روز را نمایش دهید.",
   "cal.legend": "عدد زیر هر تاریخ تعداد برنامه‌های آن روز است.",
-  "cal.note": "تقویم این‌ها را نشان می‌دهد: ساعت‌های هفتگی سالن بازی، شنای استخرهای Karen Magnussen و Harry Jerome، StrongStart (فقط روزهای مدرسه)، Thrive (Pancakes &amp; Play یکشنبه‌ها، Learning Together Through Play و Baby Basics)، جلسه‌های اصلی نوزادان، Family Playgroup در North Shore Neighbourhood House و برنامه‌های Capilano Community Services در Lions Gate، و رویدادهای یک‌باره تعطیلات. برنامه‌های هفتگی برنامهٔ ثابت هفته‌اند؛ رویدادهای تعطیلات روی آن افزوده می‌شوند.",
+  "cal.note": "تقویم این‌ها را نشان می‌دهد: ساعت‌های هفتگی سالن بازی، شنا و دوره‌های استخر، StrongStart (فقط روزهای مدرسه)، Thrive (Pancakes &amp; Play یکشنبه‌ها، Learning Together Through Play و Baby Basics)، جلسه‌های اصلی نوزادان، Family Playgroup در North Shore Neighbourhood House و برنامه‌های Capilano Community Services در Lions Gate، و رویدادهای یک‌باره تعطیلات. برنامه‌های هفتگی برنامهٔ ثابت هفته‌اند؛ رویدادهای تعطیلات روی آن افزوده می‌شوند.",
   "plan.heading": "برنامه شما",
   "plan.download": "دانلود برنامه (.txt)",
   "plan.export": "خروجی گرفتن از انتخاب‌ها (.json)",
@@ -72,8 +72,8 @@
   "sources.heading": "درباره منابع",
   "sources.intro": "هر برنامه را چه کسی برگزار می‌کند، و فهرست خود آن‌ها.",
   "panel.nvrc.title": "NVRC — مراکز تفریحی و فرهنگی نورث ونکوور",
-  "panel.nvrc.0": "مراکز تفریحی منطقه: <strong>Parent Participation Playtime</strong> (ورود آزاد $2، سن 0 تا 5) در Lynn Creek، Delbrook، John Braithwaite، Ron Andrews، Lions Gate و Parkgate، به‌اضافه <strong>Toddler &amp; Me</strong> در Harry Jerome (سن 1 تا 5)، اردوها و رویدادهای تعطیلات، و استخرهای <strong>Karen Magnussen</strong> و <strong>Harry Jerome</strong>. NVRC در Lynn Valley و Mickey McDougall هم ساعت بازی دارد، اما روز و ساعت آن‌ها آنلاین اعلام نشده — پیش از رفتن با <a href=\"tel:6049877529\"><bdi>604-987-7529</bdi></a> تماس بگیرید.",
-  "panel.nvrc.1": "<strong>درباره شناهای این صفحه:</strong> شناهای Karen Magnussen و Harry Jerome وقتی نمایش داده می‌شوند که دست‌کم بخشی از آن‌ها در بازه <strong>8:00 صبح تا 5:00 عصر</strong> باشد، پس جلسه‌ای از 1 تا 6 عصر حساب می‌شود چون 1 تا 5 عصر داخل بازه است. شنای روزهای هفته <strong>Adult / Early Years (0 تا 6 سال)</strong> در Karen Magnussen برای سن 0 تا 6 همراه با یک بزرگسال است؛ برای شناهای عمومی آنجا سنی در اینجا منتشر نشده. شناهای عمومی Harry Jerome برای سن 0+ اعلام شده‌اند.",
+  "panel.nvrc.0": "مراکز تفریحی منطقه: <strong>Parent Participation Playtime</strong> (ورود آزاد $2، سن 0 تا 5) در Lynn Creek، Delbrook، John Braithwaite، Ron Andrews، Lions Gate و Parkgate، به‌اضافه <strong>Toddler &amp; Me</strong> در Harry Jerome (سن 1 تا 5)، اردوها و رویدادهای تعطیلات، و استخرهای <strong>Delbrook</strong>، <strong>Harry Jerome</strong>، <strong>Karen Magnussen</strong> و <strong>Ron Andrews</strong>. NVRC در Lynn Valley و Mickey McDougall هم ساعت بازی دارد، اما روز و ساعت آن‌ها آنلاین اعلام نشده — پیش از رفتن با <a href=\"tel:6049877529\"><bdi>604-987-7529</bdi></a> تماس بگیرید.",
+  "panel.nvrc.1": "<strong>درباره استخرها:</strong> برنامه‌های شنا در <strong>Delbrook</strong>، <strong>Harry Jerome</strong>، <strong>Karen Magnussen</strong> و <strong>Ron Andrews</strong> از برنامه‌های تاریخ‌دار بدون ثبت‌نام NVRC گرفته می‌شوند، در هر ساعتی: شنای عمومی، کم‌تحریک و ویژهٔ زنان، شنای طولی، پیاده‌روی در آب، شنای بزرگسالان و نوجوانان، شنای بزرگسالان و خردسالان، آکوافیت و ماسترز. این برنامه فقط حدود دو هفتهٔ آینده را نشان می‌دهد. سن‌ها همان است که NVRC در نام جلسه و در غیر این صورت در صفحهٔ آن اعلام کرده است. کلاس‌های شنا و دیگر دوره‌های استخر ثبت‌نام قبلی می‌خواهند و هزینهٔ دورهٔ NVRC را نشان می‌دهند.",
   "panel.nvrc.2": "<strong>ورزش‌های آزاد</strong> (پیکل‌بال، بدمینتون، بسکتبال، والیبال، تنیس روی میز و موارد دیگر) از برنامه تاریخ‌دار Sports در NVRC گرفته می‌شوند، با سن و هزینه‌ای که صفحه هر جلسه اعلام می‌کند. جلسه‌هایی که برای بزرگسالان باز است در هر ساعتی، از جمله عصرها، نشان داده می‌شوند. ممکن است یک صفحه چند هزینه بنویسد بی‌آنکه بگوید هر کدام برای کیست، پس همه نشان داده می‌شوند. برخی جلسه‌ها ثبت‌نام قبلی می‌خواهند. زمان‌های Open Gym در فهرست نیست.",
   "panel.nvrc.skating": "<strong>اسکیت</strong> (اسکیت عمومی، خانوادگی، کودک و والد و بزرگسالان) در Harry Jerome، Karen Magnussen و Canlan Ice Sports North Shore از تقویم تاریخ‌دار رزرو «Skate Schedules» مربوط به NVRC گرفته می‌شود، با سن‌هایی که آنجا آمده، در هر ساعتی از روز از جمله عصرها. اسکیت 55+ فقط وقتی اینجا دیده می‌شود که NVRC آن را در آن تقویم فهرست کند. Stick &amp; puck، هاکی و اسکیت نمایشی در اینجا نیامده‌اند.",
   "panel.sd44.title": "StrongStart — SD44 (اداره آموزش نورث ونکوور)",
@@ -138,7 +138,7 @@
   "age.moFrom": "{lo}+ ماه",
   "age.yrs": "{lo} تا {hi} سال",
   "age.mo": "{lo} تا {hi} ماه",
-  "hint.nvrc": "<strong>فقط NVRC</strong> — ساعت بازی سالن، ورزش‌های آزاد، اسکیت در سالن‌های یخ، شنای استخرهای Karen Magnussen و Harry Jerome، رویدادهای تعطیلات NVRC، اردوهای روزانه و برنامه‌های بدون ثبت‌نام مراکز جوانان. موارد StrongStart، Thrive، Parkgate و کتابخانه پنهان‌اند.",
+  "hint.nvrc": "<strong>فقط NVRC</strong> — ساعت بازی سالن، ورزش‌های آزاد، اسکیت در سالن‌های یخ، شنا و دوره‌های استخر، رویدادهای تعطیلات NVRC، اردوهای روزانه و برنامه‌های بدون ثبت‌نام مراکز جوانان. موارد StrongStart، Thrive، Parkgate و کتابخانه پنهان‌اند.",
   "hint.sd44": "<strong>فقط StrongStart · SD44</strong> — برنامه آزاد و رایگان مدرسه (در تقویم، روزهای مدرسه) و ثبت‌نام یک‌باره آن در بخش ثبت‌نام. باقی موارد پنهان‌اند.",
   "hint.thrive": "<strong>فقط Thrive</strong> — Pancakes &amp; Play، Learning Together Through Play، Baby Basics و دیگر برنامه‌های خدمات خانواده، به‌اضافه ثبت‌نام‌های Mother Goose که Thrive برگزار می‌کند.",
   "hint.parkgate": "<strong>فقط Parkgate</strong> — برنامه‌های Parkgate Society: Mother Goose و Baby &amp; Me در تقویم و ثبت‌نام‌ها.",
@@ -219,6 +219,7 @@
   "kind.drop-in-sport": "ورزش آزاد",
   "kind.gym-playtime": "بازی در سالن",
   "kind.pool-swim": "شنا در استخر",
+  "kind.swim-lesson": "کلاس شنا",
   "kind.baby": "نوزاد",
   "kind.baby-registered": "نوزاد · با ثبت‌نام",
   "kind.family-event": "رویداد خانوادگی",
@@ -435,6 +436,23 @@
     "one": "شامل {n} اردوی روزانه",
     "other": "شامل {n} اردوی روزانه"
   },
+  "cal.courses": {
+    "one": "{n} دورهٔ شنا",
+    "other": "{n} دورهٔ شنا"
+  },
+  "cal.coursesLabel": {
+    "one": "شامل {n} دورهٔ شنا",
+    "other": "شامل {n} دورهٔ شنا"
+  },
+  "courses.dayHeading": {
+    "one": "{n} دورهٔ شنای ثبت‌نامی در این روز",
+    "other": "{n} دورهٔ شنای ثبت‌نامی در این روز"
+  },
+  "courses.dayNote": "ثبت‌نام قبلی لازم است و برای کل دوره ثبت‌نام می‌کنید. NVRC بسیاری از دوره‌ها را پر یا فقط با فهرست انتظار اعلام کرده است.",
+  "courses.printCount": {
+    "one": "{n} دورهٔ شنای ثبت‌نامی برقرار است: این روز را در صفحه ببینید.",
+    "other": "{n} دورهٔ شنای ثبت‌نامی برقرار است: این روز را در صفحه ببینید."
+  },
   "kind.day-camp": "اردوی روزانه",
   "kind.teen-drop-in": "برنامهٔ بدون ثبت‌نام نوجوانان",
   "kind.book-club": "باشگاه کتاب",
@@ -485,6 +503,8 @@
   "today.check": "ساعت را بررسی کنید",
   "today.none": "امروز دیگر چیزی نیست.",
   "today.noneTimed": "هیچ برنامه‌ای با ساعت شروع و پایان مشخص اکنون یا بعداً امروز نیست. ساعت‌های زیر را بررسی کنید.",
+  "today.hidden": "فیلترهای شما بعضی از برنامه‌های امروز را پنهان کرده‌اند.",
+  "today.tomorrow": "دیدن فردا در تقویم",
   "follow.heading": "دنبال‌شده‌ها",
   "follow.startChanges": {
     "one": "{n} تغییر در موارد دنبال‌شده",

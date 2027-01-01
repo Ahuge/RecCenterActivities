@@ -66,6 +66,9 @@ times are reused; the others are extra requests, spaced by each host's
   information is accurate or current).
 - robots.txt: `User-agent: *` disallows admin, search, user and Drupal system
   paths. The program and drop-in schedule pages used here are not disallowed.
+- Also daily: the swim schedule for all pools and the fitness schedule, and
+  the page of each pool program on them (fetched again only when the schedule
+  lists a new date for it).
 - Scraper: fetches the program, drop-in schedule, accessibility, fees and
   holiday event pages daily, and the page of each program on the Parkgate
   seniors schedule, and the Sports drop-in schedule with the page of each
@@ -79,18 +82,11 @@ times are reused; the others are extra requests, spaced by each host's
 - robots.txt: none (HTTP 404).
 - Scraper: fetches the Parkgate class page and one course page daily, at most 4
   at a time. It also reads the catalogue (the booking page, then
-  `BookMe4V2/GetCategoriesDataV2`) and the playtime, day camp, youth centre and
-  skate calendars daily: each calendar page, then
+  `BookMe4V2/GetCategoriesDataV2`) and the playtime, day camp, youth centre,
+  skate and swim course calendars daily: each calendar page, then
   POSTs to the unauthenticated JSON endpoints that page itself calls
   (`BookMe4BookingPages/Services`, `BookMe4BookingPagesV2/CoursesV2` and
-  `ClassesV2`), about 75 requests in all.
-
-### swimscout.ca
-
-- Third-party listing, not run by any city or pool. No terms found; only a
-  [privacy page](https://swimscout.ca/privacy/).
-- robots.txt: `User-agent: *`, `Allow: /`.
-- Scraper: fetches one pool page daily.
+  `ClassesV2`), a few hundred requests in all.
 
 ### scoutmyspot.com
 
@@ -166,8 +162,9 @@ times are reused; the others are extra requests, spaced by each host's
 - Scraper: fetches the home page and the events calendar's JSON API
   (`/wp-json/tribe/events/v1/events`, 90 days, 50 events a page) daily. A 403 is
   final: it is not retried or worked around.
-- The API's format was taken from the library's responses kept by
-  web.archive.org (June and September 2025); it was not reachable live.
+- The daily run of December 31 read the API (195 adult and seniors' program
+  dates through March 31, 2027). The same day, and again on January 1, 2027,
+  an agent pod got HTTP 403.
 - The BiblioCommons catalogue says it has no events feature, and the RSS feed of
   `westvanlibrary.libcal.com` listed nothing on December 31.
 
@@ -286,7 +283,7 @@ a web search, which does not show that none exists.
 
 - NVDPL's event pages on a third-party platform, linked from library sessions.
 - **Terms and robots.txt not read**: every request, including `/robots.txt`,
-  returned HTTP 403 (bot challenge), again on December 31.
+  returned HTTP 403 (bot challenge), again on December 31 and January 1, 2027.
 - The scraper does not fetch it. No iCal or RSS feed turned up, and the
   nvdpl.ca blog feed carries posts, not events.
 

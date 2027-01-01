@@ -176,15 +176,17 @@ badge, intro and the dates under the tab) is about the period in
 
 ## Design
 
-It should read like a timetable someone keeps by hand, not an app template.
+It should read like a timetable someone keeps by hand, not an app template,
+with each activity on a card that can be scanned at a glance.
 
 - One system font stack: no web fonts. Hierarchy comes from size, weight and
-  hairline rules (`--line`) between rows, not pills. The exceptions are the
-  Settings button in the header and the count on the Your plan tab.
+  space. Pills are quiet and tonal: the facts to scan for on a card (free,
+  drop-in or registration, kind, audience), the counts on the Today headings
+  and the Your plan tab, and the Settings button in the header.
 - A warm coastal palette: a mist canvas (`--bg`) under white surfaces and slate
   ink in light mode, deep harbour slate in dark mode.
-- Depth is restrained. A list of rows, the calendar and banners are panels on
-  the canvas (`--shadow-sm`); popovers, menus and dialogs sit higher
+- Depth is restrained. Activity cards, the calendar and banners sit on the
+  canvas (`--shadow-sm`); a card under the pointer lifts, and popovers, menus and dialogs sit higher
   (`--shadow-md`). Corners: 12px containers (`--radius-lg`), 10px popovers
   (`--radius-md`), 8px buttons and controls (`--radius`).
 - Controls ease between colours in 150ms, and not at all when the reader asks
@@ -195,13 +197,17 @@ It should read like a timetable someone keeps by hand, not an app template.
   use. `--tint`, a pale shade of it, marks day headings and the chosen day.
 - Red (`--warn`) is for warnings only: cancelled, not confirmed, full, out of
   date.
-- Each activity row starts with a bar in its kind's colour (`--type-*`,
+- Each activity card has a rounded bar in its kind's colour on its starting
+  edge, and a dot of it in the kind's pill (`--type-*`,
   `colourOf` in `scripts/types.mjs`); the calendar and the Activity filter use
   the same colours. The words beside them always say the same.
 - `scripts/a11y.test.mjs` checks contrast, and fails on a colour outside these
   tokens, a gradient, a shadow that is not one of them or a web font.
-- Schedules are rows: time, activity, place, price, audience. A long published
-  price is cut to its amount (`shortPrice`); Details has it in full.
+- A card reads: time, activity, place, price, audience, with its buttons at the
+  end (their own row on phones). The time goes above the title with large text
+  or a very narrow screen. A long published price is cut to its amount
+  (`shortPrice`); Details has it in full. A gap in the record ("not published")
+  is plain words, not a pill.
 - No emoji in the page's own words, no taglines, and labels that say what
   things are.
 - Settings (language, text size, install) are in the one menu at the top.
@@ -216,7 +222,9 @@ always in it; Today adds Activity and Cost, and Calendar, Camps & breaks and
 Sign-ups have all the filters. The Your plan tab counts the saved picks.
 
 A plain visit opens on Today: what is on now and later today in North Vancouver
-time, with activities whose hours need checking listed separately. The Age ("With
+time, with activities whose hours need checking listed separately. When nothing is on
+or later, a card links to tomorrow in the Calendar, and offers to clear the
+filters if they are hiding something. The Age ("With
 an adult" included), Activity and Cost menus apply there. Each tab has its own `#name`; a link to a section
 (`#holidays`, `#venue-…`, `#privacy`) opens the tab that holds it, `#plan=…`
 opens Your plan, and a shared day (`?day=`) opens the calendar.
@@ -596,10 +604,10 @@ anything.
 
 `.github/workflows/daily-scrape.yml` (GitHub Actions) scrapes these sources daily:
 
-- **NVRC (North Vancouver Recreation & Culture)**: playtime gym sessions, Harry
-  Jerome swims, arena skates, drop-in sports, day camps, youth centre drop-ins.
+- **NVRC (North Vancouver Recreation & Culture)**: playtime gym sessions, pool
+  drop-ins and swim courses (see "NVRC pools"), arena skates, drop-in sports,
+  day camps, youth centre drop-ins.
 - **ScoutMySpot**: the listing of NVRC's Harry Jerome Toddler & Me sessions.
-- **SwimScout**: Karen Magnussen swims, watched for changes only.
 - **SD44 (North Vancouver School District)**: StrongStart, watched for changes only; its
   times are standing rules.
 - **Thrive Family Centres**: the family program calendar.
@@ -622,7 +630,7 @@ See `data/sources.json` for the full registry. Each source's
 terms of use and robots rules, and which of them restrict automated collection,
 are in [`docs/source-terms.md`](docs/source-terms.md). The page says it is not
 affiliated with any of them. The page covers NVRC Parent
-Participation Playtime, Karen Magnussen and Harry Jerome swims, arena skates, SD44 StrongStart, Thrive,
+Participation Playtime, NVRC pool drop-ins and swim courses, arena skates, SD44 StrongStart, Thrive,
 Parkgate Society, NVDPL / NVCL / West Vancouver library programs, North Shore
 Neighbourhood House, Capilano Community Services, United Strangers
 (currently paused), NVRC drop-in sports, seniors' programs (Silver Harbour, Parkgate, Capilano)
@@ -643,7 +651,7 @@ Known fetch limits (recorded, not silently skipped):
 
 Standing rules carried over from the original page:
 
-- Family listings at least partially inside 8:00am–5:00pm are shown (decided Dec 8, 2026) — a swim running 1–6pm counts because 1–5pm is in the window. This is why the weekend public swims appear. The window is set per audience (`WINDOWS` in `scripts/parsers.mjs`); adult drop-ins have none. Skates, like camps and youth drop-ins, are not limited to it.
+- Family listings at least partially inside 8:00am–5:00pm are shown (decided Dec 8, 2026). The window is set per audience (`WINDOWS` in `scripts/parsers.mjs`); adult drop-ins have none. Pool sessions and courses (issue #7), skates, camps and youth drop-ins are not limited to it.
 - Never add NSNH ballet or yoga, Capilano Move With Me, or United Strangers
   while its meetup is paused.
 - Picks are stored per browser (localStorage key `vancouverrec-picks-v1`). They do
@@ -652,6 +660,19 @@ Standing rules carried over from the original page:
   There are no accounts for now (decided Dec 29, 2026; Firebase if they are added later): see
   [`docs/decisions/0001-accounts-and-sync.md`](docs/decisions/0001-accounts-and-sync.md).
 - Widget mode: open the page with `?widget=1` for the small glanceable view.
+
+## NVRC pools
+
+- **Drop-ins** (`events.json` `swimSessions`, `scripts/swimming.mjs`): NVRC's
+  dated swim schedule for all pools, plus the aquafit and masters sessions on its
+  fitness schedule. Each list reaches about two weeks ahead and is replaced
+  daily. Ages come from the session's name when it states one (the program page
+  says "0+" even for "Adult 19yrs+"), else from its program page. NVRC keeps one
+  page for a weekly slot, so it is read again when a new date is listed for it.
+- **Courses** (`camps.json` `lessons`): the Swimming calendars of NVRC's booking
+  catalogue, with age, fee, status and "Advance registration required". The page
+  folds them away under each day and leaves them off the Today tab.
+- Private lessons have no online listing, so none are shown.
 
 ## Usage counts
 
@@ -815,9 +836,11 @@ West Vancouver Memorial Library's programs come from its events calendar's JSON
 API (`WVML_API` in `scripts/library.mjs`, 90 days ahead). A program is listed
 when its "Audiences" include Adults or Seniors and nothing younger. All-day,
 multi-day and zero-length entries are left out. The site's Cloudflare check refuses some
-addresses with HTTP 403: on Dec 31, 2026 it refused an agent pod, while the
-daily GitHub Actions run had read the home page the day before. The challenge is
-not worked around; a refused run keeps the last list and flags the source.
+addresses with HTTP 403: it refuses agent pods, while the daily GitHub Actions
+run of Dec 31, 2026 read the API. The challenge is not worked around; a refused
+run keeps the last list and flags the source. So test changes to this parser
+against `scripts/fixtures/wvml-events.json`, and check live results in that
+run's log.
 
 NVDPL's other adult programs and its community book clubs (Cooking the Books, My
 Queer Friend's Story Club) are only on
