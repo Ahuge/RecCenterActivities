@@ -14,21 +14,6 @@
       }
     },
     {
-      "type": "cancelled",
-      "from": "2026-12-21",
-      "to": "2027-01-03",
-      "message": "No Adult / Early Years swims at Karen Magnussen on the holiday schedule (public swims run a holiday schedule from Dec 19).",
-      "url": "https://swimscout.ca/bc/north-vancouver/pools/karen-magnussen-community-recreation-centre/",
-      "match": {
-        "centres": [
-          "Karen Magnussen"
-        ],
-        "labels": [
-          "Adult / Early Years (0–6 yrs) Swim"
-        ]
-      }
-    },
-    {
       "type": "closed",
       "from": "2027-02-15",
       "to": "2027-02-15",

@@ -77,7 +77,7 @@ const VENUES = /*__VENUES__*/{ checked: "", sources: {}, general: { support: [],
    one of these sessions by centre, day and time. */
 const GYM_URLS = /*__GYM_URLS__*/{};
 const GYM_FALLBACK_URL="https://momiga.com/toddler-activities-north-vancouver/";
-const SWIM_URL="https://swimscout.ca/bc/north-vancouver/pools/karen-magnussen-community-recreation-centre/";
+const SWIM_URL="https://www.nvrc.ca/drop-in-schedules?activity=512&location=All&service=All";
 // Event fields come from scraped data and from imported pick files, so
 // nothing dynamic goes into innerHTML or an href unescaped. Translated strings
 // (site/i18n) and ageHint() are author-written and stay as they are.
@@ -149,7 +149,7 @@ function optionHTML(filter, value, text){ return `<label class="dd-option"><inpu
 function renderAreaFilter(){
   const box=document.getElementById("areaOptions"); if(!box) return;
   const today=dateStrOf(new Date());
-  shownAreas=areasWithActivities(currentActivities({sessions:SESSIONS, swimSessions:SWIM_SESSIONS, specialEvents:SPECIAL_EVENTS, standingRules:STANDING_RULES, holidays:HIGHLIGHTS.holidays, signups:HIGHLIGHTS.signups, camps:CAMPS.camps, teen:CAMPS.teen}, today), VENUES.venues, AREAS);
+  shownAreas=areasWithActivities(currentActivities({sessions:SESSIONS, swimSessions:SWIM_SESSIONS, specialEvents:SPECIAL_EVENTS, standingRules:STANDING_RULES, holidays:HIGHLIGHTS.holidays, signups:HIGHLIGHTS.signups, camps:CAMPS.camps, teen:CAMPS.teen, lessons:CAMPS.lessons}, today), VENUES.venues, AREAS);
   // Rebuilt only when the areas change, so a checkbox keeps its focus.
   const key=[lang, ...shownAreas.map(a=>a.id)].join(" ");
   if(box.dataset.shown!==key){
@@ -503,7 +503,7 @@ function renderToday(){
   const date=parseDateStr(clock.dateStr);
   document.getElementById("todayHeading").textContent=tr('today.heading',{date:fmtDate(date,'day')});
   const cost={...NO_EXTRA_FILTERS, free:extra.free, dropin:extra.dropin};
-  const events=getEventsForDate(date, PAGE_EVENTS_CTX).filter(e=>ageFilterMatch(e) && typeMatches(e, activeTypes) && extraFiltersMatch(e, cost, JOIN_DATA));
+  const events=getEventsForDate(date, PAGE_EVENTS_CTX).filter(e=>!e.course && ageFilterMatch(e) && typeMatches(e, activeTypes) && extraFiltersMatch(e, cost, JOIN_DATA));
   const {now, next, checkTimes}=nowAndNext(events, clock.minutes);
   const near=document.getElementById("todayNear"), nearHtml=events.length ? nearMeHTML('today') : "";
   if(near.dataset.html!==nearHtml){ near.dataset.html=nearHtml; near.innerHTML=nearHtml; }
@@ -584,11 +584,8 @@ document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) renderT
 function parseDateStr(s){ const p=s.split("-").map(Number); return new Date(p[0],p[1]-1,p[2]); }
 function slugify(t){ return t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,48); }
 
-/* Swims are listed when they at least partially overlap 8:00 AM–5:00 PM
-   (decided Dec 8, 2026) — so sessions running past 5 PM are in when
-   part of them falls inside the window. Sessions starting at or after
-   5 PM stay out. Karen Magnussen has a weekly pattern plus dated holiday
-   swims; Harry Jerome dated sessions are reconciled daily from the NVRC calendar. */
+/* Dated pool drop-ins at any hour, reconciled daily from NVRC's schedules
+   (scripts/swimming.mjs). */
 const SWIM_SESSIONS = /*__SWIM_SESSIONS__*/[];
 const SPECIAL_EVENTS = /*__SPECIAL_EVENTS__*/[];
 /* Source page for each one-off event, keyed by title (both camp dates and both
@@ -775,10 +772,11 @@ function renderPrintSheet(){
     const evs=getEventsForDate(parseDateStr(ds), PAGE_EVENTS_CTX).filter(visible);
     // A dozen camps repeated on five days would swamp the sheet: count them.
     const camps=evs.filter(e=>e.type==="camp" && !e.state).length;
+    const courses=evs.filter(e=>e.course && !e.state).length;
     return {
     label: longDay(ds),
-    notices: [...noticesOn(NOTICES, ds).map(n=>`${stateLabel(n.type)}: ${n.message}`), ...(camps?[tr('camps.printCount',{n:camps})]:[])],
-    rows: evs.filter(e=>e.type!=="camp").map(e=>{
+    notices: [...noticesOn(NOTICES, ds).map(n=>`${stateLabel(n.type)}: ${n.message}`), ...(camps?[tr('camps.printCount',{n:camps})]:[]), ...(courses?[tr('courses.printCount',{n:courses})]:[])],
+    rows: evs.filter(e=>e.type!=="camp" && !e.course).map(e=>{
       const info=joinInfo(e, JOIN_DATA);
       const fresh=freshness(e, SOURCE_STATUS, today);
       return {
@@ -881,7 +879,7 @@ const PAGE_EVENTS_CTX = {
   specialUrls: SPECIAL_URLS, standingRules: STANDING_RULES, ruleExceptions: RULE_EXCEPTIONS,
   gymUrls: GYM_URLS, gymFallbackUrl: GYM_FALLBACK_URL, swimUrl: SWIM_URL,
   register: registerEvent, ruleApplies, closedDays: closedDays(SEASONS), notices: NOTICES, noticeApplies,
-  camps: CAMPS.camps, teen: CAMPS.teen, campEventsOn, teenEventsOn,
+  camps: CAMPS.camps, teen: CAMPS.teen, lessons: CAMPS.lessons, campEventsOn, teenEventsOn, lessonEventsOn,
 };
 // Bring a saved or imported pick up to date; null when it is not a pick.
 function loadPick(raw){
@@ -908,17 +906,20 @@ function renderCalendar(){
     const pickedCount=evs.filter(e=>isPicked(e.id)).length;
     const running=evs.filter(e=>!e.state), off=evs.length-running.length;
     const camps=running.filter(e=>e.type==='camp').length;
-    const others=running.filter(e=>e.type!=='camp');
+    const courses=running.filter(e=>e.course).length;
+    const others=running.filter(e=>e.type!=='camp' && !e.course);
     const more=others.length-2;
     const label=[fmtDate(d,'monthDay'), fmtDate(d,'weekday'),
       running.length ? tr('cal.activities',{n:running.length}) : tr('cal.nothingLabel'),
       camps ? tr('cal.campsLabel',{n:camps}) : "",
+      courses ? tr('cal.coursesLabel',{n:courses}) : "",
       off ? tr('cal.offLabel',{n:off}) : "",
       pickedCount ? tr('cal.pickedLabel',{n:pickedCount}) : "", ds===todayStr ? tr('cal.todayLabel') : ""].filter(Boolean).join(tr('cal.labelSeparator'));
     if(i%7===0) html+='<div class="cal-row" role="row">';
     html+=`<div class="cal-slot" role="gridcell" aria-selected="${ds===selectedDateStr}"><button type="button" class="cal-cell ${outside?'outside':''} ${ds===todayStr?'today':''} ${ds===selectedDateStr?'selected':''}" data-cal-date="${ds}" tabindex="${ds===tabStop?0:-1}"${ds===todayStr?' aria-current="date"':''} aria-label="${escapeHtml(label)}">
       <span class="cal-num">${d.getDate()}</span>${pickedCount?`<span class="cal-picked">✓ ${pickedCount}<span class="cal-picked-word"> ${tr('cal.pickedWord')}</span></span>`:""}
       ${camps?`<span class="cal-camps t-camp">${tr('cal.camps',{n:camps})}</span>`:""}
+      ${courses?`<span class="cal-camps t-swim">${tr('cal.courses',{n:courses})}</span>`:""}
       ${others.slice(0,2).map((e,idx)=>`<span class="cal-ev t-${colourOf(e)} ${idx===0?'first':''}"><b>${e.start?fmtTime(e.start):''}</b> ${published(e.title.split(" — ")[0])}</span>`).join("")}
       ${more>0?`<span class="cal-more">${tr('cal.more',{n:more})}</span>`:""}
       ${running.length===0?`<span class="cal-ev first">${tr('cal.nothing')}</span>`:""}
@@ -967,7 +968,8 @@ function renderDayDetail(){
   // Camps run all day and there can be a dozen at once, so they are listed
   // under their date range instead of being drawn on the timeline.
   const campEvs=evs.filter(e=>e.type==='camp');
-  const timed=evs.filter(e=>e.type!=='camp');
+  const courseEvs=evs.filter(e=>e.course);
+  const timed=evs.filter(e=>e.type!=='camp' && !e.course);
   // Without a published start there is no place on the graph; the list has them.
   const items=timed.filter(e=>e.start).map(e=>{
     const sMin=timeToMin(e.start), eRaw=timeToMin(e.end);
@@ -1025,6 +1027,13 @@ function renderDayDetail(){
     <p class="day-detail-note">${tr('camps.dayNote')}</p>
     <ul class="card-list">${rowsFor(campEvs)}</ul>`:"";
 
+  // Registered swim courses run into the dozens a day: folded away, and left
+  // open across re-renders once opened.
+  const coursesOpen=el.dataset.date===selectedDateStr && el.querySelector(".day-courses")?.open;
+  const courseList=courseEvs.length?`<details class="day-courses"${coursesOpen?" open":""}><summary>${tr('courses.dayHeading',{n:courseEvs.length})}</summary>
+    <p class="day-detail-note">${tr('courses.dayNote')}</p>
+    <ul class="card-list">${rowsFor(courseEvs)}</ul></details>`:"";
+
   // Picking re-renders the day; keep a wide timeline scrolled where it was.
   const scrolled=el.dataset.date===selectedDateStr ? el.querySelector(".tl-scroll")?.scrollLeft : 0;
   el.dataset.date=selectedDateStr;
@@ -1034,7 +1043,8 @@ function renderDayDetail(){
     <h4 class="tl-section-title" id="dayList" tabindex="-1">${tr(here?'list.headingNear':'list.heading',{day:label})}</h4>
     ${nearMeHTML('day')}
     <ul class="card-list">${rowsFor(timed)}</ul>
-    ${campList}`;
+    ${campList}
+    ${courseList}`;
   fitTimeline();
   // There is no timeline to restore if the text size just went to 150% or more.
   const scroller=el.querySelector(".tl-scroll");

@@ -604,10 +604,10 @@ anything.
 
 `.github/workflows/daily-scrape.yml` (GitHub Actions) scrapes these sources daily:
 
-- **NVRC (North Vancouver Recreation & Culture)**: playtime gym sessions, Harry
-  Jerome swims, arena skates, drop-in sports, day camps, youth centre drop-ins.
+- **NVRC (North Vancouver Recreation & Culture)**: playtime gym sessions, pool
+  drop-ins and swim courses (see "NVRC pools"), arena skates, drop-in sports,
+  day camps, youth centre drop-ins.
 - **ScoutMySpot**: the listing of NVRC's Harry Jerome Toddler & Me sessions.
-- **SwimScout**: Karen Magnussen swims, watched for changes only.
 - **SD44 (North Vancouver School District)**: StrongStart, watched for changes only; its
   times are standing rules.
 - **Thrive Family Centres**: the family program calendar.
@@ -630,7 +630,7 @@ See `data/sources.json` for the full registry. Each source's
 terms of use and robots rules, and which of them restrict automated collection,
 are in [`docs/source-terms.md`](docs/source-terms.md). The page says it is not
 affiliated with any of them. The page covers NVRC Parent
-Participation Playtime, Karen Magnussen and Harry Jerome swims, arena skates, SD44 StrongStart, Thrive,
+Participation Playtime, NVRC pool drop-ins and swim courses, arena skates, SD44 StrongStart, Thrive,
 Parkgate Society, NVDPL / NVCL / West Vancouver library programs, North Shore
 Neighbourhood House, Capilano Community Services, United Strangers
 (currently paused), NVRC drop-in sports, seniors' programs (Silver Harbour, Parkgate, Capilano)
@@ -651,7 +651,7 @@ Known fetch limits (recorded, not silently skipped):
 
 Standing rules carried over from the original page:
 
-- Family listings at least partially inside 8:00am–5:00pm are shown (decided Dec 8, 2026) — a swim running 1–6pm counts because 1–5pm is in the window. This is why the weekend public swims appear. The window is set per audience (`WINDOWS` in `scripts/parsers.mjs`); adult drop-ins have none. Skates, like camps and youth drop-ins, are not limited to it.
+- Family listings at least partially inside 8:00am–5:00pm are shown (decided Dec 8, 2026). The window is set per audience (`WINDOWS` in `scripts/parsers.mjs`); adult drop-ins have none. Pool sessions and courses (issue #7), skates, camps and youth drop-ins are not limited to it.
 - Never add NSNH ballet or yoga, Capilano Move With Me, or United Strangers
   while its meetup is paused.
 - Picks are stored per browser (localStorage key `vancouverrec-picks-v1`). They do
@@ -660,6 +660,19 @@ Standing rules carried over from the original page:
   There are no accounts for now (decided Dec 29, 2026; Firebase if they are added later): see
   [`docs/decisions/0001-accounts-and-sync.md`](docs/decisions/0001-accounts-and-sync.md).
 - Widget mode: open the page with `?widget=1` for the small glanceable view.
+
+## NVRC pools
+
+- **Drop-ins** (`events.json` `swimSessions`, `scripts/swimming.mjs`): NVRC's
+  dated swim schedule for all pools, plus the aquafit and masters sessions on its
+  fitness schedule. Each list reaches about two weeks ahead and is replaced
+  daily. Ages come from the session's name when it states one (the program page
+  says "0+" even for "Adult 19yrs+"), else from its program page. NVRC keeps one
+  page for a weekly slot, so it is read again when a new date is listed for it.
+- **Courses** (`camps.json` `lessons`): the Swimming calendars of NVRC's booking
+  catalogue, with age, fee, status and "Advance registration required". The page
+  folds them away under each day and leaves them off the Today tab.
+- Private lessons have no online listing, so none are shown.
 
 ## Usage counts
 
@@ -820,9 +833,11 @@ West Vancouver Memorial Library's programs come from its events calendar's JSON
 API (`WVML_API` in `scripts/library.mjs`, 90 days ahead). A program is listed
 when its "Audiences" include Adults or Seniors and nothing younger. All-day,
 multi-day and zero-length entries are left out. The site's Cloudflare check refuses some
-addresses with HTTP 403: on Dec 31, 2026 it refused an agent pod, while the
-daily GitHub Actions run had read the home page the day before. The challenge is
-not worked around; a refused run keeps the last list and flags the source.
+addresses with HTTP 403: it refuses agent pods, while the daily GitHub Actions
+run of Dec 31, 2026 read the API. The challenge is not worked around; a refused
+run keeps the last list and flags the source. So test changes to this parser
+against `scripts/fixtures/wvml-events.json`, and check live results in that
+run's log.
 
 NVDPL's other adult programs and its community book clubs (Cooking the Books, My
 Queer Friend's Story Club) are only on
