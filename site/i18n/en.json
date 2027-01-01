@@ -50,7 +50,7 @@
   "cal.next": "Next<span class=\"sr-only\"> month</span>",
   "cal.help": "Use the arrow keys to move between days, Home and End for the start and end of a week, Page Up and Page Down to change month, and Enter to show a day.",
   "cal.legend": "The number under a date is how many activities are on.",
-  "cal.note": "Calendar shows the regular weekly gym times, Karen Magnussen and Harry Jerome pool swims, StrongStart (school days only), Thrive (Pancakes &amp; Play Sundays, Learning Together Through Play and Baby Basics), the main baby sessions, North Shore Neighbourhood House Family Playgroup and Capilano Community Services drop-ins at Lions Gate, and the one-off holiday events. The weekly programs are the standing week; holiday events are added on top.",
+  "cal.note": "Calendar shows the regular weekly gym times, NVRC pool drop-ins and swim courses, StrongStart (school days only), Thrive (Pancakes &amp; Play Sundays, Learning Together Through Play and Baby Basics), the main baby sessions, North Shore Neighbourhood House Family Playgroup and Capilano Community Services drop-ins at Lions Gate, and the one-off holiday events. The weekly programs are the standing week; holiday events are added on top.",
   "plan.heading": "Your plan",
   "plan.download": "Download plan (.txt)",
   "plan.export": "Export picks (.json)",
@@ -69,8 +69,8 @@
   "sources.heading": "About the sources",
   "sources.intro": "Who runs what, and their own listings.",
   "panel.nvrc.title": "NVRC — North Vancouver Recreation &amp; Culture",
-  "panel.nvrc.0": "The district's rec centres: <strong>Parent Participation Playtime</strong> ($2 drop-in, ages 0–5) at Lynn Creek, Delbrook, John Braithwaite, Ron Andrews, Lions Gate and Parkgate, plus <strong>Toddler &amp; Me</strong> at Harry Jerome (ages 1–5), the holiday camps and events, and the pools at <strong>Karen Magnussen</strong> and <strong>Harry Jerome</strong>. NVRC also runs playtime at Lynn Valley and Mickey McDougall, but days and times for those aren't listed online — call <a href=\"tel:6049877529\">604-987-7529</a> to confirm before going.",
-  "panel.nvrc.1": "<strong>About the swims on this page:</strong> Karen Magnussen and Harry Jerome swims are shown when they at least partially overlap <strong>8:00 AM – 5:00 PM</strong>, so a session running 1–6 PM counts because 1–5 PM is inside the window. Karen Magnussen’s weekday <strong>Adult / Early Years (0–6 yrs)</strong> swim is for ages 0–6 with an adult; no age is published here for its public swims. Harry Jerome public swims are listed as age 0+.",
+  "panel.nvrc.0": "The district's rec centres: <strong>Parent Participation Playtime</strong> ($2 drop-in, ages 0–5) at Lynn Creek, Delbrook, John Braithwaite, Ron Andrews, Lions Gate and Parkgate, plus <strong>Toddler &amp; Me</strong> at Harry Jerome (ages 1–5), the holiday camps and events, and the pools at <strong>Delbrook</strong>, <strong>Harry Jerome</strong>, <strong>Karen Magnussen</strong> and <strong>Ron Andrews</strong>. NVRC also runs playtime at Lynn Valley and Mickey McDougall, but days and times for those aren't listed online — call <a href=\"tel:6049877529\">604-987-7529</a> to confirm before going.",
+  "panel.nvrc.1": "<strong>About the pools:</strong> swimming at <strong>Delbrook</strong>, <strong>Harry Jerome</strong>, <strong>Karen Magnussen</strong> and <strong>Ron Andrews</strong> comes from NVRC’s dated drop-in schedules, at any hour: public, low-sensory and women’s swims, lane swim, water walking, adult and youth swims, adult and early years swims, aquafit and masters. The schedule lists only about two weeks ahead. Ages are those NVRC states in the session’s name, else on its page. Swim lessons and other pool courses need advance registration and show NVRC’s course fee.",
   "panel.nvrc.2": "<strong>Drop-in sports</strong> (pickleball, badminton, basketball, volleyball, table tennis and others) come from NVRC’s dated Sports drop-in schedule, with the ages and fees each session’s page lists. Sessions open to adults are shown at any hour, evenings included. A page can list several fees without saying who pays which, so all are shown. Some sessions ask you to register first. Open gym time is not included.",
   "panel.nvrc.skating": "<strong>Skating</strong> (public, family, parent-and-tot and adult skates) at Harry Jerome, Karen Magnussen and Canlan Ice Sports North Shore comes from NVRC’s dated Skate Schedules booking calendar, with the ages it lists, at any hour, evenings included. A 55+ skate appears here only when NVRC lists one there. Stick &amp; puck, hockey and figure skating are not included.",
   "panel.sd44.title": "StrongStart — SD44 (North Vancouver School District)",
@@ -136,7 +136,7 @@
   "age.moFrom": "{lo}+ mo",
   "age.yrs": "{lo}–{hi} yrs",
   "age.mo": "{lo}–{hi} mo",
-  "hint.nvrc": "<strong>NVRC only</strong> — gym playtime, drop-in sports, arena skates, Karen Magnussen and Harry Jerome pool swims, NVRC holiday events, day camps and youth centre drop-ins. StrongStart, Thrive, Parkgate and library items are hidden.",
+  "hint.nvrc": "<strong>NVRC only</strong> — gym playtime, drop-in sports, arena skates, pool drop-ins and swim courses, NVRC holiday events, day camps and youth centre drop-ins. StrongStart, Thrive, Parkgate and library items are hidden.",
   "hint.sd44": "<strong>StrongStart · SD44 only</strong> — the free school-based drop-in (in the calendar on school days) and its one-time registration in Sign-ups. Everything else is hidden.",
   "hint.thrive": "<strong>Thrive only</strong> — Pancakes &amp; Play, Learning Together Through Play, Baby Basics and the other Family Services programs, plus Thrive-run Mother Goose sign-ups.",
   "hint.parkgate": "<strong>Parkgate only</strong> — Parkgate Society programs: Mother Goose and Baby &amp; Me in the calendar and Sign-ups.",
@@ -217,6 +217,7 @@
   "kind.drop-in-sport": "Drop-in sport",
   "kind.gym-playtime": "Gym playtime",
   "kind.pool-swim": "Pool swim",
+  "kind.swim-lesson": "Swim lesson",
   "kind.baby": "Baby",
   "kind.baby-registered": "Baby · Registered",
   "kind.family-event": "Family event",
@@ -432,6 +433,23 @@
   "cal.campsLabel": {
     "one": "including {n} day camp",
     "other": "including {n} day camps"
+  },
+  "cal.courses": {
+    "one": "{n} swim course",
+    "other": "{n} swim courses"
+  },
+  "cal.coursesLabel": {
+    "one": "including {n} swim course",
+    "other": "including {n} swim courses"
+  },
+  "courses.dayHeading": {
+    "one": "{n} registered swim course this day",
+    "other": "{n} registered swim courses this day"
+  },
+  "courses.dayNote": "Advance registration is required, and you sign up for the whole course. NVRC lists many as full or waitlist only.",
+  "courses.printCount": {
+    "one": "{n} registered swim course running: see this day on the page.",
+    "other": "{n} registered swim courses running: see this day on the page."
   },
   "kind.day-camp": "Day camp",
   "kind.teen-drop-in": "Teen drop-in",

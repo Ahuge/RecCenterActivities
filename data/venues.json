@@ -106,6 +106,21 @@
   },
   "venues": [
     {
+      "id": "pinnacle-hotel",
+      "name": "Pinnacle Hotel",
+      "area": "north-vancouver",
+      "provider": "nvrc",
+      "match": [
+        "Pinnacle Hotel"
+      ],
+      "access": [],
+      "changeRooms": [],
+      "other": [],
+      "programs": [],
+      "location": null,
+      "locationNote": "NVRC's booking system lists a registered lane swim here but gives no usable street address."
+    },
+    {
       "id": "delbrook",
       "name": "Delbrook Community Recreation Centre",
       "area": "north-vancouver",
