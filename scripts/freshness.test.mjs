@@ -9,7 +9,8 @@ import { readFileSync } from 'node:fs';
 import { failureStatus, freshness, nextSourceRecord, noticeApplies, reportUrl } from './freshness.mjs';
 import { getEventsForDate } from './calendar.mjs';
 import { ruleApplies } from './rules.mjs';
-import { parseHarryJeromeSwims, parseThrive } from './parsers.mjs';
+import { parseThrive } from './parsers.mjs';
+import { parseNvrcDropIns } from './seniors.mjs';
 
 const TODAY = '2026-12-29';
 const auto = { sourceId: 's', auto: true, dateStr: TODAY };
@@ -85,10 +86,10 @@ test('parsers pick up cancellation wording', () => {
   const thrive = parseThrive('Events for December 29th 9:30 am - 11:30 am CANCELLED Pancakes & Play Maplewood', new Date(`${TODAY}T12:00:00`));
   assert.deepEqual(thrive.programs.pancakes, []);
   assert.deepEqual(thrive.cancelled.pancakes, [TODAY]);
-  const event = { start: `${TODAY}T09:00:00`, end: `${TODAY}T10:00:00`, title: 'Cancelled <strong>Public Swim</strong> Harry Jerome' };
+  const event = { start: `${TODAY}T09:00:00`, end: `${TODAY}T10:00:00`, title: 'Cancelled <strong>Public Swim</strong> Harry Jerome', url: '/x' };
   const settings = { fullCalendarView: [{ calendar_options: JSON.stringify({ events: [event] }) }] };
   const html = `<script data-drupal-selector="drupal-settings-json">${JSON.stringify(settings)}</script>`;
-  assert.equal(parseHarryJeromeSwims(html).sessions[0].cancelled, true);
+  assert.equal(parseNvrcDropIns(html.replace('Cancelled <strong>', '<strong>Cancelled '))[0].cancelled, true);
 });
 
 test('the report link is a public issue form with no email address', () => {

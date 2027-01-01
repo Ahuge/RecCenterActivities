@@ -11,6 +11,7 @@ export const KIND_TYPES = {
   'Family playgroup': 'gym',
   StrongStart: 'gym',
   'Pool swim': 'swim',
+  'Swim lesson': 'swim',
   'Drop-in sport': 'fitness',
   Skating: 'fitness',
   Arts: 'programs',

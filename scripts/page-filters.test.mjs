@@ -72,7 +72,7 @@ const ACTIVITIES = [
   ['zz-senior-programs', 'Social', SENIOR],
 ];
 const FIXTURES = `
-  for (const list of [SESSIONS, SWIM_SESSIONS, SPECIAL_EVENTS, STANDING_RULES, CAMPS.camps, CAMPS.teen, HIGHLIGHTS.holidays, HIGHLIGHTS.signups]) list.length = 0;
+  for (const list of [SESSIONS, SWIM_SESSIONS, SPECIAL_EVENTS, STANDING_RULES, CAMPS.camps, CAMPS.teen, CAMPS.lessons, HIGHLIGHTS.holidays, HIGHLIGHTS.signups]) list.length = 0;
   SPECIAL_EVENTS.push(...${JSON.stringify(ACTIVITIES.map(([t, k, a]) => special(t, k, a)))});
   CAMPS.camps.push(${JSON.stringify({ id: '1', title: 'zz-school-camp', venue: 'Hall', dates: [DAY], start: '09:00', end: '15:00', status: 'open', url: 'https://example.org/', ...SCHOOL })});
   SEASONS.periods = [{ id: 'zz', kind: 'school-break', start: '${DAY}', end: '${DAY}', area: 'north-vancouver', source: 'https://example.org/', checked: '${DAY}' }];
@@ -166,6 +166,13 @@ test('the start view moves activities from later today to on now to gone', () =>
   assert.deepEqual(groups(todayAt('09:30')), { 'On now': ['zz-school-camp'], 'Later today': TIMED.slice(0, -1) });
   assert.deepEqual(groups(todayAt('10:30')), { 'On now': TIMED });
   assert.deepEqual(groups(todayAt('11:00')), { 'On now': ['zz-school-camp'] });
+});
+
+test('swim courses are on their day, not on the start view', () => {
+  const page = todayAt('10:30', '?type=swim');
+  page.run(`CAMPS.lessons.push(${JSON.stringify({ id: '2', title: 'zz-course', venue: 'Hall', dates: [DAY], start: '10:00', end: '11:00', price: '$1', status: 'open', url: 'https://example.org/', ...SCHOOL })}); render();`);
+  assert.doesNotMatch(page.html('todayList'), /zz-course/);
+  assert.match(page.html('dayDetail'), /zz-course/);
 });
 
 test('the start view says when nothing is left today', () => {

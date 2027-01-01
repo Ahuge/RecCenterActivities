@@ -10,10 +10,12 @@ const BASE = 'https://nvrc.perfectmind.com/23734/Clients/';
 const MAX_PAGES = 40;
 
 export function parseAges(row) {
-  if (row.NoAgeRestriction || (row.MinAge == null && row.MaxAge == null)) return { min: null, max: null };
-  const min = row.MinAge == null ? null : row.MinAge * 12 + (row.MinAgeMonths ?? 0);
+  const none = (years, months) => years == null && !months;
+  if (row.NoAgeRestriction || (none(row.MinAge, row.MinAgeMonths) && none(row.MaxAge, row.MaxAgeMonths))) return { min: null, max: null };
+  // A baby class states months alone ("6-18mos").
+  const min = none(row.MinAge, row.MinAgeMonths) ? null : (row.MinAge ?? 0) * 12 + (row.MinAgeMonths ?? 0);
   // "12 y 12m" is the whole of the thirteenth year (see scripts/ages.mjs).
-  const max = row.MaxAge == null ? null : row.MaxAge * 12 + Math.min(row.MaxAgeMonths ?? 11, 11);
+  const max = row.MaxAge == null ? (row.MaxAgeMonths || null) : row.MaxAge * 12 + Math.min(row.MaxAgeMonths ?? 11, 11);
   return { min, max };
 }
 
