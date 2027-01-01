@@ -62,10 +62,14 @@ test('a report becomes a labelled issue without the contact details', async () =
   assert.deepEqual(kept, { value: { contact: 'pat@example.com' }, expirationTtl: 90 * 86400 });
 });
 
+// The issue as published, without the random references it shows: their hex
+// digits can spell any of the numbers looked for.
+const withoutReferences = (issue, kv) => [...kv.keys()].reduce((text, reference) => text.replaceAll(reference, ''), JSON.stringify(issue));
+
 test('contact details typed into the other fields stay out of the public issue', async () => {
   const { issues, kv, send } = setup();
   await send({ ...report, contact: 'Pat at the front desk', what: 'Call me: (604) 555-0199 or 555-0123 or +44 20 7946 0958, p.q+x@mail.example.ca. Pat at the front desk', activity: 'Swim 604.555.0100' });
-  assert.doesNotMatch(JSON.stringify(issues[0]), /555|7946|mail\.example|front desk/);
+  assert.doesNotMatch(withoutReferences(issues[0], kv), /555|7946|mail\.example|front desk/);
   // The original is kept privately, in case a venue's number was the correction.
   assert.match([...kv.values()][0].value.what, /555-0199/);
 });
@@ -138,7 +142,7 @@ test('a suggestion becomes an issue labelled suggestion, without the contact det
 test('contact details and markdown in a suggestion stay out of the public issue', async () => {
   const { issues, kv, send } = setup();
   await send({ ...suggestion, contact: '', suggestion: 'Call 604-555-0199', where: 'ask a@b.ca', link: 'https://example.org/?e=pat%40example.com', who: ['Teens', '@someone'] });
-  assert.doesNotMatch(JSON.stringify(issues[0]), /555|a@b|pat|someone/);
+  assert.doesNotMatch(withoutReferences(issues[0], kv), /555|a@b|pat|someone/);
   assert.equal([...kv.values()][0].value.link, 'https://example.org/?e=pat%40example.com');
   await send({ ...suggestion, where: '```\n@someone' });
   assert.ok(issues[1].body.includes('````text\n``` @someone\n````'));
