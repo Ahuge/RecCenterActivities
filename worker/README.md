@@ -32,10 +32,13 @@ npx wrangler secret put TURNSTILE_SECRET
 
 ## Setup (once, by a person with the Cloudflare and GitHub accounts)
 
-As of December 30, 2026, **steps 1, 2 and 4 are done**, and their values (with
-step 6's) are in `wrangler.toml` and `data/site.json`. The operator still has to
-do step 3, step 5 and the test in step 7, and to check that the Turnstile
-widget lists `vancouverrec.ca` before the site moves there. The Worker is `vancouverrec-report`, at
+As of January 1, 2027, **steps 1 to 6 are done** for `alex-hughes.com`, and the
+values from steps 4 and 6 are in `wrangler.toml` and `data/site.json`. Still to
+do: step 7, because the one test report so far
+([#84](https://github.com/Ahuge/RecCenterActivities/issues/84), December 30) was
+sent before the `tori-hold` label and tested no suggestion; and check that the
+Turnstile widget lists `vancouverrec.ca` before the site moves there. The Worker
+is `vancouverrec-report`, at
 `https://vancouverrec-report.ahughesalex.workers.dev`.
 
 1. In Cloudflare, add a **Turnstile** widget (Managed mode) for the site's
@@ -66,6 +69,8 @@ widget lists `vancouverrec.ca` before the site moves there. The Worker is `vanco
    for the daily build or run that workflow by hand.
 7. Send a test report with a made-up contact. Check that the issue has the
    `report` and `tori-hold` labels and no contact details, then close it.
+   Do the same with "Suggest an activity or source", whose issue is labelled
+   `suggestion` and `tori-hold`.
 
 The Worker accepts only the origins in `ALLOWED_ORIGINS`. Add the new one there,
 and to the Turnstile widget, if the site moves.
