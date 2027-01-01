@@ -54,8 +54,8 @@ Gleneagles Community Centre, Seniors' Activity Centre, Ice Arena.
 - No parent participation or family gym schedule was found. That does not show
   there is none: the schedule pages could not be read. Call the community
   centre.
-- West Vancouver Memorial Library (already on the page): its website returns 403
-  to the scraper.
+- West Vancouver Memorial Library (already on the page): its website refuses some
+  automated visitors with HTTP 403; the daily run of December 31 read its events.
 
 ## Burnaby
 
