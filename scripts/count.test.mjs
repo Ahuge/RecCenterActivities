@@ -238,3 +238,12 @@ test('the totals are read only with the key', async () => {
   assert.deepEqual(total, { 'view/page': 1, 'tab/camps': 1 });
   assert.equal(Object.keys(days).length, 1);
 });
+
+test('the privacy note says what is counted only while it is', () => {
+  for (const [script, counted] of [[counting, true], [off, false]]) {
+    const page = loadPage({ script });
+    const isHidden = (id) => page.run(`document.getElementById('${id}').classList.contains('hidden')`);
+    assert.equal(isHidden('eventsCounted'), !counted);
+    assert.equal(isHidden('eventsNotCounted'), counted);
+  }
+});
