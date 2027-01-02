@@ -96,8 +96,12 @@ the main README, under "Event counts". It is off until a person does this:
    browser tab. Then read the last 30 days:
    `curl -H "Authorization: Bearer $COUNTS_KEY" https://vancouverrec-report.ahughesalex.workers.dev/counts`
 
-The free plan allows 1,000 KV writes a day for the account. The counter stops at
-500, leaving the rest for the report form.
+The free plan allows 1,000 KV writes a day for the account, shared with the
+report form. The counter stops recording once the day's total says 500, but that
+is not a hard limit: sends arriving at once read the same total and each writes.
+A burst or a flood can use up the account's writes, and until they reset the
+report form fails when it has something to keep (contact details, or text it
+removed).
 
 ## The tori-hold label
 

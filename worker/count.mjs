@@ -33,7 +33,8 @@ export const COUNTED = new Set([
 
 // Names taken from one request, and requests recorded in a day. The free plan
 // allows 1,000 KV writes a day for the whole account, and the report form needs
-// some of them.
+// some of them. MAX_WRITES is not a hard limit: requests arriving together read
+// the same total and each writes.
 export const MAX_NAMES = 50;
 export const MAX_WRITES = 500;
 const KEEP_DAYS = 400;

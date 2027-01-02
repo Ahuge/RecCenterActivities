@@ -721,9 +721,10 @@ the same conditions as the beacon.
 - The names are sent together with `navigator.sendBeacon` when the page is
   hidden, and nothing on the page depends on the answer.
 - The Worker keeps one total per name per day for 400 days, ignores names not on
-  its list, and records at most 500 sends a day. Totals are approximate: sends
-  arriving at once can lose counts, and anyone who forges the `Origin` header can
-  add to them.
+  its list, and stops once the day's total says 500 sends. Totals are
+  approximate: sends arriving at once can lose counts and get past that limit
+  (see `worker/README.md`), and anyone who forges the `Origin` header can add to
+  them.
 - A new filter value, tab, language, provider chip or area must be in the
   Worker's list, and the Worker redeployed (`scripts/count.test.mjs` checks the
   lists).
