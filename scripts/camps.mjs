@@ -95,6 +95,18 @@ export function lessonEventsOn(ds, lessons) {
   }));
 }
 
+// A registered adult fitness course (data/camps.json `fitness`), picked and
+// listed as a swim course is.
+export function fitnessEventsOn(ds, courses) {
+  return lessonEventsOn(ds, courses).map((e) => ({
+    ...e,
+    id: e.id.replace(/^lesson-/, 'fitness-'),
+    type: 'fitness-course',
+    kind: 'Fitness course',
+    sourceId: 'nvrc-fitness-courses',
+  }));
+}
+
 export function teenEventsOn(ds, sessions) {
   return sessions.filter((s) => s.date === ds).map((s) => ({
     dateStr: ds,

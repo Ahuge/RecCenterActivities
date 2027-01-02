@@ -142,15 +142,6 @@ export function parseNsnh(plain) {
   return found;
 }
 
-// The hours an activity must at least partly fall in to be listed, by who it is
-// for; null means any time. The 8:00am-5:00pm rule (Dec 8, 2026) is for
-// family listings. Adult drop-ins are often evenings, so they have no window.
-export const WINDOWS = { family: { from: '08:00', to: '17:00' }, adult: null };
-export function overlapsWindow({ start, end }, audience = 'family') {
-  const window = WINDOWS[audience];
-  return !window || (start < window.to && end > window.from);
-}
-
 // The events in an NVRC drop-in calendar page (FullCalendar options inside
 // drupalSettings), or [] when the page has none.
 export function nvrcCalendarEvents(html) {

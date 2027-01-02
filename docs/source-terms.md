@@ -69,6 +69,8 @@ times are reused; the others are extra requests, spaced by each host's
 - Also daily: the swim schedule for all pools and the fitness schedule, and
   the page of each pool program on them (fetched again only when the schedule
   lists a new date for it).
+- Also daily: the drop-in fitness classes on the fitness schedule and the page of
+  each one (about 350 pages on the first run, then only new sessions).
 - Scraper: fetches the program, drop-in schedule, accessibility, fees and
   holiday event pages daily, and the page of each program on the Parkgate
   seniors schedule, and the Sports drop-in schedule with the page of each
@@ -83,7 +85,7 @@ times are reused; the others are extra requests, spaced by each host's
 - Scraper: fetches the Parkgate class page and one course page daily, at most 4
   at a time. It also reads the catalogue (the booking page, then
   `BookMe4V2/GetCategoriesDataV2`) and the playtime, day camp, youth centre,
-  skate and swim course calendars daily: each calendar page, then
+  skate, swim course and adult fitness course calendars daily: each calendar page, then
   POSTs to the unauthenticated JSON endpoints that page itself calls
   (`BookMe4BookingPages/Services`, `BookMe4BookingPagesV2/CoursesV2` and
   `ClassesV2`), a few hundred requests in all.

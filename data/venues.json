@@ -940,6 +940,22 @@
       }
     },
     {
+      "id": "nvrc-offsite",
+      "name": "NVRC walks and hikes (off site)",
+      "area": "north-vancouver",
+      "provider": "nvrc",
+      "match": [
+        "Offsite Location"
+      ],
+      "access": [],
+      "changeRooms": [],
+      "other": [],
+      "programs": [],
+      "location": null,
+      "locationNote": "These are outings or places that change. See the activity’s own listing.",
+      "placeholder": true
+    },
+    {
       "id": "seniors-offsite",
       "name": "Seniors’ outings and other places",
       "area": "north-vancouver",

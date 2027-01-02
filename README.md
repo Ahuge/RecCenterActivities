@@ -480,7 +480,8 @@ open as 0–5; `youth` (6–18) opens everything.
 
 **Activity type** (`?type=gym|swim|fitness|programs`): `scripts/types.mjs` maps
 each `kind` to one. Gym and playtime includes family playgroups, StrongStart and
-youth centre gymnasium drop-ins; fitness and sports is drop-in sports and skating;
+youth centre gymnasium drop-ins; fitness and sports is fitness classes, drop-in
+sports and skating;
 everything else is programs. A new `kind` must be added there, and a
 `data/highlights.json` card names its own `activityTypes`. Your plan and the
 venue cards are not filtered.
@@ -608,7 +609,8 @@ anything.
 `.github/workflows/daily-scrape.yml` (GitHub Actions) scrapes these sources daily:
 
 - **NVRC (North Vancouver Recreation & Culture)**: playtime gym sessions, pool
-  drop-ins and swim courses (see "NVRC pools"), arena skates, drop-in sports,
+  drop-ins and swim courses (see "NVRC pools"), fitness classes, arena skates,
+  drop-in sports,
   day camps, youth centre drop-ins.
 - **ScoutMySpot**: the listing of NVRC's Harry Jerome Toddler & Me sessions.
 - **SD44 (North Vancouver School District)**: StrongStart, watched for changes only; its
@@ -634,7 +636,8 @@ terms of use and robots rules, and which of them restrict automated collection,
 are in [`docs/source-terms.md`](docs/source-terms.md). The page says it is not
 affiliated with any of them. The page covers NVRC Parent
 Participation Playtime, NVRC pool drop-ins and swim courses, arena skates, SD44 StrongStart, Thrive,
-Parkgate Society, NVDPL / NVCL / West Vancouver library programs, North Shore
+Parkgate Society, NVDPL / NVCL / West Vancouver library programs, NVRC fitness
+classes, North Shore
 Neighbourhood House, Capilano Community Services, United Strangers
 (currently paused), NVRC drop-in sports, seniors' programs (Silver Harbour, Parkgate, Capilano)
 and City of North Vancouver community events.
@@ -654,9 +657,10 @@ Known fetch limits (recorded, not silently skipped):
 
 Standing rules carried over from the original page:
 
-- Family listings at least partially inside 8:00am–5:00pm are shown (decided Dec 8, 2026). The window is set per audience (`WINDOWS` in `scripts/parsers.mjs`); adult drop-ins have none. Pool sessions and courses (issue #7), skates, camps and youth drop-ins are not limited to it.
-- Never add NSNH ballet or yoga, Capilano Move With Me, or United Strangers
-  while its meetup is paused.
+- Activities are listed at any hour and from any program (decided in issue #8,
+  which dropped the old 8am–5pm window and personal exclusions). The Time
+  filter narrows to daytime.
+- United Strangers is not listed while its meetup is paused.
 - Picks are stored per browser (localStorage key `vancouverrec-picks-v1`). They do
   not follow you between devices by themselves, so Your Plan has Share my plan,
   Add to calendar, and Export / Import picks (.json) to move them.
@@ -779,7 +783,7 @@ is the listing's restriction, else the one in the name; "no age restriction" is
 the "0+" its program pages print. The listing's "No fee" means no booking fee,
 not free: prices come from `data/join.json` (day-visit rates, or $2 where the
 name says so). A list that cannot be read keeps the last one. Skates show at any
-hour; the daytime rule below does not apply to them. No 55+ skate was listed on
+hour. No 55+ skate was listed on
 December 29, 2026. Stick and puck, hockey and figure skating (the Ice Arena
 calendar) are not read.
 
@@ -792,9 +796,26 @@ program page (the age in the title only if the page states none). A page that
 asks for booking ahead, or points to a registration note, says so on the
 session, which keeps it out of the "Drop-in only" filter. A session
 already recorded keeps all of this, so only new ones cost a request. Every listed fee
-is shown, because the page does not say who pays which. Sessions open to adults
-are kept at any hour; child-only ones keep the daytime window. The Open Gym
+is shown, because the page does not say who pays which. The Open Gym
 schedule is not included.
+
+## Fitness classes
+
+`scripts/fitness.mjs`, for adults and seniors:
+
+| What | Source | Where it is kept |
+| --- | --- | --- |
+| Drop-in classes (strength, cardio, spin, yoga, stretch, rehab, walking groups) | nvrc.ca's [Fitness drop-in schedule](https://www.nvrc.ca/drop-in-schedules?activity=563&location=All&service=All); ages and fees from each class's program page | `events.json` `specialEvents`, `"sourceId": "nvrc-fitness"` |
+| Registered courses (yoga, Pilates, spin, strength, movement, pre/post natal, health) | every "Fitness …" calendar under `Adult` in NVRC's booking catalogue | `camps.json` `fitness` |
+| Seniors' courses | the exercise courses in Parkgate Society's "Social Programs & Events Senior" calendar | `camps.json` `fitness` |
+| Seniors' drop-ins | the Parkgate and Capilano sources below | `events.json`, `"source": "seniors"` |
+
+The schedule's aquafit and masters swims are listed with the pools. A class
+page can list several fees (some $0.00) without saying who pays which, so all
+are shown. A course listing's "No fee" is about booking, so no price is recorded.
+Youth, school-age and family fitness calendars are not read, nor is `*Book A
+Visit` → `Fitness` (booking entries for drop-in visits). Silver Harbour's and
+NSNH's exercise classes are only in PDFs and are not entered.
 
 ## Community events
 
@@ -811,8 +832,8 @@ Feeds and terms are in [`docs/source-terms.md`](docs/source-terms.md).
 ## Seniors' programs
 
 Parkgate seniors and Capilano seniors are parsed daily into dated
-`specialEvents` (`"source": "seniors"`); past dates are pruned and exercise
-classes are left out. Silver Harbour is typed in by hand as `sh-*` rules in
+`specialEvents` (`"source": "seniors"`); past dates are pruned, and exercise
+classes get the kind "Fitness class". Silver Harbour is typed in by hand as `sh-*` rules in
 `data/standing-rules.json` from its newsletter. When a new newsletter is posted
 the scrape reports that its programs page changed: update those rules and
 `handVerified` in `data/sources.json`. What was found at each centre is in
@@ -861,10 +882,10 @@ calendars it reads with `select`: `{ "category", "calendar" }` for one, or
 calendars). A name that no longer matches fails that source and keeps its last
 list.
 
-Read today: playtime, day camps, youth centre drop-ins and arena skates. Swims,
-fitness classes and the other program calendars are in the catalogue but not
-read from it (swims come from the sources listed above, drop-in sports from
-nvrc.ca).
+Read today: playtime, day camps, youth centre drop-ins, arena skates and adult
+fitness courses (see "Fitness classes"). Swims and the other
+program calendars are in the catalogue but not read from it (swims come from the
+sources listed above, drop-in sports and fitness from nvrc.ca).
 
 ### Weekly gym sessions
 

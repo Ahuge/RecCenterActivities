@@ -7,9 +7,9 @@
 // feed it small fixtures instead of the whole data set:
 //   { sessions, swimSessions, specialEvents, specialUrls, standingRules,
 //     ruleExceptions, gymUrls, gymFallbackUrl, swimUrl, register, ruleApplies,
-//     notices, noticeApplies, camps, teen, lessons, campEventsOn, teenEventsOn,
+//     notices, noticeApplies, camps, teen, lessons, fitness, campEventsOn, teenEventsOn,
 //     lessonEventsOn }
-// The last six are day camps, teen drop-ins and swim courses (scripts/camps.mjs).
+// The last ones are day camps, teen drop-ins and swim and fitness courses (scripts/camps.mjs).
 // Activities that are cancelled, closed or missing from the source schedule
 // are returned with a `state` (and are not running), not dropped.
 
@@ -84,6 +84,7 @@ export function getEventsForDate(date, ctx) {
   if (ctx.camps) out.push(...ctx.campEventsOn(ds, ctx.camps));
   if (ctx.teen) out.push(...ctx.teenEventsOn(ds, ctx.teen));
   if (ctx.lessons) out.push(...ctx.lessonEventsOn(ds, ctx.lessons));
+  if (ctx.fitness) out.push(...ctx.fitnessEventsOn(ds, ctx.fitness));
   const inForce = (ctx.notices ?? []).filter((n) => ds >= n.from && ds <= n.to);
   for (const ev of out) {
     const notice = inForce.find((n) => ctx.noticeApplies(n, ev));
