@@ -298,6 +298,19 @@
       "lastRead": "2027-01-01",
       "lastVerified": "2027-01-01",
       "through": "2027-03-21"
+    },
+    "nvrc-fitness": {
+      "status": "ok",
+      "hash": null,
+      "lastRead": "2027-01-01",
+      "lastVerified": "2027-01-01",
+      "through": "2027-01-14"
+    },
+    "nvrc-fitness-courses": {
+      "status": "ok",
+      "lastRead": "2027-01-01",
+      "lastVerified": "2027-01-01",
+      "through": "2027-03-31"
     }
   }
 }

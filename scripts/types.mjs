@@ -13,6 +13,8 @@ export const KIND_TYPES = {
   'Pool swim': 'swim',
   'Swim lesson': 'swim',
   'Drop-in sport': 'fitness',
+  'Fitness class': 'fitness',
+  'Fitness course': 'fitness',
   Skating: 'fitness',
   Arts: 'programs',
   Baby: 'programs',

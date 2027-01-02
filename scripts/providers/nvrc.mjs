@@ -1,10 +1,11 @@
 // North Vancouver Recreation & Culture: weekly gym sessions (events.json
 // sessions, from the playtime listing or the `nvrc` list in data/sources.json),
-// pool drop-ins and swim courses, arena skates, drop-in sports (scripts/sports.mjs), and day camps
+// pool drop-ins and swim courses, fitness classes, arena skates, drop-in sports (scripts/sports.mjs), and day camps
 // and youth centre drop-ins (data/camps.json). The booking calendars are found
 // by name in NVRC's catalogue.
 import { fetchCatalogue, selectCalendars } from '../nvrc-catalogue.mjs';
 import { fetchCamps, fetchDropIns, parseRegistration } from '../nvrc-youth.mjs';
+import { fetchCourses, readFitness } from '../fitness.mjs';
 import { fetchSkates, replaceSkates } from '../skating.mjs';
 import { iso, stripHtml, parsePerfectMindRows, to24 } from '../parsers.mjs';
 import { applyPlaytime, fetchPlaytime } from '../playtime.mjs';
@@ -119,28 +120,34 @@ async function checkSession(wired, ctx) {
   return check;
 }
 
+// A dated drop-in list with ages and fees from program pages: sports and
+// fitness classes. `read` is scripts/sports.mjs readSports or its fitness form.
+async function checkDated(check, text, ctx, read, what) {
+  const mine = () => ctx.activities().filter((e) => e.sourceId === check.id);
+  const previous = mine();
+  const { listed, events: found, failed } = await read(text, { fetchText: ctx.fetch, previous, sourceId: check.id, today: ctx.todayStr });
+  check.observedSessions = listed;
+  check.parsed = { listed, [what]: found.length, failed };
+  if (!found.length) { check.note = `No drop-in ${what} parsed; kept last verified dates.`; return; }
+  const next = reconcileDated(ctx.activities(), found, { sourceId: check.id, today: ctx.todayStr });
+  if (!next.through) { check.note = 'No upcoming sessions listed; kept last verified dates.'; return; }
+  const sorted = (list) => JSON.stringify(list.map((e) => JSON.stringify(e)).sort());
+  const before = sorted(previous);
+  check.reconciled = true;
+  check.through = next.through;
+  // Swapping the list in moves it to the end of events.json, as the seniors'
+  // provider does, so only a real change does it: else the file would flip
+  // with whichever finished last.
+  if (sorted(next.events.filter((e) => e.sourceId === check.id)) === before) return;
+  ctx.replaceActivities(next.events);
+  ctx.change(`${check.name}: ${mine().length} dated session(s) through ${next.through}`);
+}
+
 const parsers = {
   // NVRC drop-in sports at every centre.
-  async 'nvrc-sports'(check, _plain, text, ctx) {
-    const mine = () => ctx.activities().filter((e) => e.sourceId === check.id);
-    const previous = mine();
-    const { listed, events: found, failed } = await readSports(text, { fetchText: ctx.fetch, previous, sourceId: check.id });
-    check.observedSessions = listed;
-    check.parsed = { listed, sports: found.length, failed };
-    if (!found.length) { check.note = 'No drop-in sports parsed; kept last verified dates.'; return; }
-    const next = reconcileDated(ctx.activities(), found, { sourceId: check.id, today: ctx.todayStr });
-    if (!next.through) { check.note = 'No upcoming sessions listed; kept last verified dates.'; return; }
-    const sorted = (list) => JSON.stringify(list.map((e) => JSON.stringify(e)).sort());
-    const before = sorted(previous);
-    check.reconciled = true;
-    check.through = next.through;
-    // Swapping the list in moves it to the end of events.json, as the seniors'
-    // provider does, so only a real change does it: else the file would flip
-    // with whichever finished last.
-    if (sorted(next.events.filter((e) => e.sourceId === check.id)) === before) return;
-    ctx.replaceActivities(next.events);
-    ctx.change(`${check.name}: ${mine().length} dated session(s) through ${next.through}`);
-  },
+  'nvrc-sports': (check, _plain, text, ctx) => checkDated(check, text, ctx, readSports, 'sports'),
+  // Drop-in fitness classes at every centre.
+  'nvrc-fitness': (check, _plain, text, ctx) => checkDated(check, text, ctx, readFitness, 'fitness'),
   // Pool drop-ins at every centre: the swim schedule, and the pool sessions on
   // the fitness schedule.
   'nvrc-swims': (check, _plain, text, ctx) => checkSwims(check, text, ctx),
@@ -207,13 +214,14 @@ async function checkBookings(ctx) {
     checks.push(check);
     try {
       const options = { widgetId: WIDGET_ID, calendars: await calendarsOf(source) };
+      if (source.selectMixed) options.mixed = await calendarsOf({ select: source.selectMixed });
       const key = source.list;
       if (key === 'playtime') {
         checks.push(...await checkPlaytime(source, check, options, ctx));
         continue;
       }
       const skating = key === 'skating';
-      const read = { camps: fetchCamps, lessons: fetchCamps, teen: fetchDropIns, skating: fetchSkates }[key];
+      const read = { camps: fetchCamps, lessons: fetchCamps, teen: fetchDropIns, skating: fetchSkates, fitness: fetchCourses }[key];
       const items = await read(ctx.request, options);
       const previous = skating ? ctx.events.specialEvents.filter((e) => e.sourceId === source.id) : data[key] ?? [];
       const lastDay = (i) => i.date ?? i.dates.at(-1);
@@ -259,7 +267,7 @@ async function checkBookings(ctx) {
       ctx.change(`Registration dates could not be read: ${err.message ?? err}`);
     }
   }
-  if (JSON.stringify(data) !== before) ctx.change(`NVRC camps and youth drop-ins: ${data.camps.length} camps, ${data.teen.length} drop-ins, ${data.lessons?.length ?? 0} swim courses listed`);
+  if (JSON.stringify(data) !== before) ctx.change(`NVRC camps and youth drop-ins: ${data.camps.length} camps, ${data.teen.length} drop-ins, ${data.lessons?.length ?? 0} swim courses, ${data.fitness?.length ?? 0} fitness courses listed`);
   return checks;
 }
 

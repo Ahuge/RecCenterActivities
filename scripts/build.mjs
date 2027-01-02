@@ -12,7 +12,7 @@ import { LANGS } from './i18n.mjs';
 import { PROVIDERS, providerFilters, providerStrings, sourceOptionsHtml } from './providers/index.mjs';
 import { readJsonOrDefault } from './read-json.mjs';
 import { getEventsForDate } from './calendar.mjs';
-import { campEventsOn, lessonEventsOn, teenEventsOn } from './camps.mjs';
+import { campEventsOn, fitnessEventsOn, lessonEventsOn, teenEventsOn } from './camps.mjs';
 import { noticeApplies } from './freshness.mjs';
 import { movedPage, redirectFiles } from './redirect.mjs';
 import { ruleApplies } from './rules.mjs';
@@ -173,7 +173,7 @@ function publishedSchedule(today) {
     sessions: events.sessions, swimSessions: events.swimSessions, specialEvents: events.specialEvents,
     specialUrls: events.specialUrls, standingRules: standingRules.rules, ruleExceptions, gymUrls: events.gymUrls,
     register: (e) => e, ruleApplies, closedDays: closedDays(seasons), notices: notices.notices, noticeApplies,
-    camps: camps.camps, teen: camps.teen, lessons: camps.lessons, campEventsOn, teenEventsOn, lessonEventsOn,
+    camps: camps.camps, teen: camps.teen, lessons: camps.lessons, fitness: camps.fitness, campEventsOn, teenEventsOn, lessonEventsOn, fitnessEventsOn,
   };
   return scheduleIndex(today, (ds) => getEventsForDate(new Date(`${ds}T12:00:00`), ctx), (e) => venueFor(e, venues.venues)?.id);
 }

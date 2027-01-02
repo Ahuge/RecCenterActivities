@@ -39,7 +39,7 @@
   "type.fitness": "健身和运动",
   "type.programs": "课程与活动",
   "source.all": "全部来源",
-  "source.nvrcChip": "NVRC——体育馆、泳池、运动与滑冰",
+  "source.nvrcChip": "NVRC——体育馆、泳池、健身、运动与滑冰",
   "source.nvrc": "NVRC",
   "source.sd44": "StrongStart · SD44",
   "source.thrive": "Thrive",
@@ -74,8 +74,9 @@
   "panel.nvrc.title": "NVRC——北温哥华康乐与文化中心",
   "panel.nvrc.0": "本区康乐中心：Lynn Creek、Delbrook、John Braithwaite、Ron Andrews、Lions Gate 和 Parkgate 的 <strong>Parent Participation Playtime</strong>（$2 随到随玩，0–5岁），另有 Harry Jerome 的 <strong>Toddler &amp; Me</strong>（1–5岁）、假期营队和活动，以及 <strong>Delbrook</strong>、<strong>Harry Jerome</strong>、<strong>Karen Magnussen</strong> 和 <strong>Ron Andrews</strong> 泳池。NVRC 在 Lynn Valley 和 Mickey McDougall 也有游戏时间，但日期和时间未在网上公布——出发前请致电 <a href=\"tel:6049877529\">604-987-7529</a> 确认。",
   "panel.nvrc.1": "<strong>关于泳池：</strong><strong>Delbrook</strong>、<strong>Harry Jerome</strong>、<strong>Karen Magnussen</strong> 和 <strong>Ron Andrews</strong> 的游泳场次取自 NVRC 带日期的免报名时间表，不限时段：公众、低感官刺激和女士专场、泳道游泳、水中步行、成人和青少年场、成人与幼儿场、水中健身和 Masters。时间表只列出约两周。年龄以 NVRC 在场次名称中标注的为准，否则以场次页面为准。游泳课及其他泳池课程需提前报名，并显示 NVRC 的课程费用。",
-  "panel.nvrc.2": "<strong>自由参加运动</strong>（匹克球、羽毛球、篮球、排球、乒乓球等）取自 NVRC 带日期的 Sports 时间表，年龄和费用以各场次页面所列为准。成人可参加的场次不限时段，包括晚间。页面可能列出多个费用但未说明各适用于谁，因此全部列出。部分场次需提前报名。不含 Open Gym 时段。",
+  "panel.nvrc.2": "<strong>自由参加运动</strong>（匹克球、羽毛球、篮球、排球、乒乓球等）取自 NVRC 带日期的 Sports 时间表，年龄和费用以各场次页面所列为准。场次不限时段，包括晚间。页面可能列出多个费用但未说明各适用于谁，因此全部列出。部分场次需提前报名。不含 Open Gym 时段。",
   "panel.nvrc.skating": "<strong>滑冰</strong>（公众、家庭、亲子和成人场）：Harry Jerome、Karen Magnussen 和 Canlan Ice Sports North Shore 的场次来自 NVRC 带日期的“Skate Schedules”预订日历，并按其标注的年龄显示，包括晚上在内的任何时段。只有当该日历列出 55+ 滑冰场次时，本页才会显示。不包括 Stick &amp; puck、冰球和花样滑冰。",
+  "panel.nvrc.fitness": "面向成人和长者的<strong>健身课程</strong>：即到即上课程（力量、有氧、动感单车、瑜伽、拉伸、步行小组等）来自 NVRC 带日期的健身即到即上时间表，约提前两周公布；需报名课程（瑜伽、普拉提、动感单车、力量、舞蹈、产前产后等）来自 NVRC 预订日历。年龄和费用以 NVRC 所列为准；课程页面可能列出多种费用而未说明分别适用于谁。不包括青少年和儿童健身课程。",
   "panel.sd44.title": "StrongStart——SD44（北温哥华学区）",
   "panel.sd44.0": "设在学校的免费早期学习活动，面向<strong>出生至五岁</strong>儿童，需家长或照顾者陪同——因此婴儿从出生起即可参加。由合格的幼儿教育工作者带领，有游戏活动、故事、音乐、美术和辅导员准备的点心（注意坚果过敏）。随校历开放，学校假期和节假日关闭。各校另有自己的教师专业发展日（Pro-D），请向所在中心查询。七个中心在工作日上午开放：Lynnmour、Eastview 和 Boundary 上午9:00–11:30；Montroyal、Seymour Heights 和 Westview 上午9:30至中午12:00；Norgate 上午10:00至下午12:30。在您最常去的中心登记一次即可——见上方“报名”。StrongStart 上午场已列入日历，不再单独列出。",
   "panel.thrive.title": "Thrive Family Centres——北岸家庭服务中心",
@@ -139,7 +140,7 @@
   "age.moFrom": "{lo}个月以上",
   "age.yrs": "{lo}–{hi}岁",
   "age.mo": "{lo}–{hi}个月",
-  "hint.nvrc": "<strong>仅 NVRC</strong>——体育馆游戏时间、自由参加运动、冰场滑冰、泳池免报名场次和游泳课程、NVRC 假期活动、日间营和青少年中心免报名活动。StrongStart、Thrive、Parkgate 和图书馆项目已隐藏。",
+  "hint.nvrc": "<strong>仅 NVRC</strong>——体育馆游戏时间、健身课程、自由参加运动、冰场滑冰、泳池免报名场次、游泳和健身报名课程、NVRC 假期活动、日间营和青少年中心免报名活动。StrongStart、Thrive、Parkgate 和图书馆项目已隐藏。",
   "hint.sd44": "<strong>仅 StrongStart · SD44</strong>——设在学校的免费随到随玩活动（上学日列在日历中）及其在“报名”中的一次性登记。其他内容已隐藏。",
   "hint.thrive": "<strong>仅 Thrive</strong>——Pancakes &amp; Play、Learning Together Through Play、Baby Basics 及其他家庭服务项目，以及 Thrive 举办的 Mother Goose 报名。",
   "hint.parkgate": "<strong>仅 Parkgate</strong>——Parkgate Society 项目：日历和“报名”中的 Mother Goose 与 Baby &amp; Me。",
@@ -369,7 +370,7 @@
   "kind.social": "社交",
   "kind.arts": "艺术",
   "panel.seniors.title": "长者活动",
-  "panel.seniors.0": "面向长者的社交、艺术、纸牌、午餐和讲座。此处不列出健身课程。每项活动的年龄范围以其来源公布的为准，因此有少数为 50+。费用和会员规定会变动；出发前请核实。",
+  "panel.seniors.0": "面向长者的社交、艺术、纸牌、午餐、讲座和健身课程。每项活动的年龄范围以其来源公布的为准，因此有少数为 50+。费用和会员规定会变动；出发前请核实。",
   "panel.seniors.1": "<strong>Silver Harbour Seniors’ Activity Centre</strong>（2325 St Georges Ave，604-980-2474），根据其通讯人工抄录。课程显示公布的学期日期，通常需要报名。<a href=\"https://silverharbourcentre.com/programs-services/\" target=\"_blank\" rel=\"noopener\">Silver Harbour 活动 ↗</a>",
   "panel.seniors.2": "<strong>Parkgate Society 长者活动</strong>，来自 NVRC 随到随参加日历上注明日期的时间表。<a href=\"https://www.nvrc.ca/drop-in-schedules?activity=1704&amp;location=All&amp;service=All\" target=\"_blank\" rel=\"noopener\">Parkgate 长者时间表 ↗</a>",
   "panel.seniors.3": "<strong>Capilano Community Services 长者活动</strong>（55+），来自其日历。<a href=\"https://www.capservices.ca/programs-services/seniors/\" target=\"_blank\" rel=\"noopener\">Capilano 长者活动 ↗</a>",
@@ -429,17 +430,17 @@
     "other": "其中 {n} 个日间营"
   },
   "cal.courses": {
-    "other": "{n} 个游泳课"
+    "other": "{n} 个课程"
   },
   "cal.coursesLabel": {
-    "other": "其中 {n} 个游泳课程"
+    "other": "含 {n} 个需报名课程"
   },
   "courses.dayHeading": {
-    "other": "当天有 {n} 个需报名的游泳课程"
+    "other": "当天有 {n} 个需报名的游泳和健身课程"
   },
   "courses.dayNote": "需提前报名，并报名整个课程。NVRC 标明许多课程已满或仅可排候补。",
   "courses.printCount": {
-    "other": "当天有 {n} 个需报名的游泳课程：请在页面上查看这一天。"
+    "other": "有 {n} 个需报名课程进行中：请在网页上查看当天。"
   },
   "kind.day-camp": "日间营",
   "kind.teen-drop-in": "青少年免报名活动",
@@ -588,5 +589,7 @@
   "period.kind.school-break": "学校假期",
   "period.kind.stat-holiday": "法定假日",
   "period.kind.pro-d": "教师专业发展日（Pro-D）",
-  "period.kind.summer": "暑假"
+  "period.kind.summer": "暑假",
+  "kind.fitness-class": "健身课",
+  "kind.fitness-course": "健身课程"
 }

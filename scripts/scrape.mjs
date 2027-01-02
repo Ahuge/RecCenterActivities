@@ -16,8 +16,8 @@
 // - Every other source is fetched, hashed, and keyword-scanned so a change
 //   is flagged even when its layout cannot be parsed yet.
 // - The scraper never invents event dates from a page it cannot parse, and
-//   never adds the excluded programs (NSNH ballet/yoga, Capilano Move With
-//   Me, United Strangers while paused).
+//   leaves out United Strangers while its
+//   meetup is paused.
 // - A fetch that lands on google.com is a bot block (Capilano does this),
 //   not a success: it is recorded as blocked and the last verified dates
 //   are kept. Never fails the workflow on one bad source.

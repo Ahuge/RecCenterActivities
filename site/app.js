@@ -156,7 +156,7 @@ function optionHTML(filter, value, text){ return `<label class="dd-option"><inpu
 function renderAreaFilter(){
   const box=document.getElementById("areaOptions"); if(!box) return;
   const today=dateStrOf(new Date());
-  shownAreas=areasWithActivities(currentActivities({sessions:SESSIONS, swimSessions:SWIM_SESSIONS, specialEvents:SPECIAL_EVENTS, standingRules:STANDING_RULES, holidays:HIGHLIGHTS.holidays, signups:HIGHLIGHTS.signups, camps:CAMPS.camps, teen:CAMPS.teen, lessons:CAMPS.lessons}, today), VENUES.venues, AREAS);
+  shownAreas=areasWithActivities(currentActivities({sessions:SESSIONS, swimSessions:SWIM_SESSIONS, specialEvents:SPECIAL_EVENTS, standingRules:STANDING_RULES, holidays:HIGHLIGHTS.holidays, signups:HIGHLIGHTS.signups, camps:CAMPS.camps, teen:CAMPS.teen, lessons:CAMPS.lessons, fitness:CAMPS.fitness}, today), VENUES.venues, AREAS);
   // Rebuilt only when the areas change, so a checkbox keeps its focus.
   const key=[lang, ...shownAreas.map(a=>a.id)].join(" ");
   if(box.dataset.shown!==key){
@@ -873,7 +873,7 @@ const PAGE_EVENTS_CTX = {
   specialUrls: SPECIAL_URLS, standingRules: STANDING_RULES, ruleExceptions: RULE_EXCEPTIONS,
   gymUrls: GYM_URLS, gymFallbackUrl: GYM_FALLBACK_URL, swimUrl: SWIM_URL,
   register: registerEvent, ruleApplies, closedDays: closedDays(SEASONS), notices: NOTICES, noticeApplies,
-  camps: CAMPS.camps, teen: CAMPS.teen, lessons: CAMPS.lessons, campEventsOn, teenEventsOn, lessonEventsOn,
+  camps: CAMPS.camps, teen: CAMPS.teen, lessons: CAMPS.lessons, fitness: CAMPS.fitness, campEventsOn, teenEventsOn, lessonEventsOn, fitnessEventsOn,
 };
 // Bring a saved or imported pick up to date; null when it is not a pick.
 function loadPick(raw){
@@ -913,7 +913,7 @@ function renderCalendar(){
     html+=`<div class="cal-slot" role="gridcell" aria-selected="${ds===selectedDateStr}"><button type="button" class="cal-cell ${outside?'outside':''} ${ds===todayStr?'today':''} ${ds===selectedDateStr?'selected':''}" data-cal-date="${ds}" tabindex="${ds===tabStop?0:-1}"${ds===todayStr?' aria-current="date"':''} aria-label="${escapeHtml(label)}">
       <span class="cal-num">${d.getDate()}</span>${pickedCount?`<span class="cal-picked">✓ ${pickedCount}<span class="cal-picked-word"> ${tr('cal.pickedWord')}</span></span>`:""}
       ${camps?`<span class="cal-camps t-camp">${tr('cal.camps',{n:camps})}</span>`:""}
-      ${courses?`<span class="cal-camps t-swim">${tr('cal.courses',{n:courses})}</span>`:""}
+      ${courses?`<span class="cal-camps">${tr('cal.courses',{n:courses})}</span>`:""}
       ${others.slice(0,2).map((e,idx)=>`<span class="cal-ev t-${colourOf(e)} ${idx===0?'first':''}"><b>${e.start?fmtTime(e.start):''}</b> ${published(e.title.split(" — ")[0])}</span>`).join("")}
       ${more>0?`<span class="cal-more">${tr('cal.more',{n:more})}</span>`:""}
       ${running.length===0?`<span class="cal-ev first">${tr('cal.nothing')}</span>`:""}

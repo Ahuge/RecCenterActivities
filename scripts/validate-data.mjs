@@ -97,8 +97,8 @@ function checkVenues(root, events, rules, highlights, areas, err) {
   }
   // Day camps and teen drop-ins need a venue too (validateData checks their shape).
   try {
-    const { camps = [], teen = [], lessons = [] } = JSON.parse(readFileSync(join(root, 'data', 'camps.json'), 'utf8'));
-    listed.push(...camps, ...teen, ...lessons);
+    const { camps = [], teen = [], lessons = [], fitness = [] } = JSON.parse(readFileSync(join(root, 'data', 'camps.json'), 'utf8'));
+    listed.push(...camps, ...teen, ...lessons, ...fitness);
   } catch {}
   const unmatched = new Set([...listed, ...items].filter((e) => !venueFor(e, data.venues)).map((e) => e.venue ?? e.title));
   for (const venue of unmatched) err('data/venues.json', `no venue entry for ${JSON.stringify(venue)}`);
@@ -325,7 +325,7 @@ export function validateData(root, { today = new Date().toISOString().slice(0, 1
 
   // Day camps and teen drop-ins (data/camps.json, written by the scraper).
   try {
-    const { camps, teen, lessons = [] } = JSON.parse(readFileSync(join(root, 'data', 'camps.json'), 'utf8'));
+    const { camps, teen, lessons = [], fitness = [] } = JSON.parse(readFileSync(join(root, 'data', 'camps.json'), 'utf8'));
     const ids = new Set();
     const checkItem = (where, item) => {
       if (!item.title || !item.venue) err(where, 'missing title or venue');
@@ -333,8 +333,8 @@ export function validateData(root, { today = new Date().toISOString().slice(0, 1
       checkAges(where, { ages: item.ages, adultParticipates: false });
       if (!/^https:\/\//.test(item.url ?? '')) err(where, 'url must be https');
     };
-    for (const [i, c] of [...camps.entries(), ...lessons.entries()].map(([, c], n) => [n, c])) {
-      const where = `data/camps.json ${i < camps.length ? `camps[${i}]` : `lessons[${i - camps.length}]`} (${c.title ?? '?'})`;
+    for (const [i, c] of [...camps, ...lessons, ...fitness].entries()) {
+      const where = `data/camps.json ${i < camps.length ? `camps[${i}]` : i < camps.length + lessons.length ? `lessons[${i - camps.length}]` : `fitness[${i - camps.length - lessons.length}]`} (${c.title ?? '?'})`;
       checkItem(where, c);
       if (!c.id || ids.has(c.id)) err(where, `missing or duplicate id ${c.id}`);
       ids.add(c.id);
