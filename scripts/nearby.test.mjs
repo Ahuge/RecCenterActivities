@@ -52,7 +52,12 @@ test('venue cards show addresses and links, and sort by distance when asked', ()
 test('location is asked for only on a click, and never stored or sent', () => {
   const app = readFileSync(new URL('../site/app.js', import.meta.url), 'utf8');
   assert.equal(app.match(/getCurrentPosition/g).length, 1);
-  assert.doesNotMatch(app, /watchPosition|sendBeacon|XMLHttpRequest/);
+  assert.doesNotMatch(app, /watchPosition|XMLHttpRequest/);
+  // Event counts (scripts/count.test.mjs) are the one use of sendBeacon.
+  const events = app.slice(app.indexOf('/* ===== EVENT COUNTS'), app.indexOf('/* ===== END EVENT COUNTS'));
+  assert.equal(app.match(/sendBeacon\(/g).length, 1);
+  assert.match(events, /sendBeacon\(COUNTER_URL, body\)/);
+  assert.doesNotMatch(events, /\bhere\b|coords/);
   // The page's one request of its own is the report form, which never sees the
   // position. The analytics beacon (scripts/analytics.test.mjs) is not given it.
   const report = app.slice(app.indexOf('/* ===== REPORT A MISTAKE'), app.indexOf('/* ===== END REPORT A MISTAKE'));

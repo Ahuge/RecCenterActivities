@@ -374,7 +374,9 @@ says "Age not listed"). Take ages from the source; never guess them.
 - `scripts/freshness.mjs` — verified / stale / blocked states, closure and
   cancellation matching, and the "Report a mistake" link (a prefilled public
   GitHub issue, so no email address is published).
-- `worker/` — the report form's endpoint (see "Reporting without an account").
+- `worker/` — the report form's endpoint (see "Reporting without an account")
+  and the event counter (see "Event counts").
+- `scripts/stats.mjs` — the names the page counts, inlined into the page.
 - `scripts/read-json.mjs` — JSON reads that fail loudly on corrupt files
   (only a missing file falls back to a default).
 - `data/standing-rules.json` — the standing weekly rules (StrongStart,
@@ -695,14 +697,37 @@ Track or Global Privacy Control, or from `localhost` or a file.
 - Measured: page views and visits, with path, referrer, country, browser,
   operating system, device type and page performance timings (which can name the
   page element that was slowest to appear or respond, by its tag, id or class).
-- **Not measured:** which age, activity or other filters people use, which tabs
-  they open, what they save, add to a calendar or book, the language, and widget
-  versus page. Web Analytics has no custom events, and it drops the query and
-  fragment from addresses, which is where this page keeps all of that. Its
+- **Not measured by it:** which filters, tabs and languages people use, and what
+  they save or book. Web Analytics has no custom events, and it drops the query
+  and fragment from addresses, which is where this page keeps all of that. Its
   single-page tracking is off (`"spa": false`): a tab change would only count as
-  another view of the same path.
+  another view of the same path. The event counter below counts those.
 - The note on the page (`privacy.*` in `site/i18n/`) says what is counted.
   Change it when the counting changes.
+
+### Event counts
+
+Our own counter, in the report Worker (`worker/count.mjs`), as decided on issue
+#39. `usageCounter` in `data/site.json` is its address
+(`https://…workers.dev/count`); **empty or absent turns it off**, as it is until
+a person [sets it up](worker/README.md#the-event-counter). It stays silent under
+the same conditions as the beacon.
+
+- Counted, as names (`scripts/stats.mjs`): page or widget view, language, tab
+  opened, each filter value chosen, "Clear filters", and saves, calendar adds and
+  booking clicks by activity type. Never a title, venue, plan, location or
+  address. Filters restored from a link or the last visit are not counted, nor
+  are imported picks or "add my whole plan to a calendar".
+- The names are sent together with `navigator.sendBeacon` when the page is
+  hidden, and nothing on the page depends on the answer.
+- The Worker keeps one total per name per day for 400 days, ignores names not on
+  its list, and stops once the day's total says 500 sends. Totals are
+  approximate: sends arriving at once can lose counts and get past that limit
+  (see `worker/README.md`), and anyone who forges the `Origin` header can add to
+  them.
+- A new filter value, tab, language, provider chip or area must be in the
+  Worker's list, and the Worker redeployed (`scripts/count.test.mjs` checks the
+  lists).
 
 ## Languages
 

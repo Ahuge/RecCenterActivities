@@ -47,6 +47,7 @@ function checkSite(root, err) {
   if (endpoint && !String(endpoint).startsWith('https://')) err('data/site.json report', 'endpoint must be an https:// address');
   // Empty or absent turns usage counting off.
   if (!/^([0-9a-f]{32})?$/.test(site.cloudflareAnalyticsToken ?? '')) err('data/site.json', 'cloudflareAnalyticsToken must be the 32-character Web Analytics beacon token alone, not the snippet');
+  if (!/^(https:\/\/[^\s/]+\/count)?$/.test(site.usageCounter ?? '')) err('data/site.json', 'usageCounter must be empty or the https address of the Worker, ending in /count');
   const ids = new Set((site.areas ?? []).map((a) => a.id));
   for (const a of site.areas ?? []) if (!a.id || !a.name) err('data/site.json areas', 'each area needs an id and a name');
   if (!ids.has(site.homeArea)) err('data/site.json', `homeArea ${JSON.stringify(site.homeArea)} is not one of the areas`);

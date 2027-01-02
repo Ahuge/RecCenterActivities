@@ -11,3 +11,9 @@ ALLOWED_ORIGINS = "https://alex-hughes.com,https://vancouverrec.ca"
 [[kv_namespaces]]
 binding = "REPORT_CONTACTS"
 id = "9af89f69357c48c082b29802704fef0b"
+
+# The event counter (count.mjs) counts nothing until this is filled in with the
+# namespace's id (`npx wrangler kv namespace list`) and uncommented.
+# [[kv_namespaces]]
+# binding = "ANALYTICS"
+# id = ""

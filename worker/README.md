@@ -7,10 +7,12 @@ one labelled `suggestion`. Both are also labelled `tori-hold` (see
 [The tori-hold label](#the-tori-hold-label)). The forms stay hidden until the two
 values in step 6 are set.
 
+The same Worker is also the page's [event counter](#the-event-counter).
+
 ## Redeploying after a change
 
-**A PR that changes `worker/` must be followed by a redeploy**: merging does not
-deploy the Worker. Until a Worker that knows suggestions is deployed, sending
+**A PR that changes `worker/`, or a list `worker/count.mjs` imports from
+`scripts/`, must be followed by a redeploy**: merging does not deploy the Worker. Until a Worker that knows suggestions is deployed, sending
 that form fails and the page points to GitHub.
 
 From an up-to-date `main`, with `CLOUDFLARE_API_TOKEN` and
@@ -74,6 +76,32 @@ is `vancouverrec-report`, at
 
 The Worker accepts only the origins in `ALLOWED_ORIGINS`. Add the new one there,
 and to the Turnstile widget, if the site moves.
+
+## The event counter
+
+`count.mjs` adds the page's event names to daily totals in KV. It reads no IP
+address or user agent and stores nothing about a sender. What is counted is in
+the main README, under "Event counts". It is off until a person does this:
+
+1. Put the id of the `ANALYTICS` KV namespace in the commented block of
+   `wrangler.toml` and uncomment it (`npx wrangler kv namespace list` shows it;
+   `npx wrangler kv namespace create ANALYTICS` makes one if there is none).
+   Its keys here start with `vancouverrec:`.
+2. Choose a long random key for reading the totals:
+   `npx wrangler secret put COUNTS_KEY`.
+3. `npx wrangler deploy`.
+4. In `data/site.json`, set `usageCounter` to the Worker's address followed by
+   `/count`. Merge after the deploy, then let the site build.
+5. On the live site, pick a filter, save an activity and switch to another
+   browser tab. Then read the last 30 days:
+   `curl -H "Authorization: Bearer $COUNTS_KEY" https://vancouverrec-report.ahughesalex.workers.dev/counts`
+
+The free plan allows 1,000 KV writes a day for the account, shared with the
+report form. The counter stops recording once the day's total says 500, but that
+is not a hard limit: sends arriving at once read the same total and each writes.
+A burst or a flood can use up the account's writes, and until they reset the
+report form fails when it has something to keep (contact details, or text it
+removed).
 
 ## The tori-hold label
 
