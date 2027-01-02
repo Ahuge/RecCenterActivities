@@ -12,6 +12,7 @@
     "turnstileSiteKey": "0x4AAAAAAHJsKqIo3w48caC-"
   },
   "cloudflareAnalyticsToken": "06436038214847f188ad2caffa605c8b",
+  "usageCounter": "",
   "areas": [
     {
       "id": "north-vancouver",

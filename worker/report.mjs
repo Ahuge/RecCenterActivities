@@ -5,6 +5,9 @@
 //
 // The issue is public, so contact details never go in it. They are kept in the
 // REPORT_CONTACTS KV namespace, under the reference the issue shows.
+//
+// The same Worker counts the page's events, at /count and /counts (count.mjs).
+import { count, summary } from './count.mjs';
 
 const LIMITS = { what: 2000, activity: 200, suggestion: 2000, where: 200, link: 500, contact: 200, body: 16000 };
 // The options of .github/ISSUE_TEMPLATE/suggestion.yml.
@@ -183,6 +186,9 @@ export async function handle(request, env) {
 export default {
   async fetch(request, env) {
     try {
+      const { pathname } = new URL(request.url);
+      if (pathname === '/count') return await count(request, env);
+      if (pathname === '/counts') return await summary(request, env);
       return await handle(request, env);
     } catch (e) {
       console.error(e.name);

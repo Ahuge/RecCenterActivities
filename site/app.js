@@ -98,17 +98,22 @@ const CAMPS = /*__CAMPS__*/{ registration: null, camps: [], teen: [] };
 /*__TYPES__*/
 /*__SHARE__*/
 /*__FOLLOW__*/
+/*__STATS__*/
 /* ===== USAGE COUNTS =====
    Cloudflare Web Analytics: page views only, as it has no custom events. Its
    beacon is not loaded without a token in data/site.json, from a local preview,
    or when the browser asks not to be tracked. It reports the address without
    the query or fragment, so filters, tabs and shared plans are not in it. */
 const ANALYTICS_TOKEN = /*__ANALYTICS_TOKEN__*/"";
-(function loadAnalytics(){
+// Not from a local preview, nor when the browser asks not to be tracked.
+function countingAllowed(){
   const local = !location.protocol.startsWith('http') || ["localhost","127.0.0.1","[::1]"].includes(location.hostname);
   // Do Not Track, and its successor Global Privacy Control.
   const refused = navigator.globalPrivacyControl === true || [navigator.doNotTrack, navigator.msDoNotTrack, window.doNotTrack].some(v=>v==='1' || v==='yes');
-  if(!ANALYTICS_TOKEN || local || refused) return;
+  return !local && !refused;
+}
+(function loadAnalytics(){
+  if(!ANALYTICS_TOKEN || !countingAllowed()) return;
   const beacon = document.createElement('script');
   beacon.defer = true;
   beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
@@ -118,6 +123,27 @@ const ANALYTICS_TOKEN = /*__ANALYTICS_TOKEN__*/"";
   document.body.appendChild(beacon);
 })();
 /* ===== END USAGE COUNTS ===== */
+/* ===== EVENT COUNTS =====
+   Filters, tabs, language, saves and bookings (scripts/stats.mjs), as totals in
+   our own Worker (worker/count.mjs). Off without an address in data/site.json.
+   Names are queued and sent together as the page is hidden, so one visit costs the
+   counter one write. A count that fails must never disturb the page. */
+const COUNTER_URL = /*__COUNTER_URL__*/"";
+const countingEvents = !!COUNTER_URL && countingAllowed();
+const countQueue = [];
+function count(...names){ if(countingEvents) countQueue.push(...names); }
+function countActivity(action, activity){ count(...activityEvents(action, activity)); }
+function sendCounts(){
+  if(!countQueue.length) return;
+  // The counter takes 50 names at a time (worker/count.mjs).
+  const body = JSON.stringify(countQueue.splice(0).slice(0, 50));
+  try { navigator.sendBeacon(COUNTER_URL, body); } catch (_e) {}
+}
+if(countingEvents){
+  document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='hidden') sendCounts(); });
+  window.addEventListener('pagehide', sendCounts);
+}
+/* ===== END EVENT COUNTS ===== */
 /* How to join: price, drop-in or registration, booking (data/join.json). */
 const JOIN_DATA = /*__JOIN__*/{ offers: {}, match: [], assistance: {} };
 // "Near me" state (see NEAR ME below); declared here for the first render.
@@ -174,7 +200,13 @@ function syncFiltersInUrl(){
   const area = activeAreas.length ? activeAreas : storedAreas.length ? "all" : "";
   try { history.replaceState(null, '', withFilters(location.href, {...currentFilters(), area})); } catch (_e) {}
 }
+// The filters as last counted, so only what a visitor chooses is counted.
+let countedFilters;
+const filtersToCount = () => ({...currentFilters(), area:activeAreas});
 function filtersChanged(){
+  const chosenNow=filtersToCount();
+  count(...filterEvents(countedFilters, chosenNow));
+  countedFilters=chosenNow;
   try { localStorage.setItem(FILTERS_KEY, new URL(viewLink('http://x/', currentFilters())).search); } catch (_e) {}
   syncFiltersInUrl();
   render();
@@ -186,6 +218,8 @@ function filtersChanged(){
   try { if(!document.documentElement.hasAttribute('data-hatch-view')) saved = localStorage.getItem(FILTERS_KEY) ?? ""; } catch (_e) {}
   useFilters(filtersFromQuery(startingQuery(location.search, saved), Object.keys(AGE_GROUPS), SOURCE_IDS, AREAS.map(a=>a.id), statedSettings(JOIN_DATA)));
   if(saved) syncFiltersInUrl();
+  countedFilters=filtersToCount();
+  count(document.documentElement.hasAttribute('data-hatch-view') ? 'view/widget' : 'view/page');
 })();
 const extraMatch = (activity) => extraFiltersMatch(activity, extra, JOIN_DATA);
 // Age, type, source and area: cards without a date check the rest their own way.
@@ -360,6 +394,7 @@ function renderFilterMenus(){
     more.setAttribute("aria-expanded", String(open));
   };
   document.getElementById("clearFilters").onclick=()=>{
+    count('filter/clear');
     useFilters({age:[], type:[], adult:false, source:[], area:[], ...NO_EXTRA_FILTERS});
     storedAreas=[];
     try { localStorage.removeItem(AREA_KEY); } catch (_e) {}
@@ -489,6 +524,7 @@ function goTo(tab){
 }
 function openTab(tab){
   showTab(tab);
+  count(`tab/${tab}`);
   // The day timeline cannot be measured while it is hidden.
   if(tab==='calendar') renderDayDetail();
 }
@@ -598,11 +634,11 @@ function registerEvent(ev){
 }
 /*__RULES_EVAL__*/
 /*__JOIN_EVAL__*/
-function extLink(url, label){
+function extLink(url, label, attrs=""){
   const safe=safeUrl(url);
-  return safe?`<a href="${escapeHtml(safe)}" target="_blank" rel="noopener">${escapeHtml(label)}</a>`:"";
+  return safe?`<a href="${escapeHtml(safe)}" target="_blank" rel="noopener"${attrs}>${escapeHtml(label)}</a>`:"";
 }
-function bookingLink(b){ const link=extLink(b.url, b.label); return b.translated ? link : `<bdi lang="en">${link}</bdi>`; }
+function bookingLink(b, attrs){ const link=extLink(b.url, b.label, attrs); return b.translated ? link : `<bdi lang="en">${link}</bdi>`; }
 function joinHTML(activity){
   const info=joinInfo(activity, JOIN_DATA);
   return info.map(i=>{
@@ -610,7 +646,7 @@ function joinHTML(activity){
     return `<div class="join">${info.length>1?`<b>${published(i.name)}</b>`:""}
       <div>${tr('join.price',{value:[tr('join.notPublished'),tr('join.notChecked')].includes(i.price)?escapeHtml(i.price):published(i.price)})}</div>
       <div>${tr('join.how',{value:escapeHtml(i.type)})}${i.note?`. ${i.noteTranslated?escapeHtml(i.note):published(i.note)}`:""}</div>
-      <div>${tr('join.booking',{value:i.booking?bookingLink(i.booking):escapeHtml(i.bookingMissing)})}</div>
+      <div>${tr('join.booking',{value:i.booking?bookingLink(i.booking, i.way==='registration'||i.way==='either' ? ` data-book="${typesOf(activity).join(' ')}"` : ""):escapeHtml(i.bookingMissing)})}</div>
       ${i.provenance?`<div>${escapeHtml(i.provenance)}</div>`:""}
       <div class="join-links">${[extLink(i.source,tr('join.source')), extLink(i.also,tr('join.secondSource')), help?extLink(help.url,tr('join.feeHelp')):""].filter(Boolean).join(" · ")}</div></div>`;
   }).join("");
@@ -672,7 +708,7 @@ function togglePick(id){
   const title=EVENT_REGISTRY[id]?.title || tr('plan.activity');
   announce(tr(isPicked(id) ? 'plan.removed' : 'plan.added', {title}));
   if(isPicked(id)){ picks=picks.filter(p=>p.id!==id); }
-  else { const ev=EVENT_REGISTRY[id]; if(!ev) return; picks.push(upgradePick(ev)); }
+  else { const ev=EVENT_REGISTRY[id]; if(!ev) return; picks.push(upgradePick(ev)); countActivity('save', ev); }
   picks.sort(byDayAndTime);
   savePicks(); render();
 }
@@ -823,6 +859,7 @@ function renderSharedPlan(){
   if(add) add.onclick=()=>{
     const fresh=found.filter(e=>!isPicked(e.id));
     picks.push(...fresh.map(e=>upgradePick(e)));
+    fresh.forEach(e=>{ countActivity('save', e); });
     picks.sort(byDayAndTime);
     savePicks(); render();
     close(fresh.length ? tr('shared.added',{n:fresh.length}) : tr('shared.already'));
@@ -1188,6 +1225,8 @@ function renderPlan(){
       more?.querySelector("summary").focus({preventScroll:true});
       return;
     }
+    const bookLink=e.target.closest("[data-book]");
+    if(bookLink){ count(...bookLink.getAttribute("data-book").split(" ").map(type=>`book/${type}`)); return; }
     const copyBtn=e.target.closest("#copyDayLink");
     if(copyBtn){
       const ok=await copyText(currentViewLink());
@@ -1199,7 +1238,7 @@ function renderPlan(){
     const icsBtn=e.target.closest("[data-ics-id]");
     if(icsBtn){
       const ev=EVENT_REGISTRY[icsBtn.getAttribute("data-ics-id")];
-      if(ev){ downloadIcs(`${slugify(ev.title)}-${ev.dateStr}.ics`, [ev]); announce(tr('ics.downloaded',{title:ev.title})); }
+      if(ev){ countActivity('calendar', ev); downloadIcs(`${slugify(ev.title)}-${ev.dateStr}.ics`, [ev]); announce(tr('ics.downloaded',{title:ev.title})); }
       return;
     }
     const cell=e.target.closest("[data-cal-date]");
@@ -1769,8 +1808,10 @@ function applyLanguage(){
   document.querySelectorAll('[data-lang-choice]').forEach(b=>{ const on=b.dataset.langChoice===lang; b.classList.toggle('active',on); b.setAttribute('aria-pressed',String(on)); });
   const review=document.getElementById('mtNotice');
   review.classList.toggle('hidden', !needsReview());
-  // Says so while no analytics token is set, so the note is never ahead of the page.
-  document.getElementById('statsOff').classList.toggle('hidden', !!ANALYTICS_TOKEN);
+  // The note follows what is switched on, so it is never ahead of the page.
+  document.getElementById('statsOff').classList.toggle('hidden', !!(ANALYTICS_TOKEN || COUNTER_URL));
+  document.getElementById('eventsCounted').classList.toggle('hidden', !COUNTER_URL);
+  document.getElementById('eventsNotCounted').classList.toggle('hidden', !!COUNTER_URL);
   review.innerHTML=needsReview() ? `<details><summary>${tr('review.short')}</summary><p>${tr('review.notice')}</p><p>${tr('review.english')}</p><p lang="en" dir="ltr">Machine translation, not yet reviewed by a fluent reader.</p></details>` : '';
   // 2026-12-27 was a Sunday: the grid's first column.
   document.getElementById('dayOptions').innerHTML=Array.from({length:7},(_,i)=>optionHTML('days', i, fmtDate(new Date(2026,11,27+i),'weekday'))).join('');
@@ -1780,7 +1821,9 @@ function applyLanguage(){
 (function wireLanguage(){
   setLang(document.documentElement.dataset.lang);
   applyLanguage();
+  count(`lang/${lang}`);
   document.querySelectorAll('[data-lang-choice]').forEach(b=>{ b.onclick=()=>{
+    if(b.dataset.langChoice!==lang) count(`lang/${b.dataset.langChoice}`);
     setLang(b.dataset.langChoice);
     try{ localStorage.setItem('vancouverrec-lang-v1', lang); }catch(_e){}
     // Keep a shared or reloaded link in the chosen language.

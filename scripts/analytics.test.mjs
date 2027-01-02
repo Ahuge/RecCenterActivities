@@ -66,5 +66,5 @@ test('the privacy note is linked from the footer and names Cloudflare', () => {
   for (const lang of ['en', 'fa', 'zh']) {
     assert.match(JSON.parse(read(`../site/i18n/${lang}.json`))['privacy.counted'], /Cloudflare Web Analytics/);
   }
-  assert.match(app, /'statsOff'\)\.classList\.toggle\('hidden', !!ANALYTICS_TOKEN\)/);
+  assert.match(app, /'statsOff'\)\.classList\.toggle\('hidden', !!\(ANALYTICS_TOKEN \|\| COUNTER_URL\)\)/);
 });
