@@ -8,7 +8,7 @@ import { existsSync, mkdtempSync, writeFileSync, rmSync, readFileSync } from 'no
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { yearFor, stripHtml, parsePerfectMindRows, parseThrive, parseCapilano, parseNsnh, parseHarryJeromeSwims, to24, nextMonthName, vancouverDateString } from './parsers.mjs';
+import { yearFor, stripHtml, parsePerfectMindRows, parseThrive, parseCapilano, parseNsnh, to24, nextMonthName, vancouverDateString, byDateAndStart } from './parsers.mjs';
 import { ruleApplies } from './rules.mjs';
 import { readJsonOrDefault } from './read-json.mjs';
 
@@ -167,58 +167,20 @@ test('ruleApplies follows the real standing rules', () => {
   for (const ds of ['2027-06-30', '2027-07-05', '2027-09-07']) assert.equal(ruleApplies(byId.strongStart, ds), false, ds);
 });
 
-test('parseHarryJeromeSwims reads NVRC calendar events and applies the time rule', () => {
-  const ev = (label, start, end, facility = 'Leisure Pool') => ({
-    title: `<div class="event-title"><strong>${label}</strong></div><div class="event-location">Harry Jerome Community Recreation Centre</div><div class="event-facility">${facility}</div>`,
-    start, end, url: '/programs-memberships/find-program/example',
-  });
-  const settings = {
-    fullCalendarView: [{
-      calendar_options: JSON.stringify({
-        events: [
-          ev('Lane Swim', '2027-01-01T05:30:00', '2027-01-01T06:00:00'),
-          ev('Public Swim Leisure Pool', '2027-01-01T07:00:00', '2027-01-01T12:00:00'),
-          ev('Public Swim Whole Pool', '2027-01-01T12:00:00', '2027-01-01T16:00:00', 'Aquatic Space'),
-          ev('Public Swim Leisure Pool', '2027-01-01T16:00:00', '2027-01-01T19:00:00'),
-          // Starts at 5pm: no overlap with 8am-5pm, so it stays out.
-          ev('Public Swim Whole Pool', '2027-01-01T17:00:00', '2027-01-01T20:00:00', 'Aquatic Space'),
-          ev('$2 Public Swim Whole Pool', '2027-01-02T13:00:00', '2027-01-02T16:00:00', 'Aquatic Space'),
-          // NVRC's Dec 22, 2026 typo: still a public swim, label normalized.
-          ev('$2 Pubic Swim Whole Pool', '2027-01-02T16:00:00', '2027-01-02T17:00:00', 'Aquatic Space'),
-          // Adult/Early Years swims are for young children; keep them too.
-          ev('Adult/Early Years (0-6yrs) Swim Leisure Pool', '2027-01-02T07:00:00', '2027-01-02T09:00:00'),
-        ],
-      }),
-    }],
-  };
-  const html = `<script type="application/json" data-drupal-selector="drupal-settings-json">${JSON.stringify(settings)}</script>`;
-  const { sessions, coverageEnd } = parseHarryJeromeSwims(html);
-  assert.equal(coverageEnd, '2027-01-02');
-  assert.deepEqual(sessions.map((s) => [s.date, s.start, s.end, s.label]), [
-    ['2027-01-01', '07:00', '12:00', 'Public Swim Leisure Pool'],
-    ['2027-01-01', '12:00', '16:00', 'Public Swim Whole Pool'],
-    ['2027-01-01', '16:00', '19:00', 'Public Swim Leisure Pool'],
-    ['2027-01-02', '07:00', '09:00', 'Adult/Early Years (0-6yrs) Swim Leisure Pool'],
-    ['2027-01-02', '13:00', '16:00', '$2 Public Swim Whole Pool'],
-    ['2027-01-02', '16:00', '17:00', '$2 Public Swim Whole Pool'],
-  ]);
-  assert.equal(sessions[1].facility, 'Aquatic Space');
-  assert.equal(sessions[0].url, 'https://www.nvrc.ca/programs-memberships/find-program/example');
-  assert.deepEqual(parseHarryJeromeSwims('<p>no calendar</p>'), { sessions: [], coverageEnd: null });
-});
-
 test('PWA manifest is valid and its icons exist', () => {
   const manifest = JSON.parse(readFileSync(join(root, 'site', 'manifest.webmanifest'), 'utf8'));
   // The names are filled in from data/site.json by the build.
   assert.equal(manifest.name, '__SITE_NAME__');
-  assert.equal(JSON.parse(readFileSync(join(root, 'data', 'site.json'), 'utf8')).name, 'Parent Participation Gym Times');
+  assert.equal(JSON.parse(readFileSync(join(root, 'data', 'site.json'), 'utf8')).name, 'VancouverRec');
   assert.equal(manifest.display, 'standalone');
-  assert.equal(manifest.start_url, '/parent-participation-gym-times/');
-  assert.equal(manifest.scope, '/parent-participation-gym-times/');
+  // Relative, so the app works at whatever path the site is published.
+  assert.equal(manifest.start_url, './');
+  assert.equal(manifest.scope, './');
+  assert.equal(manifest.id, undefined);
   for (const icon of manifest.icons) {
     assert.ok(existsSync(join(root, 'site', icon.src)), `missing icon ${icon.src}`);
   }
-  assert.ok(readFileSync(join(root, 'site', 'sw.js'), 'utf8').includes('gym-times-v1'));
+  assert.ok(readFileSync(join(root, 'site', 'sw.js'), 'utf8').includes("const CACHE = 'vancouverrec-v1'"));
   assert.ok(readFileSync(join(root, 'site', 'index.html'), 'utf8').includes('manifest.webmanifest'));
 });
 
@@ -235,4 +197,23 @@ test('day param parses YYYYMMDD and rejects impossible dates', () => {
   assert.equal(parse('20260229'), null);
   assert.equal(parse('2026-12-11'), null);
   assert.equal(parse('not-a-date'), null);
+});
+
+test('byDateAndStart gives one order however the providers finished', () => {
+  const base = { date: '2026-12-31', start: '10:00', title: 'Skate', venue: 'A', sourceId: 'a', end: '11:00' };
+  const tied = [
+    base,
+    { ...base, title: 'Swim' },
+    { ...base, venue: 'B' },
+    { ...base, sourceId: 'b' },
+    { ...base, end: '12:00' },
+  ];
+  const sorted = (list) => JSON.stringify([...list].sort(byDateAndStart));
+  for (let i = 0; i < tied.length; i++) {
+    const rotated = [...tied.slice(i), ...tied.slice(0, i)];
+    assert.equal(sorted(rotated), sorted(tied));
+    assert.equal(sorted(rotated.reverse()), sorted(tied));
+  }
+  const { specialEvents } = JSON.parse(readFileSync(join(root, 'data', 'events.json'), 'utf8'));
+  assert.equal(sorted([...specialEvents].reverse()), sorted(specialEvents));
 });

@@ -11,7 +11,7 @@ const ADULT_TYPES = [6, 38, 39, 51, 52, 88, 136, 143, 144, 147];
 const CHILD_LABEL = /^(Children|Teens|Tweens)\b/;
 
 const decode = (s) => s
-  .replace(/&nbsp;/g, ' ').replace(/&#0?39;|&#x27;|&rsquo;/gi, '’').replace(/&quot;/g, '"')
+  .replace(/&#(82\d\d);/g, (_, n) => String.fromCharCode(Number(n))).replace(/&nbsp;/g, ' ').replace(/&#0?39;|&#x27;|&rsquo;/gi, '’').replace(/&quot;/g, '"')
   .replace(/&ndash;|&#8211;/g, '–').replace(/&mdash;|&#8212;/g, '—').replace(/&amp;|&#038;/g, '&');
 // The calendar double-escapes some text ("Authors &amp;amp; writers").
 const text = (html) => decode(decode(String(html ?? '').replace(/<[^>]+>/g, ' '))).replace(/\s+/g, ' ').trim();
@@ -84,7 +84,7 @@ export function publishedAges(description) {
 // goes by `kind` (scripts/types.mjs).
 const KINDS = [
   [/book club/i, 'Book club', 'clubs'],
-  [/screening|\bfilms?\b/i, 'Film screening', 'talks'],
+  [/screening|\bfilms?\b|\bmovie\b/i, 'Film screening', 'talks'],
   [/english corner|conversation circle|learning circle|language training/i, 'Language practice', 'classes'],
   [/writing group|knitters/i, 'Club', 'clubs'],
   [/device clinic|tech(nology)? help|\b(iphone|ipad|android) (and ipad )?help/i, 'Tech help', 'tech-help'],
@@ -125,5 +125,64 @@ export function toLibraryEvent(card, page, sourceId) {
     url: card.url,
     auto: true,
     ...(card.cancelled && { cancelled: true }),
+  };
+}
+
+// West Vancouver Memorial Library's events calendar (WordPress, The Events
+// Calendar) publishes JSON, with an "Audiences" field such as "Teens|Adults".
+export const WVML_API = 'https://westvanlibrary.ca/wp-json/tribe/events/v1/events';
+const WVML = 'West Vancouver Memorial Library';
+// The same rule as the City Library's: for adults or seniors, and not listed
+// for anyone younger.
+const WVML_GROWN_UP = /^(Adults|Seniors)$/;
+const WVML_YOUNGER = /^(Early Years|Kids|Tweens|Teens|All Ages)$/;
+
+export function isWvmlAdultProgram(event) {
+  const audiences = String(event.custom_fields?._ecp_custom_4?.value ?? '').split('|').map((a) => a.trim());
+  return audiences.some((a) => WVML_GROWN_UP.test(a)) && !audiences.some((a) => WVML_YOUNGER.test(a));
+}
+
+// An event has one venue, a list of them, or none. A room of the library comes
+// with no address of its own; a place elsewhere has one.
+function wvmlPlace(event) {
+  const venues = [event.venue ?? []].flat();
+  const names = venues.map((v) => text(v.venue)).filter(Boolean);
+  if (event.is_virtual) return { venue: 'Online', venueIds: ['library-online'] };
+  const away = venues.find((v) => v.address && !v.address.startsWith('1950 Marine'));
+  if (away) {
+    // "North Vancouver CIty" is how one of them is typed.
+    const north = /north vancouver/i.test(away.city ?? '');
+    return { venue: names.join(', '), venueIds: [north ? 'library-offsite' : 'westvan-library-offsite'] };
+  }
+  return { venue: [WVML, ...names].join(', ') };
+}
+
+/* One API event as an activity, or null for one without a start and a later end
+   on a single day (all-day notices and exhibitions; validate-data.mjs refuses a
+   zero length). Times are the library's own local ones. */
+export function toWvmlEvent(event, sourceId) {
+  const from = String(event.start_date ?? '').match(/^(\d{4}-\d\d-\d\d) (\d\d:\d\d)/);
+  const to = String(event.end_date ?? '').match(/^(\d{4}-\d\d-\d\d) (\d\d:\d\d)/);
+  if (event.all_day || !from || !to || from[1] !== to[1] || from[2] >= to[2]) return null;
+  const title = text(event.title);
+  const description = text(event.description);
+  const categories = (event.categories ?? []).map((c) => text(c.name));
+  const { venue, venueIds } = wvmlPlace(event);
+  const kind = categories.includes('Digital Skills') ? { kind: 'Tech help', type: 'tech-help' } : libraryKind(title, description);
+  return {
+    title: `${title} — West Vancouver Library`,
+    date: from[1],
+    start: from[2],
+    end: to[2],
+    venue: [venue, text(event.cost), booking(description)].filter(Boolean).join(' · '),
+    ...(venueIds && { venueIds }),
+    ages: publishedAges(description),
+    adultParticipates: false,
+    audience: 'adult',
+    ...kind,
+    sourceId,
+    url: event.url,
+    auto: true,
+    ...(CANCELLED_RE.test(title) && { cancelled: true }),
   };
 }

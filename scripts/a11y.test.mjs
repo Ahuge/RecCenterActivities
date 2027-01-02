@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { calendarKeyTarget, fitHourPx } from './calendar.mjs';
+import { COLOURS } from './types.mjs';
 
 test('arrow keys move by a day or a week, across months and years', () => {
   assert.equal(calendarKeyTarget('2026-12-31', 'ArrowRight'), '2027-01-01');
@@ -54,10 +55,47 @@ function ratio(a, b) {
 for (const [name, theme] of [['light', light], ['dark', dark]]) {
   test(`${name} theme text colours meet 4.5:1`, () => {
     const pairs = [
-      ...['text', 'muted', 'green-2'].flatMap((fg) => ['bg', 'surface', 'surface-2'].map((bg) => [theme[fg], theme[bg], `${fg} on ${bg}`])),
-      [theme['green-2'], theme['green-light'], 'green-2 on green-light'],
-      ['#FFFFFF', theme['green-fill'], 'white on green-fill'],
+      ...['text', 'muted', 'brand', 'warn'].flatMap((fg) => ['bg', 'surface', 'surface-2', 'tint'].map((bg) => [theme[fg], theme[bg], `${fg} on ${bg}`])),
+      [theme.bg, theme.text, 'bg on text (chosen chips and buttons)'],
+      [theme['on-brand'], theme.brand, 'on-brand on brand'],
+      [theme['on-band'], theme.band, 'on-band on band'],
+      [theme['band-accent'], theme.band, 'band-accent on band'],
+      [theme['on-warn'], theme.warn, 'on-warn on warn'],
     ];
     for (const [fg, bg, label] of pairs) assert.ok(ratio(fg, bg) >= 4.5, `${label} is ${ratio(fg, bg).toFixed(2)}:1`);
   });
 }
+
+for (const [name, theme] of [['light', light], ['dark', dark]]) {
+  // The bars and dots are graphics, not text: WCAG asks 3:1 of them.
+  test(`${name} theme activity colours meet 3:1`, () => {
+    for (const kind of COLOURS) {
+      for (const bg of ['bg', 'surface', 'tint']) assert.ok(ratio(theme[`type-${kind}`], theme[bg]) >= 3, `${kind} on ${bg} is ${ratio(theme[`type-${kind}`], theme[bg]).toFixed(2)}:1`);
+    }
+  });
+}
+
+test('only theme colours and no decoration: no gradients, web fonts, or shadows but the elevation tokens (and the chosen day’s ring)', () => {
+  const colours = new Set([...css.slice(0, css.indexOf('#printSheet')).matchAll(/#[0-9A-Fa-f]{3,6}\b/g)].map((m) => m[0]));
+  for (const hex of colours) assert.ok(Object.values(light).includes(hex) || Object.values(dark).includes(hex), `${hex} is not a theme token`);
+  assert.doesNotMatch(css, /gradient|backdrop-filter|drop-shadow|text-shadow/);
+  const allowed = ['var(--shadow-sm)', 'var(--shadow-md)', 'none', 'inset 0 0 0 2px var(--brand)'];
+  for (const [, value] of css.matchAll(/box-shadow:([^;}]*)/g)) assert.ok(allowed.includes(value), `box-shadow:${value} is not an elevation token`);
+  for (const name of ['--shadow-sm', '--shadow-md']) assert.equal(css.split(`${name}:`).length, 3, `${name} is defined for light and dark`);
+  assert.doesNotMatch(readFileSync(new URL('../site/index.html', import.meta.url), 'utf8'), /fonts\.g/);
+});
+
+test('transitions run only for readers who have not asked for less motion', () => {
+  const motion = css.match(/@media \(prefers-reduced-motion: no-preference\)\{\n[^\n]*\n\}/);
+  assert.ok(motion);
+  assert.doesNotMatch(css.replace(motion[0], ''), /transition|animation/);
+});
+
+test('the browser chrome matches the palette', () => {
+  const html = readFileSync(new URL('../site/index.html', import.meta.url), 'utf8');
+  const manifest = JSON.parse(readFileSync(new URL('../site/manifest.webmanifest', import.meta.url), 'utf8'));
+  assert.ok(html.includes(`content="${light.band}" media="(prefers-color-scheme: light)"`));
+  assert.ok(html.includes(`content="${dark.band}" media="(prefers-color-scheme: dark)"`));
+  assert.equal(manifest.theme_color, light.band);
+  assert.equal(manifest.background_color, light.bg);
+});

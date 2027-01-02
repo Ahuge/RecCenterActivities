@@ -9,12 +9,12 @@ import { nvrcCalendarEvents } from './parsers.mjs';
 
 // A program is for seniors when its published minimum age is at least this.
 const SENIOR_MIN_YEARS = 50;
-// Exercise programs belong with the fitness classes (issue #8), not here.
+// Exercise programs are listed as fitness classes.
 const EXERCISE_RE = /\b(yoga|fitness|line danc\w*|pacers|keep well|exercise|osteofit|tai chi)\b/i;
 const ARTS_RE = /\b(art|arts|craft\w*|quilt\w*|paint\w*|sing\w*|choir|music\w*|weav\w*|knit\w*|pottery|ukulele)\b/i;
 
 export const isExercise = (title) => EXERCISE_RE.test(title);
-export const seniorKind = (title) => (ARTS_RE.test(title) ? 'Arts' : 'Social');
+export const seniorKind = (title) => (isExercise(title) ? 'Fitness class' : ARTS_RE.test(title) ? 'Arts' : 'Social');
 
 const decode = (s) => s
   .replace(/&#0?39;|&#x27;/gi, "'").replace(/&quot;/g, '"').replace(/&nbsp;/g, ' ')

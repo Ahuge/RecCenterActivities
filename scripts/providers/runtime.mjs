@@ -16,7 +16,7 @@
 //                          this provider's standing rules
 //   ctx.hasVenue(ev)       whether an activity's venue is known
 //   ctx.change(message)    a line for the run log
-// ctx.events and ctx.classPage serve NVRC's weekly sessions and pool swims,
+// ctx.events and ctx.classPage serve NVRC's weekly sessions and pool drop-ins,
 // and ctx.camps (data/camps.json) its day camps and youth drop-ins.
 import { createHash } from 'node:crypto';
 import { lostToCalendar } from '../lib/utils.mjs';
@@ -24,7 +24,7 @@ import { stripHtml } from '../parsers.mjs';
 import { venueFor } from '../venues.mjs';
 
 // Parsers that read session dates. The others only watch for a new schedule.
-const DATE_PARSERS = new Set(['thrive', 'capilano', 'nvcl', 'nvcl-programs', 'harry-jerome-swims', 'parkgate-seniors', 'capilano-seniors', 'nvrc-sports', 'cnv-events']);
+const DATE_PARSERS = new Set(['thrive', 'capilano', 'nvcl', 'nvcl-programs', 'wvml-events', 'nvrc-swims', 'nvrc-aquafit', 'parkgate-seniors', 'capilano-seniors', 'nvrc-sports', 'nvrc-fitness', 'cnv-events']);
 
 // A date parser that could not reconcile anything (no dates read, or it threw)
 // marks the source, so the page says its dates are not confirmed.
@@ -142,7 +142,7 @@ export async function runProviders(providers, env) {
     }
   }));
   const order = [
-    ...(env.sources.nvrc ?? []).map((w) => `nvrc-${w.centre}-${w.day}-${w.start}`),
+    ...(env.events.sessions ?? env.sources.nvrc ?? []).map((w) => `nvrc-${w.centre}-${w.day}-${w.start}`),
     ...(env.sources.pages ?? []).map((p) => p.id),
     ...(env.sources.nvrcBooking ?? []).map((b) => b.id),
   ];

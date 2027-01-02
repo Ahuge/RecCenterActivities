@@ -15,9 +15,11 @@ const saved = readFileSync(new URL('./fixtures/nvrc-skate-classes.json', import.
 const { venues } = data('venues.json');
 const join = data('join.json');
 
-const answering = (classes) => async (_url, _timeout, _retries, init) => (init
-  ? { text: classes }
-  : { text: '<input name="__RequestVerificationToken" type="hidden" value="t">', cookies: [] });
+const catalogue = readFileSync(new URL('./fixtures/nvrc-catalogue.json', import.meta.url), 'utf8');
+const answering = (classes) => async (url, _timeout, _retries, init) => {
+  if (!init) return { text: '<input name="__RequestVerificationToken" type="hidden" value="t">', cookies: [] };
+  return { text: url.includes('GetCategoriesDataV2') ? catalogue : classes };
+};
 const read = () => fetchSkates(answering(saved), { widgetId: 'w', calendars: ['c'] });
 
 test('each arena skate keeps its type, date, times and the age the source gives', async () => {

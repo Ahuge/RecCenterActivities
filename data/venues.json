@@ -106,6 +106,21 @@
   },
   "venues": [
     {
+      "id": "pinnacle-hotel",
+      "name": "Pinnacle Hotel",
+      "area": "north-vancouver",
+      "provider": "nvrc",
+      "match": [
+        "Pinnacle Hotel"
+      ],
+      "access": [],
+      "changeRooms": [],
+      "other": [],
+      "programs": [],
+      "location": null,
+      "locationNote": "NVRC's booking system lists a registered lane swim here but gives no usable street address."
+    },
+    {
       "id": "delbrook",
       "name": "Delbrook Community Recreation Centre",
       "area": "north-vancouver",
@@ -756,6 +771,22 @@
       }
     },
     {
+      "id": "westvan-library-offsite",
+      "name": "West Vancouver library programs elsewhere",
+      "area": "west-vancouver",
+      "provider": "libraries",
+      "match": [
+        "West Vancouver library programs elsewhere"
+      ],
+      "access": [],
+      "changeRooms": [],
+      "other": [],
+      "programs": [],
+      "location": null,
+      "locationNote": "Held at places that change. See the program’s own listing.",
+      "placeholder": true
+    },
+    {
       "id": "monova",
       "name": "MONOVA: Museum of North Vancouver",
       "area": "north-vancouver",
@@ -907,6 +938,22 @@
         "lon": -123.0704593,
         "source": "silver-harbour-newsletter"
       }
+    },
+    {
+      "id": "nvrc-offsite",
+      "name": "NVRC walks and hikes (off site)",
+      "area": "north-vancouver",
+      "provider": "nvrc",
+      "match": [
+        "Offsite Location"
+      ],
+      "access": [],
+      "changeRooms": [],
+      "other": [],
+      "programs": [],
+      "location": null,
+      "locationNote": "These are outings or places that change. See the activity’s own listing.",
+      "placeholder": true
     },
     {
       "id": "seniors-offsite",

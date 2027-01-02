@@ -13,7 +13,7 @@ const TODAY = '2026-12-29';
 const thriveHtml = readFileSync(new URL('./fixtures/thrive-calendar-2026-12-29.html', import.meta.url), 'utf8');
 
 const { rules } = JSON.parse(readFileSync(new URL('../data/standing-rules.json', import.meta.url), 'utf8'));
-const OWNER = { thrive: 'thrive', capilano: 'capilano', nvcl: 'libraries', 'nvcl-programs': 'libraries', nsnh: 'nsnh', 'harry-jerome-swims': 'nvrc', 'parkgate-seniors': 'seniors', 'capilano-seniors': 'seniors' };
+const OWNER = { thrive: 'thrive', capilano: 'capilano', nvcl: 'libraries', 'nvcl-programs': 'libraries', nsnh: 'nsnh', 'nvrc-swims': 'nvrc', 'nvrc-aquafit': 'nvrc', 'parkgate-seniors': 'seniors', 'capilano-seniors': 'seniors' };
 
 // One source, read by its real provider from a canned response.
 async function run(parser, html, standingRules = rules) {
@@ -53,7 +53,7 @@ test('the flag clears once the Thrive calendar lists dates again', async () => {
 });
 
 test('every date parser that reads nothing, or throws, flags its source', async () => {
-  for (const parser of ['capilano', 'nvcl', 'harry-jerome-swims', 'parkgate-seniors', 'capilano-seniors']) {
+  for (const parser of ['capilano', 'nvcl', 'nvrc-swims', 'nvrc-aquafit', 'parkgate-seniors', 'capilano-seniors']) {
     assert.equal((await record(parser, '<p>nothing here</p>')).noDates, true, parser);
   }
   // With no standing rules to compare against, the Thrive parser throws.

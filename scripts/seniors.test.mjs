@@ -45,10 +45,11 @@ test('reads the iCal feed as local times and flags text that disagrees', () => {
   assert.match(s.timeNote, /1:00 PM to 3:00 PM/);
 });
 
-test('exercise classes are left to the fitness listings; crafts are arts', () => {
+test('exercise classes are fitness classes; crafts are arts', () => {
   assert.ok(isExercise('Seniors Line Dancing'));
   assert.ok(isExercise('Pacers Walking Club'));
   assert.equal(isExercise('Daytime Dance'), false);
+  assert.equal(seniorKind('Seniors Line Dancing'), 'Fitness class');
   assert.equal(seniorKind('Craft Circle'), 'Arts');
   assert.equal(seniorKind('Mah Jong'), 'Social');
 });

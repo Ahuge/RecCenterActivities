@@ -5,11 +5,10 @@ import { ageMatches } from './ages.mjs';
 import { getEventsForDate } from './calendar.mjs';
 import { isDropIn } from './filters.mjs';
 import { joinInfo } from './join.mjs';
-import { overlapsWindow } from './parsers.mjs';
 import nvrc from './providers/nvrc.mjs';
 import { runProviders } from './providers/runtime.mjs';
 import { ruleApplies } from './rules.mjs';
-import { audienceOf, SPORTS_URL, parseFees, parseRegistrationNeed, readSports, toSportsEvent } from './sports.mjs';
+import { SPORTS_URL, parseFees, parseRegistrationNeed, readSports, toSportsEvent } from './sports.mjs';
 
 // Saved from nvrc.ca on 2026-12-29: nine sessions of the Sports drop-in
 // schedule, and the details line of each session's program page.
@@ -44,21 +43,16 @@ test('lists sports from at least three centres with the source dates, times, age
 test('adult filter shows drop-in sports; the 0–5 filter hides them', async () => {
   const { events } = await read();
   const adult = events.filter((e) => ageMatches(e, 'adult'));
-  // Only the 10-17 volleyball has no adult ages.
-  assert.deepEqual(events.filter((e) => !adult.includes(e)).map((e) => e.title), ['Volleyball 10-17yrs — Lynn Creek']);
+  // Only the youth volleyball sessions have no adult ages.
+  assert.deepEqual(events.filter((e) => !adult.includes(e)).map((e) => e.title), ['Volleyball 10-17yrs — Lynn Creek', '$3 Volleyball Youth 11-16yrs — Harry Jerome']);
   for (const group of ['early']) assert.deepEqual(events.filter((e) => ageMatches(e, group)), []);
 });
 
-test('evening sessions stay for adults; child-only sessions keep the daytime window', async () => {
+test('sessions are listed at any hour, child-only evenings included', async () => {
   const { events } = await read();
   assert.ok(events.some((e) => e.start >= '17:00' && e.title.startsWith('Basketball 19yrs+')));
   // NVRC lists this one for ages 11-16, on a weekday evening.
-  assert.ok(!events.some((e) => e.title.includes('Volleyball Youth 11-16yrs')));
-  assert.equal(audienceOf({ min: 120, max: 215 }), 'family');
-  assert.equal(audienceOf({ min: 192, max: null }), 'adult');
-  const evening = { start: '18:00', end: '20:00' };
-  assert.equal(overlapsWindow(evening), false);
-  assert.equal(overlapsWindow(evening, 'adult'), true);
+  assert.ok(events.some((e) => e.title.includes('Volleyball Youth 11-16yrs')));
 });
 
 test('a known session is not fetched again; an unreadable new one waits for a later run', async () => {
@@ -66,8 +60,7 @@ test('a known session is not fetched again; an unreadable new one waits for a la
   const offline = async () => { throw new Error('HTTP 503'); };
   const again = await read({ previous, fetchText: offline });
   assert.deepEqual(again.events, previous);
-  // The one left out by the time window is not in `previous`, so it is retried.
-  assert.equal(again.failed.length, 1);
+  assert.deepEqual(again.failed, []);
   const none = await read({ fetchText: offline });
   assert.deepEqual(none.events, []);
   assert.equal(none.failed.length, 9);

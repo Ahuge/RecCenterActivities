@@ -15,14 +15,15 @@ export function areasFor(activity, venues) {
 
 /* Like ages, an unknown area never rules an activity out. */
 export function areaMatches(activity, area, venues) {
-  if (area === 'all') return true;
+  const wanted = [area].flat().filter((a) => a !== 'all');
+  if (!wanted.length) return true;
   const areas = areasFor(activity, venues);
-  return !areas.length || areas.includes(area);
+  return !areas.length || areas.some((a) => wanted.includes(a));
 }
 
 /* Everything that can still happen on or after `today`, in the shape
    areasFor reads. */
-export function currentActivities({ sessions = [], swimSessions = [], specialEvents = [], standingRules = [], holidays = [], signups = [], camps = [], teen = [] }, today) {
+export function currentActivities({ sessions = [], swimSessions = [], specialEvents = [], standingRules = [], holidays = [], signups = [], camps = [], teen = [], lessons = [], fitness = [] }, today) {
   const live = (item) => !item.expiresAfter || today <= item.expiresAfter;
   return [
     ...[...sessions, ...swimSessions.filter((s) => !s.dates || s.dates.some((d) => d >= today))]
@@ -33,6 +34,7 @@ export function currentActivities({ sessions = [], swimSessions = [], specialEve
     ...signups.filter(live),
     ...camps.filter((c) => c.dates.some((d) => d >= today)),
     ...teen.filter((s) => s.date >= today),
+    ...[...lessons, ...fitness].filter((c) => c.dates.some((d) => d >= today)),
   ];
 }
 

@@ -30,7 +30,7 @@ whether to ask any source for permission.
   retries).
 - If a `Retry-After` or `Crawl-delay` asks for more than 60 seconds, sends that
   host nothing more in that run; its sources are recorded as errors.
-- Sends `ParentParticipationGymTimes/1.0
+- Sends `VancouverRec/1.0
   (+https://github.com/Ahuge/RecCenterActivities)` as its User-Agent.
 
 It does not act on terms of use or on `Content-Signal`.
@@ -42,7 +42,7 @@ It does not act on terms of use or on `Content-Signal`.
 | scoutmyspot.com | **Terms forbid scraping** | Fetched daily for Harry Jerome Toddler & Me |
 | sd44.ca | **robots.txt disallows all paths** for crawlers it does not name | StrongStart page fetched daily |
 | nvrc.ca (and, unconfirmed, nvrc.perfectmind.com) | Terms limit use of material to personal, non-commercial use (reuse limit; automation is not mentioned) | Main source of times, fetched daily and republished |
-| westvanlibrary.ca | Answers automated requests with HTTP 403 (bot challenge); robots.txt allows the home page | Fetched daily, always blocked |
+| westvanlibrary.ca | Answers some automated requests with HTTP 403 (bot challenge); robots.txt disallows only `/wp-admin/` | Home page and events API fetched daily; a refusal is not worked around |
 | parkgatesociety.ca | `Crawl-delay: 10`, which the scraper honours | Four pages fetched daily, 10 seconds apart |
 | silverharbourcentre.com | `Crawl-delay: 10`, which the scraper honours | One page fetched daily |
 
@@ -66,6 +66,11 @@ times are reused; the others are extra requests, spaced by each host's
   information is accurate or current).
 - robots.txt: `User-agent: *` disallows admin, search, user and Drupal system
   paths. The program and drop-in schedule pages used here are not disallowed.
+- Also daily: the swim schedule for all pools and the fitness schedule, and
+  the page of each pool program on them (fetched again only when the schedule
+  lists a new date for it).
+- Also daily: the drop-in fitness classes on the fitness schedule and the page of
+  each one (about 350 pages on the first run, then only new sessions).
 - Scraper: fetches the program, drop-in schedule, accessibility, fees and
   holiday event pages daily, and the page of each program on the Parkgate
   seniors schedule, and the Sports drop-in schedule with the page of each
@@ -77,19 +82,13 @@ times are reused; the others are extra requests, spaced by each host's
 - NVRC's booking system. No terms link found on the class page or the landing
   page. Whether NVRC's terms or the software vendor's apply is not confirmed.
 - robots.txt: none (HTTP 404).
-- Scraper: fetches the wired class pages and one course page daily, at most 4
-  at a time. It also
-  reads the day camp, youth centre and skate calendars daily: each calendar page, then
+- Scraper: fetches the Parkgate class page and one course page daily, at most 4
+  at a time. It also reads the catalogue (the booking page, then
+  `BookMe4V2/GetCategoriesDataV2`) and the playtime, day camp, youth centre,
+  skate, swim course and adult fitness course calendars daily: each calendar page, then
   POSTs to the unauthenticated JSON endpoints that page itself calls
   (`BookMe4BookingPages/Services`, `BookMe4BookingPagesV2/CoursesV2` and
-  `ClassesV2`), about 65 requests in all.
-
-### swimscout.ca
-
-- Third-party listing, not run by any city or pool. No terms found; only a
-  [privacy page](https://swimscout.ca/privacy/).
-- robots.txt: `User-agent: *`, `Allow: /`.
-- Scraper: fetches one pool page daily.
+  `ClassesV2`), a few hundred requests in all.
 
 ### scoutmyspot.com
 
@@ -157,11 +156,19 @@ times are reused; the others are extra requests, spaced by each host's
 
 ### westvanlibrary.ca
 
-- **Terms not read**: the home page and every guessed terms address returned
-  HTTP 403 (bot challenge).
+- **Terms not read**: from an agent pod the home page and every guessed terms
+  address returned HTTP 403 (Cloudflare challenge; checked again December 31).
 - robots.txt: disallows `/wp-admin/` only.
-- Scraper: requests the home page once a day. The 403 is final, so it is not
-  retried.
+- The daily GitHub Actions run of December 30 read the home page, so the refusal
+  depends on where the request comes from.
+- Scraper: fetches the home page and the events calendar's JSON API
+  (`/wp-json/tribe/events/v1/events`, 90 days, 50 events a page) daily. A 403 is
+  final: it is not retried or worked around.
+- The daily run of December 31 read the API (195 adult and seniors' program
+  dates through March 31, 2027). The same day, and again on January 1, 2027,
+  an agent pod got HTTP 403.
+- The BiblioCommons catalogue says it has no events feature, and the RSS feed of
+  `westvanlibrary.libcal.com` listed nothing on December 31.
 
 ### nsnh.bc.ca
 
@@ -278,7 +285,9 @@ a web search, which does not show that none exists.
 
 - NVDPL's event pages on a third-party platform, linked from library sessions.
 - **Terms and robots.txt not read**: every request, including `/robots.txt`,
-  returned HTTP 403 (bot challenge).
+  returned HTTP 403 (bot challenge), again on December 31 and January 1, 2027.
+- The scraper does not fetch it. No iCal or RSS feed turned up, and the
+  nvdpl.ca blog feed carries posts, not events.
 
 ### monova.ca
 
@@ -303,7 +312,7 @@ Google Maps itself.
 ## Sources read once by hand
 
 The West Vancouver Memorial Library's address comes from its 2022 financial
-information filing on www2.gov.bc.ca, because the library's own site returns 403.
+information filing on www2.gov.bc.ca, because the library's own site returned 403 to an agent pod.
 
 West Vancouver and Burnaby rec centre sources, which the scraper does not fetch,
 are in [`area-sources.md`](area-sources.md).

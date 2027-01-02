@@ -10,6 +10,7 @@
 //     months is stored as is ("0–18 mo" is max 18). Both null means the source
 //     publishes no age.
 //   adultParticipates: true when an adult takes part with the child.
+//   adultsToo: true (optional) when adults may also come without one.
 //   audience: 'adult' (optional) marks a program listed for grown-ups. With no
 //     published age it matches only "Adults" and "Seniors" (and "Everything").
 
@@ -41,9 +42,14 @@ export function agesOverlap(a, b) {
    (an old saved pick) is never hidden by its age. "Adults" and "Seniors" are
    for people going on their own, so they leave out activities an adult attends
    with a child. */
-export function ageMatches(activity, groupKey, withAdultOnly = false) {
+export function ageMatches(activity, groups, withAdultOnly = false) {
+  // Several chosen groups widen the choice: any one of them will do.
+  if (Array.isArray(groups)) return groups.length ? groups.some((g) => ageMatches(activity, g, withAdultOnly)) : ageMatches(activity, 'any', withAdultOnly);
+  const groupKey = groups;
   if (withAdultOnly && !activity.adultParticipates) return false;
   const grownUp = GROWN_UP.includes(groupKey);
+  // "Adult / Early Years" swims are for grown-ups on their own as well.
+  if (grownUp && activity.adultsToo) return true;
   if (grownUp && activity.adultParticipates) return false;
   const group = AGE_GROUPS[groupKey];
   if (!group || groupKey === 'any') return true;

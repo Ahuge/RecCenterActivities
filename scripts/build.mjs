@@ -4,14 +4,23 @@
 // Writes dist/index.html (the GitHub Pages artifact) and index.html at the
 // repo root (local preview; gitignored). The output is a single self-contained
 // file: CSS and JS are inlined, so it works offline.
+import { createHash } from 'node:crypto';
 import { copyFileSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { LANGS } from './i18n.mjs';
-import { PROVIDERS, providerFilters, providerStrings, sourceChipsHtml } from './providers/index.mjs';
+import { PROVIDERS, providerFilters, providerStrings, sourceOptionsHtml } from './providers/index.mjs';
 import { readJsonOrDefault } from './read-json.mjs';
+import { getEventsForDate } from './calendar.mjs';
+import { campEventsOn, fitnessEventsOn, lessonEventsOn, teenEventsOn } from './camps.mjs';
+import { noticeApplies } from './freshness.mjs';
+import { movedPage, redirectFiles } from './redirect.mjs';
+import { ruleApplies } from './rules.mjs';
 import { fillNames, siteNames } from './site-names.mjs';
+import { scheduleIndex } from './follow.mjs';
+import { closedDays } from './seasons.mjs';
 import { validateData } from './validate-data.mjs';
+import { venueFor } from './venues.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const events = readJsonOrDefault(join(root, 'data', 'events.json'), null);
@@ -48,7 +57,7 @@ const i18nSrc = readFileSync(join(root, 'scripts', 'i18n.mjs'), 'utf8')
   .replace(/^import EN .*$/m, () => `const EN = ${safeJsonForScript(english)};`)
   .replace(/^export /gm, '');
 const otherLangs = Object.keys(LANGS).filter((code) => code !== 'en')
-  .map((code) => `addDictionary('${code}', ${safeJsonForScript(dictionary(code))});`);
+  .map((code) => `addDictionary('${code}', ${safeJsonForScript(fillNames(dictionary(code), site))});`);
 inject('/*__I18N__*/', [i18nSrc, ...otherLangs].join('\n'));
 // The other shared modules get tr() and friends from the block above.
 const inlined = (file) => readFileSync(join(root, 'scripts', file), 'utf8').replace(/^import .*\n/gm, '').replace(/^export /gm, '');
@@ -73,11 +82,18 @@ inject('/*__JOIN_EVAL__*/', inlined('join.mjs'));
 const calendarSrc = readFileSync(join(root, 'scripts', 'calendar.mjs'), 'utf8').replace(/^export /gm, '');
 inject('/*__CALENDAR__*/', calendarSrc);
 inject('/*__FRESHNESS__*/', inlined('freshness.mjs'));
+inject('/*__NOW_NEXT__*/', inlined('now-next.mjs'));
+inject('/*__TABS__*/', inlined('tabs.mjs'));
+inject('/*__SEASONS_LIB__*/', inlined('seasons.mjs'));
+const seasons = readJsonOrDefault(join(root, 'data', 'seasons.json'), null);
+if (!seasons) throw new Error('data/seasons.json is missing');
+inject('/*__SEASONS__*/{ periods: [] }', safeJsonForScript(seasons));
+inject('/*__DATED_NOTES__*/{ notes: [] }', safeJsonForScript(readJsonOrDefault(join(root, 'data', 'dated-notes.json'), { notes: [] })));
 // Per-source verification dates, plus the names and hand-check dates from the registry.
 const sources = readJsonOrDefault(join(root, 'data', 'sources.json'), {});
 const checks = readJsonOrDefault(join(root, 'data', 'source-checks.json'), {}).byId ?? {};
 const sourceStatus = {};
-for (const w of sources.nvrc ?? []) {
+for (const w of events.sessions) {
   const id = `nvrc-${w.centre}-${w.day}-${w.start}`;
   if (checks[id]) sourceStatus[id] = { ...checks[id], centre: w.centre, day: w.day, start: w.start };
 }
@@ -95,7 +111,9 @@ const venues = readJsonOrDefault(join(root, 'data', 'venues.json'), null);
 if (!venues) throw new Error('data/venues.json is missing');
 inject('/*__VENUES__*/{ checked: "", sources: {}, general: { support: [], programs: [] }, venues: [] }', safeJsonForScript(venues));
 inject('/*__SITE_AREAS__*/[]', safeJsonForScript(site.areas));
-inject('/*__STATS_CODE__*/""', safeJsonForScript(site.goatcounter ?? ''));
+inject('/*__HOME_AREA__*/""', safeJsonForScript(site.homeArea));
+inject("/*__REPORT__*/{ endpoint: '', turnstileSiteKey: '' }", safeJsonForScript({ endpoint: '', turnstileSiteKey: '', ...site.report }));
+inject('/*__ANALYTICS_TOKEN__*/""', safeJsonForScript(site.cloudflareAnalyticsToken ?? ''));
 inject('/*__PROVIDERS__*/[]', safeJsonForScript(providerFilters(PROVIDERS).map((pr) => pr.id)));
 const venuesSrc = ['nearby.mjs', 'venues.mjs'].map(inlined).join('\n');
 inject('/*__VENUES_LIB__*/', venuesSrc);
@@ -105,7 +123,7 @@ inject('/*__CAMPS__*/{ registration: null, camps: [], teen: [] }', safeJsonForSc
 inject('/*__CAMPS_LIB__*/', inlined('camps.mjs'));
 inject('/*__CARD_LIB__*/', inlined('card.mjs'));
 // Age filtering, saved-pick loading, calendar files and share links, shared with the tests the same way.
-for (const [token, file] of [['/*__AGES__*/', 'ages.mjs'], ['/*__PICKS__*/', 'picks.mjs'], ['/*__FILTERS__*/', 'filters.mjs'], ['/*__TYPES__*/', 'types.mjs'], ['/*__ICS__*/', 'ics.mjs'], ['/*__SHARE__*/', 'share.mjs'], ['/*__STATS__*/', 'stats.mjs'], ['/*__AREAS__*/', 'areas.mjs']]) {
+for (const [token, file] of [['/*__AGES__*/', 'ages.mjs'], ['/*__PICKS__*/', 'picks.mjs'], ['/*__FILTERS__*/', 'filters.mjs'], ['/*__TYPES__*/', 'types.mjs'], ['/*__ICS__*/', 'ics.mjs'], ['/*__SHARE__*/', 'share.mjs'], ['/*__AREAS__*/', 'areas.mjs'], ['/*__FOLLOW__*/', 'follow.mjs']]) {
   inject(token, inlined(file));
 }
 const ruleExceptions = readJsonOrDefault(join(root, 'data', 'rule-exceptions.json'), {});
@@ -121,7 +139,8 @@ const englishFor = (key) => {
   return english[key];
 };
 html = html
-  .replace('<!--__SOURCE_CHIPS__-->', () => sourceChipsHtml(PROVIDERS, english))
+  .replace('__SITE_URL__', () => attr(site.domain))
+  .replace('<!--__SOURCE_OPTIONS__-->', () => sourceOptionsHtml(PROVIDERS, english))
   .replace(/<(\w+)\b([^<>]*\bdata-i18n="([^"]+)"[^<>]*)><\/\1>/g, (_, tag, attrs, key) => `<${tag}${attrs}>${englishFor(key)}</${tag}>`)
   .replace(/\bdata-i18n-label="([^"]+)"/g, (m, key) => `${m} aria-label="${attr(englishFor(key))}"`);
 
@@ -131,6 +150,15 @@ html = html.replace('<link rel="stylesheet" href="styles.css">', () => `<style>\
 if (!html.includes('<script src="app.js"></script>')) throw new Error('site/index.html is missing the app.js script');
 html = html.replace('<script src="app.js"></script>', () => `<script>\n${app}\n</script>`);
 
+// Runs in the head, before anything reads saved values, and clears the fragment
+// the old address may have sent them in.
+if (!html.includes('/*__MOVE__*/')) throw new Error('site/index.html is missing placeholder /*__MOVE__*/');
+html = html.replace('/*__MOVE__*/', () => `try{
+${inlined('move.mjs')}
+takeSaved(localStorage, handoffFrom(${safeJsonForScript(site.oldUrl)}, document.referrer, location.hash));
+if(location.hash.startsWith(HANDOFF)) history.replaceState(null, '', location.pathname + location.search);
+}catch(e){}`);
+
 // The visible "last checked" stamp: the date of the most recent scrape
 // (data/last-checked.json, written by the scraper and never committed), so
 // the page shows today's check even on a quiet day with no data changes.
@@ -138,6 +166,17 @@ html = html.replace('<script src="app.js"></script>', () => `<script>\n${app}\n<
 const lastChecked = readJsonOrDefault(join(root, 'data', 'last-checked.json'), null);
 const updated = lastChecked?.date ?? events.updated ?? new Date().toISOString().slice(0, 10);
 html = html.replaceAll('__UPDATED__', updated);
+
+// The same calendar the page draws, by activity (scripts/follow.mjs).
+function publishedSchedule(today) {
+  const ctx = {
+    sessions: events.sessions, swimSessions: events.swimSessions, specialEvents: events.specialEvents,
+    specialUrls: events.specialUrls, standingRules: standingRules.rules, ruleExceptions, gymUrls: events.gymUrls,
+    register: (e) => e, ruleApplies, closedDays: closedDays(seasons), notices: notices.notices, noticeApplies,
+    camps: camps.camps, teen: camps.teen, lessons: camps.lessons, fitness: camps.fitness, campEventsOn, teenEventsOn, lessonEventsOn, fitnessEventsOn,
+  };
+  return scheduleIndex(today, (ds) => getEventsForDate(new Date(`${ds}T12:00:00`), ctx), (e) => venueFor(e, venues.venues)?.id);
+}
 
 mkdirSync(join(root, 'dist'), { recursive: true });
 // Renamed into place: some tests build at the same time and read the page, and
@@ -153,7 +192,29 @@ for (const out of [join(root, 'dist', 'index.html'), join(root, 'index.html')]) 
 const fillManifest = (text) => Object.entries(siteNames(site)).reduce((out, [token, value]) => out.replaceAll(token, () => JSON.stringify(value).slice(1, -1)), text);
 const manifest = readFileSync(join(root, 'site', 'manifest.webmanifest'), 'utf8');
 writeFileSync(join(root, 'dist', 'manifest.webmanifest'), fillManifest(manifest));
-for (const f of ['sw.js', 'icon-192.png', 'icon-512.png']) {
+// The service worker runs the same follow checks as the page, against the same
+// schedule, published beside it (only an installed app with notifications on
+// asks for it).
+const follow = readFileSync(join(root, 'scripts', 'follow.mjs'), 'utf8').replace(/^export /gm, '');
+// The worker's way to the new domain, once this address redirects there.
+const movedHtml = movedPage({ url: site.domain, name: site.name, moveSource: inlined('move.mjs') });
+writeFileSync(join(root, 'dist', 'moved.html'), movedHtml);
+// The page's hash changes the worker whenever the page changes, so installed
+// workers fetch it again: after the switch they cannot update any more.
+const moved = safeJsonForScript({ url: site.domain, name: site.name, page: createHash('sha256').update(movedHtml).digest('hex').slice(0, 12) });
+writeFileSync(join(root, 'dist', 'sw.js'), `const MOVED_TO = ${moved};\n${follow}\n${readFileSync(join(root, 'site', 'sw.js'), 'utf8')}`);
+writeFileSync(join(root, 'dist', 'schedule.json'), JSON.stringify({ data: updated, ...publishedSchedule(updated) }));
+for (const f of ['icon-192.png', 'icon-512.png']) {
   copyFileSync(join(root, 'site', f), join(root, 'dist', f));
+}
+// The old address belongs to another Pages site: these are published there by
+// hand (see README, "Moving from the old address").
+const redirectDir = join(root, 'dist-redirect');
+mkdirSync(redirectDir, { recursive: true });
+for (const [name, content] of Object.entries(redirectFiles(site, JSON.parse(fillManifest(manifest)), inlined('move.mjs')))) {
+  writeFileSync(join(redirectDir, name), content);
+}
+for (const f of ['icon-192.png', 'icon-512.png']) {
+  copyFileSync(join(root, 'site', f), join(redirectDir, f));
 }
 console.log(`Built dist/index.html (${events.sessions.length} weekly sessions, ${events.specialEvents.length} special events, ${events.swimSessions.length} swim sessions; data updated ${events.updated})`);

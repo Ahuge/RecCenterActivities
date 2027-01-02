@@ -68,6 +68,45 @@ export function calendarEntries(event, today, eventOn) {
     .map((e) => ({ ...e, id: `${e.id}-${e.dateStr}` }));
 }
 
+// A registered swim course (data/camps.json `lessons`), on each day it runs.
+// Like a camp, it is picked whole under its first day.
+export function lessonEventsOn(ds, lessons) {
+  return lessons.filter((c) => c.dates.includes(ds)).map((c) => ({
+    id: `lesson-${c.dates[0]}-${c.id}`,
+    pickDate: c.dates[0],
+    dates: c.dates,
+    dateStr: ds,
+    title: c.title,
+    venue: `${c.venue} · Advance registration required`,
+    centre: centreOf(c.venue),
+    start: c.start,
+    end: c.end,
+    ages: c.ages,
+    adultParticipates: /parent participation|parent (?:and|&) tot/i.test(c.title),
+    type: 'swim',
+    kind: 'Swim lesson',
+    source: 'nvrc',
+    url: c.url,
+    sourceId: 'nvrc-swim-lessons',
+    // Too many a day for the graph and the start view: listed on their own.
+    course: true,
+    auto: true,
+    offer: campOffer(c, 'registration', 'camps.register', CAMP_STATUS[c.status]),
+  }));
+}
+
+// A registered adult fitness course (data/camps.json `fitness`), picked and
+// listed as a swim course is.
+export function fitnessEventsOn(ds, courses) {
+  return lessonEventsOn(ds, courses).map((e) => ({
+    ...e,
+    id: e.id.replace(/^lesson-/, 'fitness-'),
+    type: 'fitness-course',
+    kind: 'Fitness course',
+    sourceId: 'nvrc-fitness-courses',
+  }));
+}
+
 export function teenEventsOn(ds, sessions) {
   return sessions.filter((s) => s.date === ds).map((s) => ({
     dateStr: ds,

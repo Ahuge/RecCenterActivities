@@ -1,7 +1,7 @@
 // Seniors' (55+) programs from several hosts; the pure parsers are in
 // scripts/seniors.mjs.
 import { stripHtml } from '../parsers.mjs';
-import { isExercise, isSeniorAges, parseCapilanoSeniorAge, parseIcs, parseNvrcDropIns, parseNvrcProgram, reconcileDated, toSeniorEvent } from '../seniors.mjs';
+import { isSeniorAges, parseCapilanoSeniorAge, parseIcs, parseNvrcDropIns, parseNvrcProgram, reconcileDated, toSeniorEvent } from '../seniors.mjs';
 
 const CAPILANO_SENIORS_ICS = 'https://www.capservices.ca/?post_type=tribe_events&ical=1&eventDisplay=list&tribe_events_cat=seniors-drop-in-programs%2Cseniors-events%2Cseniors-off-site-programs%2Cseniors-outreach-programs';
 
@@ -29,7 +29,7 @@ const parsers = {
     // A program page that fails to load throws, which keeps the last dates.
     const programs = new Map(await Promise.all([...new Set(listed.map((s) => s.url))].map(async (url) => [url, parseNvrcProgram(stripHtml((await ctx.fetch(url)).text))])));
     const found = listed
-      .filter((s) => isSeniorAges(programs.get(s.url).ages) && !isExercise(s.title))
+      .filter((s) => isSeniorAges(programs.get(s.url).ages) )
       .map((s) => {
         const { ages, fee, membership } = programs.get(s.url);
         return toSeniorEvent(s, { host: 'Parkgate seniors', sourceId: check.id, ages, venue: [s.location, s.room, fee && (fee === '$0.00' ? 'Free' : fee), membership && 'Membership required'] });
@@ -46,7 +46,7 @@ const parsers = {
     const listed = parseIcs(text);
     check.observedSessions = listed.length;
     if (!listed.length) { check.note = 'No events parsed from the calendar feed; kept last verified dates.'; return; }
-    const found = listed.filter((s) => !isExercise(s.title))
+    const found = listed
       .map((s) => toSeniorEvent(s, { host: 'Capilano seniors', sourceId: check.id, ages, venue: [s.location, s.cost, s.timeNote] }));
     check.parsed = { listed: listed.length, seniors: found.length };
     // The feed stops at 30 events, which can cut its last day short.

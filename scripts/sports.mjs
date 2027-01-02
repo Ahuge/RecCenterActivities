@@ -1,7 +1,7 @@
 // NVRC drop-in sports: the "Sports" drop-in schedule for every centre, with
 // ages and fees from each session's own program page. No I/O of its own:
 // scripts/scrape.mjs passes in the fetcher, scripts/sports.test.mjs saved pages.
-import { overlapsWindow, stripHtml } from './parsers.mjs';
+import { stripHtml } from './parsers.mjs';
 import { parseNvrcDropIns, parseNvrcProgram } from './seniors.mjs';
 
 export const SPORTS_URL = 'https://www.nvrc.ca/drop-in-schedules?activity=579&location=All&service=All';
@@ -29,10 +29,6 @@ function titleAges(title) {
   return from ? { min: Number(from[1]) * 12, max: null } : { min: null, max: null };
 }
 
-// Which time window applies (parsers.mjs): sessions open to adults run at any
-// hour; ones that are only for children keep the daytime window.
-export const audienceOf = (ages) => (ages.max === null || ages.max >= 19 * 12 ? 'adult' : 'family');
-
 export function toSportsEvent(s, { ages, fees, registration }, sourceId) {
   const centre = s.location.replace(/ Community (Recreation )?Centre$/, '');
   return {
@@ -59,8 +55,8 @@ export function toSportsEvent(s, { ages, fees, registration }, sourceId) {
 // program page, so one already in `previous` (same page and date) keeps its
 // ages, fees and registration wording and only new ones are fetched. A page that cannot be read
 // leaves its session out until a later run.
-export async function readSports(html, { fetchText, previous = [], sourceId }) {
-  const listed = parseNvrcDropIns(html);
+export async function readSports(html, { fetchText, previous = [], sourceId, today = '', skip = null, toEvent = toSportsEvent }) {
+  const listed = parseNvrcDropIns(html).filter((s) => s.date >= today && !skip?.test(s.title));
   const known = new Map(previous.map((e) => [`${e.url}|${e.date}`, e]));
   const failed = [];
   const events = await Promise.all(listed.map(async (s) => {
@@ -74,7 +70,7 @@ export async function readSports(html, { fetchText, previous = [], sourceId }) {
         return null;
       }
     }
-    return overlapsWindow(s, audienceOf(program.ages)) ? toSportsEvent(s, program, sourceId) : null;
+    return toEvent(s, program, sourceId);
   }));
   return { listed: listed.length, events: events.filter(Boolean), failed };
 }

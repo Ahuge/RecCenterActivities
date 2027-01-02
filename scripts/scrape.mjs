@@ -1,15 +1,13 @@
-// Daily scraper for Parent Participation Gym Times. Each provider fetches and
+// Daily scraper for the site. Each provider fetches and
 // parses its own sources (scripts/providers/); this file runs them and writes
 // the data files.
 // Usage: node scripts/scrape.mjs
-// - Fetches all 20 wired NVRC sessions and reconciles the weekly session
-//   dates they list against data/events.json (skip/only dates).
-//   PerfectMind only shows the next few sessions per class ("Load more"),
-//   so a date is only treated as cancelled when it falls on or before the
-//   latest date that class page actually lists. A class gets a new ID each
-//   term, so sources.json can list several IDs per session and the scraper
-//   merges them. Harry Jerome Toddler & Me is a course with a new ID every
-//   week, so it is read from ScoutMySpot's JSON-LD instead.
+// - Reads NVRC's weekly gym sessions from its Indoor Playtime booking calendar
+//   (scripts/playtime.mjs) and keeps data/events.json in step (skip/only dates,
+//   end times), up to the last date the listing has for that centre and day.
+//   Parkgate, which it does not list, is read from its PerfectMind class page,
+//   and Harry Jerome Toddler & Me, a course with a new ID every week, from
+//   ScoutMySpot's JSON-LD.
 // - Parses Thrive, Capilano, NSNH, NVCL and Harry Jerome public swims
 //   structurally: dated events are
 //   merged into data/events.json, and dates the page's standing weekly rules
@@ -18,8 +16,8 @@
 // - Every other source is fetched, hashed, and keyword-scanned so a change
 //   is flagged even when its layout cannot be parsed yet.
 // - The scraper never invents event dates from a page it cannot parse, and
-//   never adds the excluded programs (NSNH ballet/yoga, Capilano Move With
-//   Me, United Strangers while paused).
+//   leaves out United Strangers while its
+//   meetup is paused.
 // - A fetch that lands on google.com is a bot block (Capilano does this),
 //   not a success: it is recorded as blocked and the last verified dates
 //   are kept. Never fails the workflow on one bad source.

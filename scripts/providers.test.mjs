@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { areaMatches, areasFor, areasWithActivities, currentActivities } from './areas.mjs';
 import { getEventsForDate } from './calendar.mjs';
-import { PROVIDERS, providerFilters, providerStrings, sourceChipsHtml } from './providers/index.mjs';
+import { PROVIDERS, providerFilters, providerStrings, sourceOptionsHtml } from './providers/index.mjs';
 import { runProviders } from './providers/runtime.mjs';
 import { ruleApplies } from './rules.mjs';
 import { filtersFromQuery, viewLink } from './share.mjs';
@@ -64,7 +64,9 @@ test('a new provider and area come through the common interface and filter corre
   const inDemo = day.filter((ev) => areaMatches(ev, demoArea.id, e.venues));
   assert.deepEqual(inDemo.map((ev) => [ev.title, ev.source]), [['Demo play time', 'demo']]);
   const inNorthVan = day.filter((ev) => areaMatches(ev, 'north-vancouver', e.venues));
-  assert.equal(inNorthVan.length, day.length - 1);
+  // The West Vancouver library's programs are there once the scrape reads them.
+  const inWestVan = day.filter((ev) => areaMatches(ev, 'west-vancouver', e.venues));
+  assert.equal(inNorthVan.length, day.length - inWestVan.length - 1);
   assert.ok(!inNorthVan.some((ev) => ev.source === 'demo'));
   assert.equal(day.filter((ev) => areaMatches(ev, 'all', e.venues)).length, day.length);
   // Everyone else's activities are as they were.
@@ -74,7 +76,7 @@ test('a new provider and area come through the common interface and filter corre
   assert.ok(providerFilters([...PROVIDERS, demo]).some((p) => p.id === 'demo'));
   const strings = providerStrings([demo], {});
   assert.deepEqual(strings, { 'source.demo': 'Demo Rec', 'hint.demo': 'Demo only' });
-  assert.match(sourceChipsHtml([demo], strings), /data-source-filter="demo"[^>]*data-i18n="source.demo"/);
+  assert.match(sourceOptionsHtml([demo], strings), /data-filter="source" value="demo"><span data-i18n="source.demo"/);
 
   const all = currentActivities({ ...e.events, standingRules: rules, ...highlights }, TODAY);
   assert.ok(areasWithActivities(all, e.venues, [...areas, demoArea]).some((a) => a.id === demoArea.id));
@@ -111,16 +113,22 @@ test('the area filter is only worth showing with activities in more than one are
   const data = { ...events, standingRules: rules, ...highlights };
   const shown = (day, d = data) => areasWithActivities(currentActivities(d, day), venues, areas).map((a) => a.id);
   assert.deepEqual(shown(TODAY), ['north-vancouver', 'west-vancouver']);
-  // Without the West Vancouver library sign-up there is only one area.
-  assert.deepEqual(shown(TODAY, { ...data, signups: data.signups.filter((s) => !s.venueIds.includes('west-vancouver-library')) }), ['north-vancouver']);
+  // Without the West Vancouver library's sign-up and the programs the daily
+  // scrape reads from it, there is only one area.
+  const northOnly = {
+    ...data,
+    signups: data.signups.filter((s) => !s.venueIds.includes('west-vancouver-library')),
+    specialEvents: data.specialEvents.filter((e) => e.sourceId !== 'westvan-library'),
+  };
+  assert.deepEqual(shown(TODAY, northOnly), ['north-vancouver']);
 });
 
 test('the area filter travels in links like the other filters', () => {
   const link = viewLink('https://x/', { area: 'west-vancouver' });
   assert.equal(link, 'https://x/?area=west-vancouver');
   const keys = areas.map((a) => a.id);
-  assert.equal(filtersFromQuery(new URL(link).search, [], [], keys).area, 'west-vancouver');
-  assert.equal(filtersFromQuery('?area=all', [], [], keys).area, 'all');
+  assert.deepEqual(filtersFromQuery(new URL(link).search, [], [], keys).area, ['west-vancouver']);
+  assert.deepEqual(filtersFromQuery('?area=all', [], [], keys).area, []);
   // No or unknown area: left to the visitor's remembered choice.
   assert.ok(!('area' in filtersFromQuery('?area=mars', [], [], keys)));
 });

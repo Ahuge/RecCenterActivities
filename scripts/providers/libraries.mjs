@@ -1,11 +1,14 @@
 // District, City and West Vancouver libraries.
-import { isAdultProgram, isChildCard, parseNvclCalendar, parseNvclEvent, toLibraryEvent } from '../library.mjs';
+import { isAdultProgram, isChildCard, isWvmlAdultProgram, parseNvclCalendar, parseNvclEvent, toLibraryEvent, toWvmlEvent, WVML_API } from '../library.mjs';
 import { iso, nextMonthName } from '../parsers.mjs';
 import { ruleApplies } from '../rules.mjs';
 
 // How far ahead the City Library's programs are listed.
 const DAYS_AHEAD = 90;
 const MAX_PAGES = 12;
+// The West Vancouver API's largest page, and more pages than 90 days fill.
+const WVML_PER_PAGE = 50;
+const WVML_MAX_PAGES = 20;
 // The book club schedule typed into events.json, as linked on the book clubs page.
 const BOOK_CLUB_PDF = 'c6ead0_8054f401f7254b929a0f1c3a98cc137b.pdf';
 
@@ -22,7 +25,44 @@ async function calendarCards(check, first, ctx) {
   return cards.filter((c) => c.date <= until);
 }
 
+// Publish one source's programs in place of what it listed before.
+function replaceSource(check, found, ctx) {
+  // Compared without order: the file's is byDateAndStart's, not the listing's.
+  const mine = () => JSON.stringify(ctx.activities().filter((e) => e.sourceId === check.id).map((e) => JSON.stringify(e)).sort());
+  const before = mine();
+  ctx.replaceActivities([...ctx.activities().filter((e) => e.sourceId !== check.id), ...found]);
+  check.reconciled = true;
+  check.through = found.map((e) => e.date).sort().at(-1);
+  if (mine() !== before) ctx.change(`${check.name}: ${found.length} adult program date(s) through ${check.through}`);
+}
+
+// Every event the West Vancouver library lists up to DAYS_AHEAD from today. A
+// page that fails to load or is not the expected JSON throws.
+async function wvmlEvents(ctx) {
+  const until = iso(new Date(ctx.today.getFullYear(), ctx.today.getMonth(), ctx.today.getDate() + DAYS_AHEAD));
+  const all = [];
+  for (let page = 1, pages = 1; page <= pages; page++) {
+    const url = `${WVML_API}?per_page=${WVML_PER_PAGE}&page=${page}&start_date=${ctx.todayStr}&end_date=${until}%2023:59:59&status=publish`;
+    const body = JSON.parse((await ctx.fetch(url)).text);
+    if (!Array.isArray(body.events)) throw new Error('the events API sent no list of events');
+    all.push(...body.events);
+    pages = body.total_pages ?? 1;
+    // Half a list would drop the later programs.
+    if (pages > WVML_MAX_PAGES) throw new Error(`the events API lists ${pages} pages`);
+  }
+  return all;
+}
+
 const parsers = {
+  // West Vancouver's adult and seniors' programs, from its events API.
+  async 'wvml-events'(check, _plain, _home, ctx) {
+    const events = await wvmlEvents(ctx);
+    check.observedSessions = events.length;
+    const found = events.filter(isWvmlAdultProgram).map((e) => toWvmlEvent(e, check.id)).filter(Boolean);
+    check.parsed = { listed: events.length, adult: found.length };
+    if (!found.length) { check.note = 'No adult programs parsed from the events API; kept last verified dates.'; return; }
+    replaceSource(check, found, ctx);
+  },
   // The City Library's adult and seniors' programs, from its calendar and each
   // program's own page. A page that fails to load throws, keeping the last list.
   async 'nvcl-programs'(check, _plain, first, ctx) {
@@ -35,17 +75,9 @@ const parsers = {
     const found = listed.filter((c) => isAdultProgram(pages.get(c.title))).map((c) => toLibraryEvent(c, pages.get(c.title), check.id));
     check.parsed = { listed: cards.length, adult: found.length };
     if (!found.length) { check.note = 'No adult programs parsed from the calendar; kept last verified dates.'; return; }
-    const mine = () => JSON.stringify(ctx.activities().filter((e) => e.sourceId === check.id));
-    const before = mine();
-    ctx.replaceActivities([
-      ...ctx.activities().filter((e) => e.sourceId !== check.id),
-      // A room that names no venue is filed under "other places". Only the venue
-      // line counts: every title ends in "City Library", wherever it is held.
-      ...found.map((e) => (e.venueIds || ctx.hasVenue({ venue: e.venue }) ? e : { ...e, venueIds: ['library-offsite'] })),
-    ]);
-    check.reconciled = true;
-    check.through = found.map((e) => e.date).sort().at(-1);
-    if (mine() !== before) ctx.change(`${check.name}: ${found.length} adult program date(s) through ${check.through}`);
+    // A room that names no venue is filed under "other places". Only the venue
+    // line counts: every title ends in "City Library", wherever it is held.
+    replaceSource(check, found.map((e) => (e.venueIds || ctx.hasVenue({ venue: e.venue }) ? e : { ...e, venueIds: ['library-offsite'] })), ctx);
   },
   // NVDPL's book club dates are a PDF, entered by hand: watch for a new one.
   async 'nvdpl-book-clubs'(check, _plain, html, ctx) {

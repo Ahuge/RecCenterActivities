@@ -4,9 +4,10 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { LANGS } from './i18n.mjs';
 import { joinOfferIds } from './join.mjs';
-import { overlapsWindow } from './parsers.mjs';
 import { PROVIDERS } from './providers/index.mjs';
+import { PERIOD_KINDS } from './seasons.mjs';
 import { ACTIVITY_TYPES } from './types.mjs';
 import { VENUE_FIELDS, venueFor } from './venues.mjs';
 
@@ -40,8 +41,12 @@ function checkSite(root, err) {
   try { site = JSON.parse(readFileSync(join(root, 'data', 'site.json'), 'utf8')); }
   catch (e) { err('data/site.json', `unreadable: ${e.message}`); return new Set(); }
   for (const f of ['name', 'nameAccent', 'shortName', 'widgetName']) if (!site[f]) err('data/site.json', `missing ${f}`);
-  // Empty or absent turns usage counting off; it becomes a host name.
-  if (!/^([a-z0-9][a-z0-9-]*)?$/.test(site.goatcounter ?? '')) err('data/site.json', 'goatcounter must be the site code alone, as in <code>.goatcounter.com');
+  // The report form (worker/README.md): both values, or neither to leave it off.
+  const { endpoint = '', turnstileSiteKey = '' } = site.report ?? {};
+  if (!endpoint !== !turnstileSiteKey) err('data/site.json report', 'set both endpoint and turnstileSiteKey, or neither');
+  if (endpoint && !String(endpoint).startsWith('https://')) err('data/site.json report', 'endpoint must be an https:// address');
+  // Empty or absent turns usage counting off.
+  if (!/^([0-9a-f]{32})?$/.test(site.cloudflareAnalyticsToken ?? '')) err('data/site.json', 'cloudflareAnalyticsToken must be the 32-character Web Analytics beacon token alone, not the snippet');
   const ids = new Set((site.areas ?? []).map((a) => a.id));
   for (const a of site.areas ?? []) if (!a.id || !a.name) err('data/site.json areas', 'each area needs an id and a name');
   if (!ids.has(site.homeArea)) err('data/site.json', `homeArea ${JSON.stringify(site.homeArea)} is not one of the areas`);
@@ -92,16 +97,63 @@ function checkVenues(root, events, rules, highlights, areas, err) {
   }
   // Day camps and teen drop-ins need a venue too (validateData checks their shape).
   try {
-    const { camps = [], teen = [] } = JSON.parse(readFileSync(join(root, 'data', 'camps.json'), 'utf8'));
-    listed.push(...camps, ...teen);
+    const { camps = [], teen = [], lessons = [], fitness = [] } = JSON.parse(readFileSync(join(root, 'data', 'camps.json'), 'utf8'));
+    listed.push(...camps, ...teen, ...lessons, ...fitness);
   } catch {}
   const unmatched = new Set([...listed, ...items].filter((e) => !venueFor(e, data.venues)).map((e) => e.venue ?? e.title));
   for (const venue of unmatched) err('data/venues.json', `no venue entry for ${JSON.stringify(venue)}`);
 }
 
+const LANGUAGES = Object.keys(LANGS);
+
+// School breaks and holidays (data/seasons.json), the highlights that belong
+// to them and the dated notes. `today` is for the past-period warning.
+function checkSeasons(root, highlights, areas, today, err, warn) {
+  const read = (file) => {
+    try { return JSON.parse(readFileSync(join(root, file), 'utf8')); }
+    catch (e) { err(file, `unreadable: ${e.message}`); return null; }
+  };
+  const translated = (value) => LANGUAGES.every((l) => typeof value?.[l] === 'string' && value[l]);
+  const data = read('data/seasons.json');
+  if (data) {
+    const ids = new Set();
+    const periods = data.periods ?? [];
+    for (const [i, p] of periods.entries()) {
+      const where = `data/seasons.json periods[${i}] (${p.id ?? '?'})`;
+      if (!p.id || ids.has(p.id)) err(where, `missing or duplicate id ${p.id}`);
+      ids.add(p.id);
+      if (!PERIOD_KINDS.includes(p.kind)) err(where, `kind must be one of ${PERIOD_KINDS.join(', ')}`);
+      if (!isRealDate(p.start) || !isRealDate(p.end)) err(where, 'bad start/end date');
+      else if (p.end < p.start) err(where, `end ${p.end} is before start ${p.start}`);
+      if (!areas.has(p.area)) err(where, `unknown area ${JSON.stringify(p.area)}`);
+      if (!/^https:\/\//.test(p.source ?? '')) err(where, 'needs the https source url');
+      if (!isRealDate(p.checked)) err(where, `bad checked date ${p.checked}`);
+      for (const f of ['name', 'note']) if (p[f] !== undefined && !translated(p[f])) err(where, `${f} needs ${LANGUAGES.join(', ')}`);
+      for (const l of p.links ?? []) if (!l.title || !/^https:\/\//.test(l.url ?? '')) err(where, 'a link needs a title and an https url');
+      for (const ds of p.recCentresClosed ?? []) if (!isRealDate(ds) || ds < p.start || ds > p.end) err(where, `recCentresClosed ${ds} is not a date in the period`);
+      for (const q of periods.slice(0, i)) {
+        if (q.area === p.area && p.start <= q.end && q.start <= p.end) err(where, `overlaps ${q.id} in ${p.area}`);
+      }
+      if (p.end < today && (highlights?.holidays ?? []).some((h) => h.period === p.id)) warn(where, `ended ${p.end} and still has highlights`);
+    }
+    for (const [i, h] of (highlights?.holidays ?? []).entries()) {
+      if (!ids.has(h.period)) err(`data/highlights.json holidays[${i}] (${h.title ?? '?'})`, `unknown period ${JSON.stringify(h.period)}`);
+    }
+  }
+  const notes = read('data/dated-notes.json');
+  // The catalogue belongs to the code, not to the data being checked.
+  const keys = JSON.parse(readFileSync(new URL('../site/i18n/en.json', import.meta.url), 'utf8'));
+  for (const [i, n] of (notes?.notes ?? []).entries()) {
+    const where = `data/dated-notes.json notes[${i}]`;
+    if (!(n.at in keys)) err(where, `unknown translation key ${JSON.stringify(n.at)}`);
+    if (!isRealDate(n.until)) err(where, `bad until date ${n.until}`);
+    if (!translated(n.text)) err(where, `text needs ${LANGUAGES.join(', ')}`);
+  }
+}
+
 const hasBadShape = (data) => !Array.isArray(data.venues) || data.venues.some((v) => !Array.isArray(v.match));
 
-export function validateData(root) {
+export function validateData(root, { today = new Date().toISOString().slice(0, 10) } = {}) {
   const errors = [];
   const warnings = [];
   const err = (where, msg) => errors.push(`${where}: ${msg}`);
@@ -115,15 +167,17 @@ export function validateData(root) {
   try { exceptions = JSON.parse(readFileSync(join(root, 'data', 'rule-exceptions.json'), 'utf8')); }
   catch (e) { if (e.code !== 'ENOENT') err('data/rule-exceptions.json', `unreadable: ${e.message}`); }
 
-  // NVRC registry and sessions must match by (centre, day, start).
+  // NVRC registry and sessions must match by (centre, day, start). A session
+  // not in the registry is read from the playtime listing, if one is named.
   const key = (s) => `${s.centre}|${s.day}|${s.start}`;
   const sessionKeys = new Set((events.sessions ?? []).map(key));
   for (const [i, w] of (sources.nvrc ?? []).entries()) {
     if (!sessionKeys.has(key(w))) err(`data/sources.json nvrc[${i}]`, `no matching session in events.json for ${w.centre} day ${w.day} ${w.start}`);
   }
   const wiredKeys = new Set((sources.nvrc ?? []).map(key));
+  const listing = (sources.nvrcBooking ?? []).some((b) => b.list === 'playtime');
   for (const [i, s] of (events.sessions ?? []).entries()) {
-    if (!wiredKeys.has(key(s))) err(`data/events.json sessions[${i}]`, `no wired source in sources.json for ${s.centre} day ${s.day} ${s.start}`);
+    if (!listing && !wiredKeys.has(key(s))) err(`data/events.json sessions[${i}]`, `no wired source in sources.json for ${s.centre} day ${s.day} ${s.start}`);
   }
 
   const checkTime = (where, start, end) => {
@@ -166,9 +220,6 @@ export function validateData(root) {
     checkDates(where, s.dates);
     for (const range of s.skipRanges ?? []) {
       if (!isRealDate(range.from) || !isRealDate(range.to) || range.from > range.to) err(where, `bad skipRange ${JSON.stringify(range)}`);
-    }
-    if (TIME_RE.test(s.start ?? '') && TIME_RE.test(s.end ?? '') && !overlapsWindow(s)) {
-      err(where, 'swim does not overlap the 8:00am-5:00pm window');
     }
   }
   for (const [i, e] of (events.specialEvents ?? []).entries()) {
@@ -267,12 +318,14 @@ export function validateData(root) {
     }
   }
 
-  checkVenues(root, events, rules, highlights, checkSite(root, err), err);
+  const areas = checkSite(root, err);
+  checkVenues(root, events, rules, highlights, areas, err);
+  checkSeasons(root, highlights, areas, today, err, warn);
   for (const p of sources.pages ?? []) if (!KNOWN_SOURCES.has(p.provider)) err(`data/sources.json ${p.id}`, `unknown provider ${JSON.stringify(p.provider)}`);
 
   // Day camps and teen drop-ins (data/camps.json, written by the scraper).
   try {
-    const { camps, teen } = JSON.parse(readFileSync(join(root, 'data', 'camps.json'), 'utf8'));
+    const { camps, teen, lessons = [], fitness = [] } = JSON.parse(readFileSync(join(root, 'data', 'camps.json'), 'utf8'));
     const ids = new Set();
     const checkItem = (where, item) => {
       if (!item.title || !item.venue) err(where, 'missing title or venue');
@@ -280,8 +333,8 @@ export function validateData(root) {
       checkAges(where, { ages: item.ages, adultParticipates: false });
       if (!/^https:\/\//.test(item.url ?? '')) err(where, 'url must be https');
     };
-    for (const [i, c] of camps.entries()) {
-      const where = `data/camps.json camps[${i}] (${c.title ?? '?'})`;
+    for (const [i, c] of [...camps, ...lessons, ...fitness].entries()) {
+      const where = `data/camps.json ${i < camps.length ? `camps[${i}]` : i < camps.length + lessons.length ? `lessons[${i - camps.length}]` : `fitness[${i - camps.length - lessons.length}]`} (${c.title ?? '?'})`;
       checkItem(where, c);
       if (!c.id || ids.has(c.id)) err(where, `missing or duplicate id ${c.id}`);
       ids.add(c.id);
